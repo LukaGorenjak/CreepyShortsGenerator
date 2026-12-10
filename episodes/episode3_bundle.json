@@ -1,0 +1,1304 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 3,
+  "episodeTitle": "COUNT YOUR DOORS",
+  "title": "3:09 a.m. A studio flat only has TWO doors \ud83d\udeaa",
+  "description": "You locked yourself back inside\u2014and found a third half-size door beside the fridge.\nWould YOU listen to the voice coming from your kitchen sink? #creepydilemmas #scarystories #animatedhorror #backrooms",
+  "totalDurationSec": 60.0,
+  "episodeBundle": [
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 3,
+      "clipIndex": 1,
+      "totalClips": 6,
+      "clipTitle": "The Third Door",
+      "clipDurationSec": 10.0,
+      "title": "3:09 a.m. A studio flat only has TWO doors \ud83d\udeaa",
+      "description": "You locked yourself back inside\u2014and found a third half-size door beside the fridge.\nWould YOU listen to the voice coming from your kitchen sink? #creepydilemmas #scarystories #animatedhorror #backrooms",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        9,
+        0
+      ],
+      "hudMode": "pulse",
+      "hudStart": 122,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        150,
+        162
+      ],
+      "droneFreqHz": 40,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "none",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "neighbor",
+          "name": "MRS. VANE",
+          "role": "supporting",
+          "voiceSlot": "elder",
+          "voiceFilter": "pipe_echo",
+          "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+          "elevenLabsSettings": {
+            "stability": 0.38,
+            "similarity_boost": 0.76,
+            "style": 0.42
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep3_c1_b1",
+          "dur": 3.0,
+          "scene": "door_count_wall",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Crouched inside Flat 4B: wide wall shows Front Door, Bathroom Door, and an eerie half-height third door beside the fridge.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "sting",
+          "sfxOffsetSec": 0.05,
+          "shake": 12,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 126,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "thirdDoorHighlight": false,
+            "paintedKeyhole": false
+          },
+          "text": "3:09 a.m. You bolt back inside\u2014and count three doors."
+        },
+        {
+          "id": "ep3_c1_b2",
+          "dur": 3.5,
+          "scene": "door_count_wall",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Crimson dashed circle locks onto the miniature yellow-painted third door with its tiny brass latch.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.05,
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.1,
+            1.2
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "RULE 7: COUNT YOUR DOORS",
+          "pulse": 130,
+          "highlightColor": "#EF4444",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "thirdDoorHighlight": true
+          },
+          "text": "Rule seven: count your doors. A studio only has two."
+        },
+        {
+          "id": "ep3_c1_b3",
+          "dur": 3.5,
+          "scene": "door_count_wall",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Close focus on the original front door: faint brush strokes show a fake keyhole painted onto solid drywall.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "creak",
+          "sfxOffsetSec": 0.05,
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.18,
+            1.26
+          ],
+          "pan": [
+            -30,
+            0
+          ],
+          "rule": "",
+          "pulse": 134,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "paintedKeyhole": true
+          },
+          "text": "If a third appears, never open the original one again."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 3,
+      "clipIndex": 2,
+      "totalClips": 6,
+      "clipTitle": "The Voice in the Plughole",
+      "clipDurationSec": 10.0,
+      "title": "3:09 a.m. A studio flat only has TWO doors \ud83d\udeaa",
+      "description": "You locked yourself back inside\u2014and found a third half-size door beside the fridge.\nWould YOU listen to the voice coming from your kitchen sink? #creepydilemmas #scarystories #animatedhorror #backrooms",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        9,
+        10
+      ],
+      "hudMode": "pulse",
+      "hudStart": 134,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        162,
+        172
+      ],
+      "droneFreqHz": 39,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "none",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "neighbor",
+          "name": "MRS. VANE",
+          "role": "supporting",
+          "voiceSlot": "elder",
+          "voiceFilter": "pipe_echo",
+          "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+          "elevenLabsSettings": {
+            "stability": 0.38,
+            "similarity_boost": 0.76,
+            "style": 0.42
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep3_c2_b1",
+          "dur": 3.0,
+          "scene": "sink_drain_pov",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Top-down stainless kitchen sink basin; dark circular plughole grate vibrates with subtle concentric water rings.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "clink",
+          "sfxOffsetSec": 0.05,
+          "shake": 7,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.14
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 138,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "plugholeRipples": true
+          },
+          "text": "Then someone whispers your name\u2014from inside your kitchen plughole."
+        },
+        {
+          "id": "ep3_c2_b2",
+          "dur": 3.5,
+          "scene": "sink_drain_pov",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Extreme macro into dark drain perforations; pulsing cyan-white whisper waves rise from deep inside the pipe.",
+          "cast": [],
+          "speakerCharacterId": "neighbor",
+          "speakerTag": "MRS. VANE (4A)",
+          "sfx": "none",
+          "sfxOffsetSec": 0.05,
+          "shake": 4,
+          "flash": false,
+          "zoom": [
+            1.14,
+            1.24
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 140,
+          "highlightColor": "#38BDF8",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "plugholeRipples": true,
+            "pipeEyeGlint": true
+          },
+          "text": "\"Love, it's Mrs. Vane. Don't use your front door anymore.\""
+        },
+        {
+          "id": "ep3_c2_b3",
+          "dur": 3.5,
+          "scene": "sink_drain_pov",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Heavy metallic pipe groan shudders the faucet; her frantic cramped whisper echoes up the drain.",
+          "cast": [],
+          "speakerCharacterId": "neighbor",
+          "speakerTag": "MRS. VANE (4A)",
+          "sfx": "plaster_groan",
+          "sfxOffsetSec": 0.05,
+          "shake": 9,
+          "flash": false,
+          "zoom": [
+            1.22,
+            1.32
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 144,
+          "highlightColor": "#38BDF8",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "plugholeRipples": true,
+            "pipeEyeGlint": true
+          },
+          "text": "\"He already folded 4A into the pipes. He's downsizing you next.\""
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 3,
+      "clipIndex": 3,
+      "totalClips": 6,
+      "clipTitle": "The Breathing Sofa",
+      "clipDurationSec": 10.0,
+      "title": "3:09 a.m. A studio flat only has TWO doors \ud83d\udeaa",
+      "description": "You locked yourself back inside\u2014and found a third half-size door beside the fridge.\nWould YOU listen to the voice coming from your kitchen sink? #creepydilemmas #scarystories #animatedhorror #backrooms",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        9,
+        20
+      ],
+      "hudMode": "pulse",
+      "hudStart": 144,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        172,
+        182
+      ],
+      "droneFreqHz": 39,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "none",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "neighbor",
+          "name": "MRS. VANE",
+          "role": "supporting",
+          "voiceSlot": "elder",
+          "voiceFilter": "pipe_echo",
+          "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+          "elevenLabsSettings": {
+            "stability": 0.38,
+            "similarity_boost": 0.76,
+            "style": 0.42
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep3_c3_b1",
+          "dur": 3.2,
+          "scene": "bedroom_corner",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Dim flat corner beneath the low ceiling; worn armchair sofa sits invitingly in shadow.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.05,
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.1
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 146,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "sofaExhale": true
+          },
+          "text": "Your knees buckle under the ceiling. You reach for your sofa."
+        },
+        {
+          "id": "ep3_c3_b2",
+          "dur": 3.4,
+          "scene": "bedroom_corner",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Sofa cushion visibly deflates with a ghostly warm sigh cloud; faint human shoulder silhouette bulges under fabric.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "creak",
+          "sfxOffsetSec": 0.05,
+          "shake": 11,
+          "flash": false,
+          "zoom": [
+            1.1,
+            1.2
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "RULE 8: DON'T SIT DOWN",
+          "pulse": 150,
+          "highlightColor": "#EF4444",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "sofaExhale": true,
+            "shoulderBulge": true
+          },
+          "text": "Rule eight: never sit on your sofa. It just exhaled."
+        },
+        {
+          "id": "ep3_c3_b3",
+          "dur": 3.4,
+          "scene": "bedroom_corner",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Cushion seam unzips on its own, exposing a stiff warm cardboard spine cutout stitched inside.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "zip",
+          "sfxOffsetSec": 0.05,
+          "shake": 9,
+          "flash": false,
+          "zoom": [
+            1.18,
+            1.28
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 152,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "cushionZipper": true
+          },
+          "text": "Beneath the cloth is a warm cutout traced to your spine."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 3,
+      "clipIndex": 4,
+      "totalClips": 6,
+      "clipTitle": "The Spirit Level in the Dark",
+      "clipDurationSec": 10.0,
+      "title": "3:09 a.m. A studio flat only has TWO doors \ud83d\udeaa",
+      "description": "You locked yourself back inside\u2014and found a third half-size door beside the fridge.\nWould YOU listen to the voice coming from your kitchen sink? #creepydilemmas #scarystories #animatedhorror #backrooms",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        9,
+        30
+      ],
+      "hudMode": "pulse",
+      "hudStart": 152,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        182,
+        192
+      ],
+      "droneFreqHz": 38,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "none",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "neighbor",
+          "name": "MRS. VANE",
+          "role": "supporting",
+          "voiceSlot": "elder",
+          "voiceFilter": "pipe_echo",
+          "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+          "elevenLabsSettings": {
+            "stability": 0.38,
+            "similarity_boost": 0.76,
+            "style": 0.42
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep3_c4_b1",
+          "dur": 3.2,
+          "scene": "bedroom_loft",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Dark bathroom threshold; dangling white pull-cord swings gently beside a crimson warning icon.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "clink",
+          "sfxOffsetSec": 0.05,
+          "shake": 7,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "RULE 9: LIGHTS OFF",
+          "pulse": 152,
+          "highlightColor": "#EF4444",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "pullCord": true
+          },
+          "text": "Rule nine: keep the bathroom light off. Listen to your wardrobe."
+        },
+        {
+          "id": "ep3_c4_b2",
+          "dur": 3.4,
+          "scene": "wardrobe_crack",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Pitch-dark bedroom; vertical glowing amber slit between wooden wardrobe doors with soft tapping ripples.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "knock",
+          "sfxOffsetSec": 0.05,
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.16
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 154,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "spiritLevel": true
+          },
+          "text": "Someone inside your wardrobe is hanging shelves\u2014using a spirit level."
+        },
+        {
+          "id": "ep3_c4_b3",
+          "dur": 3.4,
+          "scene": "wardrobe_crack",
+          "fallbackScene": "killer_peephole",
+          "visualNote": "Macro through the wardrobe slit: yellow-cuffed wrist holds a glowing neon-green bubble level dead centre.",
+          "cast": [
+            "inspector"
+          ],
+          "speakerCharacterId": "inspector",
+          "speakerTag": "WARDROBE",
+          "sfx": "none",
+          "sfxOffsetSec": 0.05,
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.16,
+            1.24
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 156,
+          "highlightColor": "#F59E0B",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "spiritLevel": true,
+            "yellowCuff": true
+          },
+          "text": "\"Bubble's dead centre. Shame to waste a perfectly good closet.\""
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 3,
+      "clipIndex": 5,
+      "totalClips": 6,
+      "clipTitle": "The Rearranged Room",
+      "clipDurationSec": 10.0,
+      "title": "3:09 a.m. A studio flat only has TWO doors \ud83d\udeaa",
+      "description": "You locked yourself back inside\u2014and found a third half-size door beside the fridge.\nWould YOU listen to the voice coming from your kitchen sink? #creepydilemmas #scarystories #animatedhorror #backrooms",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        9,
+        40
+      ],
+      "hudMode": "pulse",
+      "hudStart": 156,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        192,
+        202
+      ],
+      "droneFreqHz": 37,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "none",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "neighbor",
+          "name": "MRS. VANE",
+          "role": "supporting",
+          "voiceSlot": "elder",
+          "voiceFilter": "pipe_echo",
+          "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+          "elevenLabsSettings": {
+            "stability": 0.38,
+            "similarity_boost": 0.76,
+            "style": 0.42
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep3_c5_b1",
+          "dur": 3.0,
+          "scene": "bed_pov",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Looking back across the cramped room: your entire bed frame is mysteriously bolted sideways across the front door.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "plaster_groan",
+          "sfxOffsetSec": 0.05,
+          "shake": 10,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.14
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 156,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": true,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "bedBlocked": true
+          },
+          "text": "You turn around\u2014and your bed is bolted across your front door."
+        },
+        {
+          "id": "ep3_c5_b2",
+          "dur": 3.5,
+          "scene": "bedroom_corner",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Your lamp, trainers, and coffee mugs stand lined up along the skirting board in eerie descending height order.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "riser",
+          "sfxOffsetSec": 0.05,
+          "shake": 8,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.16
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 158,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "heightLineup": true
+          },
+          "text": "Every mug and shoe is lined up by height\u2014waiting for you."
+        },
+        {
+          "id": "ep3_c5_b3",
+          "dur": 3.5,
+          "scene": "wardrobe_crack",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Wardrobe latch clicks; both dark doors drift smoothly open two inches into pitch silence.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "creak",
+          "sfxOffsetSec": 0.05,
+          "shake": 9,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.14
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 158,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": true,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "The wardrobe clicks open two inches. Nothing steps out."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 3,
+      "clipIndex": 6,
+      "totalClips": 6,
+      "clipTitle": "Please Wipe Your Knees",
+      "clipDurationSec": 10.0,
+      "title": "3:09 a.m. A studio flat only has TWO doors \ud83d\udeaa",
+      "description": "You locked yourself back inside\u2014and found a third half-size door beside the fridge.\nWould YOU listen to the voice coming from your kitchen sink? #creepydilemmas #scarystories #animatedhorror #backrooms",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        9,
+        50
+      ],
+      "hudMode": "pulse",
+      "hudStart": 158,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        202,
+        212
+      ],
+      "droneFreqHz": 36,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "none",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "neighbor",
+          "name": "MRS. VANE",
+          "role": "supporting",
+          "voiceSlot": "elder",
+          "voiceFilter": "pipe_echo",
+          "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+          "elevenLabsSettings": {
+            "stability": 0.38,
+            "similarity_boost": 0.76,
+            "style": 0.42
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep3_c6_b1",
+          "dur": 3.2,
+          "scene": "wardrobe_crack",
+          "fallbackScene": "letterbox_hand",
+          "visualNote": "A pale grey hand slides a miniature coir welcome mat smoothly out from underneath the wardrobe onto your carpet.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "creak",
+          "sfxOffsetSec": 0.05,
+          "shake": 7,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.16
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 160,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "PLEASE WIPE YOUR KNEES.",
+            "blueStrobe": false,
+            "welcomeMat": true
+          },
+          "text": "Instead, a miniature welcome mat slides smoothly onto your carpet."
+        },
+        {
+          "id": "ep3_c6_b2",
+          "dur": 3.4,
+          "scene": "wardrobe_crack",
+          "fallbackScene": "letterbox_hand",
+          "visualNote": "Tight close-up on the miniature coir mat's neat red stencil text: PLEASE WIPE YOUR KNEES.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.05,
+          "shake": 9,
+          "flash": false,
+          "zoom": [
+            1.14,
+            1.26
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 162,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "PLEASE WIPE YOUR KNEES.",
+            "blueStrobe": false,
+            "welcomeMatZoom": true
+          },
+          "text": "Printed in neat red letters: \"PLEASE WIPE YOUR KNEES.\""
+        },
+        {
+          "id": "ep3_c6_b3",
+          "dur": 3.4,
+          "scene": "phone_alarm",
+          "fallbackScene": "phone_ui",
+          "visualNote": "Sudden crimson phone glow vibrates violently on dark floorboards under your bed: INCOMING CALL: YOU.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "sting",
+          "sfxOffsetSec": 0.05,
+          "shake": 16,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.22
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 166,
+          "highlightColor": "#EF4444",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "YOU",
+              "sub": "03:06 AM \u00b7 UNDER BED",
+              "mode": "incoming"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "Then your phone rings under the bed. The caller is YOU."
+        }
+      ]
+    }
+  ]
+}

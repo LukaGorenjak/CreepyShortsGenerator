@@ -1,0 +1,30 @@
+# Learned Preferences & Recursive Taste Memory
+
+<!-- SKILL_META: {"version": "1.3", "totalLearnings": 7, "lastUpdated": "2026-12-10"} -->
+
+> Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
+
+## Confirmed Likes (Reinforce & Reuse)
+
+### Visual (`visual`)
+- **[2026-12-06 | v1.1 | PROMOTED] Illustrated Multi-Part Object Detail (`src/art_props.js`)**: Every object in a scene must read unmistakably in <0.5s without text labels using multi-part silhouettes, 3-tone directional shading + rim highlights, dark ink outlines, material micro-textures, and contact shadows. *(Context: User flagged early blocky props and requested real illustration quality before adding to skill.)*
+- **[2026-12-10 | v1.2] Hybrid Three.js PS1/VHS Analog 3D + Crisp 2D HUD**: Render 3D claustrophobic environments at retro low-res upscaled crisp (Bayer dithering, dynamic point-light shadows, volumetric fog, subtle handheld sway & diegetic `CanvasTexture` props) composited underneath crisp 1080x1920 2D Safe-Zone HUD and karaoke captions, keeping a live 3D/2D mode toggle. *(Context: User approved upgrading from 2D Canvas to stylized Three.js while preserving 2D video output.)*
+
+### Story & Pacing (`story`)
+- **[2026-12-06 | v1.0 | PROMOTED] Suffocating Absurdity + Survival Rules (*Creepy Dilemmas* DNA)**: Pair hyper-specific mundane time/flat anchors (`3:07 a.m.`, Flat 4B) with escalating physical claustrophobia, 2–3 numbered survival rules per episode that invert, surreal bureaucratic absurdity, and a full-series seamless loop finale. *(Context: User selected Creepy Dilemmas reference and approved 7-part FLAT 4B series arc.)*
+
+### Audio (`audio`)
+- **[2026-12-06 | v1.0] Continuous Cross-Seam Horror Drone + Diegetic Voice Filters**: Run a continuous detuned sub-bass drone seamlessly across all 6 × 10s clip boundaries with zero pops, paired with character-specific DSP filters (`door_muffle`, `telephone`, `pipe_echo`, `bluetooth_tinny`) and bulk ElevenLabs MP3 auto-mapping by beat ID. *(Context: Approved in Episode 1–7 production pipeline.)*
+
+### Pipeline (`pipeline`)
+- **[2026-12-10 | v1.2] Archive Baseline Video Before Major Renderer Upgrades**: Always render and save a verified `.mp4` snapshot (and tag the git milestone) before replacing or upgrading the rendering engine, so previous outputs are never lost. *(Context: User requested saving the 2D Episode 1 video before upgrading to Three.js.)*
+- **[2026-12-10 | v1.3] Automatic Recursive Learning on User Praise/Corrections**: Whenever the user likes or corrects a visual, narrative, audio, or workflow element, distill it into a reusable rule via record_learning.py, auto-sync global and workspace skill roots, and consolidate categories at >=3 items. *(Context: User requested automatic recursive skill evolution whenever they say they like something)*
+
+## Explicit Corrections & Anti-Patterns (Never Repeat)
+- **[2026-12-06 | v1.1 | PROMOTED] Reject Primitive Box/Circle Placeholders & Label Crutches**: Never represent props (trainers, lamps, mugs, beds, phones, coats, drains) as plain rectangles/ellipses with text labels pasted on top, and never allow `RULE X` banners to overlap tall focal UIs (`hasRule` dynamic clearance below `y = 515`). *(Context: Visual QA + user feedback on object recognizability.)*
+
+## Versioned Evolution Log
+- `v1.0` (2026-12-06): Initial 9:16 modular 6×10s-clip horror Shorts skill (`SKILL.md`, Schema v2.0, validator script).
+- `v1.1` (2026-12-06): Promoted 5-Part Illustrated Object Craft Standard (`references/object_craft_standard.md`) after strict 14-scene object-recognizability QA.
+- `v1.2` (2026-12-10): Implemented closed-loop Recursive Learning System (`recursive_learning_protocol.md`, `learned_preferences.md`, `record_learning.py`) and logged Hybrid Three.js PS1/VHS 3D upgrade preference.
+- `v1.3` (2026-12-10): [PATTERN/pipeline] Automatic Recursive Learning on User Praise/Corrections.

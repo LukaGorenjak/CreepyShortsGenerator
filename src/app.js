@@ -1,0 +1,660 @@
+// ============================================================================
+// FLAT 4B HORROR STUDIO — Timeline Engine, Preview Player, Audio Mapper & API
+// ============================================================================
+(function (global) {
+  'use strict';
+
+  const W = 1080;
+  const H = 1920;
+
+  const state = {
+    rawJson: null,
+    timeline: null,
+    currentTime: 0,
+    isPlaying: false,
+    playRange: null, // [start, end]
+    playWallStart: 0,
+    playTimelineStart: 0,
+    liveAudioCtx: null,
+    rafId: null,
+    voiceBuffers: new Map(), // beatId -> AudioBuffer
+    voiceNames: new Map(),   // beatId -> filename
+    strictClipLock: true,
+    showSafeZoneGuide: false,
+    droneVolume: 0.28,
+    sfxVolume: 0.85,
+    voiceVolume: 1.0,
+    isExporting: false,
+    activeClipIdx: 0
+  };
+
+  let previewCanvas = null;
+  let previewCtx = null;
+
+  function normalizeProjectJson(input) {
+    if (!input || typeof input !== 'object') throw new Error('JSON must be an object.');
+    if (Array.isArray(input.episodeBundle) && input.episodeBundle.length) {
+      return {
+        episodeTitle: input.episodeTitle || input.title || 'EPISODE',
+        episodeNumber: input.episodeNumber || input.episodeBundle[0].episodeNumber || 1,
+        clips: input.episodeBundle
+      };
+    }
+    if (Array.isArray(input.beats)) {
+      return {
+        episodeTitle: input.clipTitle || input.title || 'SINGLE CLIP',
+        episodeNumber: input.episodeNumber || 1,
+        clips: [input]
+      };
+    }
+    throw new Error('JSON must contain either `episodeBundle: [...]` or `beats: [...]`.');
+  }
+
+  function buildTimeline(rawJson) {
+    const norm = normalizeProjectJson(rawJson);
+    const clipsMeta = [];
+    const beatsFlat = [];
+    let cursor = 0;
+
+    norm.clips.forEach((clip, ci) => {
+      const clipStart = cursor;
+      const charMap = {};
+      (clip.characters || []).forEach(c => { charMap[c.id] = c; });
+
+      let clipDur = 0;
+      const clipBeats = [];
+      (clip.beats || []).forEach((beat, bi) => {
+        let dur = Number(beat.dur) || 3.0;
+        let audioPlaybackRate = 1.0;
+
+        const vBuf = state.voiceBuffers.get(beat.id);
+        if (vBuf) {
+          if (state.strictClipLock) {
+            // Keep 10.0s clip locked; gently speed up only if voice slightly exceeds beat dur
+            if (vBuf.duration > dur) {
+              audioPlaybackRate = Math.min(1.22, (vBuf.duration + 0.08) / dur);
+            }
+          } else {
+            dur = Math.max(1.2, Number((vBuf.duration + 0.16).toFixed(2)));
+          }
+        }
+
+        const item = {
+          beat,
+          clip,
+          clipIndex: ci,
+          beatIndex: bi,
+          clipCharMap: charMap,
+          dur,
+          audioPlaybackRate,
+          globalStart: cursor,
+          globalEnd: cursor + dur
+        };
+        beatsFlat.push(item);
+        clipBeats.push(item);
+        cursor += dur;
+        clipDur += dur;
+      });
+
+      clipsMeta.push({
+        clip,
+        index: ci,
+        start: clipStart,
+        end: cursor,
+        duration: clipDur,
+        beats: clipBeats
+      });
+    });
+
+    return {
+      episodeTitle: norm.episodeTitle,
+      episodeNumber: norm.episodeNumber,
+      clips: norm.clips,
+      clipsMeta,
+      beats: beatsFlat,
+      totalDuration: Math.max(0.1, cursor)
+    };
+  }
+
+  function findBeatAtTime(timeline, t) {
+    const clamped = Math.max(0, Math.min(timeline.totalDuration - 0.0001, t));
+    for (let i = 0; i < timeline.beats.length; i++) {
+      const b = timeline.beats[i];
+      if (clamped >= b.globalStart && clamped < b.globalEnd) return { item: b, index: i };
+    }
+    const lastIdx = timeline.beats.length - 1;
+    return { item: timeline.beats[lastIdx], index: lastIdx };
+  }
+
+  // ---- PURE DETERMINISTIC FRAME RENDERER ----
+  function renderFrameAt(ctx, globalTimeSec, opts) {
+    const tl = state.timeline;
+    if (!tl || !tl.beats.length) return;
+
+    const t = Math.max(0, Math.min(tl.totalDuration, globalTimeSec));
+    const { item, index } = findBeatAtTime(tl, t);
+    const { beat, clip } = item;
+    const clipMeta = tl.clipsMeta[item.clipIndex];
+    const beatLocalT = Math.max(0, t - item.globalStart);
+    const beatProgress = Math.max(0, Math.min(1, beatLocalT / Math.max(0.01, item.dur)));
+    const clipLocalT = Math.max(0, t - clipMeta.start);
+    const clipProgress = Math.max(0, Math.min(1, clipLocalT / Math.max(0.01, clipMeta.duration)));
+
+    // Hard smash-cut to black on final 0.22s of a black_snap cliffhanger ending!
+    const isFinalBeat = index === tl.beats.length - 1;
+    if (isFinalBeat && clip.seamOut === 'black_snap' && (tl.totalDuration - t) <= 0.22) {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, W, H);
+      return;
+    }
+
+    // Camera Zoom, Pan & Deterministic Spring-Damped Shake
+    const z0 = (beat.zoom && beat.zoom[0]) || 1.0;
+    const z1 = (beat.zoom && beat.zoom[1]) || 1.08;
+    const zoom = z0 + (z1 - z0) * global.HorrorScenes.easeOutCubic(beatProgress);
+    const panX = ((beat.pan && beat.pan[0]) || 0) * beatProgress;
+    const panY = ((beat.pan && beat.pan[1]) || 0) * beatProgress;
+
+    const rawShake = Number(beat.shake) || 0;
+    const shakeDecay = Math.exp(-beatProgress * 2.4) * 0.7 + 0.3;
+    const shakeAmt = rawShake * shakeDecay;
+    const frameBucket = Math.floor(t * 30);
+    const sx = global.HorrorPostHUD.deterministicNoise(frameBucket * 1.37 + 11) * shakeAmt;
+    const sy = global.HorrorPostHUD.deterministicNoise(frameBucket * 2.91 + 47) * shakeAmt;
+
+    // 1. Draw Scene with camera transform
+    ctx.save();
+    ctx.fillStyle = clip.look?.bgHex || '#090d18';
+    ctx.fillRect(0, 0, W, H);
+    ctx.translate(W / 2 + sx + panX, H / 2 + sy + panY);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-W / 2, -H / 2);
+
+    global.HorrorScenes.drawScene(ctx, beat, clip, beatProgress, t);
+    ctx.restore();
+
+    // 2. Physical claustrophobia ceiling compression interpolated smoothly across clip
+    const cRange = Array.isArray(clip.ceilingOffsetPx) ? clip.ceilingOffsetPx : [0, 0];
+    const ceilPx = cRange[0] + (cRange[1] - cRange[0]) * clipProgress;
+    global.HorrorPostHUD.drawClaustrophobiaFrame(ctx, ceilPx);
+
+    // 3. Post-FX (vignette, chromatic edge split on heavy shake, procedural grain, flash decay)
+    global.HorrorPostHUD.drawPostFx(ctx, beat, clip, beatProgress, t, rawShake);
+
+    // 4. Seam flash transition at clip boundary if seamIn === 'flash_cut'
+    if (clip.seamIn === 'flash_cut' && clipLocalT < 0.14) {
+      const a = Math.pow(1 - clipLocalT / 0.14, 2) * 0.72;
+      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // 5. Smooth interpolated BPM for live ECG pulse HUD
+    const prevBeat = index > 0 ? tl.beats[index - 1].beat : null;
+    const startBpm = prevBeat ? (prevBeat.pulse || clip.hudStart || 100) : (clip.hudStart || 98);
+    const targetBpm = beat.pulse || startBpm;
+    const liveBpm = startBpm + (targetBpm - startBpm) * beatProgress;
+
+    // 6. Safe-Zone HUD & Karaoke Captions (Safe-zone guide auto-disabled on export!)
+    global.HorrorPostHUD.drawSafeZoneHudAndCaptions(ctx, {
+      beat,
+      clip,
+      beatProgress,
+      clipLocalTime: clipLocalT,
+      globalTime: t,
+      totalDuration: tl.totalDuration,
+      liveBpm,
+      showSafeZoneGuide: !(opts && opts.exportMode) && state.showSafeZoneGuide
+    });
+  }
+
+  // ---- LIVE PREVIEW PLAYBACK ----
+  function stopPlayback() {
+    state.isPlaying = false;
+    if (state.rafId) cancelAnimationFrame(state.rafId);
+    state.rafId = null;
+    if (state.liveAudioCtx) {
+      state.liveAudioCtx.close().catch(() => {});
+      state.liveAudioCtx = null;
+    }
+    updateTransportUI();
+  }
+
+  function startPlayback(rangeStart, rangeEnd) {
+    stopPlayback();
+    const tl = state.timeline;
+    if (!tl) return;
+    const start = Math.max(0, Math.min(tl.totalDuration - 0.05, rangeStart));
+    const end = Math.max(start + 0.1, Math.min(tl.totalDuration, rangeEnd));
+
+    state.isPlaying = true;
+    state.playRange = [start, end];
+    state.playTimelineStart = start;
+    state.currentTime = start;
+
+    try {
+      const actx = new (window.AudioContext || window.webkitAudioContext)();
+      state.liveAudioCtx = actx;
+      global.HorrorAudio.scheduleAudioSegment(actx, actx.destination, tl, start, end, state.voiceBuffers, {
+        ctxStartOffset: actx.currentTime + 0.03,
+        droneVolume: state.droneVolume,
+        sfxVolume: state.sfxVolume,
+        voiceVolume: state.voiceVolume
+      });
+    } catch (e) {
+      console.warn('Live audio could not start:', e);
+    }
+
+    state.playWallStart = performance.now();
+    updateTransportUI();
+
+    function loop() {
+      if (!state.isPlaying) return;
+      const elapsed = (performance.now() - state.playWallStart) / 1000;
+      const nextT = state.playTimelineStart + elapsed;
+      if (nextT >= end) {
+        state.currentTime = end - 0.01;
+        renderPreview();
+        stopPlayback();
+        return;
+      }
+      state.currentTime = nextT;
+      renderPreview();
+      state.rafId = requestAnimationFrame(loop);
+    }
+    state.rafId = requestAnimationFrame(loop);
+  }
+
+  function renderPreview() {
+    if (!previewCtx || !state.timeline) return;
+    renderFrameAt(previewCtx, state.currentTime, { exportMode: false });
+
+    const scrub = document.getElementById('scrubber');
+    const timeReadout = document.getElementById('timeReadout');
+    const beatReadout = document.getElementById('beatReadout');
+    if (scrub) scrub.value = (state.currentTime / state.timeline.totalDuration) * 1000;
+    const { item } = findBeatAtTime(state.timeline, state.currentTime);
+    state.activeClipIdx = item.clipIndex;
+
+    if (timeReadout) {
+      timeReadout.textContent = `${state.currentTime.toFixed(2)}s / ${state.timeline.totalDuration.toFixed(1)}s`;
+    }
+    if (beatReadout) {
+      beatReadout.textContent = `Clip ${item.clipIndex + 1}/${state.timeline.clips.length} · ${item.beat.id} (${item.beat.scene})`;
+    }
+    highlightActiveClipTab();
+  }
+
+  function highlightActiveClipTab() {
+    document.querySelectorAll('.clip-pill').forEach((el, idx) => {
+      el.classList.toggle('active', idx === state.activeClipIdx);
+    });
+  }
+
+  function updateTransportUI() {
+    const playBtn = document.getElementById('btnPlayFull');
+    const clipBtn = document.getElementById('btnPlayClip');
+    if (playBtn) playBtn.textContent = state.isPlaying ? '⏹ Stop Preview' : '▶ Play Full 60s Episode';
+    if (clipBtn) clipBtn.textContent = state.isPlaying ? '⏹ Stop Clip' : '▶ Play Active 10s Clip';
+  }
+
+  function setStatus(msg, pct) {
+    const lbl = document.getElementById('exportStatus');
+    const bar = document.getElementById('progressFill');
+    if (lbl) lbl.textContent = msg;
+    if (bar && typeof pct === 'number') bar.style.width = `${Math.round(pct * 100)}%`;
+  }
+
+  // ---- AUDIO FILE DECODER & BULK AUTO-MAPPER ----
+  async function decodeAudioArrayBuffer(arrayBuffer) {
+    const tmpCtx = new (window.AudioContext || window.webkitAudioContext)();
+    try {
+      return await tmpCtx.decodeAudioData(arrayBuffer.slice(0));
+    } finally {
+      await tmpCtx.close().catch(() => {});
+    }
+  }
+
+  async function mapVoiceFiles(fileList) {
+    if (!state.timeline) return;
+    const files = Array.from(fileList || []);
+    let matched = 0;
+
+    for (const file of files) {
+      const stem = file.name.replace(/\.[^.]+$/, '').toLowerCase();
+      let targetBeat = state.timeline.beats.find(b => b.beat.id.toLowerCase() === stem);
+      if (!targetBeat) {
+        targetBeat = state.timeline.beats.find(b => stem.includes(b.beat.id.toLowerCase()));
+      }
+      if (!targetBeat) {
+        // Fallback match like "b1" -> first matching beat ending with _b1
+        targetBeat = state.timeline.beats.find(b => b.beat.id.toLowerCase().endsWith('_' + stem));
+      }
+      if (targetBeat) {
+        const ab = await file.arrayBuffer();
+        const buf = await decodeAudioArrayBuffer(ab);
+        state.voiceBuffers.set(targetBeat.beat.id, buf);
+        state.voiceNames.set(targetBeat.beat.id, file.name);
+        matched++;
+      }
+    }
+
+    state.timeline = buildTimeline(state.rawJson);
+    rebuildBeatListUI();
+    renderPreview();
+    setStatus(`Mapped ${matched}/${files.length} voiceover file(s) automatically.`, 0);
+  }
+
+  async function assignSingleBeatAudio(beatId, file) {
+    const ab = await file.arrayBuffer();
+    const buf = await decodeAudioArrayBuffer(ab);
+    state.voiceBuffers.set(beatId, buf);
+    state.voiceNames.set(beatId, file.name);
+    state.timeline = buildTimeline(state.rawJson);
+    rebuildBeatListUI();
+    renderPreview();
+    setStatus(`Attached ${file.name} (${buf.duration.toFixed(2)}s) to ${beatId}.`, 0);
+  }
+
+  // ---- UI BUILDERS ----
+  function rebuildClipTabsUI() {
+    const wrap = document.getElementById('clipTabs');
+    if (!wrap || !state.timeline) return;
+    wrap.innerHTML = '';
+    state.timeline.clipsMeta.forEach((cm, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'clip-pill' + (idx === state.activeClipIdx ? ' active' : '');
+      btn.innerHTML = `<strong>C${idx + 1}</strong> <span>${cm.clip.clipTitle || `${cm.duration.toFixed(0)}s`}</span>`;
+      btn.onclick = () => {
+        stopPlayback();
+        state.activeClipIdx = idx;
+        state.currentTime = cm.start + 0.05;
+        renderPreview();
+      };
+      wrap.appendChild(btn);
+    });
+  }
+
+  function rebuildBeatListUI() {
+    const wrap = document.getElementById('beatList');
+    if (!wrap || !state.timeline) return;
+    wrap.innerHTML = '';
+
+    state.timeline.beats.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'beat-row';
+      const mappedName = state.voiceNames.get(item.beat.id);
+      const badge = mappedName
+        ? `<span class="audio-ok">🔊 ${mappedName}</span>`
+        : `<span class="audio-none">No voice MP3</span>`;
+
+      row.innerHTML = `
+        <div class="beat-top">
+          <button class="beat-jump" data-t="${item.globalStart}">${item.beat.id}</button>
+          <span class="beat-meta">${item.dur.toFixed(1)}s · ${item.beat.scene} · ${item.beat.sfx}</span>
+        </div>
+        <div class="beat-text">${item.beat.text}</div>
+        <div class="beat-actions">
+          ${badge}
+          <label class="mini-btn">Upload MP3<input type="file" accept="audio/*" style="display:none"></label>
+          <button class="mini-btn export-beat-btn">Export Beat</button>
+        </div>
+      `;
+
+      row.querySelector('.beat-jump').onclick = () => {
+        stopPlayback();
+        state.currentTime = item.globalStart + 0.08;
+        renderPreview();
+      };
+
+      const fileInput = row.querySelector('input[type="file"]');
+      fileInput.onchange = async (e) => {
+        if (e.target.files && e.target.files[0]) {
+          await assignSingleBeatAudio(item.beat.id, e.target.files[0]);
+        }
+      };
+
+      row.querySelector('.export-beat-btn').onclick = async () => {
+        if (state.isExporting) return;
+        await runExport(item.globalStart, item.globalEnd, `flat4b_${item.beat.id}`);
+      };
+
+      wrap.appendChild(row);
+    });
+  }
+
+  async function runExport(startSec, endSec, filename) {
+    if (!state.timeline || state.isExporting) return null;
+    stopPlayback();
+    state.isExporting = true;
+    try {
+      return await global.HorrorExporter.exportSegment({
+        timeline: state.timeline,
+        startSec,
+        endSec,
+        filename,
+        renderFrameAt,
+        voiceMap: state.voiceBuffers,
+        audioOpts: {
+          droneVolume: state.droneVolume,
+          sfxVolume: state.sfxVolume,
+          voiceVolume: state.voiceVolume
+        },
+        onProgress: (p, txt) => setStatus(txt, p)
+      });
+    } catch (err) {
+      console.error(err);
+      setStatus(`Export error: ${err.message}`, 0);
+      return null;
+    } finally {
+      state.isExporting = false;
+    }
+  }
+
+  function downloadVoiceSheet() {
+    if (!state.timeline) return;
+    const rows = state.timeline.beats.map(item => {
+      const ch = item.clipCharMap[item.beat.speakerCharacterId] || {};
+      return {
+        beatId: item.beat.id,
+        filename: `${item.beat.id}.mp3`,
+        clipIndex: item.clipIndex + 1,
+        targetDurSec: item.dur,
+        speaker: ch.name || 'NARRATOR',
+        voiceFilter: ch.voiceFilter || 'clean',
+        elevenLabsPersona: ch.elevenLabsPersona || '',
+        text: item.beat.text
+      };
+    });
+    const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
+    global.HorrorExporter.downloadBlob(blob, `flat4b_ep${state.timeline.episodeNumber}_elevenlabs_lines.json`);
+    setStatus('Downloaded ElevenLabs batch voiceover sheet JSON.', 0);
+  }
+
+  function rebuildEpisodeTabsUI() {
+    const wrap = document.getElementById('episodeTabs');
+    const list = global.__EMBEDDED_SERIES_EPISODES__ || [];
+    if (!wrap || !list.length) return;
+    wrap.innerHTML = '';
+    const activeEp = state.timeline ? state.timeline.episodeNumber : 1;
+    list.forEach(ep => {
+      const btn = document.createElement('button');
+      btn.className = 'ep-pill' + (ep.episodeNumber === activeEp ? ' active' : '');
+      const label = ep.episodeNumber === 7 ? 'EP 7 ★' : `EP ${ep.episodeNumber}`;
+      btn.innerHTML = `<strong>${label}</strong><span>${(ep.episodeTitle || '').slice(0, 18)}</span>`;
+      btn.onclick = () => loadProjectJSON(ep);
+      wrap.appendChild(btn);
+    });
+  }
+
+  function loadProjectJSON(obj) {
+    stopPlayback();
+    state.rawJson = obj;
+    state.timeline = buildTimeline(obj);
+    state.currentTime = 0;
+    state.activeClipIdx = 0;
+    const editor = document.getElementById('jsonEditor');
+    if (editor) editor.value = JSON.stringify(obj, null, 2);
+    const titleEl = document.getElementById('projectTitle');
+    if (titleEl) {
+      titleEl.textContent = `EP ${state.timeline.episodeNumber}/7: ${state.timeline.episodeTitle} (${state.timeline.clips.length} Clips · ${state.timeline.totalDuration.toFixed(1)}s)`;
+    }
+    rebuildEpisodeTabsUI();
+    rebuildClipTabsUI();
+    rebuildBeatListUI();
+    renderPreview();
+    setStatus(`Loaded Episode ${state.timeline.episodeNumber}: ${state.timeline.clips.length} clips (${state.timeline.beats.length} beats, ${state.timeline.totalDuration.toFixed(1)}s). Ready.`, 0);
+  }
+
+  function bindUI() {
+    previewCanvas = document.getElementById('stageCanvas');
+    previewCanvas.width = W;
+    previewCanvas.height = H;
+    previewCtx = previewCanvas.getContext('2d', { alpha: false });
+
+    document.getElementById('btnPlayFull').onclick = () => {
+      if (state.isPlaying) stopPlayback();
+      else startPlayback(0, state.timeline.totalDuration);
+    };
+
+    document.getElementById('btnPlayClip').onclick = () => {
+      if (state.isPlaying) { stopPlayback(); return; }
+      const cm = state.timeline.clipsMeta[state.activeClipIdx];
+      if (cm) startPlayback(cm.start, cm.end);
+    };
+
+    document.getElementById('btnExportFull').onclick = async () => {
+      await runExport(0, state.timeline.totalDuration, `flat4b_ep${state.timeline.episodeNumber}_full_60s`);
+    };
+
+    document.getElementById('btnExportClip').onclick = async () => {
+      const cm = state.timeline.clipsMeta[state.activeClipIdx];
+      if (cm) await runExport(cm.start, cm.end, `flat4b_ep${state.timeline.episodeNumber}_clip${cm.index + 1}`);
+    };
+
+    document.getElementById('btnBatchClips').onclick = async () => {
+      if (state.isExporting) return;
+      for (let i = 0; i < state.timeline.clipsMeta.length; i++) {
+        const cm = state.timeline.clipsMeta[i];
+        setStatus(`Batch exporting Clip ${i + 1}/${state.timeline.clipsMeta.length}...`, i / state.timeline.clipsMeta.length);
+        await runExport(cm.start, cm.end, `flat4b_ep${state.timeline.episodeNumber}_clip${i + 1}`);
+        await new Promise(r => setTimeout(r, 350));
+      }
+      setStatus(`Batch complete: exported all ${state.timeline.clipsMeta.length} clips!`, 1);
+    };
+
+    document.getElementById('btnExportPng').onclick = () => {
+      global.HorrorExporter.exportFramePng(renderFrameAt, state.currentTime, `flat4b_ep${state.timeline.episodeNumber}_t${state.currentTime.toFixed(1)}.png`);
+    };
+
+    document.getElementById('btnVoiceSheet').onclick = downloadVoiceSheet;
+
+    const scrubber = document.getElementById('scrubber');
+    scrubber.oninput = () => {
+      stopPlayback();
+      state.currentTime = (Number(scrubber.value) / 1000) * state.timeline.totalDuration;
+      renderPreview();
+    };
+
+    document.getElementById('chkSafeZone').onchange = (e) => {
+      state.showSafeZoneGuide = e.target.checked;
+      renderPreview();
+    };
+
+    document.getElementById('chkStrictLock').onchange = (e) => {
+      state.strictClipLock = e.target.checked;
+      state.timeline = buildTimeline(state.rawJson);
+      rebuildClipTabsUI();
+      rebuildBeatListUI();
+      renderPreview();
+    };
+
+    document.getElementById('btnApplyJson').onclick = () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('jsonEditor').value);
+        loadProjectJSON(parsed);
+      } catch (err) {
+        setStatus(`Invalid JSON: ${err.message}`, 0);
+      }
+    };
+
+    document.getElementById('jsonFileInput').onchange = async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        loadProjectJSON(parsed);
+      } catch (err) {
+        setStatus(`Failed to load JSON file: ${err.message}`, 0);
+      }
+    };
+
+    // Bulk ElevenLabs drop zone
+    const dropZone = document.getElementById('voiceDropZone');
+    const bulkInput = document.getElementById('bulkVoiceInput');
+    dropZone.onclick = () => bulkInput.click();
+    bulkInput.onchange = (e) => mapVoiceFiles(e.target.files);
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer && e.dataTransfer.files) mapVoiceFiles(e.dataTransfer.files);
+    };
+
+    // Load pre-embedded 7-Episode series (defaults to Episode 1)
+    if (Array.isArray(global.__EMBEDDED_SERIES_EPISODES__) && global.__EMBEDDED_SERIES_EPISODES__.length) {
+      loadProjectJSON(global.__EMBEDDED_SERIES_EPISODES__[0]);
+    } else if (global.__EMBEDDED_EPISODE_JSON__) {
+      loadProjectJSON(global.__EMBEDDED_EPISODE_JSON__);
+    }
+  }
+
+  // Expose scriptable Automation API for headless Playwright/Puppeteer pipelines
+  global.HorrorStudioAPI = {
+    loadJSON: (obj) => loadProjectJSON(obj),
+    loadEpisode: (epNum) => {
+      const list = global.__EMBEDDED_SERIES_EPISODES__ || [];
+      const found = list.find(e => e.episodeNumber === Number(epNum));
+      if (!found) throw new Error(`Episode ${epNum} not found`);
+      loadProjectJSON(found);
+      return found.episodeNumber;
+    },
+    seek: (sec) => {
+      stopPlayback();
+      state.currentTime = Math.max(0, Math.min(state.timeline.totalDuration, Number(sec) || 0));
+      renderPreview();
+      return state.currentTime;
+    },
+    setSafeZoneGuide: (flag) => {
+      state.showSafeZoneGuide = !!flag;
+      const chk = document.getElementById('chkSafeZone');
+      if (chk) chk.checked = state.showSafeZoneGuide;
+      renderPreview();
+    },
+    setBeatAudio: async (beatId, arrayBuffer) => {
+      const buf = await decodeAudioArrayBuffer(arrayBuffer);
+      state.voiceBuffers.set(beatId, buf);
+      state.voiceNames.set(beatId, `${beatId}.mp3`);
+      state.timeline = buildTimeline(state.rawJson);
+      rebuildBeatListUI();
+      renderPreview();
+    },
+    exportClip: async (clipIdxZeroBased) => {
+      const cm = state.timeline.clipsMeta[clipIdxZeroBased];
+      if (!cm) throw new Error(`Clip index ${clipIdxZeroBased} not found`);
+      return await runExport(cm.start, cm.end, `flat4b_ep${state.timeline.episodeNumber}_clip${clipIdxZeroBased + 1}`);
+    },
+    exportStitchedEpisode: async () => {
+      return await runExport(0, state.timeline.totalDuration, `flat4b_ep${state.timeline.episodeNumber}_full_60s`);
+    },
+    getStateSummary: () => ({
+      episodeNumber: state.timeline?.episodeNumber,
+      clips: state.timeline?.clips.length,
+      beats: state.timeline?.beats.length,
+      totalDuration: state.timeline?.totalDuration,
+      currentTime: state.currentTime
+    })
+  };
+
+  window.addEventListener('DOMContentLoaded', bindUI);
+})(window);

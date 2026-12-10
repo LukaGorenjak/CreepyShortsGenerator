@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 1,
+  "clipIndex": 4,
+  "totalClips": 6,
+  "clipTitle": "The Doormat Boundary",
+  "clipDurationSec": 10.0,
+  "title": "3:07 a.m. A tape measure just slid through your door \ud83d\udccf",
+  "description": "It stopped right at your bare feet\u2014and someone whispered your height.\nWhat would YOU do if your ceiling started dropping? #creepydilemmas #horrorstories #animatedhorror #scaryrules",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "flash_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.8
+  },
+  "clockStart": [
+    3,
+    7,
+    30
+  ],
+  "hudMode": "pulse",
+  "hudStart": 130,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    52,
+    68
+  ],
+  "droneFreqHz": 40,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "clipboard_mug",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep1_c4_b1",
+      "dur": 3.3,
+      "scene": "tape_measure_slot",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "High-angle floor shot of bare feet pinned inside the rectangular doormat; yellow surveyor chalk marks surround every outer tile.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "buzz",
+      "sfxOffsetSec": 0.05,
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        0,
+        10
+      ],
+      "rule": "RULE 3: STAY ON THE MAT",
+      "pulse": 133,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": true,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "tapeExtension": [
+          1.0,
+          1.0
+        ],
+        "chalkBoundary": true,
+        "blueStrobe": false
+      },
+      "text": "Rule three: do not step off your doormat. Look at your tiles."
+    },
+    {
+      "id": "ep1_c4_b2",
+      "dur": 3.3,
+      "scene": "hallway_dark",
+      "fallbackScene": "door_chain",
+      "visualNote": "Tight angle along the inside door edge: empty brass hinge recesses and fresh screw holes where hinges used to be.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "creak",
+      "sfxOffsetSec": 0.1,
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.04,
+        1.16
+      ],
+      "pan": [
+        -18,
+        0
+      ],
+      "rule": "",
+      "pulse": 135,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": true,
+        "shadowOver": true,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "missingHinges": true,
+        "blueStrobe": false
+      },
+      "text": "Your front door hinges are gone. He moved them to his side."
+    },
+    {
+      "id": "ep1_c4_b3",
+      "dur": 3.4,
+      "scene": "killer_peephole",
+      "fallbackScene": "peephole_pov",
+      "visualNote": "Through peephole, Inspector politely checks a box on his clipboard while balancing a steaming mug of tea.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "riser",
+      "sfxOffsetSec": 0.0,
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        -6
+      ],
+      "rule": "",
+      "pulse": 137,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": false,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": true,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "NEW YOU",
+        "blueStrobe": false
+      },
+      "text": "He isn't breaking into your flat. He is taking it outside."
+    }
+  ]
+}

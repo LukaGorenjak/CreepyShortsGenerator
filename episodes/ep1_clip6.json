@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 1,
+  "clipIndex": 6,
+  "totalClips": 6,
+  "clipTitle": "The Warm Key",
+  "clipDurationSec": 10.0,
+  "title": "3:07 a.m. A tape measure just slid through your door \ud83d\udccf",
+  "description": "It stopped right at your bare feet\u2014and someone whispered your height.\nWhat would YOU do if your ceiling started dropping? #creepydilemmas #horrorstories #animatedhorror #scaryrules",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "black_snap",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.1,
+    "vignetteStrength": 0.84
+  },
+  "clockStart": [
+    3,
+    7,
+    50
+  ],
+  "hudMode": "pulse",
+  "hudStart": 142,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    80,
+    92
+  ],
+  "droneFreqHz": 36,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "key",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep1_c6_b1",
+      "dur": 3.0,
+      "scene": "flat_lock_snap",
+      "fallbackScene": "door_chain",
+      "visualNote": "Macro on brass deadbolt lock; metal key tip pushes smoothly into the cylinder from outside.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "clink",
+      "sfxOffsetSec": 0.1,
+      "shake": 11,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 144,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": true,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": true,
+        "shadowOver": false,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "emptyHook": false,
+        "blueStrobe": false
+      },
+      "text": "Then a key slides into your deadbolt from the hall."
+    },
+    {
+      "id": "ep1_c6_b2",
+      "dur": 3.5,
+      "scene": "flat_lock_snap",
+      "fallbackScene": "door_chain",
+      "visualNote": "Deadbolt thumb-turn rotates clockwise to UNLOCKED on its own; empty wall key hook beside door swings gently.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "riser",
+      "sfxOffsetSec": 0.0,
+      "shake": 13,
+      "flash": false,
+      "zoom": [
+        1.12,
+        1.24
+      ],
+      "pan": [
+        -14,
+        0
+      ],
+      "rule": "",
+      "pulse": 146,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": true,
+        "unlocked": true,
+        "openDoors": false,
+        "shadowNear": true,
+        "shadowOver": true,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "emptyHook": true,
+        "blueStrobe": false
+      },
+      "text": "You check your key hook. It's empty\u2014and the lock turns."
+    },
+    {
+      "id": "ep1_c6_b3",
+      "dur": 3.5,
+      "scene": "door_breach",
+      "fallbackScene": "killer_peephole",
+      "visualNote": "Door jerks open against taut chain; yellow raincoat sleeve grips frame and one wide bloodshot eye fills the bright vertical slice before snapping black.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "inspector",
+      "speakerTag": "OUTSIDE",
+      "sfx": "sting",
+      "sfxOffsetSec": 0.04,
+      "shake": 18,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.24
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 152,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": false,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": true,
+        "openDoors": true,
+        "shadowNear": true,
+        "shadowOver": true,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false
+      },
+      "text": "\"Time's up, tenant. Would you like to walk\u2014or be folded?\""
+    }
+  ]
+}

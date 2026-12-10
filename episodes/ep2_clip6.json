@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 2,
+  "clipIndex": 6,
+  "totalClips": 6,
+  "clipTitle": "No Outside Exists",
+  "clipDurationSec": 10.0,
+  "title": "3:08 a.m. The lift only goes to Floor 4B (Folded) \ud83d\uded7",
+  "description": "You escaped your flat\u2014only to find your coat hooks bolted to the hallway.\nWould YOU take the lift or the shrinking stairs? #creepydilemmas #horrorshorts #animatedhorror #survivalrules",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "black_snap",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    8,
+    50
+  ],
+  "hudMode": "countdown",
+  "hudStart": 60,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    142,
+    152
+  ],
+  "droneFreqHz": 36,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "clipboard_mug",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep2_c6_b1",
+      "dur": 3.0,
+      "scene": "door_breach",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "Heavy metal exit door blasts open into blinding cold white fluorescent hallway glare instead of night rain.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "bang",
+      "sfxOffsetSec": 0.05,
+      "shake": 14,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.16
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 160,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": true,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "blindingHall": true
+      },
+      "text": "You burst through the street door expecting cold night air."
+    },
+    {
+      "id": "ep2_c6_b2",
+      "dur": 3.5,
+      "scene": "hallway_dark",
+      "fallbackScene": "ceiling_drop",
+      "visualNote": "Reveal: straight back in your 4th-floor corridor facing open Flat 4B; lowered ceiling grazes your shoulders.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "plaster_groan",
+      "sfxOffsetSec": 0.05,
+      "shake": 9,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 164,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": true,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "allDoors4B": true
+      },
+      "text": "Instead, you're facing Flat 4B\u2014and the ceiling hits your shoulders."
+    },
+    {
+      "id": "ep2_c6_b3",
+      "dur": 3.5,
+      "scene": "killer_behind",
+      "fallbackScene": "killer_peephole",
+      "visualNote": "Hallway mirror reveals the Inspector already standing calmly inside your living room waving you home.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "sting",
+      "sfxOffsetSec": 0.05,
+      "shake": 16,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.24
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 170,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "mirrorWave": true
+      },
+      "text": "Worse\u2014the Inspector is already inside your flat, waving you home."
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 2,
+  "clipIndex": 1,
+  "totalClips": 6,
+  "clipTitle": "Bedroom Wallpaper Outside",
+  "clipDurationSec": 10.0,
+  "title": "3:08 a.m. The lift only goes to Floor 4B (Folded) \ud83d\uded7",
+  "description": "You escaped your flat\u2014only to find your coat hooks bolted to the hallway.\nWould YOU take the lift or the shrinking stairs? #creepydilemmas #horrorshorts #animatedhorror #survivalrules",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "flash_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    8,
+    0
+  ],
+  "hudMode": "countdown",
+  "hudStart": 60,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    90,
+    100
+  ],
+  "droneFreqHz": 40,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "none",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep2_c1_b1",
+      "dur": 3.0,
+      "scene": "door_chain",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "You shoulder the door shut on the chain; through the crack, the communal hall has your striped bedroom wallpaper.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "bang",
+      "sfxOffsetSec": 0.05,
+      "shake": 14,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 132,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": true,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "stripedWallpaper": true
+      },
+      "text": "3:08 a.m. You slam the chain\u2014and freeze at the hallway."
+    },
+    {
+      "id": "ep2_c1_b2",
+      "dur": 3.5,
+      "scene": "door_chain",
+      "fallbackScene": "letterbox_hand",
+      "visualNote": "Through the gap, your coat hooks are bolted outside; Inspector calmly holds up your warm tied trainers.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "creak",
+      "sfxOffsetSec": 0.05,
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.14,
+        1.22
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 136,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": true,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "stripedWallpaper": true,
+        "warmTrainers": true
+      },
+      "text": "He's holding your trainers. Still tied. Still warm from your feet."
+    },
+    {
+      "id": "ep2_c1_b3",
+      "dur": 3.5,
+      "scene": "killer_grin",
+      "fallbackScene": "killer_peephole",
+      "visualNote": "Inspector politely tilts his head through the crack, holding the trainers like a hotel butler.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "inspector",
+      "speakerTag": "OUTSIDE",
+      "sfx": "none",
+      "sfxOffsetSec": 0.05,
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 138,
+      "highlightColor": "#F59E0B",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "condensation": false
+      },
+      "text": "\"You left these in my corridor. Shall we inspect the stairs?\""
+    }
+  ]
+}

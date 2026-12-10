@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 1,
+  "clipIndex": 2,
+  "totalClips": 6,
+  "clipTitle": "The Polite Inspector",
+  "clipDurationSec": 10.0,
+  "title": "3:07 a.m. A tape measure just slid through your door \ud83d\udccf",
+  "description": "It stopped right at your bare feet\u2014and someone whispered your height.\nWhat would YOU do if your ceiling started dropping? #creepydilemmas #horrorstories #animatedhorror #scaryrules",
+  "mode": "cliffhanger",
+  "seamIn": "match_zoom",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.085,
+    "vignetteStrength": 0.76
+  },
+  "clockStart": [
+    3,
+    7,
+    10
+  ],
+  "hudMode": "pulse",
+  "hudStart": 112,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    14,
+    28
+  ],
+  "droneFreqHz": 42,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "tape_measure",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep1_c2_b1",
+      "dur": 3.2,
+      "scene": "killer_peephole",
+      "fallbackScene": "peephole_pov",
+      "visualNote": "Fisheye close-up of Inspector grinning in mustard trenchcoat, holding brass tape reel and lanyard reading NEW YOU.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "riser",
+      "sfxOffsetSec": 0.0,
+      "shake": 8,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.16
+      ],
+      "pan": [
+        0,
+        -8
+      ],
+      "rule": "",
+      "pulse": 116,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": false,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": true,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "NEW YOU",
+        "tapeExtension": [
+          1.0,
+          1.0
+        ],
+        "blueStrobe": false
+      },
+      "text": "A tall smiling man holds the reel. His badge says \"NEW YOU\"."
+    },
+    {
+      "id": "ep1_c2_b2",
+      "dur": 3.4,
+      "scene": "killer_grin",
+      "fallbackScene": "killer_peephole",
+      "visualNote": "Tight macro on bloodshot eyes and stretched stitched smile breathing warm fog condensation onto the glass.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "inspector",
+      "speakerTag": "OUTSIDE",
+      "sfx": "none",
+      "sfxOffsetSec": 0.0,
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.08,
+        1.2
+      ],
+      "pan": [
+        0,
+        4
+      ],
+      "rule": "",
+      "pulse": 120,
+      "highlightColor": "#F59E0B",
+      "sceneProps": {
+        "darkOut": false,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": true,
+        "shadowOver": true,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "condensation": true,
+        "blueStrobe": false
+      },
+      "text": "\"Lovely ankles. Only two inches too tall. We can fold that.\""
+    },
+    {
+      "id": "ep1_c2_b3",
+      "dur": 3.4,
+      "scene": "door_chain",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "Close-up of brass slide chain rattling taut; white plaster dust snows down steadily from above.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "clink",
+      "sfxOffsetSec": 0.06,
+      "shake": 10,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "pan": [
+        6,
+        0
+      ],
+      "rule": "",
+      "pulse": 122,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": true,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false
+      },
+      "text": "You stumble backwards\u2014and white plaster dust falls into your eyes."
+    }
+  ]
+}

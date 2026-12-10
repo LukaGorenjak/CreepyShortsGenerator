@@ -1,0 +1,1418 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 4,
+  "episodeTitle": "THE CALL FROM 4 MINUTES AGO",
+  "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+  "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+  "totalDurationSec": 60.0,
+  "episodeBundle": [
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 4,
+      "clipIndex": 1,
+      "totalClips": 6,
+      "clipTitle": "Caller ID: You",
+      "clipDurationSec": 10.0,
+      "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+      "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        10,
+        0
+      ],
+      "hudMode": "pulse",
+      "hudStart": 134,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        210,
+        220
+      ],
+      "droneFreqHz": 40,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "tape_measure",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "you_echo",
+          "name": "YOU (3:06)",
+          "role": "protagonist",
+          "voiceSlot": "companion",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+          "elevenLabsSettings": {
+            "stability": 0.35,
+            "similarity_boost": 0.75,
+            "style": 0.45
+          },
+          "appearance": null
+        },
+        {
+          "id": "operator",
+          "name": "999 OPERATOR",
+          "role": "supporting",
+          "voiceSlot": "operator",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+          "elevenLabsSettings": {
+            "stability": 0.72,
+            "similarity_boost": 0.82,
+            "style": 0.18
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep4_c1_b1",
+          "dur": 3.0,
+          "scene": "phone_ui",
+          "fallbackScene": "phone_alarm",
+          "visualNote": "Glowing mobile phone on floorboards under bed skirt; screen displays INCOMING: MY MOBILE \u00b7 03:06 AM.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "buzz",
+          "sfxOffsetSec": 0.05,
+          "shake": 12,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.14
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 138,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "MY MOBILE",
+              "sub": "03:06 AM",
+              "battery": 100,
+              "mode": "incoming"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "3:10 a.m. Your own number is calling from under your bed."
+        },
+        {
+          "id": "ep4_c1_b2",
+          "dur": 3.5,
+          "scene": "bed_pov",
+          "fallbackScene": "phone_ui",
+          "visualNote": "You drag the phone out from under the bed with a bent wire coat hanger without looking underneath.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.05,
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 142,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "coatHangerPhone": true
+          },
+          "text": "You drag it out with a hanger and hit speakerphone."
+        },
+        {
+          "id": "ep4_c1_b3",
+          "dur": 3.5,
+          "scene": "phone_ui",
+          "fallbackScene": "phone_alarm",
+          "visualNote": "Cracked glass screen glows crimson; frantic jagged voice waveform spikes across the speaker call.",
+          "cast": [],
+          "speakerCharacterId": "you_echo",
+          "speakerTag": "YOU (3:06)",
+          "sfx": "static_beep",
+          "sfxOffsetSec": 0.05,
+          "shake": 8,
+          "flash": false,
+          "zoom": [
+            1.08,
+            1.18
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 146,
+          "highlightColor": "#EF4444",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "YOU (3:06 AM)",
+              "sub": "SPEAKER ON",
+              "battery": 101,
+              "mode": "call"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "\"Stop! Don't look through the peephole! It's 3:06\u2014don't look!\""
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 4,
+      "clipIndex": 2,
+      "totalClips": 6,
+      "clipTitle": "Measuring Your Pupils",
+      "clipDurationSec": 10.0,
+      "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+      "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        10,
+        10
+      ],
+      "hudMode": "pulse",
+      "hudStart": 146,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        220,
+        230
+      ],
+      "droneFreqHz": 39,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "tape_measure",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "you_echo",
+          "name": "YOU (3:06)",
+          "role": "protagonist",
+          "voiceSlot": "companion",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+          "elevenLabsSettings": {
+            "stability": 0.35,
+            "similarity_boost": 0.75,
+            "style": 0.45
+          },
+          "appearance": null
+        },
+        {
+          "id": "operator",
+          "name": "999 OPERATOR",
+          "role": "supporting",
+          "voiceSlot": "operator",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+          "elevenLabsSettings": {
+            "stability": 0.72,
+            "similarity_boost": 0.82,
+            "style": 0.18
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep4_c2_b1",
+          "dur": 3.3,
+          "scene": "phone_ui",
+          "fallbackScene": "phone_alarm",
+          "visualNote": "Voice waveform spikes wildly as the phone battery readout ticks upward to 101% in crimson.",
+          "cast": [],
+          "speakerCharacterId": "you_echo",
+          "speakerTag": "YOU (3:06)",
+          "sfx": "riser",
+          "sfxOffsetSec": 0.05,
+          "shake": 7,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.14
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 148,
+          "highlightColor": "#EF4444",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "YOU (3:06 AM)",
+              "sub": "BATTERY OVERCHARGING",
+              "battery": 101,
+              "mode": "call"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "\"The tape isn't for your feet\u2014the peephole measures your pupils!\""
+        },
+        {
+          "id": "ep4_c2_b2",
+          "dur": 3.3,
+          "scene": "peephole_pov",
+          "fallbackScene": "killer_peephole",
+          "visualNote": "Flashback glitch of Episode 1's brass peephole\u2014with glowing red optical laser calipers scanning a human pupil.",
+          "cast": [
+            "inspector"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "shutter",
+          "sfxOffsetSec": 0.05,
+          "shake": 11,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.2
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 152,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": true,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "pupilCalipers": true
+          },
+          "text": "Four minutes ago, you looked right into his glass lens."
+        },
+        {
+          "id": "ep4_c2_b3",
+          "dur": 3.4,
+          "scene": "phone_ui",
+          "fallbackScene": "phone_alarm",
+          "visualNote": "Macro on phone status bar: battery climbs 101% -> 102% -> 104% with rising crimson heat shimmer.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "buzz",
+          "sfxOffsetSec": 0.05,
+          "shake": 9,
+          "flash": false,
+          "zoom": [
+            1.12,
+            1.24
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 154,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "THERMAL WARNING",
+              "sub": "CHARGING WITHOUT CABLE",
+              "battery": 104,
+              "mode": "battery"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "Your phone burns your palm. The battery is charging UP: 104%."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 4,
+      "clipIndex": 3,
+      "totalClips": 6,
+      "clipTitle": "Never Hang Up",
+      "clipDurationSec": 10.0,
+      "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+      "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        10,
+        20
+      ],
+      "hudMode": "pulse",
+      "hudStart": 154,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        230,
+        238
+      ],
+      "droneFreqHz": 38,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "tape_measure",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "you_echo",
+          "name": "YOU (3:06)",
+          "role": "protagonist",
+          "voiceSlot": "companion",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+          "elevenLabsSettings": {
+            "stability": 0.35,
+            "similarity_boost": 0.75,
+            "style": 0.45
+          },
+          "appearance": null
+        },
+        {
+          "id": "operator",
+          "name": "999 OPERATOR",
+          "role": "supporting",
+          "voiceSlot": "operator",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+          "elevenLabsSettings": {
+            "stability": 0.72,
+            "similarity_boost": 0.82,
+            "style": 0.18
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep4_c3_b1",
+          "dur": 3.2,
+          "scene": "mirror_lag",
+          "fallbackScene": "phone_ui",
+          "visualNote": "Dark glossy phone glass reflects your silhouette face\u2014eyes blinking half a second out of sync.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "sting",
+          "sfxOffsetSec": 0.05,
+          "shake": 10,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.15
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "RULE 10: DON'T HANG UP",
+          "pulse": 156,
+          "highlightColor": "#EF4444",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "lagSmile": false
+          },
+          "text": "Rule ten: never hang up on yourself. Watch your black screen."
+        },
+        {
+          "id": "ep4_c3_b2",
+          "dur": 3.4,
+          "scene": "mirror_lag",
+          "fallbackScene": "phone_ui",
+          "visualNote": "Your reflection stays staring unblinking while its head tilts slower and curves into a calm grin without you.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.05,
+          "shake": 7,
+          "flash": false,
+          "zoom": [
+            1.14,
+            1.24
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 158,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "lagSmile": true
+          },
+          "text": "Your reflection blinks half a second late\u2014and smiles without you."
+        },
+        {
+          "id": "ep4_c3_b3",
+          "dur": 3.4,
+          "scene": "phone_ui",
+          "fallbackScene": "phone_alarm",
+          "visualNote": "Through the crackling speaker, a distant metallic tape-slide rings out before the call cuts mid-word.",
+          "cast": [],
+          "speakerCharacterId": "you_echo",
+          "speakerTag": "YOU (3:06)",
+          "sfx": "static_beep",
+          "sfxOffsetSec": 0.05,
+          "shake": 8,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 160,
+          "highlightColor": "#EF4444",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "YOU (3:06 AM)",
+              "sub": "SIGNAL LOST",
+              "battery": 105,
+              "mode": "call"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "\"Wait\u2014something's sliding through my letterbox. Don't hang u\u2014\""
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 4,
+      "clipIndex": 4,
+      "totalClips": 6,
+      "clipTitle": "GPS Inside a Cardboard Box",
+      "clipDurationSec": 10.0,
+      "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+      "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        10,
+        30
+      ],
+      "hudMode": "pulse",
+      "hudStart": 160,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        238,
+        246
+      ],
+      "droneFreqHz": 38,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "tape_measure",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "you_echo",
+          "name": "YOU (3:06)",
+          "role": "protagonist",
+          "voiceSlot": "companion",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+          "elevenLabsSettings": {
+            "stability": 0.35,
+            "similarity_boost": 0.75,
+            "style": 0.45
+          },
+          "appearance": null
+        },
+        {
+          "id": "operator",
+          "name": "999 OPERATOR",
+          "role": "supporting",
+          "voiceSlot": "operator",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+          "elevenLabsSettings": {
+            "stability": 0.72,
+            "similarity_boost": 0.82,
+            "style": 0.18
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep4_c4_b1",
+          "dur": 3.2,
+          "scene": "phone_ui",
+          "fallbackScene": "phone_alarm",
+          "visualNote": "Maps screen flashes open: your pulsing blue GPS dot sits inside a brown cardboard shipping parcel labelled 4B.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "buzz",
+          "sfxOffsetSec": 0.05,
+          "shake": 9,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.15
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "RULE 11: USE THE LANDLINE",
+          "pulse": 160,
+          "highlightColor": "#EF4444",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "GPS LOCATION",
+              "sub": "4B \u2014 RETURN TO SENDER",
+              "battery": 106,
+              "mode": "gps"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "Rule eleven: never call 999 on mobile. Check your GPS."
+        },
+        {
+          "id": "ep4_c4_b2",
+          "dur": 3.4,
+          "scene": "phone_ui",
+          "fallbackScene": "phone_alarm",
+          "visualNote": "Map zooms out: zero streets exist\u2014only neatly stacked warehouse squares labelled 4A, 4B, 4C, 4D.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "riser",
+          "sfxOffsetSec": 0.05,
+          "shake": 7,
+          "flash": false,
+          "zoom": [
+            1.14,
+            1.26
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 162,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "WAREHOUSE GRID",
+              "sub": "4A \u00b7 4B \u00b7 4C \u00b7 4D",
+              "battery": 106,
+              "mode": "gps_grid"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "Your blue dot isn't on a street. It's in a shipping parcel."
+        },
+        {
+          "id": "ep4_c4_b3",
+          "dur": 3.4,
+          "scene": "ceiling_drop",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Ceiling groans down to chest height with falling dust; you drop to your knees crawling for the beige wall phone.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "plaster_groan",
+          "sfxOffsetSec": 0.05,
+          "shake": 11,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 164,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": true,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "bulbLow": true,
+            "heightMarks": false
+          },
+          "text": "The ceiling groans lower. You crawl toward the hallway landline."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 4,
+      "clipIndex": 5,
+      "totalClips": 6,
+      "clipTitle": "Dialling on Your Knees",
+      "clipDurationSec": 10.0,
+      "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+      "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        10,
+        40
+      ],
+      "hudMode": "pulse",
+      "hudStart": 164,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        246,
+        254
+      ],
+      "droneFreqHz": 37,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "tape_measure",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "you_echo",
+          "name": "YOU (3:06)",
+          "role": "protagonist",
+          "voiceSlot": "companion",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+          "elevenLabsSettings": {
+            "stability": 0.35,
+            "similarity_boost": 0.75,
+            "style": 0.45
+          },
+          "appearance": null
+        },
+        {
+          "id": "operator",
+          "name": "999 OPERATOR",
+          "role": "supporting",
+          "voiceSlot": "operator",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+          "elevenLabsSettings": {
+            "stability": 0.72,
+            "similarity_boost": 0.82,
+            "style": 0.18
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep4_c5_b1",
+          "dur": 3.3,
+          "scene": "hallway_dark",
+          "fallbackScene": "phone_ui",
+          "visualNote": "Kneeling in the cramped corridor, fingers punch glowing 9-9-9 keys on the vintage beige wall landline.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "clink",
+          "sfxOffsetSec": 0.05,
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 164,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "landlineDial": true
+          },
+          "text": "On your knees, you punch 9-9-9 into the cold wall phone."
+        },
+        {
+          "id": "ep4_c5_b2",
+          "dur": 3.3,
+          "scene": "hallway_dark",
+          "fallbackScene": "phone_alarm",
+          "visualNote": "Zero rings\u2014the receiver clicks open immediately with an eerie warm static glow.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "ding",
+          "sfxOffsetSec": 0.05,
+          "shake": 4,
+          "flash": false,
+          "zoom": [
+            1.12,
+            1.2
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 162,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "landlineDial": true,
+            "lineOpen": true
+          },
+          "text": "It doesn't even ring once. Someone was already on the line."
+        },
+        {
+          "id": "ep4_c5_b3",
+          "dur": 3.4,
+          "scene": "killer_hatch",
+          "fallbackScene": "hallway_dark",
+          "visualNote": "Beside the coiled phone cord, fresh yellow pencil marks count down remaining ceiling height: 6... 5... 4...",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "creak",
+          "sfxOffsetSec": 0.05,
+          "shake": 7,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 164,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "tallyMarks": true
+          },
+          "text": "Fresh pencil marks beside the cord count down your remaining feet."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "2.0",
+      "seriesId": "flat-4b",
+      "episodeNumber": 4,
+      "clipIndex": 6,
+      "totalClips": 6,
+      "clipTitle": "The Operator's Question",
+      "clipDurationSec": 10.0,
+      "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+      "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap",
+      "look": {
+        "style": "2D flat-vector horror",
+        "bgHex": "#090d18",
+        "accentHex": "#ef4444",
+        "secondaryAccentHex": "#ca8a04",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "grainOpacity": 0.09,
+        "vignetteStrength": 0.78
+      },
+      "clockStart": [
+        3,
+        10,
+        50
+      ],
+      "hudMode": "pulse",
+      "hudStart": 164,
+      "hudCustomLabel": "",
+      "ceilingOffsetPx": [
+        254,
+        262
+      ],
+      "droneFreqHz": 36,
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+          "elevenLabsSettings": {
+            "stability": 0.65,
+            "similarity_boost": 0.78,
+            "style": 0.15
+          },
+          "appearance": null
+        },
+        {
+          "id": "inspector",
+          "name": "INSPECTOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+          "elevenLabsSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.8,
+            "style": 0.35
+          },
+          "appearance": {
+            "skinTone": "#8b959e",
+            "hairStyle": "bald",
+            "hairColor": "#1f1a1c",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#ca8a04",
+            "expression": "stitched_grin",
+            "accessory": "tape_measure",
+            "badgeText": "NEW YOU",
+            "eyeBags": true,
+            "bloodshot": true
+          }
+        },
+        {
+          "id": "you_echo",
+          "name": "YOU (3:06)",
+          "role": "protagonist",
+          "voiceSlot": "companion",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+          "elevenLabsSettings": {
+            "stability": 0.35,
+            "similarity_boost": 0.75,
+            "style": 0.45
+          },
+          "appearance": null
+        },
+        {
+          "id": "operator",
+          "name": "999 OPERATOR",
+          "role": "supporting",
+          "voiceSlot": "operator",
+          "voiceFilter": "telephone",
+          "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+          "elevenLabsSettings": {
+            "stability": 0.72,
+            "similarity_boost": 0.82,
+            "style": 0.18
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "ep4_c6_b1",
+          "dur": 3.0,
+          "scene": "phone_alarm",
+          "fallbackScene": "phone_ui",
+          "visualNote": "Cold cyan 999 dispatcher oscilloscope pulses smoothly across the dark handset screen.",
+          "cast": [],
+          "speakerCharacterId": "operator",
+          "speakerTag": "999 OPERATOR",
+          "sfx": "none",
+          "sfxOffsetSec": 0.05,
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 164,
+          "highlightColor": "#38BDF8",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "999 DISPATCH",
+              "sub": "FLAT 4B \u00b7 VERIFIED",
+              "mode": "dispatch"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "\"Emergency services. Flat 4B, fourth floor. Please hold still.\""
+        },
+        {
+          "id": "ep4_c6_b2",
+          "dur": 3.5,
+          "scene": "phone_alarm",
+          "fallbackScene": "phone_ui",
+          "visualNote": "Your silent line registers 00:04 elapsed\u2014you haven't spoken a single word yet.",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.05,
+          "shake": 9,
+          "flash": false,
+          "zoom": [
+            1.12,
+            1.22
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 166,
+          "highlightColor": "#FACC15",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": false,
+            "phone": {
+              "caller": "999 DISPATCH",
+              "sub": "MIC MUTED \u00b7 ID KNOWN",
+              "mode": "dispatch"
+            },
+            "signText": "",
+            "blueStrobe": false
+          },
+          "text": "Your throat locks dry. You never gave her your address."
+        },
+        {
+          "id": "ep4_c6_b3",
+          "dur": 3.5,
+          "scene": "ceiling_drop",
+          "fallbackScene": "phone_alarm",
+          "visualNote": "Ceiling snaps downward another two inches in a shower of plaster dust; cut to black.",
+          "cast": [],
+          "speakerCharacterId": "operator",
+          "speakerTag": "999 OPERATOR",
+          "sfx": "sting",
+          "sfxOffsetSec": 0.05,
+          "shake": 16,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.24
+          ],
+          "pan": [
+            0,
+            0
+          ],
+          "rule": "",
+          "pulse": 172,
+          "highlightColor": "#38BDF8",
+          "sceneProps": {
+            "darkOut": true,
+            "flickerLight": false,
+            "showKey": false,
+            "unlocked": false,
+            "openDoors": false,
+            "shadowNear": false,
+            "shadowOver": false,
+            "dust": true,
+            "phone": null,
+            "signText": "",
+            "blueStrobe": false,
+            "bulbLow": true,
+            "heightMarks": true
+          },
+          "text": "\"Confirm for our log: are you upright, or has folding started?\""
+        }
+      ]
+    }
+  ]
+}

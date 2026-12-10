@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 7,
+  "clipIndex": 5,
+  "totalClips": 6,
+  "clipTitle": "The Rules of the Shift",
+  "clipDurationSec": 10.0,
+  "title": "3:13 a.m. You were NEVER inside Flat 4B... (Finale) \ud83d\udc41\ufe0f",
+  "description": "You hid inside the third door\u2014only to find a yellow coat and a brass tape measure waiting.\nWatch how the ending loops straight back into Part 1. #creepydilemmas #horrorfinale #plottwist #animatedhorror",
+  "mode": "loop",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    13,
+    40
+  ],
+  "hudMode": "countdown",
+  "hudStart": 60,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    175,
+    110
+  ],
+  "droneFreqHz": 39,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "tape_measure",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "you_echo",
+      "name": "YOU (3:06)",
+      "role": "protagonist",
+      "voiceSlot": "companion",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+      "elevenLabsSettings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.45
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep7_c5_b1",
+      "dur": 3.2,
+      "scene": "box_peephole_inside",
+      "fallbackScene": "tape_measure_slot",
+      "visualNote": "Box walls crush painfully close\u2014then freeze the instant your hand feeds the yellow brass tip into the slot.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "plaster_groan",
+      "sfxOffsetSec": 0.05,
+      "shake": 13,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.16
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 168,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "boxPinch": 0.92,
+        "feedTape": true
+      },
+      "text": "The walls stop crushing your lungs the second you feed the blade."
+    },
+    {
+      "id": "ep7_c5_b2",
+      "dur": 3.4,
+      "scene": "tape_measure_slot",
+      "fallbackScene": "box_peephole_inside",
+      "visualNote": "Through the slot, the yellow tape glides across the new tenant's floor toward bare toes as the box widens.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "creak",
+      "sfxOffsetSec": 0.05,
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.16
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 148,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "tapeExtension": [
+          0.15,
+          0.72
+        ]
+      },
+      "text": "One inch out\u2014one gasp of air. You finally understand him."
+    },
+    {
+      "id": "ep7_c5_b3",
+      "dur": 3.4,
+      "scene": "phone_alarm",
+      "fallbackScene": "peephole_pov",
+      "visualNote": "Inside the flat ahead, the clock glitches violently backward: 03:13 -> 03:07 AM.",
+      "cast": [],
+      "speakerCharacterId": "you_echo",
+      "speakerTag": "INSIDE FLAT",
+      "sfx": "static_beep",
+      "sfxOffsetSec": 0.05,
+      "shake": 9,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.15
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 132,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": {
+          "caller": "TIME RESET",
+          "sub": "03:13 AM -> 03:07 AM",
+          "mode": "glitch307"
+        },
+        "signText": "",
+        "blueStrobe": false
+      },
+      "text": "The clock snaps back to 3:07. The tenant steps toward your eye."
+    }
+  ]
+}

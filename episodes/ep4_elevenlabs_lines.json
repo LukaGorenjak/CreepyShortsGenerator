@@ -1,0 +1,308 @@
+[
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c1_b1",
+    "filename": "ep4_c1_b1.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "3:10 a.m. Your own number is calling from under your bed."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c1_b2",
+    "filename": "ep4_c1_b2.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You drag it out with a hanger and hit speakerphone."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c1_b3",
+    "filename": "ep4_c1_b3.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.5,
+    "speaker": "YOU (3:06)",
+    "voiceSlot": "companion",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+    "elevenLabsSettings": {
+      "stability": 0.35,
+      "similarity_boost": 0.75,
+      "style": 0.45
+    },
+    "text": "\"Stop! Don't look through the peephole! It's 3:06\u2014don't look!\""
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c2_b1",
+    "filename": "ep4_c2_b1.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.3,
+    "speaker": "YOU (3:06)",
+    "voiceSlot": "companion",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+    "elevenLabsSettings": {
+      "stability": 0.35,
+      "similarity_boost": 0.75,
+      "style": 0.45
+    },
+    "text": "\"The tape isn't for your feet\u2014the peephole measures your pupils!\""
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c2_b2",
+    "filename": "ep4_c2_b2.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Four minutes ago, you looked right into his glass lens."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c2_b3",
+    "filename": "ep4_c2_b3.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Your phone burns your palm. The battery is charging UP: 104%."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c3_b1",
+    "filename": "ep4_c3_b1.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule ten: never hang up on yourself. Watch your black screen."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c3_b2",
+    "filename": "ep4_c3_b2.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Your reflection blinks half a second late\u2014and smiles without you."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c3_b3",
+    "filename": "ep4_c3_b3.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "YOU (3:06)",
+    "voiceSlot": "companion",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+    "elevenLabsSettings": {
+      "stability": 0.35,
+      "similarity_boost": 0.75,
+      "style": 0.45
+    },
+    "text": "\"Wait\u2014something's sliding through my letterbox. Don't hang u\u2014\""
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c4_b1",
+    "filename": "ep4_c4_b1.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule eleven: never call 999 on mobile. Check your GPS."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c4_b2",
+    "filename": "ep4_c4_b2.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Your blue dot isn't on a street. It's in a shipping parcel."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c4_b3",
+    "filename": "ep4_c4_b3.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "The ceiling groans lower. You crawl toward the hallway landline."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c5_b1",
+    "filename": "ep4_c5_b1.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "On your knees, you punch 9-9-9 into the cold wall phone."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c5_b2",
+    "filename": "ep4_c5_b2.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "It doesn't even ring once. Someone was already on the line."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c5_b3",
+    "filename": "ep4_c5_b3.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Fresh pencil marks beside the cord count down your remaining feet."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c6_b1",
+    "filename": "ep4_c6_b1.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.0,
+    "speaker": "999 OPERATOR",
+    "voiceSlot": "operator",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+    "elevenLabsSettings": {
+      "stability": 0.72,
+      "similarity_boost": 0.82,
+      "style": 0.18
+    },
+    "text": "\"Emergency services. Flat 4B, fourth floor. Please hold still.\""
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c6_b2",
+    "filename": "ep4_c6_b2.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Your throat locks dry. You never gave her your address."
+  },
+  {
+    "episodeNumber": 4,
+    "beatId": "ep4_c6_b3",
+    "filename": "ep4_c6_b3.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.5,
+    "speaker": "999 OPERATOR",
+    "voiceSlot": "operator",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+    "elevenLabsSettings": {
+      "stability": 0.72,
+      "similarity_boost": 0.82,
+      "style": 0.18
+    },
+    "text": "\"Confirm for our log: are you upright, or has folding started?\""
+  }
+]

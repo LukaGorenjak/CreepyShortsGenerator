@@ -1,0 +1,308 @@
+[
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c1_b1",
+    "filename": "ep7_c1_b1.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "3:13 a.m. You're locked inside a wooden box beside your kitchen."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c1_b2",
+    "filename": "ep7_c1_b2.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You can't turn around. Just a brass peephole at eye level."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c1_b3",
+    "filename": "ep7_c1_b3.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Below it sits a brass slot. Beside you hangs a yellow coat."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c2_b1",
+    "filename": "ep7_c2_b1.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You press your eye to glass\u2014expecting your crushed, dark kitchen."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c2_b2",
+    "filename": "ep7_c2_b2.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Instead, you see a full-size flat\u2014and someone wearing your pajamas."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c2_b3",
+    "filename": "ep7_c2_b3.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "The box behind your spine groans inward\u2014crushing your ribs forward."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c3_b1",
+    "filename": "ep7_c3_b1.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule seventeen: never bang the glass. It only tightens the lid."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c3_b2",
+    "filename": "ep7_c3_b2.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You try to scream \"RUN!\"\u2014but your voice comes out polite."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c3_b3",
+    "filename": "ep7_c3_b3.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "INSPECTOR",
+    "voiceSlot": "stalker",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.35
+    },
+    "text": "\"Lovely ankles...\" Your own throat whispers it without your permission."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c4_b1",
+    "filename": "ep7_c4_b1.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule eighteen: look down. Check the lanyard around your neck."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c4_b2",
+    "filename": "ep7_c4_b2.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You're already in the yellow coat. Your badge says \"NEW YOU\"."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c4_b3",
+    "filename": "ep7_c4_b3.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "A brass tape sits in your palm: \"MEASURE THEM TO BREATHE.\""
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c5_b1",
+    "filename": "ep7_c5_b1.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "The walls stop crushing your lungs the second you feed the blade."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c5_b2",
+    "filename": "ep7_c5_b2.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "One inch out\u2014one gasp of air. You finally understand him."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c5_b3",
+    "filename": "ep7_c5_b3.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.4,
+    "speaker": "YOU (3:06)",
+    "voiceSlot": "companion",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+    "elevenLabsSettings": {
+      "stability": 0.35,
+      "similarity_boost": 0.75,
+      "style": 0.45
+    },
+    "text": "The clock snaps back to 3:07. The tenant steps toward your eye."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c6_b1",
+    "filename": "ep7_c6_b1.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Every inspector was a tenant who crawled into the third door."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c6_b2",
+    "filename": "ep7_c6_b2.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "If you don't fold the next tenant, the box finishes you."
+  },
+  {
+    "episodeNumber": 7,
+    "beatId": "ep7_c6_b3",
+    "filename": "ep7_c6_b3.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "So you keep smiling, push the blade forward\u2014and wait for..."
+  }
+]

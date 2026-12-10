@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 1,
+  "clipIndex": 5,
+  "totalClips": 6,
+  "clipTitle": "Consent to Downsizing",
+  "clipDurationSec": 10.0,
+  "title": "3:07 a.m. A tape measure just slid through your door \ud83d\udccf",
+  "description": "It stopped right at your bare feet\u2014and someone whispered your height.\nWhat would YOU do if your ceiling started dropping? #creepydilemmas #horrorstories #animatedhorror #scaryrules",
+  "mode": "cliffhanger",
+  "seamIn": "flash_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.095,
+    "vignetteStrength": 0.8
+  },
+  "clockStart": [
+    3,
+    7,
+    40
+  ],
+  "hudMode": "pulse",
+  "hudStart": 137,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    68,
+    80
+  ],
+  "droneFreqHz": 38,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "tape_measure",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep1_c5_b1",
+      "dur": 2.5,
+      "scene": "tape_measure_slot",
+      "fallbackScene": "letterbox_hand",
+      "visualNote": "Yellow brass blade snaps violently back through the letterbox in a blinding metallic blur.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "zip",
+      "sfxOffsetSec": 0.04,
+      "shake": 15,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        -18
+      ],
+      "rule": "",
+      "pulse": 141,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "tapeExtension": [
+          1.0,
+          0.0
+        ],
+        "blueStrobe": false
+      },
+      "text": "Suddenly the tape measure whips back out with a scream."
+    },
+    {
+      "id": "ep1_c5_b2",
+      "dur": 3.7,
+      "scene": "letterbox_hand",
+      "fallbackScene": "letterbox_hand",
+      "visualNote": "Long pale grey fingers feed a crisp yellow notice card through the slot: THANK YOU FOR CONSENTING TO DOWNSIZING.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "clink",
+      "sfxOffsetSec": 0.14,
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        10
+      ],
+      "rule": "",
+      "pulse": 140,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": true,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "THANK YOU FOR CONSENTING TO DOWNSIZING.",
+        "showSignature": false,
+        "blueStrobe": false
+      },
+      "text": "A yellow card drops. \"Thank you for consenting to downsizing.\""
+    },
+    {
+      "id": "ep1_c5_b3",
+      "dur": 3.8,
+      "scene": "letterbox_hand",
+      "fallbackScene": "letterbox_hand",
+      "visualNote": "Tight macro zoom onto the bottom line of the yellow card: your handwritten signature stamped 03:08 A.M.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "shake": 8,
+      "flash": false,
+      "zoom": [
+        1.14,
+        1.28
+      ],
+      "pan": [
+        0,
+        28
+      ],
+      "rule": "",
+      "pulse": 142,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": true,
+        "dust": false,
+        "phone": null,
+        "signText": "THANK YOU FOR CONSENTING TO DOWNSIZING.",
+        "showSignature": true,
+        "blueStrobe": false
+      },
+      "text": "Your own signature is at the bottom. Dated one minute from now."
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 2,
+  "clipIndex": 4,
+  "totalClips": 6,
+  "clipTitle": "The Funnel Stairwell",
+  "clipDurationSec": 10.0,
+  "title": "3:08 a.m. The lift only goes to Floor 4B (Folded) \ud83d\uded7",
+  "description": "You escaped your flat\u2014only to find your coat hooks bolted to the hallway.\nWould YOU take the lift or the shrinking stairs? #creepydilemmas #horrorshorts #animatedhorror #survivalrules",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    8,
+    30
+  ],
+  "hudMode": "countdown",
+  "hudStart": 60,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    124,
+    134
+  ],
+  "droneFreqHz": 38,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "clipboard_mug",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep2_c4_b1",
+      "dur": 3.2,
+      "scene": "stairwell_climb",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "Steep concrete zig-zag stairs with red painted landing number 3 and step count ruler 12.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.05,
+      "shake": 9,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "RULE 5: COUNT EVERY STEP",
+      "pulse": 152,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "stepCount": "FL 3: 12",
+        "funnelPinch": 0.25
+      },
+      "text": "Rule five: count every step. Twelve steps per floor\u2014always."
+    },
+    {
+      "id": "ep2_c4_b2",
+      "dur": 3.4,
+      "scene": "stairwell_climb",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "Concrete stairwell visibly narrows like a funnel; elbows scrape breeze-blocks as step count drops to 9.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "plaster_groan",
+      "sfxOffsetSec": 0.05,
+      "shake": 8,
+      "flash": false,
+      "zoom": [
+        1.12,
+        1.22
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 154,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "stepCount": "FL 2: 09",
+        "funnelPinch": 0.65
+      },
+      "text": "Floor three had twelve. Floor two only has nine. It's narrowing."
+    },
+    {
+      "id": "ep2_c4_b3",
+      "dur": 3.4,
+      "scene": "stairwell_shadow",
+      "fallbackScene": "stairwell_climb",
+      "visualNote": "Looking up the narrow stairwell shaft; rapid slapping shadow rhythms race down from above.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "riser",
+      "sfxOffsetSec": 0.05,
+      "shake": 8,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 158,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": true,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false
+      },
+      "text": "Above you, hands slap concrete faster than anyone can run."
+    }
+  ]
+}

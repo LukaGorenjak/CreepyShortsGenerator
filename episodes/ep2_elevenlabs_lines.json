@@ -1,0 +1,308 @@
+[
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c1_b1",
+    "filename": "ep2_c1_b1.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "3:08 a.m. You slam the chain\u2014and freeze at the hallway."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c1_b2",
+    "filename": "ep2_c1_b2.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "He's holding your trainers. Still tied. Still warm from your feet."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c1_b3",
+    "filename": "ep2_c1_b3.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.5,
+    "speaker": "INSPECTOR",
+    "voiceSlot": "stalker",
+    "voiceFilter": "door_muffle",
+    "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.35
+    },
+    "text": "\"You left these in my corridor. Shall we inspect the stairs?\""
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c2_b1",
+    "filename": "ep2_c2_b1.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You throw the door open, shove past him, and sprint."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c2_b2",
+    "filename": "ep2_c2_b2.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Every door down the hall has the same brass number: 4B."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c2_b3",
+    "filename": "ep2_c2_b3.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "The lift dings immediately\u2014as if it was already waiting."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c3_b1",
+    "filename": "ep2_c3_b1.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule four: never take the lift. Your sofa is inside it."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c3_b2",
+    "filename": "ep2_c3_b2.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "There's no ground floor button. Only 4B, Smaller, and Folded."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c3_b3",
+    "filename": "ep2_c3_b3.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You kick the fire exit open and plunge down the stairs."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c4_b1",
+    "filename": "ep2_c4_b1.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule five: count every step. Twelve steps per floor\u2014always."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c4_b2",
+    "filename": "ep2_c4_b2.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Floor three had twelve. Floor two only has nine. It's narrowing."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c4_b3",
+    "filename": "ep2_c4_b3.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Above you, hands slap concrete faster than anyone can run."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c5_b1",
+    "filename": "ep2_c5_b1.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "He's coming down backwards on all fours\u2014without spilling his tea."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c5_b2",
+    "filename": "ep2_c5_b2.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.3,
+    "speaker": "INSPECTOR",
+    "voiceSlot": "stalker",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.35
+    },
+    "text": "\"Wonderful cardio! Your shoulders are shrinking nicely already!\""
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c5_b3",
+    "filename": "ep2_c5_b3.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule six: never answer his compliments. Slam the ground-floor exit."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c6_b1",
+    "filename": "ep2_c6_b1.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You burst through the street door expecting cold night air."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c6_b2",
+    "filename": "ep2_c6_b2.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Instead, you're facing Flat 4B\u2014and the ceiling hits your shoulders."
+  },
+  {
+    "episodeNumber": 2,
+    "beatId": "ep2_c6_b3",
+    "filename": "ep2_c6_b3.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Worse\u2014the Inspector is already inside your flat, waving you home."
+  }
+]

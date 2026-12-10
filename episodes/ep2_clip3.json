@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 2,
+  "clipIndex": 3,
+  "totalClips": 6,
+  "clipTitle": "Lift Buttons of Madness",
+  "clipDurationSec": 10.0,
+  "title": "3:08 a.m. The lift only goes to Floor 4B (Folded) \ud83d\uded7",
+  "description": "You escaped your flat\u2014only to find your coat hooks bolted to the hallway.\nWould YOU take the lift or the shrinking stairs? #creepydilemmas #horrorshorts #animatedhorror #survivalrules",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    8,
+    20
+  ],
+  "hudMode": "countdown",
+  "hudStart": 60,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    112,
+    124
+  ],
+  "droneFreqHz": 39,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "clipboard_mug",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep2_c3_b1",
+      "dur": 3.2,
+      "scene": "lift_broken",
+      "fallbackScene": "lift_arriving",
+      "visualNote": "Inside the open lift sits a half-scale replica of your sofa with a steaming teacup on the armrest.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "sting",
+      "sfxOffsetSec": 0.05,
+      "shake": 11,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.15
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "RULE 4: DO NOT TAKE THE LIFT",
+      "pulse": 146,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "liftSofa": true
+      },
+      "text": "Rule four: never take the lift. Your sofa is inside it."
+    },
+    {
+      "id": "ep2_c3_b2",
+      "dur": 3.4,
+      "scene": "lift_broken",
+      "fallbackScene": "lift_arriving",
+      "visualNote": "Close-up of illuminated lift panel: only three glowing buttons \u2014 4B, 4B (SMALLER), and 4B (FOLDED).",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "buzz",
+      "sfxOffsetSec": 0.05,
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.12,
+        1.24
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 148,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "liftPanel": true
+      },
+      "text": "There's no ground floor button. Only 4B, Smaller, and Folded."
+    },
+    {
+      "id": "ep2_c3_b3",
+      "dur": 3.4,
+      "scene": "stairwell_climb",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "You slam through the heavy crimson fire exit door into the raw concrete stairwell and plunge downward.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "bang",
+      "sfxOffsetSec": 0.05,
+      "shake": 11,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 150,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "stepCount": "12 STEPS"
+      },
+      "text": "You kick the fire exit open and plunge down the stairs."
+    }
+  ]
+}

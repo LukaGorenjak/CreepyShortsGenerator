@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 4,
+  "clipIndex": 5,
+  "totalClips": 6,
+  "clipTitle": "Dialling on Your Knees",
+  "clipDurationSec": 10.0,
+  "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+  "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    10,
+    40
+  ],
+  "hudMode": "pulse",
+  "hudStart": 164,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    246,
+    254
+  ],
+  "droneFreqHz": 37,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "tape_measure",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "you_echo",
+      "name": "YOU (3:06)",
+      "role": "protagonist",
+      "voiceSlot": "companion",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+      "elevenLabsSettings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.45
+      },
+      "appearance": null
+    },
+    {
+      "id": "operator",
+      "name": "999 OPERATOR",
+      "role": "supporting",
+      "voiceSlot": "operator",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+      "elevenLabsSettings": {
+        "stability": 0.72,
+        "similarity_boost": 0.82,
+        "style": 0.18
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep4_c5_b1",
+      "dur": 3.3,
+      "scene": "hallway_dark",
+      "fallbackScene": "phone_ui",
+      "visualNote": "Kneeling in the cramped corridor, fingers punch glowing 9-9-9 keys on the vintage beige wall landline.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "clink",
+      "sfxOffsetSec": 0.05,
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 164,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "landlineDial": true
+      },
+      "text": "On your knees, you punch 9-9-9 into the cold wall phone."
+    },
+    {
+      "id": "ep4_c5_b2",
+      "dur": 3.3,
+      "scene": "hallway_dark",
+      "fallbackScene": "phone_alarm",
+      "visualNote": "Zero rings\u2014the receiver clicks open immediately with an eerie warm static glow.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "ding",
+      "sfxOffsetSec": 0.05,
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.12,
+        1.2
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 162,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "landlineDial": true,
+        "lineOpen": true
+      },
+      "text": "It doesn't even ring once. Someone was already on the line."
+    },
+    {
+      "id": "ep4_c5_b3",
+      "dur": 3.4,
+      "scene": "killer_hatch",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "Beside the coiled phone cord, fresh yellow pencil marks count down remaining ceiling height: 6... 5... 4...",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "creak",
+      "sfxOffsetSec": 0.05,
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 164,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "tallyMarks": true
+      },
+      "text": "Fresh pencil marks beside the cord count down your remaining feet."
+    }
+  ]
+}

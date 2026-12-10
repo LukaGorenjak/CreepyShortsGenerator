@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 6,
+  "clipIndex": 5,
+  "totalClips": 6,
+  "clipTitle": "Nowhere Left to Stand",
+  "clipDurationSec": 10.0,
+  "title": "3:12 a.m. The second policeman is standing on a stool \ud83d\ude94",
+  "description": "Flashing blue lights outside your door\u2014until you see the cheap bike lamp on his collar.\nWhat would YOU do when the smiling stops? #creepydilemmas #animatedhorror #scarystories #plottwist",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    12,
+    40
+  ],
+  "hudMode": "police",
+  "hudStart": 0,
+  "hudCustomLabel": "BREACH",
+  "ceilingOffsetPx": [
+    382,
+    398
+  ],
+  "droneFreqHz": 35,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "scowl",
+        "accessory": "none",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "neighbor",
+      "name": "MRS. VANE",
+      "role": "supporting",
+      "voiceSlot": "elder",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+      "elevenLabsSettings": {
+        "stability": 0.38,
+        "similarity_boost": 0.76,
+        "style": 0.42
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep6_c5_b1",
+      "dur": 3.0,
+      "scene": "flat_lock_snap",
+      "fallbackScene": "door_chain",
+      "visualNote": "Brass chain screws rip clean out of the splintered wood frame in a burst of debris.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "bang",
+      "sfxOffsetSec": 0.05,
+      "shake": 18,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.16
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 186,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": true,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "chainRip": true
+      },
+      "text": "The chain tears clean off the wood. Your flat is open."
+    },
+    {
+      "id": "ep6_c5_b2",
+      "dur": 3.5,
+      "scene": "ceiling_drop",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "Extreme suffocation: cracked plaster ceiling sits three feet high, walls crushed inward to the width of a cupboard.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "plaster_groan",
+      "sfxOffsetSec": 0.05,
+      "shake": 12,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 188,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": true,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "wallsSqueeze": true,
+        "extremeCrush": true,
+        "bulbLow": true
+      },
+      "text": "Your room is now three feet high\u2014barely wider than a coffin."
+    },
+    {
+      "id": "ep6_c5_b3",
+      "dur": 3.5,
+      "scene": "door_count_wall",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "On your belly staring at the only opening that still fits your shoulders: the miniature third door standing ajar.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.05,
+      "shake": 10,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.18
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 186,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "thirdDoorHighlight": true,
+        "thirdDoorOpen": true
+      },
+      "text": "Only one opening fits your body: that tiny third door."
+    }
+  ]
+}

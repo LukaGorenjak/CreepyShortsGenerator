@@ -1,0 +1,308 @@
+[
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c1_b1",
+    "filename": "ep5_c1_b1.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "3:11 a.m. The 999 operator reads your exact height and weight."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c1_b2",
+    "filename": "ep5_c1_b2.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.4,
+    "speaker": "999 OPERATOR",
+    "voiceSlot": "operator",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+    "elevenLabsSettings": {
+      "stability": 0.72,
+      "similarity_boost": 0.82,
+      "style": 0.18
+    },
+    "text": "\"Please relax. Flat 4B is becoming a compliant storage sleeve.\""
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c1_b3",
+    "filename": "ep5_c1_b3.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You drop the phone and crawl straight for your bedroom window."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c2_b1",
+    "filename": "ep5_c2_b1.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You rip open the curtains. The street outside is gone."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c2_b2",
+    "filename": "ep5_c2_b2.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "A solid grey wall sits two feet away with a sticky note."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c2_b3",
+    "filename": "ep5_c2_b3.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "\"DO NOT TAP THE GLASS.\" Something taps back from behind it."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c3_b1",
+    "filename": "ep5_c3_b1.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.2,
+    "speaker": "999 OPERATOR",
+    "voiceSlot": "operator",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+    "elevenLabsSettings": {
+      "stability": 0.72,
+      "similarity_boost": 0.82,
+      "style": 0.18
+    },
+    "text": "\"Tenant? Say 'Yes' three times to confirm your routine height check.\""
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c3_b2",
+    "filename": "ep5_c3_b2.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule twelve: never say yes. Every syllable shrinks the room."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c3_b3",
+    "filename": "ep5_c3_b3.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "999 OPERATOR",
+    "voiceSlot": "operator",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+    "elevenLabsSettings": {
+      "stability": 0.72,
+      "similarity_boost": 0.82,
+      "style": 0.18
+    },
+    "text": "\"Silence counts as 'Yes'. Thank you. Updating wall width now.\""
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c4_b1",
+    "filename": "ep5_c4_b1.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule thirteen: stop watching the door. Check your ceiling corners."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c4_b2",
+    "filename": "ep5_c4_b2.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Inside your smoke alarm vent sits a tiny brass peephole."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c4_b3",
+    "filename": "ep5_c4_b3.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "A bloodshot eye stares straight down at you\u2014and winks."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c5_b1",
+    "filename": "ep5_c5_b1.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Your smoke alarm doesn't chirp. It fires a camera shutter."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c5_b2",
+    "filename": "ep5_c5_b2.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Your door's peephole slides down the wood to knee height."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c5_b3",
+    "filename": "ep5_c5_b3.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.5,
+    "speaker": "999 OPERATOR",
+    "voiceSlot": "operator",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+    "elevenLabsSettings": {
+      "stability": 0.72,
+      "similarity_boost": 0.82,
+      "style": 0.18
+    },
+    "text": "\"Lovely posture. Two officers are knocking now. Do let them in.\""
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c6_b1",
+    "filename": "ep5_c6_b1.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Flashing blue lights bleed under your door. Sirens echo outside."
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c6_b2",
+    "filename": "ep5_c6_b2.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.4,
+    "speaker": "INSPECTOR",
+    "voiceSlot": "stalker",
+    "voiceFilter": "door_muffle",
+    "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.35
+    },
+    "text": "\"Police! Open up, 4B! Just two officers here to help!\""
+  },
+  {
+    "episodeNumber": 5,
+    "beatId": "ep5_c6_b3",
+    "filename": "ep5_c6_b3.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You look through the glass. Both policemen have HIS face."
+  }
+]

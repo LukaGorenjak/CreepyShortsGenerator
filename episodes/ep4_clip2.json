@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 4,
+  "clipIndex": 2,
+  "totalClips": 6,
+  "clipTitle": "Measuring Your Pupils",
+  "clipDurationSec": 10.0,
+  "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+  "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    10,
+    10
+  ],
+  "hudMode": "pulse",
+  "hudStart": 146,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    220,
+    230
+  ],
+  "droneFreqHz": 39,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "tape_measure",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "you_echo",
+      "name": "YOU (3:06)",
+      "role": "protagonist",
+      "voiceSlot": "companion",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+      "elevenLabsSettings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.45
+      },
+      "appearance": null
+    },
+    {
+      "id": "operator",
+      "name": "999 OPERATOR",
+      "role": "supporting",
+      "voiceSlot": "operator",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+      "elevenLabsSettings": {
+        "stability": 0.72,
+        "similarity_boost": 0.82,
+        "style": 0.18
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep4_c2_b1",
+      "dur": 3.3,
+      "scene": "phone_ui",
+      "fallbackScene": "phone_alarm",
+      "visualNote": "Voice waveform spikes wildly as the phone battery readout ticks upward to 101% in crimson.",
+      "cast": [],
+      "speakerCharacterId": "you_echo",
+      "speakerTag": "YOU (3:06)",
+      "sfx": "riser",
+      "sfxOffsetSec": 0.05,
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 148,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": {
+          "caller": "YOU (3:06 AM)",
+          "sub": "BATTERY OVERCHARGING",
+          "battery": 101,
+          "mode": "call"
+        },
+        "signText": "",
+        "blueStrobe": false
+      },
+      "text": "\"The tape isn't for your feet\u2014the peephole measures your pupils!\""
+    },
+    {
+      "id": "ep4_c2_b2",
+      "dur": 3.3,
+      "scene": "peephole_pov",
+      "fallbackScene": "killer_peephole",
+      "visualNote": "Flashback glitch of Episode 1's brass peephole\u2014with glowing red optical laser calipers scanning a human pupil.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "shutter",
+      "sfxOffsetSec": 0.05,
+      "shake": 11,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.2
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 152,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "pupilCalipers": true
+      },
+      "text": "Four minutes ago, you looked right into his glass lens."
+    },
+    {
+      "id": "ep4_c2_b3",
+      "dur": 3.4,
+      "scene": "phone_ui",
+      "fallbackScene": "phone_alarm",
+      "visualNote": "Macro on phone status bar: battery climbs 101% -> 102% -> 104% with rising crimson heat shimmer.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "buzz",
+      "sfxOffsetSec": 0.05,
+      "shake": 9,
+      "flash": false,
+      "zoom": [
+        1.12,
+        1.24
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 154,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": {
+          "caller": "THERMAL WARNING",
+          "sub": "CHARGING WITHOUT CABLE",
+          "battery": 104,
+          "mode": "battery"
+        },
+        "signText": "",
+        "blueStrobe": false
+      },
+      "text": "Your phone burns your palm. The battery is charging UP: 104%."
+    }
+  ]
+}

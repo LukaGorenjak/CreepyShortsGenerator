@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 2,
+  "clipIndex": 5,
+  "totalClips": 6,
+  "clipTitle": "Backwards on All Fours",
+  "clipDurationSec": 10.0,
+  "title": "3:08 a.m. The lift only goes to Floor 4B (Folded) \ud83d\uded7",
+  "description": "You escaped your flat\u2014only to find your coat hooks bolted to the hallway.\nWould YOU take the lift or the shrinking stairs? #creepydilemmas #horrorshorts #animatedhorror #survivalrules",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    8,
+    40
+  ],
+  "hudMode": "countdown",
+  "hudStart": 60,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    134,
+    142
+  ],
+  "droneFreqHz": 37,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "clipboard_mug",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep2_c5_b1",
+      "dur": 3.3,
+      "scene": "stairwell_shadow",
+      "fallbackScene": "stairwell_climb",
+      "visualNote": "Absurd horror silhouette: Inspector crab-walks downstairs backwards on all fours balancing clipboard and steaming mug flat on his stomach.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "sting",
+      "sfxOffsetSec": 0.05,
+      "shake": 13,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.18
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 162,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": true,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "backwardsCrawl": true
+      },
+      "text": "He's coming down backwards on all fours\u2014without spilling his tea."
+    },
+    {
+      "id": "ep2_c5_b2",
+      "dur": 3.3,
+      "scene": "stairwell_shadow",
+      "fallbackScene": "killer_grin",
+      "visualNote": "His upside-down grinning head swivels 180 degrees over the railing, bloodshot eyes locked onto you.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "inspector",
+      "speakerTag": "ABOVE YOU",
+      "sfx": "none",
+      "sfxOffsetSec": 0.05,
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.16,
+        1.26
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 164,
+      "highlightColor": "#F59E0B",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "backwardsCrawl": true,
+        "upsideDownZoom": true
+      },
+      "text": "\"Wonderful cardio! Your shoulders are shrinking nicely already!\""
+    },
+    {
+      "id": "ep2_c5_b3",
+      "dur": 3.4,
+      "scene": "stairwell_climb",
+      "fallbackScene": "door_breach",
+      "visualNote": "You clamp your hand over your mouth and throw yourself at the ground-floor EXIT push bar.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "bang",
+      "sfxOffsetSec": 0.05,
+      "shake": 12,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "RULE 6: NEVER REPLY",
+      "pulse": 166,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "exitPushBar": true
+      },
+      "text": "Rule six: never answer his compliments. Slam the ground-floor exit."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 6,
+  "clipIndex": 2,
+  "totalClips": 6,
+  "clipTitle": "The Cycling Lamp",
+  "clipDurationSec": 10.0,
+  "title": "3:12 a.m. The second policeman is standing on a stool \ud83d\ude94",
+  "description": "Flashing blue lights outside your door\u2014until you see the cheap bike lamp on his collar.\nWhat would YOU do when the smiling stops? #creepydilemmas #animatedhorror #scarystories #plottwist",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    12,
+    10
+  ],
+  "hudMode": "police",
+  "hudStart": 0,
+  "hudCustomLabel": "OFFICERS: 1.5",
+  "ceilingOffsetPx": [
+    336,
+    352
+  ],
+  "droneFreqHz": 38,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "hivis_over_coat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "bike_lamp",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "neighbor",
+      "name": "MRS. VANE",
+      "role": "supporting",
+      "voiceSlot": "elder",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+      "elevenLabsSettings": {
+        "stability": 0.38,
+        "similarity_boost": 0.76,
+        "style": 0.42
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep6_c2_b1",
+      "dur": 3.2,
+      "scene": "letterbox_hand",
+      "fallbackScene": "door_chain",
+      "visualNote": "Low letterbox slit view: alternating blue LED strobe bounces awkwardly off the bottom hem of a wet yellow raincoat.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "siren_tinny",
+      "sfxOffsetSec": 0.05,
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "RULE 14: CHECK THE FLOOR",
+      "pulse": 162,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": true,
+        "coatHemFloor": true
+      },
+      "text": "Rule fourteen: check the floor under flashing blue police lights."
+    },
+    {
+      "id": "ep6_c2_b2",
+      "dur": 3.4,
+      "scene": "two_cops_stool",
+      "fallbackScene": "killer_peephole",
+      "visualNote": "Close-up on a cheap black plastic cycling strobe clipped crookedly onto his yellow trenchcoat collar.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "clink",
+      "sfxOffsetSec": 0.05,
+      "shake": 8,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.18
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 164,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": true,
+        "bikeLampZoom": true
+      },
+      "text": "There is no patrol car. That's a bike lamp on his collar."
+    },
+    {
+      "id": "ep6_c2_b3",
+      "dur": 3.4,
+      "scene": "two_cops_stool",
+      "fallbackScene": "killer_peephole",
+      "visualNote": "Inspector taps the tiny taped Bluetooth speaker with one pale grey thumb; blue LED blinks PLAY.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "riser",
+      "sfxOffsetSec": 0.05,
+      "shake": 9,
+      "flash": false,
+      "zoom": [
+        1.14,
+        1.24
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 166,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": true,
+        "showCutoutDetail": true
+      },
+      "text": "He taps a tiny Bluetooth speaker\u2014and plays a familiar voice."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 5,
+  "clipIndex": 4,
+  "totalClips": 6,
+  "clipTitle": "The Smoke Alarm Eye",
+  "clipDurationSec": 10.0,
+  "title": "3:11 a.m. The 999 operator asked if I'd been folded yet \u260e\ufe0f",
+  "description": "You opened the curtains to scream for help\u2014and found a wall two feet outside your window.\nWould YOU answer her 'routine height check'? #creepydilemmas #horrorstories #claustrophobia #animatedhorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    11,
+    30
+  ],
+  "hudMode": "police",
+  "hudStart": 0,
+  "hudCustomLabel": "ETA: ALREADY HERE",
+  "ceilingOffsetPx": [
+    294,
+    306
+  ],
+  "droneFreqHz": 37,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "hivis_over_coat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "tape_measure",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "operator",
+      "name": "999 OPERATOR",
+      "role": "supporting",
+      "voiceSlot": "operator",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+      "elevenLabsSettings": {
+        "stability": 0.72,
+        "similarity_boost": 0.82,
+        "style": 0.18
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep5_c4_b1",
+      "dur": 3.2,
+      "scene": "ceiling_drop",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "Room walls pinch narrow; camera tilts upward toward the white plastic smoke alarm tucked in the ceiling corner.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "clink",
+      "sfxOffsetSec": 0.05,
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "RULE 13: WATCH THE CORNERS",
+      "pulse": 166,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "smokeAlarmCorner": true,
+        "wallsSqueeze": true
+      },
+      "text": "Rule thirteen: stop watching the door. Check your ceiling corners."
+    },
+    {
+      "id": "ep5_c4_b2",
+      "dur": 3.4,
+      "scene": "killer_hatch",
+      "fallbackScene": "killer_peephole",
+      "visualNote": "Macro on the plastic smoke alarm housing: its vents conceal a miniature recessed brass peephole ring.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "riser",
+      "sfxOffsetSec": 0.05,
+      "shake": 10,
+      "flash": false,
+      "zoom": [
+        1.12,
+        1.26
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 168,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "smokeAlarmEye": true
+      },
+      "text": "Inside your smoke alarm vent sits a tiny brass peephole."
+    },
+    {
+      "id": "ep5_c4_b3",
+      "dur": 3.4,
+      "scene": "killer_peephole",
+      "fallbackScene": "killer_hatch",
+      "visualNote": "Inside the ceiling peephole ring, a giant bloodshot eye stares straight down at you\u2014and slowly winks.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "sting",
+      "sfxOffsetSec": 0.05,
+      "shake": 14,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.22
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 172,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "giantEyeWink": true
+      },
+      "text": "A bloodshot eye stares straight down at you\u2014and winks."
+    }
+  ]
+}

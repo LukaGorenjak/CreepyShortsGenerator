@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 4,
+  "clipIndex": 1,
+  "totalClips": 6,
+  "clipTitle": "Caller ID: You",
+  "clipDurationSec": 10.0,
+  "title": "3:10 a.m. Your own number is calling from under the bed \ud83d\udcf1",
+  "description": "You answered a call from yourself four minutes in the past\u2014and your battery hit 104%.\nWould YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    10,
+    0
+  ],
+  "hudMode": "pulse",
+  "hudStart": 134,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    210,
+    220
+  ],
+  "droneFreqHz": 40,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "tape_measure",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "you_echo",
+      "name": "YOU (3:06)",
+      "role": "protagonist",
+      "voiceSlot": "companion",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Breathless, panicked whisper through a crackling mobile speaker",
+      "elevenLabsSettings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.45
+      },
+      "appearance": null
+    },
+    {
+      "id": "operator",
+      "name": "999 OPERATOR",
+      "role": "supporting",
+      "voiceSlot": "operator",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Rehearsed, soothing British emergency dispatcher, eerie bureaucratic calm",
+      "elevenLabsSettings": {
+        "stability": 0.72,
+        "similarity_boost": 0.82,
+        "style": 0.18
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep4_c1_b1",
+      "dur": 3.0,
+      "scene": "phone_ui",
+      "fallbackScene": "phone_alarm",
+      "visualNote": "Glowing mobile phone on floorboards under bed skirt; screen displays INCOMING: MY MOBILE \u00b7 03:06 AM.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "buzz",
+      "sfxOffsetSec": 0.05,
+      "shake": 12,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.14
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 138,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": {
+          "caller": "MY MOBILE",
+          "sub": "03:06 AM",
+          "battery": 100,
+          "mode": "incoming"
+        },
+        "signText": "",
+        "blueStrobe": false
+      },
+      "text": "3:10 a.m. Your own number is calling from under your bed."
+    },
+    {
+      "id": "ep4_c1_b2",
+      "dur": 3.5,
+      "scene": "bed_pov",
+      "fallbackScene": "phone_ui",
+      "visualNote": "You drag the phone out from under the bed with a bent wire coat hanger without looking underneath.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.05,
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 142,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "coatHangerPhone": true
+      },
+      "text": "You drag it out with a hanger and hit speakerphone."
+    },
+    {
+      "id": "ep4_c1_b3",
+      "dur": 3.5,
+      "scene": "phone_ui",
+      "fallbackScene": "phone_alarm",
+      "visualNote": "Cracked glass screen glows crimson; frantic jagged voice waveform spikes across the speaker call.",
+      "cast": [],
+      "speakerCharacterId": "you_echo",
+      "speakerTag": "YOU (3:06)",
+      "sfx": "static_beep",
+      "sfxOffsetSec": 0.05,
+      "shake": 8,
+      "flash": false,
+      "zoom": [
+        1.08,
+        1.18
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 146,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": {
+          "caller": "YOU (3:06 AM)",
+          "sub": "SPEAKER ON",
+          "battery": 101,
+          "mode": "call"
+        },
+        "signText": "",
+        "blueStrobe": false
+      },
+      "text": "\"Stop! Don't look through the peephole! It's 3:06\u2014don't look!\""
+    }
+  ]
+}

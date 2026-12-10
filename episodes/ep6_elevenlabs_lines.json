@@ -1,0 +1,308 @@
+[
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c1_b1",
+    "filename": "ep6_c1_b1.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "3:12 a.m. Look closer at the second policeman outside your door."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c1_b2",
+    "filename": "ep6_c1_b2.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "He's a flat cardboard cutout propped on your kitchen stool."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c1_b3",
+    "filename": "ep6_c1_b3.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.4,
+    "speaker": "INSPECTOR",
+    "voiceSlot": "stalker",
+    "voiceFilter": "door_muffle",
+    "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.35
+    },
+    "text": "\"Evening, citizen! My partner here agrees you're terribly overdue!\""
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c2_b1",
+    "filename": "ep6_c2_b1.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule fourteen: check the floor under flashing blue police lights."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c2_b2",
+    "filename": "ep6_c2_b2.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "There is no patrol car. That's a bike lamp on his collar."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c2_b3",
+    "filename": "ep6_c2_b3.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "He taps a tiny Bluetooth speaker\u2014and plays a familiar voice."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c3_b1",
+    "filename": "ep6_c3_b1.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.2,
+    "speaker": "MRS. VANE",
+    "voiceSlot": "elder",
+    "voiceFilter": "bluetooth_tinny",
+    "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+    "elevenLabsSettings": {
+      "stability": 0.38,
+      "similarity_boost": 0.76,
+      "style": 0.42
+    },
+    "text": "\"Please, love, it's Mrs. Vane! Open the door for the police!\""
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c3_b2",
+    "filename": "ep6_c3_b2.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule fifteen: never trust familiar voices. Her recording just said \"low battery.\""
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c3_b3",
+    "filename": "ep6_c3_b3.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You let out a tiny breath. The cardboard policeman falls over."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c4_b1",
+    "filename": "ep6_c4_b1.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Rule sixteen: if he stops smiling, leave the hallway immediately."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c4_b2",
+    "filename": "ep6_c4_b2.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "INSPECTOR",
+    "voiceSlot": "stalker",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.35
+    },
+    "text": "\"You broke the inspection script. Now we skip the tape measure.\""
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c4_b3",
+    "filename": "ep6_c4_b3.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Both arms slam through your letterbox, clawing straight for the chain."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c5_b1",
+    "filename": "ep6_c5_b1.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "The chain tears clean off the wood. Your flat is open."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c5_b2",
+    "filename": "ep6_c5_b2.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Your room is now three feet high\u2014barely wider than a coffin."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c5_b3",
+    "filename": "ep6_c5_b3.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Only one opening fits your body: that tiny third door."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c6_b1",
+    "filename": "ep6_c6_b1.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "Yellow boots step inside behind you. You dive into the hatch."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c6_b2",
+    "filename": "ep6_c6_b2.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+    "elevenLabsSettings": {
+      "stability": 0.65,
+      "similarity_boost": 0.78,
+      "style": 0.15
+    },
+    "text": "You slam it shut in pitch black\u2014walls brushing both elbows."
+  },
+  {
+    "episodeNumber": 6,
+    "beatId": "ep6_c6_b3",
+    "filename": "ep6_c6_b3.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.4,
+    "speaker": "INSPECTOR",
+    "voiceSlot": "stalker",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.35
+    },
+    "text": "\"Perfect fit. Enjoy your shift, 4B.\" A heavy bolt locks outside."
+  }
+]

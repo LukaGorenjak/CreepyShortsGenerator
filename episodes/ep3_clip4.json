@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "2.0",
+  "seriesId": "flat-4b",
+  "episodeNumber": 3,
+  "clipIndex": 4,
+  "totalClips": 6,
+  "clipTitle": "The Spirit Level in the Dark",
+  "clipDurationSec": 10.0,
+  "title": "3:09 a.m. A studio flat only has TWO doors \ud83d\udeaa",
+  "description": "You locked yourself back inside\u2014and found a third half-size door beside the fridge.\nWould YOU listen to the voice coming from your kitchen sink? #creepydilemmas #scarystories #animatedhorror #backrooms",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "look": {
+    "style": "2D flat-vector horror",
+    "bgHex": "#090d18",
+    "accentHex": "#ef4444",
+    "secondaryAccentHex": "#ca8a04",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "grainOpacity": 0.09,
+    "vignetteStrength": 0.78
+  },
+  "clockStart": [
+    3,
+    9,
+    30
+  ],
+  "hudMode": "pulse",
+  "hudStart": 152,
+  "hudCustomLabel": "",
+  "ceilingOffsetPx": [
+    182,
+    192
+  ],
+  "droneFreqHz": 38,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Calm, deadpan UK narrator, dry clinical cadence",
+      "elevenLabsSettings": {
+        "stability": 0.65,
+        "similarity_boost": 0.78,
+        "style": 0.15
+      },
+      "appearance": null
+    },
+    {
+      "id": "inspector",
+      "name": "INSPECTOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Raspy, overly polite UK customer-service whisper",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      },
+      "appearance": {
+        "skinTone": "#8b959e",
+        "hairStyle": "bald",
+        "hairColor": "#1f1a1c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#ca8a04",
+        "expression": "stitched_grin",
+        "accessory": "none",
+        "badgeText": "NEW YOU",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "neighbor",
+      "name": "MRS. VANE",
+      "role": "supporting",
+      "voiceSlot": "elder",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Trembling elderly British woman whispering frantically",
+      "elevenLabsSettings": {
+        "stability": 0.38,
+        "similarity_boost": 0.76,
+        "style": 0.42
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "ep3_c4_b1",
+      "dur": 3.2,
+      "scene": "bedroom_loft",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "Dark bathroom threshold; dangling white pull-cord swings gently beside a crimson warning icon.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "clink",
+      "sfxOffsetSec": 0.05,
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "RULE 9: LIGHTS OFF",
+      "pulse": 152,
+      "highlightColor": "#EF4444",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "pullCord": true
+      },
+      "text": "Rule nine: keep the bathroom light off. Listen to your wardrobe."
+    },
+    {
+      "id": "ep3_c4_b2",
+      "dur": 3.4,
+      "scene": "wardrobe_crack",
+      "fallbackScene": "hallway_dark",
+      "visualNote": "Pitch-dark bedroom; vertical glowing amber slit between wooden wardrobe doors with soft tapping ripples.",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "sfx": "knock",
+      "sfxOffsetSec": 0.05,
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.16
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 154,
+      "highlightColor": "#FACC15",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "spiritLevel": true
+      },
+      "text": "Someone inside your wardrobe is hanging shelves\u2014using a spirit level."
+    },
+    {
+      "id": "ep3_c4_b3",
+      "dur": 3.4,
+      "scene": "wardrobe_crack",
+      "fallbackScene": "killer_peephole",
+      "visualNote": "Macro through the wardrobe slit: yellow-cuffed wrist holds a glowing neon-green bubble level dead centre.",
+      "cast": [
+        "inspector"
+      ],
+      "speakerCharacterId": "inspector",
+      "speakerTag": "WARDROBE",
+      "sfx": "none",
+      "sfxOffsetSec": 0.05,
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.16,
+        1.24
+      ],
+      "pan": [
+        0,
+        0
+      ],
+      "rule": "",
+      "pulse": 156,
+      "highlightColor": "#F59E0B",
+      "sceneProps": {
+        "darkOut": true,
+        "flickerLight": false,
+        "showKey": false,
+        "unlocked": false,
+        "openDoors": false,
+        "shadowNear": false,
+        "shadowOver": false,
+        "dust": false,
+        "phone": null,
+        "signText": "",
+        "blueStrobe": false,
+        "spiritLevel": true,
+        "yellowCuff": true
+      },
+      "text": "\"Bubble's dead centre. Shame to waste a perfectly good closet.\""
+    }
+  ]
+}
