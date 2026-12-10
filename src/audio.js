@@ -405,6 +405,157 @@
         triggerSfx(ctx, dest, noiseBuf, 'bang', t + 0.12, 0.3);
         break;
       }
+
+      // ---- SCHEMA v3.0 KINETIC ACTION & TRANSIT HORROR SFX ----
+      case 'bus_brakes': {
+        // Pneumatic air-brake hiss + high metallic brake squeal
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.setValueAtTime(2400, t); bp.frequency.exponentialRampToValueAtTime(900, t + 0.85); bp.Q.value = 1.8;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.001, t);
+        ng.gain.linearRampToValueAtTime(0.42, t + 0.06);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+        n.connect(bp); bp.connect(ng); ng.connect(dest);
+        n.start(t); n.stop(t + 0.95);
+
+        const sq = ctx.createOscillator();
+        const sqg = ctx.createGain();
+        sq.type = 'sawtooth';
+        sq.frequency.setValueAtTime(1680, t);
+        sq.frequency.linearRampToValueAtTime(1420, t + 0.65);
+        const sqf = ctx.createBiquadFilter(); sqf.type = 'bandpass'; sqf.frequency.value = 1600; sqf.Q.value = 8;
+        sqg.gain.setValueAtTime(0.001, t);
+        sqg.gain.linearRampToValueAtTime(0.11, t + 0.08);
+        sqg.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
+        sq.connect(sqf); sqf.connect(sqg); sqg.connect(dest);
+        sq.start(t); sq.stop(t + 0.72);
+        break;
+      }
+
+      case 'bus_bell': {
+        // Double-chime night bus STOP bell (or eerie flat dissonant twin ring)
+        for (const [off, freq] of [[0, 1180], [0.16, 940]]) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          g.gain.setValueAtTime(0.32, t + off);
+          g.gain.exponentialRampToValueAtTime(0.001, t + off + 0.55);
+          osc.connect(g); g.connect(dest);
+          osc.start(t + off); osc.stop(t + off + 0.58);
+        }
+        break;
+      }
+
+      case 'glass_slam': {
+        // Heavy meaty wet palm slam + vibrating glass pane rattle
+        triggerSfx(ctx, dest, noiseBuf, 'bang', t, 0.35);
+        for (const freq of [1320, 1890, 2740]) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.97, t + 0.45);
+          g.gain.setValueAtTime(0.16, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.46);
+          osc.connect(g); g.connect(dest);
+          osc.start(t); osc.stop(t + 0.5);
+        }
+        break;
+      }
+
+      case 'bulb_pop': {
+        // Sequential overhead fluorescent blowout pops + electrical crackle!
+        const pops = 4;
+        for (let i = 0; i < pops; i++) {
+          const pt = t + i * 0.24;
+          const n = ctx.createBufferSource();
+          n.buffer = noiseBuf;
+          const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2100 - i * 240;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.46, pt);
+          g.gain.exponentialRampToValueAtTime(0.001, pt + 0.09);
+          n.connect(hp); hp.connect(g); g.connect(dest);
+          n.start(pt); n.stop(pt + 0.11);
+
+          const th = ctx.createOscillator();
+          const tg = ctx.createGain();
+          th.type = 'sine';
+          th.frequency.setValueAtTime(190 + i * 25, pt);
+          th.frequency.exponentialRampToValueAtTime(48, pt + 0.08);
+          tg.gain.setValueAtTime(0.32, pt);
+          tg.gain.exponentialRampToValueAtTime(0.001, pt + 0.09);
+          th.connect(tg); tg.connect(dest);
+          th.start(pt); th.stop(pt + 0.1);
+        }
+        break;
+      }
+
+      case 'pneumatic_door': {
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.setValueAtTime(1400, t); bp.frequency.linearRampToValueAtTime(520, t + 0.55); bp.Q.value = 2.2;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.36, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        n.connect(bp); bp.connect(g); g.connect(dest);
+        n.start(t); n.stop(t + 0.62);
+        triggerSfx(ctx, dest, noiseBuf, 'bang', t + 0.42, 0.25);
+        break;
+      }
+
+      case 'heavy_footsteps': {
+        for (let i = 0; i < 4; i++) {
+          const ft = t + i * 0.34;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(115 + i * 8, ft);
+          osc.frequency.exponentialRampToValueAtTime(34, ft + 0.14);
+          g.gain.setValueAtTime(0.45 + i * 0.1, ft);
+          g.gain.exponentialRampToValueAtTime(0.001, ft + 0.18);
+          osc.connect(g); g.connect(dest);
+          osc.start(ft); osc.stop(ft + 0.2);
+        }
+        break;
+      }
+
+      case 'whisper_burst': {
+        const dur = Math.min(1.4, beatDur || 1.1);
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1850, t);
+        bp.frequency.exponentialRampToValueAtTime(3200, t + dur * 0.6);
+        bp.frequency.exponentialRampToValueAtTime(1200, t + dur);
+        bp.Q.value = 6.5;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.28, t + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        n.connect(bp); bp.connect(g); g.connect(dest);
+        n.start(t); n.stop(t + dur + 0.05);
+        break;
+      }
+
+      case 'rain_thunder': {
+        const dur = Math.min(2.8, beatDur || 2.2);
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.setValueAtTime(240, t); lp.frequency.exponentialRampToValueAtTime(75, t + dur);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.55, t + 0.15);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        n.connect(lp); lp.connect(g); g.connect(dest);
+        n.start(t); n.stop(t + dur + 0.05);
+        break;
+      }
     }
   }
 
@@ -500,6 +651,16 @@
       const sfxTimeGlobal = bStart + (item.beat.sfxOffsetSec || 0);
       if (sfxTimeGlobal >= windowStartSec - 0.02 && sfxTimeGlobal < windowEndSec) {
         triggerSfx(ctx, sfxBus, noiseBuf, item.beat.sfx, ctxStart + Math.max(0, sfxTimeGlobal - windowStartSec), item.dur);
+      }
+
+      // Secondary timed kinetic action SFX (`beat.actionSfx: [{ sfx, offsetSec }]`)
+      if (Array.isArray(item.beat.actionSfx)) {
+        for (const asfx of item.beat.actionSfx) {
+          const atGlobal = bStart + (Number(asfx.offsetSec) || 0);
+          if (atGlobal >= windowStartSec - 0.02 && atGlobal < windowEndSec) {
+            triggerSfx(ctx, sfxBus, noiseBuf, asfx.sfx, ctxStart + Math.max(0, atGlobal - windowStartSec), Math.max(0.4, item.dur - (Number(asfx.offsetSec) || 0)));
+          }
+        }
       }
 
       // ElevenLabs voice clip if uploaded for this beat ID

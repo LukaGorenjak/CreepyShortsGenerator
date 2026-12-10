@@ -1,0 +1,389 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "nightbus",
+  "hudUnitLabel": "ROUTE 00",
+  "episodeNumber": 1,
+  "episodeTitle": "THE 2:14 A.M. NIGHT BUS \u2014 ROUTE 00",
+  "clipIndex": 3,
+  "totalClips": 6,
+  "clipTitle": "STOP DENIED",
+  "title": "2:14 AM: NEVER press STOP twice on Bus 00 \ud83d\ude8c",
+  "description": "You boarded the last night bus alone. Your ticket printed: PASSENGERS: 2.\nWhat would YOU do? #horror #creepydilemmas #analoghorror #shorts",
+  "mode": "cliffhanger",
+  "seamIn": "flash_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    18,
+    32
+  ],
+  "droneFreqHz": 41,
+  "look": {
+    "style": "8-Bit Ditherpunk Uncanny 3D",
+    "bgHex": "#050810",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.78,
+    "grainOpacity": 0.08
+  },
+  "clockStart": [
+    2,
+    14,
+    20
+  ],
+  "hudMode": "countdown",
+  "hudStart": 40,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.78,
+        "style": 0.25
+      },
+      "appearance": null
+    },
+    {
+      "id": "commuter",
+      "name": "SEAT 14",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Unnervingly polite dry raspy whisper echoing down wet empty transit bus",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.8,
+        "style": 0.48
+      },
+      "appearance": {
+        "skinTone": "#7b847a",
+        "hairStyle": "hood_up",
+        "hairColor": "#141820",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#7c2d12",
+        "expression": "grin",
+        "accessory": "umbrella",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "twin_commuter",
+      "name": "SEAT 13",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Identical hollow whispered double slightly out of phase",
+      "elevenLabsSettings": {
+        "stability": 0.25,
+        "similarity_boost": 0.8,
+        "style": 0.5
+      },
+      "appearance": {
+        "skinTone": "#727b72",
+        "hairStyle": "short",
+        "hairColor": "#11151c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#365314",
+        "expression": "hollow",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "driver_pa",
+      "name": "INTERCOM",
+      "role": "operator",
+      "voiceSlot": "operator",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Flat robotic crackling night-bus PA announcement",
+      "elevenLabsSettings": {
+        "stability": 0.58,
+        "similarity_boost": 0.74,
+        "style": 0.18
+      },
+      "appearance": {
+        "skinTone": "#6e7670",
+        "hairStyle": "cap",
+        "hairColor": "#0f172a",
+        "outfitType": "uniform",
+        "outfitColor": "#1e293b",
+        "expression": "stitched_grin",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": false
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "nb_ep1_c3_b1",
+      "dur": 3.4,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Frantic sprint toward yellow stanchion; 3D macro cutaway of finger mashing red STOP button (REQUEST DENIED)",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "You mash the red Stop button. Once. Then twice.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 2.1,
+        "signText": "DO NOT LOOK BACK"
+      },
+      "cameraMove": "sprint_bob",
+      "cameraPos": [
+        0.12,
+        1.38,
+        0.55
+      ],
+      "cameraLookAt": [
+        0.32,
+        1.26,
+        -3.2
+      ],
+      "fov": 68,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            0.66,
+            0,
+            -5.0
+          ],
+          "rotY": -0.1,
+          "seated": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "vehicle_jolt",
+          "at": 0.12,
+          "dur": 0.28
+        },
+        {
+          "type": "vhs_tracking_rip",
+          "at": 0.82,
+          "dur": 0.14
+        }
+      ],
+      "lighting": {
+        "preset": "bus_cabin_amber",
+        "fogDensity": 0.085,
+        "flicker": true
+      },
+      "shake": 10,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "sfx": "heavy_footsteps",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "bus_bell",
+          "offsetSec": 1.4
+        },
+        {
+          "sfx": "bus_bell",
+          "offsetSec": 2.0
+        }
+      ],
+      "pulse": 130,
+      "sceneProps": {},
+      "cutaway": {
+        "at": 0.42,
+        "dur": 0.4,
+        "type": "stop_button_macro",
+        "text": "STOP",
+        "subtext": "REQUEST DENIED"
+      }
+    },
+    {
+      "id": "nb_ep1_c3_b2",
+      "dur": 3.3,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Vertigo dolly-zoom down elongated bus aisle as all 5 overhead tubes shatter black back-to-front",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Every ceiling tube explodes black, racing straight toward you.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 2.1,
+        "signText": "DO NOT LOOK BACK"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [
+        0,
+        1.38,
+        0.25
+      ],
+      "cameraLookAt": [
+        0,
+        1.32,
+        -8.5
+      ],
+      "fov": 64,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            0,
+            0,
+            -5.2
+          ],
+          "rotY": 0,
+          "seated": false,
+          "glowingEyes": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "light_cascade_off",
+          "at": 0.12,
+          "dur": 0.72
+        },
+        {
+          "type": "entity_seat_advance",
+          "target": "commuter",
+          "deltaZ": 2.4,
+          "toX": 0,
+          "at": 0.62,
+          "dur": 0.28
+        }
+      ],
+      "lighting": {
+        "preset": "emergency_red",
+        "fogDensity": 0.1,
+        "flicker": false
+      },
+      "shake": 13,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "sfx": "bulb_pop",
+      "sfxOffsetSec": 0.3,
+      "actionSfx": [
+        {
+          "sfx": "riser",
+          "offsetSec": 1.1
+        }
+      ],
+      "pulse": 136,
+      "sceneProps": {}
+    },
+    {
+      "id": "nb_ep1_c3_b3",
+      "dur": 3.3,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Look up reveal with electrical power surge; LED sign macro glitches to DO NOT LOOK GLASS",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "RULE 2: IGNORE THE WINDOW GLASS",
+      "highlightColor": "#FF4D2E",
+      "text": "Rule two flickers red: do not look in the window.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 2.1,
+        "signText": "DO NOT LOOK BACK"
+      },
+      "cameraMove": "look_up_reveal",
+      "cameraPos": [
+        0,
+        1.32,
+        -0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.92,
+        -4.0
+      ],
+      "fov": 62,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            -0.55,
+            0,
+            -4.6
+          ],
+          "rotY": 0.2,
+          "seated": false,
+          "glowingEyes": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "power_surge",
+          "at": 0.1,
+          "dur": 0.34
+        },
+        {
+          "type": "subliminal_face_flash",
+          "target": "commuter",
+          "at": 0.8,
+          "dur": 0.12
+        }
+      ],
+      "lighting": {
+        "preset": "emergency_red",
+        "fogDensity": 0.1,
+        "flicker": true
+      },
+      "shake": 11,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "sfx": "buzz",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "static_beep",
+          "offsetSec": 1.4
+        }
+      ],
+      "pulse": 134,
+      "sceneProps": {},
+      "cutaway": {
+        "at": 0.44,
+        "dur": 0.38,
+        "type": "led_sign_macro",
+        "text": "STOP: DISABLED",
+        "subtext": "DO NOT LOOK GLASS"
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ JS_ORDER = [
     'art_scenes_series.js',
     'art_scenes.js',
     'three_textures_rig.js',
+    'three_action_engine.js',
     'three_engine.js',
     'hud_postfx.js',
     'audio.js',
@@ -29,8 +30,40 @@ for fname in JS_ORDER:
         sys.exit(1)
 print(f'All {len(JS_ORDER)} JS modules passed node --check!')
 
+# Load FLAT 4B 7-part series (Schema v2.0)
 ep_files = sorted(EP_DIR.glob('episode*_bundle.json'), key=lambda p: int(p.stem.split('_')[0].replace('episode', '')))
 series_eps = [json.loads(p.read_text(encoding='utf-8')) for p in ep_files]
+for ep in series_eps:
+    ep.setdefault('storyId', 'flat4b')
+
+# Auto-discover additional Schema v3.0 multi-story bundles (*_ep*_bundle.json)
+stories_catalog = []
+extra_by_story = {}
+for p in sorted(EP_DIR.glob('*_ep*_bundle.json')):
+    data = json.loads(p.read_text(encoding='utf-8'))
+    sid = data.get('storyId') or p.stem.split('_ep')[0]
+    data['storyId'] = sid
+    extra_by_story.setdefault(sid, []).append(data)
+
+for sid, eps in extra_by_story.items():
+    eps.sort(key=lambda e: int(e.get('episodeNumber', 1)))
+    first = eps[0]
+    stories_catalog.append({
+        'id': sid,
+        'label': first.get('storyLabel') or sid.upper(),
+        'subtitle': first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)',
+        'episodes': eps,
+    })
+
+if series_eps:
+    stories_catalog.append({
+        'id': 'flat4b',
+        'label': 'FLAT 4B (3:07 A.M.)',
+        'subtitle': f'Original 7-Part Series ({len(series_eps)} × 60s)',
+        'episodes': series_eps,
+    })
+
+stories_embedded = json.dumps(stories_catalog).replace('</', '<\\/')
 series_embedded = json.dumps(series_eps).replace('</', '<\\/')
 
 js_bundle = '\n\n'.join(
@@ -43,7 +76,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FLAT 4B — Complete 7-Part Horror Shorts Video Studio</title>
+  <title>HORROR SHORTS STUDIO v4.0 — Multi-Story 8-Bit Ditherpunk 3D Engine</title>
   <style>
     :root {{
       --bg: #080b13;
@@ -145,6 +178,22 @@ HTML = f"""<!DOCTYPE html>
     .btn-primary:hover {{ background: #b91c1c; }}
     .btn-accent {{ background: #ca8a04; border-color: #eab308; color: #090d18; }}
     .btn-accent:hover {{ background: #eab308; }}
+
+    .story-tabs {{
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 7px;
+      margin-bottom: 4px;
+    }}
+    .story-pill {{
+      background: #0a0f1c; border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; color: var(--muted); cursor: pointer; text-align: left;
+      display: flex; flex-direction: column; gap: 2px; font-size: 11px;
+    }}
+    .story-pill strong {{ color: var(--text); font-size: 12px; letter-spacing: 0.4px; }}
+    .story-pill.active {{
+      border-color: var(--red); background: rgba(239,68,68,0.16); color: #fff;
+      box-shadow: 0 0 0 1px rgba(239,68,68,0.35);
+    }}
+    .story-pill.active strong {{ color: #fca5a5; }}
 
     .ep-tabs {{
       display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
@@ -256,8 +305,8 @@ HTML = f"""<!DOCTYPE html>
         <div class="brand">
           <span class="dot"></span>
           <div>
-            <h1>FLAT 4B — Complete 7-Part Horror Studio</h1>
-            <div id="projectTitle" class="sub">EP 1/7: THE TAPE MEASURE AT THE LETTERBOX (6 Clips · 60.0s)</div>
+            <h1>HORROR SHORTS STUDIO — Multi-Story Action 3D</h1>
+            <div id="projectTitle" class="sub">Loading story bundle...</div>
           </div>
         </div>
         <div class="toggle-row">
@@ -274,9 +323,10 @@ HTML = f"""<!DOCTYPE html>
         </div>
       </header>
 
-      <!-- 7-EPISODE SWITCHER -->
+      <!-- MULTI-STORY + EPISODE SWITCHER -->
       <div class="card">
-        <h2>Complete Series — Select Episode (7 × 60s = 42 Clips)</h2>
+        <h2>Select Horror Series / Story & Episode</h2>
+        <div id="storyTabs" class="story-tabs"></div>
         <div id="episodeTabs" class="ep-tabs"></div>
       </div>
 
@@ -330,6 +380,7 @@ HTML = f"""<!DOCTYPE html>
 
   <script src="./vendor/three.min.js"></script>
   <script>
+    window.__EMBEDDED_STORIES__ = {stories_embedded};
     window.__EMBEDDED_SERIES_EPISODES__ = {series_embedded};
   </script>
   <script>
@@ -341,4 +392,5 @@ HTML = f"""<!DOCTYPE html>
 
 out_path = ROOT / 'index.html'
 out_path.write_text(HTML, encoding='utf-8')
-print(f'Built self-contained 7-episode studio {out_path} ({out_path.stat().st_size / 1024:.1f} KB, {len(series_eps)} episodes)')
+total_eps = sum(len(s['episodes']) for s in stories_catalog)
+print(f'Built self-contained multi-story studio {out_path} ({out_path.stat().st_size / 1024:.1f} KB, {len(stories_catalog)} stories, {total_eps} episodes)')

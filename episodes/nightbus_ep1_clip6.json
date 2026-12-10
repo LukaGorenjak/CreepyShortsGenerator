@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "nightbus",
+  "hudUnitLabel": "ROUTE 00",
+  "episodeNumber": 1,
+  "episodeTitle": "THE 2:14 A.M. NIGHT BUS \u2014 ROUTE 00",
+  "clipIndex": 6,
+  "totalClips": 6,
+  "clipTitle": "NEXT STOP: YOU",
+  "title": "2:14 AM: NEVER press STOP twice on Bus 00 \ud83d\ude8c",
+  "description": "You boarded the last night bus alone. Your ticket printed: PASSENGERS: 2.\nWhat would YOU do? #horror #creepydilemmas #analoghorror #shorts",
+  "mode": "cliffhanger",
+  "seamIn": "flash_cut",
+  "seamOut": "black_snap",
+  "ceilingOffsetPx": [
+    66,
+    94
+  ],
+  "droneFreqHz": 33,
+  "look": {
+    "style": "8-Bit Ditherpunk Uncanny 3D",
+    "bgHex": "#050810",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.78,
+    "grainOpacity": 0.08
+  },
+  "clockStart": [
+    2,
+    14,
+    50
+  ],
+  "hudMode": "pulse",
+  "hudStart": 162,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.78,
+        "style": 0.25
+      },
+      "appearance": null
+    },
+    {
+      "id": "commuter",
+      "name": "SEAT 14",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Unnervingly polite dry raspy whisper echoing down wet empty transit bus",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.8,
+        "style": 0.48
+      },
+      "appearance": {
+        "skinTone": "#7b847a",
+        "hairStyle": "hood_up",
+        "hairColor": "#141820",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#7c2d12",
+        "expression": "grin",
+        "accessory": "umbrella",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "twin_commuter",
+      "name": "SEAT 13",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Identical hollow whispered double slightly out of phase",
+      "elevenLabsSettings": {
+        "stability": 0.25,
+        "similarity_boost": 0.8,
+        "style": 0.5
+      },
+      "appearance": {
+        "skinTone": "#727b72",
+        "hairStyle": "short",
+        "hairColor": "#11151c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#365314",
+        "expression": "hollow",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "driver_pa",
+      "name": "INTERCOM",
+      "role": "operator",
+      "voiceSlot": "operator",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Flat robotic crackling night-bus PA announcement",
+      "elevenLabsSettings": {
+        "stability": 0.58,
+        "similarity_boost": 0.74,
+        "style": 0.18
+      },
+      "appearance": {
+        "skinTone": "#6e7670",
+        "hairStyle": "cap",
+        "hairColor": "#0f172a",
+        "outfitType": "uniform",
+        "outfitColor": "#1e293b",
+        "expression": "stitched_grin",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": false
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "nb_ep1_c6_b1",
+      "dur": 3.4,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Vertigo aisle view as entity scuttles low toward lens; cutaway to rattling jammed door release lever",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "The emergency lever jams dead as he crawls down the aisle.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 1.6,
+        "signText": "NEXT STOP: YOU"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [
+        0,
+        1.24,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        0.88,
+        -5.2
+      ],
+      "fov": 66,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            0,
+            0,
+            -5.6
+          ],
+          "rotY": 0,
+          "seated": false,
+          "glowingEyes": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "door_rattle_violent",
+          "at": 0.08,
+          "dur": 0.34
+        },
+        {
+          "type": "entity_crawl_approach",
+          "target": "commuter",
+          "at": 0.45,
+          "dur": 0.5
+        }
+      ],
+      "lighting": {
+        "preset": "emergency_red",
+        "fogDensity": 0.105,
+        "flicker": true
+      },
+      "shake": 15,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "sfx": "bolt_latch",
+      "sfxOffsetSec": 0.2,
+      "actionSfx": [
+        {
+          "sfx": "heavy_footsteps",
+          "offsetSec": 1.4
+        }
+      ],
+      "pulse": 166,
+      "sceneProps": {},
+      "cutaway": {
+        "at": 0.14,
+        "dur": 0.3,
+        "type": "door_handle_macro"
+      }
+    },
+    {
+      "id": "nb_ep1_c6_b2",
+      "dur": 3.3,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "IR Night Vision snap-zoom onto twin gaunt entities advancing with glowing pinhole eyes; backwards watch cutaway",
+      "cast": [
+        "commuter",
+        "twin_commuter"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#4ADE80",
+      "text": "Your watch ticks backwards. Two identical smiles block both exits.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 1.6,
+        "signText": "NEXT STOP: YOU"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.44,
+        -4.0
+      ],
+      "fov": 62,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            -0.34,
+            0,
+            -3.9
+          ],
+          "rotY": 0.14,
+          "seated": false,
+          "tall": true,
+          "glowingEyes": true
+        },
+        {
+          "id": "twin_commuter",
+          "charId": "twin_commuter",
+          "pos": [
+            0.36,
+            0,
+            -4.1
+          ],
+          "rotY": -0.14,
+          "seated": false,
+          "tall": true,
+          "glowingEyes": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "entity_head_snap",
+          "target": "commuter",
+          "fromYaw": 0.8,
+          "toYaw": 0,
+          "at": 0.48,
+          "dur": 0.24
+        },
+        {
+          "type": "entity_seat_advance",
+          "target": "twin_commuter",
+          "deltaZ": 1.6,
+          "toX": 0.28,
+          "at": 0.58,
+          "dur": 0.28
+        }
+      ],
+      "lighting": {
+        "preset": "ir_nightvision",
+        "fogDensity": 0.09,
+        "flicker": true
+      },
+      "shake": 14,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "sfx": "riser",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "whisper_burst",
+          "offsetSec": 1.7
+        }
+      ],
+      "pulse": 172,
+      "sceneProps": {},
+      "cutaway": {
+        "at": 0.1,
+        "dur": 0.32,
+        "type": "watch_clock_macro",
+        "text": "02:13:59",
+        "subtext": "\u25c0 TICKING BACKWARDS"
+      }
+    },
+    {
+      "id": "nb_ep1_c6_b3",
+      "dur": 3.3,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Lights shatter black; glowing eyes & full entity lunge into lens + subliminal glitch -> hard black_snap",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "commuter",
+      "speakerTag": "SEAT 14",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "Next stop is yours. Please keep your eyes open.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 1.6,
+        "signText": "NEXT STOP: YOU"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.52,
+        0.45
+      ],
+      "cameraLookAt": [
+        0,
+        1.56,
+        -2.5
+      ],
+      "fov": 62,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ],
+          "rotY": 0,
+          "seated": false,
+          "tall": false,
+          "expression": "hollow",
+          "glowingEyes": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "light_shatter_blackout",
+          "at": 0.08,
+          "dur": 0.22
+        },
+        {
+          "type": "entity_lunge",
+          "target": "commuter",
+          "endZ": -0.58,
+          "at": 0.24,
+          "dur": 0.54
+        },
+        {
+          "type": "subliminal_face_flash",
+          "target": "commuter",
+          "at": 0.72,
+          "dur": 0.14
+        }
+      ],
+      "lighting": {
+        "preset": "emergency_red",
+        "fogDensity": 0.11,
+        "flicker": true
+      },
+      "shake": 18,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.16
+      ],
+      "sfx": "bulb_pop",
+      "sfxOffsetSec": 0.3,
+      "actionSfx": [
+        {
+          "sfx": "sting",
+          "offsetSec": 1.1
+        },
+        {
+          "sfx": "bang",
+          "offsetSec": 2.4
+        }
+      ],
+      "pulse": 182,
+      "sceneProps": {}
+    }
+  ]
+}

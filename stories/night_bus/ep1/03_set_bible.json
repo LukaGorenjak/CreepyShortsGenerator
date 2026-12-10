@@ -1,0 +1,34 @@
+{
+  "locations": {
+    "bus_stop": {
+      "type": "alley_street",
+      "weather": "rain",
+      "signText": "ROUTE 00\n02:14 AM",
+      "approachingVehicle": true
+    },
+    "bus_moving": {
+      "type": "vehicle_cabin",
+      "weather": "rain",
+      "speed": 1.25,
+      "signText": "ROUTE 00 · NO STOPS"
+    },
+    "bus_fast": {
+      "type": "vehicle_cabin",
+      "weather": "rain",
+      "speed": 2.1,
+      "signText": "DO NOT LOOK BACK"
+    },
+    "bus_stopped": {
+      "type": "vehicle_cabin",
+      "weather": "rain",
+      "speed": 0.0,
+      "signText": "STOP DENIED · 00"
+    },
+    "bus_inspection": {
+      "type": "vehicle_cabin",
+      "weather": "rain",
+      "speed": 1.6,
+      "signText": "NEXT STOP: YOU"
+    }
+  }
+}

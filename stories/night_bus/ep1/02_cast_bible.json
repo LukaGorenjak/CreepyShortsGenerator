@@ -1,0 +1,74 @@
+{
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+      "elevenLabsSettings": { "stability": 0.42, "similarity_boost": 0.78, "style": 0.25 },
+      "appearance": null
+    },
+    {
+      "id": "commuter",
+      "name": "SEAT 14",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Polite, dry raspy whisper echoing down an empty wet transit cabin",
+      "elevenLabsSettings": { "stability": 0.28, "similarity_boost": 0.80, "style": 0.48 },
+      "appearance": {
+        "skinTone": "#7b847a",
+        "hairStyle": "hood_up",
+        "hairColor": "#141820",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#7c2d12",
+        "expression": "grin",
+        "accessory": "umbrella",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "twin_commuter",
+      "name": "SEAT 13",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Identical hollow whispered double slightly out of phase",
+      "elevenLabsSettings": { "stability": 0.25, "similarity_boost": 0.80, "style": 0.50 },
+      "appearance": {
+        "skinTone": "#727b72",
+        "hairStyle": "short",
+        "hairColor": "#11151c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#365314",
+        "expression": "hollow",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "driver_pa",
+      "name": "INTERCOM",
+      "role": "operator",
+      "voiceSlot": "operator",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Distorted monotone transit PA voice crackling through cheap ceiling speaker",
+      "elevenLabsSettings": { "stability": 0.55, "similarity_boost": 0.75, "style": 0.20 },
+      "appearance": {
+        "skinTone": "#6e7670",
+        "hairStyle": "cap",
+        "hairColor": "#0f172a",
+        "outfitType": "uniform",
+        "outfitColor": "#1e293b",
+        "expression": "stitched_grin",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "beats": {
+    "nb_ep1_c1_b1": {
+      "environment": { "ref": "bus_stop" },
+      "cameraMove": "handheld_walk",
+      "cameraPos": [0.18, 1.38, 0.95],
+      "cameraLookAt": [-0.35, 1.28, -7.8],
+      "fov": 66,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [1.18, 0, -3.4], "rotY": -0.55, "seated": false }
+      ],
+      "actions": [
+        { "type": "entity_peek_and_duck", "target": "commuter", "side": "right", "at": 0.15, "dur": 0.42 },
+        { "type": "vhs_tracking_rip", "at": 0.80, "dur": 0.15 }
+      ],
+      "cutaway": { "at": 0.58, "dur": 0.30, "type": "watch_clock_macro", "text": "02:14:00", "subtext": "LAST BUS HOME" }
+    },
+    "nb_ep1_c1_b2": {
+      "environment": { "ref": "bus_moving" },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [0, 1.38, 0.35],
+      "cameraLookAt": [0, 1.24, -7.2],
+      "fov": 66,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0.76, 0, -10.2], "rotY": -0.15, "seated": true }
+      ],
+      "actions": [
+        { "type": "door_slam_open", "angle": -0.85, "at": 0.04, "dur": 0.25 },
+        { "type": "vehicle_jolt", "at": 0.22, "dur": 0.32 }
+      ],
+      "cutaway": { "at": 0.50, "dur": 0.38, "type": "ticket_macro", "text": "ROUTE 00 · 02:14", "subtext": "PASSENGERS: 1 (2)" }
+    },
+    "nb_ep1_c1_b3": {
+      "environment": { "ref": "bus_moving" },
+      "cameraMove": "driver_mirror_peek",
+      "cameraPos": [0, 1.36, -0.25],
+      "cameraLookAt": [0, 1.85, -4.5],
+      "fov": 62,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0.76, 0, -10.2], "rotY": 0, "seated": true }
+      ],
+      "actions": [
+        { "type": "power_surge", "at": 0.15, "dur": 0.28 },
+        { "type": "vhs_tracking_rip", "at": 0.78, "dur": 0.14 }
+      ],
+      "cutaway": { "at": 0.44, "dur": 0.40, "type": "led_sign_macro", "text": "ROUTE 00 · RULE 1", "subtext": "NEVER PRESS STOP 2X" }
+    },
+    "nb_ep1_c2_b1": {
+      "environment": { "ref": "bus_moving" },
+      "cameraMove": "whip_pan_behind",
+      "cameraPos": [0, 1.40, -1.8],
+      "cameraLookAt": [0, 1.25, -8.5],
+      "fov": 64,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0.68, 0, -6.8], "rotY": 0, "seated": true, "glowingEyes": true },
+        { "id": "commuter_rear", "charId": "commuter", "pos": [0.18, 0, 1.4], "rotY": 3.14, "seated": false, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "entity_head_snap", "target": "commuter_rear", "fromYaw": 1.6, "toYaw": 0, "at": 0.48, "dur": 0.26 },
+        { "type": "vhs_tracking_rip", "at": 0.52, "dur": 0.18 }
+      ]
+    },
+    "nb_ep1_c2_b2": {
+      "environment": { "ref": "bus_stopped" },
+      "cameraMove": "crouch_peek",
+      "cameraPos": [0.18, 1.32, 0.15],
+      "cameraLookAt": [0, 1.22, -7.0],
+      "fov": 64,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0.74, 0, -8.4], "rotY": -0.15, "seated": true, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "vehicle_jolt", "at": 0.06, "dur": 0.28 },
+        { "type": "door_slam_open", "angle": -1.1, "at": 0.18, "dur": 0.30 },
+        { "type": "entity_seat_advance", "target": "commuter", "deltaZ": 4.0, "toX": 0.56, "at": 0.52, "dur": 0.32 }
+      ]
+    },
+    "nb_ep1_c2_b3": {
+      "environment": { "ref": "bus_moving" },
+      "cameraMove": "snap_zoom_scare",
+      "cameraPos": [0.08, 1.34, -0.8],
+      "cameraLookAt": [0.22, 1.36, -4.4],
+      "fov": 58,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0.28, 0, -3.5], "rotY": -0.12, "seated": true, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "entity_head_snap", "target": "commuter", "fromYaw": 0.9, "toYaw": -0.05, "at": 0.20, "dur": 0.25 },
+        { "type": "subliminal_face_flash", "target": "commuter", "at": 0.68, "dur": 0.16 }
+      ]
+    },
+    "nb_ep1_c3_b1": {
+      "environment": { "ref": "bus_fast" },
+      "cameraMove": "sprint_bob",
+      "cameraPos": [0.12, 1.38, 0.55],
+      "cameraLookAt": [0.32, 1.26, -3.2],
+      "fov": 68,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0.66, 0, -5.0], "rotY": -0.1, "seated": true }
+      ],
+      "actions": [
+        { "type": "vehicle_jolt", "at": 0.12, "dur": 0.28 },
+        { "type": "vhs_tracking_rip", "at": 0.82, "dur": 0.14 }
+      ],
+      "cutaway": { "at": 0.42, "dur": 0.40, "type": "stop_button_macro", "text": "STOP", "subtext": "REQUEST DENIED" }
+    },
+    "nb_ep1_c3_b2": {
+      "environment": { "ref": "bus_fast" },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [0, 1.38, 0.25],
+      "cameraLookAt": [0, 1.32, -8.5],
+      "fov": 64,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0, 0, -5.2], "rotY": 0, "seated": false, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "light_cascade_off", "at": 0.12, "dur": 0.72 },
+        { "type": "entity_seat_advance", "target": "commuter", "deltaZ": 2.4, "toX": 0, "at": 0.62, "dur": 0.28 }
+      ]
+    },
+    "nb_ep1_c3_b3": {
+      "environment": { "ref": "bus_fast" },
+      "cameraMove": "look_up_reveal",
+      "cameraPos": [0, 1.32, -0.35],
+      "cameraLookAt": [0, 1.92, -4.0],
+      "fov": 62,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [-0.55, 0, -4.6], "rotY": 0.2, "seated": false, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "power_surge", "at": 0.10, "dur": 0.34 },
+        { "type": "subliminal_face_flash", "target": "commuter", "at": 0.80, "dur": 0.12 }
+      ],
+      "cutaway": { "at": 0.44, "dur": 0.38, "type": "led_sign_macro", "text": "STOP: DISABLED", "subtext": "DO NOT LOOK GLASS" }
+    },
+    "nb_ep1_c4_b1": {
+      "environment": { "ref": "bus_fast" },
+      "cameraMove": "window_pan_reflection",
+      "cameraPos": [0.05, 1.38, -0.20],
+      "cameraLookAt": [0.75, 1.34, -2.2],
+      "fov": 62,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [1.55, 0, -1.65], "rotY": -1.5, "seated": false, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "hand_slam_glass", "side": "right", "z": -1.45, "at": 0.30, "dur": 0.60 },
+        { "type": "vhs_tracking_rip", "at": 0.34, "dur": 0.16 }
+      ],
+      "cutaway": { "at": 0.56, "dur": 0.38, "type": "window_reflection_macro" }
+    },
+    "nb_ep1_c4_b2": {
+      "environment": { "ref": "bus_fast" },
+      "cameraMove": "handheld_walk",
+      "cameraPos": [0, 1.36, 0.30],
+      "cameraLookAt": [0, 1.25, -6.5],
+      "fov": 66,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [-1.15, 0, -3.6], "rotY": 1.4, "seated": false, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "light_shatter_blackout", "at": 0.05, "dur": 0.85 },
+        { "type": "entity_walk_across", "target": "commuter", "fromX": -1.15, "toX": 1.05, "at": 0.25, "dur": 0.62 }
+      ]
+    },
+    "nb_ep1_c4_b3": {
+      "environment": { "ref": "bus_fast" },
+      "cameraMove": "crouch_peek",
+      "cameraPos": [-0.15, 1.15, 0.25],
+      "cameraLookAt": [0, 1.22, -5.5],
+      "fov": 64,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0.72, 0, -3.8], "rotY": -0.35, "seated": false, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "entity_peek_and_duck", "target": "commuter", "side": "right", "at": 0.14, "dur": 0.36 },
+        { "type": "power_surge", "at": 0.78, "dur": 0.18 }
+      ],
+      "cutaway": { "at": 0.46, "dur": 0.38, "type": "phone_alert_macro", "text": "GPS LOOP DETECTED", "subtext": "0.0 KM TO EXIT" }
+    },
+    "nb_ep1_c5_b1": {
+      "environment": { "ref": "bus_fast" },
+      "cameraMove": "sprint_bob",
+      "cameraPos": [0, 1.40, 0.85],
+      "cameraLookAt": [0, 1.35, -5.5],
+      "fov": 68,
+      "entities": [
+        { "id": "driver_pa", "charId": "driver_pa", "pos": [-0.62, 0, -5.8], "rotY": 0.4, "seated": true, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "vehicle_jolt", "at": 0.18, "dur": 0.32 },
+        { "type": "door_rattle_violent", "at": 0.45, "dur": 0.40 }
+      ]
+    },
+    "nb_ep1_c5_b2": {
+      "environment": { "ref": "bus_fast" },
+      "cameraMove": "driver_mirror_peek",
+      "cameraPos": [0, 1.42, 0.15],
+      "cameraLookAt": [0, 2.05, -2.5],
+      "fov": 60,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0, 0, -4.8], "rotY": 0, "seated": false, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "subliminal_face_flash", "target": "commuter", "at": 0.22, "dur": 0.14 },
+        { "type": "vhs_tracking_rip", "at": 0.82, "dur": 0.14 }
+      ],
+      "cutaway": { "at": 0.42, "dur": 0.42, "type": "mirror_eyes_macro", "expression": "hollow" }
+    },
+    "nb_ep1_c5_b3": {
+      "environment": { "ref": "bus_inspection" },
+      "cameraMove": "whip_pan_behind",
+      "cameraPos": [0, 1.38, -1.2],
+      "cameraLookAt": [0, 1.32, -6.5],
+      "fov": 62,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0.45, 0, 1.8], "rotY": 3.14, "seated": true, "tall": true, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "entity_stand_up", "target": "commuter", "at": 0.38, "dur": 0.48 },
+        { "type": "power_surge", "at": 0.40, "dur": 0.32 }
+      ]
+    },
+    "nb_ep1_c6_b1": {
+      "environment": { "ref": "bus_inspection" },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [0, 1.24, 0.35],
+      "cameraLookAt": [0, 0.88, -5.2],
+      "fov": 66,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0, 0, -5.6], "rotY": 0, "seated": false, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "door_rattle_violent", "at": 0.08, "dur": 0.34 },
+        { "type": "entity_crawl_approach", "target": "commuter", "at": 0.45, "dur": 0.50 }
+      ],
+      "cutaway": { "at": 0.14, "dur": 0.30, "type": "door_handle_macro" }
+    },
+    "nb_ep1_c6_b2": {
+      "environment": { "ref": "bus_inspection" },
+      "cameraMove": "snap_zoom_scare",
+      "cameraPos": [0, 1.38, 0.35],
+      "cameraLookAt": [0, 1.44, -4.0],
+      "fov": 62,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [-0.34, 0, -3.9], "rotY": 0.14, "seated": false, "tall": true, "glowingEyes": true },
+        { "id": "twin_commuter", "charId": "twin_commuter", "pos": [0.36, 0, -4.1], "rotY": -0.14, "seated": false, "tall": true, "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "entity_head_snap", "target": "commuter", "fromYaw": 0.8, "toYaw": 0, "at": 0.48, "dur": 0.24 },
+        { "type": "entity_seat_advance", "target": "twin_commuter", "deltaZ": 1.6, "toX": 0.28, "at": 0.58, "dur": 0.28 }
+      ],
+      "cutaway": { "at": 0.10, "dur": 0.32, "type": "watch_clock_macro", "text": "02:13:59", "subtext": "◀ TICKING BACKWARDS" }
+    },
+    "nb_ep1_c6_b3": {
+      "environment": { "ref": "bus_inspection" },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [0, 1.52, 0.45],
+      "cameraLookAt": [0, 1.56, -2.5],
+      "fov": 62,
+      "entities": [
+        { "id": "commuter", "charId": "commuter", "pos": [0, 0, -2.6], "rotY": 0, "seated": false, "tall": false, "expression": "hollow", "glowingEyes": true }
+      ],
+      "actions": [
+        { "type": "light_shatter_blackout", "at": 0.08, "dur": 0.22 },
+        { "type": "entity_lunge", "target": "commuter", "endZ": -0.58, "at": 0.24, "dur": 0.54 },
+        { "type": "subliminal_face_flash", "target": "commuter", "at": 0.72, "dur": 0.14 }
+      ]
+    }
+  }
+}

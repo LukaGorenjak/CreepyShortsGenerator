@@ -1,0 +1,35 @@
+{
+  "clips": {
+    "1": { "ceilingOffsetPx": [0, 8] },
+    "2": { "ceilingOffsetPx": [8, 18] },
+    "3": { "ceilingOffsetPx": [18, 32] },
+    "4": { "ceilingOffsetPx": [32, 48] },
+    "5": { "ceilingOffsetPx": [48, 66] },
+    "6": { "ceilingOffsetPx": [66, 94] }
+  },
+  "beats": {
+    "nb_ep1_c1_b1": { "lighting": { "preset": "moonlit_fog", "fogDensity": 0.08, "flicker": false }, "shake": 4, "flash": false, "zoom": [1.0, 1.06] },
+    "nb_ep1_c1_b2": { "lighting": { "preset": "bus_cabin_amber", "fogDensity": 0.085, "flicker": false }, "shake": 6, "flash": false, "zoom": [1.0, 1.05] },
+    "nb_ep1_c1_b3": { "lighting": { "preset": "bus_cabin_amber", "fogDensity": 0.09, "flicker": true }, "shake": 7, "flash": false, "zoom": [1.0, 1.08] },
+
+    "nb_ep1_c2_b1": { "lighting": { "preset": "bus_cabin_amber", "fogDensity": 0.085, "flicker": true }, "shake": 9, "flash": false, "zoom": [1.0, 1.08] },
+    "nb_ep1_c2_b2": { "lighting": { "preset": "bus_cabin_amber", "fogDensity": 0.09, "flicker": true }, "shake": 11, "flash": false, "zoom": [1.0, 1.06] },
+    "nb_ep1_c2_b3": { "lighting": { "preset": "emergency_red", "fogDensity": 0.095, "flicker": true }, "shake": 12, "flash": true, "zoom": [1.0, 1.12] },
+
+    "nb_ep1_c3_b1": { "lighting": { "preset": "bus_cabin_amber", "fogDensity": 0.085, "flicker": true }, "shake": 10, "flash": false, "zoom": [1.0, 1.08] },
+    "nb_ep1_c3_b2": { "lighting": { "preset": "emergency_red", "fogDensity": 0.10, "flicker": false }, "shake": 13, "flash": true, "zoom": [1.0, 1.10] },
+    "nb_ep1_c3_b3": { "lighting": { "preset": "emergency_red", "fogDensity": 0.10, "flicker": true }, "shake": 11, "flash": false, "zoom": [1.0, 1.08] },
+
+    "nb_ep1_c4_b1": { "lighting": { "preset": "bus_cabin_amber", "fogDensity": 0.085, "flicker": true }, "shake": 14, "flash": true, "zoom": [1.0, 1.10] },
+    "nb_ep1_c4_b2": { "lighting": { "preset": "pitch_flashlight", "fogDensity": 0.11, "flicker": false, "flashlight": true }, "shake": 9, "flash": false, "zoom": [1.0, 1.07] },
+    "nb_ep1_c4_b3": { "lighting": { "preset": "pitch_flashlight", "fogDensity": 0.11, "flicker": true, "flashlight": true }, "shake": 8, "flash": false, "zoom": [1.0, 1.08] },
+
+    "nb_ep1_c5_b1": { "lighting": { "preset": "ir_nightvision", "fogDensity": 0.085, "flicker": false }, "shake": 12, "flash": false, "zoom": [1.0, 1.09] },
+    "nb_ep1_c5_b2": { "lighting": { "preset": "ir_nightvision", "fogDensity": 0.09, "flicker": true }, "shake": 11, "flash": false, "zoom": [1.0, 1.10] },
+    "nb_ep1_c5_b3": { "lighting": { "preset": "emergency_red", "fogDensity": 0.10, "flicker": true }, "shake": 14, "flash": true, "zoom": [1.0, 1.12] },
+
+    "nb_ep1_c6_b1": { "lighting": { "preset": "emergency_red", "fogDensity": 0.105, "flicker": true }, "shake": 15, "flash": false, "zoom": [1.0, 1.12] },
+    "nb_ep1_c6_b2": { "lighting": { "preset": "ir_nightvision", "fogDensity": 0.09, "flicker": true }, "shake": 14, "flash": false, "zoom": [1.0, 1.12] },
+    "nb_ep1_c6_b3": { "lighting": { "preset": "emergency_red", "fogDensity": 0.11, "flicker": true }, "shake": 18, "flash": true, "zoom": [1.0, 1.16] }
+  }
+}

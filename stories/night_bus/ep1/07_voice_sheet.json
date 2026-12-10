@@ -1,0 +1,20 @@
+{
+  "characterOverrides": {
+    "commuter": {
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Unnervingly polite dry raspy whisper echoing down wet empty transit bus",
+      "elevenLabsSettings": { "stability": 0.28, "similarity_boost": 0.80, "style": 0.48 }
+    },
+    "driver_pa": {
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Flat robotic crackling night-bus PA announcement",
+      "elevenLabsSettings": { "stability": 0.58, "similarity_boost": 0.74, "style": 0.18 }
+    }
+  },
+  "beatDirection": {
+    "nb_ep1_c1_b1": { "deliveryNote": "Hushed, calm UK dread; pause slightly before 'alone'", "elevenLabsPromptText": "[quietly] 2:14 a.m. You board the last night bus home... alone." },
+    "nb_ep1_c2_b3": { "deliveryNote": "Polite smiling whisper right over viewer's shoulder", "elevenLabsPromptText": "[whispering] Excuse me... You missed my stop three times." },
+    "nb_ep1_c5_b3": { "deliveryNote": "Static crackling intercom; cheerful corporate menace", "elevenLabsPromptText": "Rule three: stay seated. Ticket inspection begins right now." },
+    "nb_ep1_c6_b3": { "deliveryNote": "Bone-chilling close-mic whisper cut right on 'open'", "elevenLabsPromptText": "[whispering] Next stop is yours. Please keep your eyes open." }
+  }
+}

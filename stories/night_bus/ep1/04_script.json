@@ -1,0 +1,232 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "BOARDING 00",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "nb_ep1_c1_b1",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "2:14 a.m. You board the last night bus home alone.",
+          "visualNote": "Rainy alley bus stop as Route 00 headlights rush through fog; shadow peeks then ducks; watch cutaway 02:14:00"
+        },
+        {
+          "id": "nb_ep1_c1_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your paper ticket prints one strange line: Passengers, two.",
+          "visualNote": "Pneumatic doors slam shut with bus jolt; ticket macro reveals PASSENGERS: 1 (2)"
+        },
+        {
+          "id": "nb_ep1_c1_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 1: NEVER PRESS STOP TWICE",
+          "highlightColor": "#FF4D2E",
+          "text": "Rule one flashes in red: never press Stop twice.",
+          "visualNote": "Camera tilts up toward glowing overhead route display; LED sign macro glitches to RULE 1"
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "SEAT 14",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "nb_ep1_c2_b1",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You turn around. A soaked man smiles from the back row.",
+          "visualNote": "Fast 180 whip-pan down aisle revealing Seat 14 smiling passenger snapping his head toward camera"
+        },
+        {
+          "id": "nb_ep1_c2_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "At every empty stop, he gets back on closer.",
+          "visualNote": "Bus jolts to halt; lights blink black and passenger teleports two rows closer in the aisle"
+        },
+        {
+          "id": "nb_ep1_c2_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "commuter",
+          "speakerTag": "SEAT 14",
+          "rule": "",
+          "highlightColor": "#F59E0B",
+          "text": "Excuse me. You missed my stop three times.",
+          "visualNote": "Snap-zoom under red glow onto gaunt smiling face; 2-frame subliminal jaw stretch"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "STOP DENIED",
+      "seamIn": "flash_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "nb_ep1_c3_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You mash the red Stop button. Once. Then twice.",
+          "visualNote": "Frantic sprint toward yellow stanchion; 3D macro cutaway of finger mashing red STOP button (REQUEST DENIED)"
+        },
+        {
+          "id": "nb_ep1_c3_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Every ceiling tube explodes black, racing straight toward you.",
+          "visualNote": "Vertigo dolly-zoom down elongated bus aisle as all 5 overhead tubes shatter black back-to-front"
+        },
+        {
+          "id": "nb_ep1_c3_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 2: IGNORE THE WINDOW GLASS",
+          "highlightColor": "#FF4D2E",
+          "text": "Rule two flickers red: do not look in the window.",
+          "visualNote": "Look up reveal with electrical power surge; LED sign macro glitches to DO NOT LOOK GLASS"
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE GLASS",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "nb_ep1_c4_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The seat beside you is empty. Its reflection is smiling.",
+          "visualNote": "Pan from empty seat onto rain-streaked glass; splayed pale hand SLAMS glass + reflection cutaway"
+        },
+        {
+          "id": "nb_ep1_c4_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your phone beam catches him stepping between every seat.",
+          "visualNote": "Pitch-black cabin swept by narrow handheld flashlight beam catching figure crossing aisle"
+        },
+        {
+          "id": "nb_ep1_c4_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Your GPS shows the bus circling one dark block forever.",
+          "visualNote": "Crouched behind seat under power surge; phone alert cutaway showing GPS LOOP DETECTED"
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "NO DRIVER",
+      "seamIn": "flash_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "nb_ep1_c5_b1",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#4ADE80",
+          "text": "You sprint to the front yelling at the driver.",
+          "visualNote": "IR Night Vision CCTV cam-02 sprint toward front cab as bus jolts and door rattles"
+        },
+        {
+          "id": "nb_ep1_c5_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The driver's seat is empty. Only his cap remains.",
+          "visualNote": "Snap up to overhead driver mirror; mirror_eyes_macro shows hollow black-eyed passenger staring back"
+        },
+        {
+          "id": "nb_ep1_c5_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "driver_pa",
+          "speakerTag": "INTERCOM",
+          "rule": "RULE 3: STAY SEATED FOR INSPECTION",
+          "highlightColor": "#FACC15",
+          "text": "Rule three: stay seated. Ticket inspection begins right now.",
+          "visualNote": "Whip-pan back under crimson alarm light as Seat 14 rises impossibly tall hunching under ceiling"
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "NEXT STOP: YOU",
+      "seamIn": "flash_cut",
+      "seamOut": "black_snap",
+      "beats": [
+        {
+          "id": "nb_ep1_c6_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The emergency lever jams dead as he crawls down the aisle.",
+          "visualNote": "Vertigo aisle view as entity scuttles low toward lens; cutaway to rattling jammed door release lever"
+        },
+        {
+          "id": "nb_ep1_c6_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#4ADE80",
+          "text": "Your watch ticks backwards. Two identical smiles block both exits.",
+          "visualNote": "IR Night Vision snap-zoom onto twin gaunt entities advancing with glowing pinhole eyes; backwards watch cutaway"
+        },
+        {
+          "id": "nb_ep1_c6_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "commuter",
+          "speakerTag": "SEAT 14",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Next stop is yours. Please keep your eyes open.",
+          "visualNote": "Lights shatter black; glowing eyes & full entity lunge into lens + subliminal glitch -> hard black_snap"
+        }
+      ]
+    }
+  ]
+}

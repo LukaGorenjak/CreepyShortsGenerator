@@ -27,6 +27,34 @@ ALLOWED_SFX = {
     "none", "knock", "bang", "creak", "clink", "buzz", "ding", "heartbeat",
     "riser", "sting", "zip", "plaster_groan", "shutter", "siren_tinny",
     "static_beep", "bolt_latch",
+    "bus_brakes", "bus_bell", "glass_slam", "bulb_pop", "pneumatic_door",
+    "heavy_footsteps", "whisper_burst", "rain_thunder",
+}
+ALLOWED_ENVS = {
+    "vehicle_cabin", "alley_street", "corridor", "store_aisle",
+    "stairwell", "elevator", "enclosed_box", "small_room", "threshold_peephole",
+}
+ALLOWED_CAM_MOVES = {
+    "sprint_bob", "handheld_walk", "whip_pan_behind", "window_pan_reflection",
+    "dolly_zoom_vertigo", "snap_zoom_scare", "look_up_reveal", "crouch_peek",
+    "driver_mirror_peek", "slow_creep_push",
+}
+ALLOWED_ACTIONS = {
+    "entity_lunge", "entity_seat_advance", "entity_head_snap", "entity_stand_up",
+    "entity_peek_and_duck", "entity_walk_across", "entity_crawl_approach",
+    "hand_slam_glass", "light_cascade_off", "light_shatter_blackout",
+    "power_surge", "vehicle_jolt", "door_slam_open", "door_rattle_violent",
+    "walls_crush_in", "object_slide_in", "object_fall",
+    "subliminal_face_flash", "vhs_tracking_rip",
+}
+ALLOWED_CUTAWAYS = {
+    "stop_button_macro", "led_sign_macro", "mirror_eyes_macro",
+    "window_reflection_macro", "watch_clock_macro", "ticket_macro",
+    "phone_alert_macro", "door_handle_macro",
+}
+ALLOWED_LIGHTING = {
+    "bus_cabin_amber", "sodium_hall", "fluorescent_flicker",
+    "emergency_red", "moonlit_fog", "ir_nightvision", "pitch_flashlight",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_FILTERS = {"clean", "door_muffle", "telephone", "pipe_echo", "bluetooth_tinny"}
@@ -42,6 +70,8 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
     voice_sheet = []
     total_dur = 0.0
     max_words = 0
+    is_v3 = str(data.get("schemaVersion", "")).startswith("3")
+    prev_shot_sig = None
 
     title = data.get("title", "")
     if title and len(title) > 70:
@@ -80,6 +110,34 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
             sf = b.get("sfx", "none")
             if sf not in ALLOWED_SFX:
                 errors.append(f"{bid}: invalid sfx {sf!r}")
+            for asx in b.get("actionSfx", []):
+                if asx.get("sfx") not in ALLOWED_SFX:
+                    errors.append(f"{bid}: invalid actionSfx {asx.get('sfx')!r}")
+
+            # Schema v3.0 Kinetic Action & Anti-Repetition Audit
+            if is_v3 or b.get("environment") or b.get("actions"):
+                env = b.get("environment") or {}
+                if env.get("type") not in ALLOWED_ENVS:
+                    errors.append(f"{bid}: invalid v3 environment.type {env.get('type')!r}")
+                cm = b.get("cameraMove", "handheld_walk")
+                if cm not in ALLOWED_CAM_MOVES:
+                    errors.append(f"{bid}: invalid v3 cameraMove {cm!r}")
+                acts = b.get("actions", [])
+                for act in acts:
+                    if act.get("type") not in ALLOWED_ACTIONS:
+                        errors.append(f"{bid}: invalid v3 action {act.get('type')!r}")
+                cut = b.get("cutaway")
+                if cut is not None and cut.get("type") not in ALLOWED_CUTAWAYS:
+                    errors.append(f"{bid}: invalid v3 cutaway.type {cut.get('type')!r}")
+                lg = b.get("lighting") or {}
+                if lg and lg.get("preset") not in ALLOWED_LIGHTING:
+                    errors.append(f"{bid}: invalid v3 lighting.preset {lg.get('preset')!r}")
+                if len(acts) == 0 and cut is None:
+                    errors.append(f"{bid}: v3 static beat violation — needs >=1 action or cutaway")
+                sig = (env.get("type"), cm)
+                if prev_shot_sig == sig and cut is None:
+                    errors.append(f"{bid}: v3 repetitive angle violation — consecutive {sig} without cutaway")
+                prev_shot_sig = sig
             tag = b.get("speakerTag", "")
             if len(tag) > 14:
                 errors.append(f"{bid}: speakerTag > 14 chars ({len(tag)}): {tag!r}")

@@ -8,6 +8,7 @@
   const H = 1920;
 
   const state = {
+    activeStoryId: 'nightbus',
     rawJson: null,
     timeline: null,
     currentTime: 0,
@@ -29,6 +30,24 @@
     isExporting: false,
     activeClipIdx: 0
   };
+
+  function getStoriesCatalog() {
+    if (Array.isArray(global.__EMBEDDED_STORIES__) && global.__EMBEDDED_STORIES__.length) {
+      return global.__EMBEDDED_STORIES__;
+    }
+    const legacy = global.__EMBEDDED_SERIES_EPISODES__ || [];
+    return legacy.length ? [{ id: 'flat4b', label: 'FLAT 4B', subtitle: '7-Part Series (v2.0)', episodes: legacy }] : [];
+  }
+
+  function getActiveStory() {
+    const stories = getStoriesCatalog();
+    return stories.find(s => s.id === state.activeStoryId) || stories[0] || null;
+  }
+
+  function getExportPrefix() {
+    const slug = (state.rawJson && state.rawJson.storyId) || state.activeStoryId || 'horror';
+    return String(slug).replace(/[^a-z0-9_-]/gi, '').toLowerCase() || 'horror';
+  }
 
   let previewCanvas = null;
   let previewCtx = null;
@@ -294,7 +313,9 @@
       timeReadout.textContent = `${state.currentTime.toFixed(2)}s / ${state.timeline.totalDuration.toFixed(1)}s`;
     }
     if (beatReadout) {
-      beatReadout.textContent = `Clip ${item.clipIndex + 1}/${state.timeline.clips.length} · ${item.beat.id} (${item.beat.scene})`;
+      const envTag = item.beat.environment ? item.beat.environment.type : item.beat.scene;
+      const actN = Array.isArray(item.beat.actions) ? item.beat.actions.length : 0;
+      beatReadout.textContent = `Clip ${item.clipIndex + 1}/${state.timeline.clips.length} · ${item.beat.id} (${envTag}${actN ? ` · ⚡${actN}` : ''})`;
     }
     highlightActiveClipTab();
   }
@@ -402,10 +423,15 @@
         ? `<span class="audio-ok">🔊 ${mappedName}</span>`
         : `<span class="audio-none">No voice MP3</span>`;
 
+      const sceneLbl = item.beat.environment ? `${item.beat.environment.type}/${item.beat.cameraMove || 'cam'}` : item.beat.scene;
+      const actCount = Array.isArray(item.beat.actions) ? item.beat.actions.length : 0;
+      const cutBadge = item.beat.cutaway ? ` · ✂ ${item.beat.cutaway.type}` : '';
+      const kineticBadge = actCount ? ` · ⚡${actCount} act` : '';
+
       row.innerHTML = `
         <div class="beat-top">
           <button class="beat-jump" data-t="${item.globalStart}">${item.beat.id}</button>
-          <span class="beat-meta">${item.dur.toFixed(1)}s · ${item.beat.scene} · ${item.beat.sfx}</span>
+          <span class="beat-meta">${item.dur.toFixed(1)}s · ${sceneLbl}${kineticBadge}${cutBadge} · ${item.beat.sfx}</span>
         </div>
         <div class="beat-text">${item.beat.text}</div>
         <div class="beat-actions">
@@ -430,7 +456,7 @@
 
       row.querySelector('.export-beat-btn').onclick = async () => {
         if (state.isExporting) return;
-        await runExport(item.globalStart, item.globalEnd, `flat4b_${item.beat.id}`);
+        await runExport(item.globalStart, item.globalEnd, `${getExportPrefix()}_${item.beat.id}`);
       };
 
       wrap.appendChild(row);
@@ -481,21 +507,40 @@
       };
     });
     const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
-    global.HorrorExporter.downloadBlob(blob, `flat4b_ep${state.timeline.episodeNumber}_elevenlabs_lines.json`);
+    global.HorrorExporter.downloadBlob(blob, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_elevenlabs_lines.json`);
     setStatus('Downloaded ElevenLabs batch voiceover sheet JSON.', 0);
+  }
+
+  function rebuildStoryTabsUI() {
+    const wrap = document.getElementById('storyTabs');
+    const stories = getStoriesCatalog();
+    if (!wrap || !stories.length) return;
+    wrap.innerHTML = '';
+    stories.forEach(st => {
+      const btn = document.createElement('button');
+      btn.className = 'story-pill' + (st.id === state.activeStoryId ? ' active' : '');
+      btn.innerHTML = `<strong>${st.label}</strong><span>${st.subtitle}</span>`;
+      btn.onclick = () => {
+        state.activeStoryId = st.id;
+        if (st.episodes && st.episodes.length) loadProjectJSON(st.episodes[0]);
+      };
+      wrap.appendChild(btn);
+    });
   }
 
   function rebuildEpisodeTabsUI() {
     const wrap = document.getElementById('episodeTabs');
-    const list = global.__EMBEDDED_SERIES_EPISODES__ || [];
+    const story = getActiveStory();
+    const list = (story && story.episodes) || global.__EMBEDDED_SERIES_EPISODES__ || [];
     if (!wrap || !list.length) return;
     wrap.innerHTML = '';
+    wrap.style.gridTemplateColumns = `repeat(${Math.min(7, Math.max(1, list.length))}, minmax(0, 1fr))`;
     const activeEp = state.timeline ? state.timeline.episodeNumber : 1;
     list.forEach(ep => {
       const btn = document.createElement('button');
       btn.className = 'ep-pill' + (ep.episodeNumber === activeEp ? ' active' : '');
-      const label = ep.episodeNumber === 7 ? 'EP 7 ★' : `EP ${ep.episodeNumber}`;
-      btn.innerHTML = `<strong>${label}</strong><span>${(ep.episodeTitle || '').slice(0, 18)}</span>`;
+      const label = ep.episodeNumber === 7 && list.length === 7 ? 'EP 7 ★' : `EP ${ep.episodeNumber}`;
+      btn.innerHTML = `<strong>${label}</strong><span>${(ep.episodeTitle || '').slice(0, 22)}</span>`;
       btn.onclick = () => loadProjectJSON(ep);
       wrap.appendChild(btn);
     });
@@ -504,20 +549,25 @@
   function loadProjectJSON(obj) {
     stopPlayback();
     state.rawJson = obj;
+    if (obj && obj.storyId) state.activeStoryId = obj.storyId;
+    if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
     state.timeline = buildTimeline(obj);
     state.currentTime = 0;
     state.activeClipIdx = 0;
     const editor = document.getElementById('jsonEditor');
     if (editor) editor.value = JSON.stringify(obj, null, 2);
+    const story = getActiveStory();
+    const totalEps = story && story.episodes ? story.episodes.length : 1;
     const titleEl = document.getElementById('projectTitle');
     if (titleEl) {
-      titleEl.textContent = `EP ${state.timeline.episodeNumber}/7: ${state.timeline.episodeTitle} (${state.timeline.clips.length} Clips · ${state.timeline.totalDuration.toFixed(1)}s)`;
+      titleEl.textContent = `EP ${state.timeline.episodeNumber}/${totalEps}: ${state.timeline.episodeTitle} (${state.timeline.clips.length} Clips · ${state.timeline.totalDuration.toFixed(1)}s)`;
     }
+    rebuildStoryTabsUI();
     rebuildEpisodeTabsUI();
     rebuildClipTabsUI();
     rebuildBeatListUI();
     renderPreview();
-    setStatus(`Loaded Episode ${state.timeline.episodeNumber}: ${state.timeline.clips.length} clips (${state.timeline.beats.length} beats, ${state.timeline.totalDuration.toFixed(1)}s). Ready.`, 0);
+    setStatus(`Loaded ${story ? story.label : 'Story'} Ep ${state.timeline.episodeNumber}: ${state.timeline.clips.length} clips (${state.timeline.beats.length} beats, ${state.timeline.totalDuration.toFixed(1)}s). Ready.`, 0);
   }
 
   function bindUI() {
@@ -538,12 +588,12 @@
     };
 
     document.getElementById('btnExportFull').onclick = async () => {
-      await runExport(0, state.timeline.totalDuration, `flat4b_ep${state.timeline.episodeNumber}_full_60s`);
+      await runExport(0, state.timeline.totalDuration, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_full_60s`);
     };
 
     document.getElementById('btnExportClip').onclick = async () => {
       const cm = state.timeline.clipsMeta[state.activeClipIdx];
-      if (cm) await runExport(cm.start, cm.end, `flat4b_ep${state.timeline.episodeNumber}_clip${cm.index + 1}`);
+      if (cm) await runExport(cm.start, cm.end, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_clip${cm.index + 1}`);
     };
 
     document.getElementById('btnBatchClips').onclick = async () => {
@@ -551,14 +601,14 @@
       for (let i = 0; i < state.timeline.clipsMeta.length; i++) {
         const cm = state.timeline.clipsMeta[i];
         setStatus(`Batch exporting Clip ${i + 1}/${state.timeline.clipsMeta.length}...`, i / state.timeline.clipsMeta.length);
-        await runExport(cm.start, cm.end, `flat4b_ep${state.timeline.episodeNumber}_clip${i + 1}`);
+        await runExport(cm.start, cm.end, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_clip${i + 1}`);
         await new Promise(r => setTimeout(r, 350));
       }
       setStatus(`Batch complete: exported all ${state.timeline.clipsMeta.length} clips!`, 1);
     };
 
     document.getElementById('btnExportPng').onclick = () => {
-      global.HorrorExporter.exportFramePng(renderFrameAt, state.currentTime, `flat4b_ep${state.timeline.episodeNumber}_t${state.currentTime.toFixed(1)}.png`);
+      global.HorrorExporter.exportFramePng(renderFrameAt, state.currentTime, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_t${state.currentTime.toFixed(1)}.png`);
     };
 
     document.getElementById('btnVoiceSheet').onclick = downloadVoiceSheet;
@@ -640,8 +690,12 @@
       if (e.dataTransfer && e.dataTransfer.files) mapVoiceFiles(e.dataTransfer.files);
     };
 
-    // Load pre-embedded 7-Episode series (defaults to Episode 1)
-    if (Array.isArray(global.__EMBEDDED_SERIES_EPISODES__) && global.__EMBEDDED_SERIES_EPISODES__.length) {
+    // Load default featured story (Schema v3.0 Night Bus if present, else FLAT 4B Ep 1)
+    const stories = getStoriesCatalog();
+    if (stories.length && stories[0].episodes.length) {
+      state.activeStoryId = stories[0].id;
+      loadProjectJSON(stories[0].episodes[0]);
+    } else if (Array.isArray(global.__EMBEDDED_SERIES_EPISODES__) && global.__EMBEDDED_SERIES_EPISODES__.length) {
       loadProjectJSON(global.__EMBEDDED_SERIES_EPISODES__[0]);
     } else if (global.__EMBEDDED_EPISODE_JSON__) {
       loadProjectJSON(global.__EMBEDDED_EPISODE_JSON__);
@@ -651,8 +705,18 @@
   // Expose scriptable Automation API for headless Playwright/Puppeteer pipelines
   global.HorrorStudioAPI = {
     loadJSON: (obj) => loadProjectJSON(obj),
+    loadStory: (storyId, epNum) => {
+      const stories = getStoriesCatalog();
+      const st = stories.find(s => s.id === storyId);
+      if (!st) throw new Error(`Story ${storyId} not found`);
+      state.activeStoryId = st.id;
+      const found = st.episodes.find(e => e.episodeNumber === Number(epNum || 1)) || st.episodes[0];
+      loadProjectJSON(found);
+      return { storyId: st.id, episodeNumber: found.episodeNumber };
+    },
     loadEpisode: (epNum) => {
-      const list = global.__EMBEDDED_SERIES_EPISODES__ || [];
+      const st = getActiveStory();
+      const list = (st && st.episodes) || global.__EMBEDDED_SERIES_EPISODES__ || [];
       const found = list.find(e => e.episodeNumber === Number(epNum));
       if (!found) throw new Error(`Episode ${epNum} not found`);
       loadProjectJSON(found);
@@ -689,12 +753,13 @@
     exportClip: async (clipIdxZeroBased) => {
       const cm = state.timeline.clipsMeta[clipIdxZeroBased];
       if (!cm) throw new Error(`Clip index ${clipIdxZeroBased} not found`);
-      return await runExport(cm.start, cm.end, `flat4b_ep${state.timeline.episodeNumber}_clip${clipIdxZeroBased + 1}`);
+      return await runExport(cm.start, cm.end, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_clip${clipIdxZeroBased + 1}`);
     },
     exportStitchedEpisode: async () => {
-      return await runExport(0, state.timeline.totalDuration, `flat4b_ep${state.timeline.episodeNumber}_full_60s`);
+      return await runExport(0, state.timeline.totalDuration, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_full_60s`);
     },
     getStateSummary: () => ({
+      storyId: state.activeStoryId,
       episodeNumber: state.timeline?.episodeNumber,
       clips: state.timeline?.clips.length,
       beats: state.timeline?.beats.length,

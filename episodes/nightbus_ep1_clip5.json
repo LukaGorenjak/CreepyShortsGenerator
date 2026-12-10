@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "nightbus",
+  "hudUnitLabel": "ROUTE 00",
+  "episodeNumber": 1,
+  "episodeTitle": "THE 2:14 A.M. NIGHT BUS \u2014 ROUTE 00",
+  "clipIndex": 5,
+  "totalClips": 6,
+  "clipTitle": "NO DRIVER",
+  "title": "2:14 AM: NEVER press STOP twice on Bus 00 \ud83d\ude8c",
+  "description": "You boarded the last night bus alone. Your ticket printed: PASSENGERS: 2.\nWhat would YOU do? #horror #creepydilemmas #analoghorror #shorts",
+  "mode": "cliffhanger",
+  "seamIn": "flash_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    48,
+    66
+  ],
+  "droneFreqHz": 36,
+  "look": {
+    "style": "8-Bit Ditherpunk Uncanny 3D",
+    "bgHex": "#050810",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.78,
+    "grainOpacity": 0.08
+  },
+  "clockStart": [
+    2,
+    14,
+    40
+  ],
+  "hudMode": "police",
+  "hudStart": 144,
+  "hudCustomHeader": "TRANSIT ALERT",
+  "hudCustomLabel": "ROUTE: LOOP 00",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.78,
+        "style": 0.25
+      },
+      "appearance": null
+    },
+    {
+      "id": "commuter",
+      "name": "SEAT 14",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Unnervingly polite dry raspy whisper echoing down wet empty transit bus",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.8,
+        "style": 0.48
+      },
+      "appearance": {
+        "skinTone": "#7b847a",
+        "hairStyle": "hood_up",
+        "hairColor": "#141820",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#7c2d12",
+        "expression": "grin",
+        "accessory": "umbrella",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "twin_commuter",
+      "name": "SEAT 13",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Identical hollow whispered double slightly out of phase",
+      "elevenLabsSettings": {
+        "stability": 0.25,
+        "similarity_boost": 0.8,
+        "style": 0.5
+      },
+      "appearance": {
+        "skinTone": "#727b72",
+        "hairStyle": "short",
+        "hairColor": "#11151c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#365314",
+        "expression": "hollow",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "driver_pa",
+      "name": "INTERCOM",
+      "role": "operator",
+      "voiceSlot": "operator",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Flat robotic crackling night-bus PA announcement",
+      "elevenLabsSettings": {
+        "stability": 0.58,
+        "similarity_boost": 0.74,
+        "style": 0.18
+      },
+      "appearance": {
+        "skinTone": "#6e7670",
+        "hairStyle": "cap",
+        "hairColor": "#0f172a",
+        "outfitType": "uniform",
+        "outfitColor": "#1e293b",
+        "expression": "stitched_grin",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": false
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "nb_ep1_c5_b1",
+      "dur": 3.2,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "IR Night Vision CCTV cam-02 sprint toward front cab as bus jolts and door rattles",
+      "cast": [
+        "driver_pa"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#4ADE80",
+      "text": "You sprint to the front yelling at the driver.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 2.1,
+        "signText": "DO NOT LOOK BACK"
+      },
+      "cameraMove": "sprint_bob",
+      "cameraPos": [
+        0,
+        1.4,
+        0.85
+      ],
+      "cameraLookAt": [
+        0,
+        1.35,
+        -5.5
+      ],
+      "fov": 68,
+      "entities": [
+        {
+          "id": "driver_pa",
+          "charId": "driver_pa",
+          "pos": [
+            -0.62,
+            0,
+            -5.8
+          ],
+          "rotY": 0.4,
+          "seated": true,
+          "glowingEyes": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "vehicle_jolt",
+          "at": 0.18,
+          "dur": 0.32
+        },
+        {
+          "type": "door_rattle_violent",
+          "at": 0.45,
+          "dur": 0.4
+        }
+      ],
+      "lighting": {
+        "preset": "ir_nightvision",
+        "fogDensity": 0.085,
+        "flicker": false
+      },
+      "shake": 12,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.09
+      ],
+      "sfx": "heavy_footsteps",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "bus_brakes",
+          "offsetSec": 0.8
+        },
+        {
+          "sfx": "bang",
+          "offsetSec": 1.6
+        }
+      ],
+      "pulse": 152,
+      "sceneProps": {}
+    },
+    {
+      "id": "nb_ep1_c5_b2",
+      "dur": 3.4,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Snap up to overhead driver mirror; mirror_eyes_macro shows hollow black-eyed passenger staring back",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "The driver's seat is empty. Only his cap remains.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 2.1,
+        "signText": "DO NOT LOOK BACK"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "cameraPos": [
+        0,
+        1.42,
+        0.15
+      ],
+      "cameraLookAt": [
+        0,
+        2.05,
+        -2.5
+      ],
+      "fov": 60,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            0,
+            0,
+            -4.8
+          ],
+          "rotY": 0,
+          "seated": false,
+          "glowingEyes": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "subliminal_face_flash",
+          "target": "commuter",
+          "at": 0.22,
+          "dur": 0.14
+        },
+        {
+          "type": "vhs_tracking_rip",
+          "at": 0.82,
+          "dur": 0.14
+        }
+      ],
+      "lighting": {
+        "preset": "ir_nightvision",
+        "fogDensity": 0.09,
+        "flicker": true
+      },
+      "shake": 11,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "sfx": "riser",
+      "sfxOffsetSec": 0.2,
+      "actionSfx": [
+        {
+          "sfx": "sting",
+          "offsetSec": 1.5
+        }
+      ],
+      "pulse": 156,
+      "sceneProps": {},
+      "cutaway": {
+        "at": 0.42,
+        "dur": 0.42,
+        "type": "mirror_eyes_macro",
+        "expression": "hollow"
+      }
+    },
+    {
+      "id": "nb_ep1_c5_b3",
+      "dur": 3.4,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Whip-pan back under crimson alarm light as Seat 14 rises impossibly tall hunching under ceiling",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "driver_pa",
+      "speakerTag": "INTERCOM",
+      "rule": "RULE 3: STAY SEATED FOR INSPECTION",
+      "highlightColor": "#FACC15",
+      "text": "Rule three: stay seated. Ticket inspection begins right now.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 1.6,
+        "signText": "NEXT STOP: YOU"
+      },
+      "cameraMove": "whip_pan_behind",
+      "cameraPos": [
+        0,
+        1.38,
+        -1.2
+      ],
+      "cameraLookAt": [
+        0,
+        1.32,
+        -6.5
+      ],
+      "fov": 62,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            0.45,
+            0,
+            1.8
+          ],
+          "rotY": 3.14,
+          "seated": true,
+          "tall": true,
+          "glowingEyes": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "entity_stand_up",
+          "target": "commuter",
+          "at": 0.38,
+          "dur": 0.48
+        },
+        {
+          "type": "power_surge",
+          "at": 0.4,
+          "dur": 0.32
+        }
+      ],
+      "lighting": {
+        "preset": "emergency_red",
+        "fogDensity": 0.1,
+        "flicker": true
+      },
+      "shake": 14,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "sfx": "static_beep",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "plaster_groan",
+          "offsetSec": 1.2
+        }
+      ],
+      "pulse": 160,
+      "sceneProps": {}
+    }
+  ]
+}

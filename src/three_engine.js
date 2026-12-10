@@ -42,7 +42,7 @@
   }
 
   // Blazing-fast 8-Bit Ditherpunk + Sickly Uncanny Chiaroscuro Post-Pass (~2ms/frame!)
-  function renderDitherpunk8Bit(sourceWebGL, isSubliminalGlitch, frameBucket) {
+  function renderDitherpunk8Bit(sourceWebGL, isSubliminalGlitch, frameBucket, isIrNightVision) {
     ensureDitherCanvas();
     ditherCtx.imageSmoothingEnabled = false;
     ditherCtx.drawImage(sourceWebGL, 0, 0, DW, DH);
@@ -72,12 +72,18 @@
         g = g < 24 ? g * 0.48 : Math.min(255, (g - 12) * 1.18);
         b = b < 24 ? b * 0.42 : Math.min(255, (b - 18) * 1.06);
 
-        // 2. Desaturated sickly corpse-olive/sodium-vapor horror grade (preserves strong reds & ochres!)
+        // 2. Color grade: IR Night-Vision CCTV phosphor OR sickly corpse-olive/sodium-vapor horror grade!
         const lum = r * 0.299 + g * 0.587 + b * 0.114;
-        const satKeep = (r - g > 38) ? 0.85 : 0.62; // preserve crimson alerts/blood & yellow coat
-        r = lum * (1 - satKeep) + r * satKeep;
-        g = lum * (1 - satKeep) + g * satKeep + (lum > 28 && lum < 175 ? 6 : 0); // subtle sickly green midtone
-        b = lum * (1 - satKeep) + b * satKeep - 7;
+        if (isIrNightVision) {
+          r = lum * 0.48;
+          g = Math.min(255, lum * 1.24 + 8);
+          b = lum * 0.52;
+        } else {
+          const satKeep = (r - g > 38) ? 0.85 : 0.62; // preserve crimson alerts/blood & yellow coat
+          r = lum * (1 - satKeep) + r * satKeep;
+          g = lum * (1 - satKeep) + g * satKeep + (lum > 28 && lum < 175 ? 6 : 0); // subtle sickly green midtone
+          b = lum * (1 - satKeep) + b * satKeep - 7;
+        }
 
         // 3. Subliminal 2-frame high-contrast negative flash on peak dread
         if (isSubliminalGlitch && lum > 110) {
@@ -216,6 +222,12 @@
   // ---- BUILD SCENE GRAPH ONCE PER BEAT ----
   function buildSceneForBeat(beat, clip) {
     clearRoot();
+
+    // Route Schema v3.0 story-agnostic Kinetic Action beats to HorrorAction3D!
+    if (global.HorrorAction3D && global.HorrorAction3D.isActionBeat(beat)) {
+      return global.HorrorAction3D.buildActionScene(scene, camera, rootGroup, beat, clip);
+    }
+
     const A = global.HorrorThreeAssets;
     const T = A.getTextures();
     const props = beat.sceneProps || {};
@@ -1102,31 +1114,52 @@
   function render3DFrame(targetCtx, beat, clip, beatProgress, globalTime, ceilOffsetPx, opts) {
     if (!ensureRenderer()) return false;
 
-    const key = `${clip.episodeNumber}_${clip.clipIndex}_${beat.id}`;
+    const storyTag = clip.storyId || clip.hudUnitLabel || 's1';
+    const key = `${storyTag}_${clip.episodeNumber}_${clip.clipIndex}_${beat.id}`;
     if (activeBeatKey !== key) {
       updateBeatFn = buildSceneForBeat(beat, clip);
       activeBeatKey = key;
     }
 
+    const fx = (updateBeatFn ? updateBeatFn(beatProgress, globalTime, ceilOffsetPx) : null) || {};
     camera.updateProjectionMatrix();
-    if (updateBeatFn) updateBeatFn(beatProgress, globalTime, ceilOffsetPx);
     renderer.render(scene, camera);
 
     const isDither8 = !!(opts && opts.dither8);
     const frameBucket = Math.floor(globalTime * 30);
-    const isSubliminalGlitch = isDither8 && (beat.sfx === 'sting' || beat.sfx === 'riser')
-      && (frameBucket % 47 === 11 || frameBucket % 47 === 12);
+    const isSubliminalGlitch = !!fx.subliminalGlitch || (isDither8 && (beat.sfx === 'sting' || beat.sfx === 'riser')
+      && (frameBucket % 47 === 11 || frameBucket % 47 === 12));
 
     // 1. Crisp integer nearest-neighbor upscale (270x480 8-bit dithered OR 360x640 PSX -> 1080x1920)
     targetCtx.save();
     targetCtx.imageSmoothingEnabled = false;
     if (isDither8) {
-      const dithered = renderDitherpunk8Bit(webglCanvas, isSubliminalGlitch, frameBucket);
+      const dithered = renderDitherpunk8Bit(webglCanvas, isSubliminalGlitch, frameBucket, !!fx.irNightVision);
       targetCtx.drawImage(dithered, 0, 0, W, H);
     } else {
       targetCtx.drawImage(webglCanvas, 0, 0, W, H);
+      if (fx.irNightVision) {
+        targetCtx.fillStyle = 'rgba(34,197,94,0.18)';
+        targetCtx.fillRect(0, 0, W, H);
+      }
     }
     targetCtx.imageSmoothingEnabled = true;
+
+    // 1b. Action-triggered flash & IR CCTV overlay
+    if (fx.flashAlpha > 0.01) {
+      targetCtx.fillStyle = `rgba(255,255,255,${Math.min(0.9, fx.flashAlpha)})`;
+      targetCtx.fillRect(0, 0, W, H);
+    }
+    if (fx.irNightVision) {
+      targetCtx.save();
+      targetCtx.strokeStyle = 'rgba(74,222,128,0.45)';
+      targetCtx.lineWidth = 4;
+      targetCtx.strokeRect(36, 260, W - 72, H - 520);
+      targetCtx.fillStyle = 'rgba(74,222,128,0.82)';
+      targetCtx.font = '900 22px monospace';
+      targetCtx.fillText('IR NIGHT VISION · CAM-02', 58, 422);
+      targetCtx.restore();
+    }
 
     // 2. Peephole circular brass barrel lens overlay for peephole camera scenes!
     const sc = beat.scene || '';
@@ -1163,18 +1196,18 @@
       targetCtx.restore();
     }
 
-    // 3. Subtle PSX/VHS Analog Scanlines + occasional tracking tear on high shake!
+    // 3. Subtle PSX/VHS Analog Scanlines + VHS tracking tear on high shake OR vhs_tracking_rip action!
     if (!(opts && opts.disableScanlines)) {
       targetCtx.fillStyle = 'rgba(0,0,0,0.16)';
       for (let y = 0; y < H; y += 6) targetCtx.fillRect(0, y, W, 2);
 
-      // Subtle VHS tracking bar flash on heavy impact shake
-      if ((beat.shake || 0) >= 11 && beatProgress < 0.35) {
+      // VHS tracking bar flash on heavy impact shake or explicit trackingRip action
+      if (fx.trackingRip || ((beat.shake || 0) >= 11 && beatProgress < 0.35)) {
         const barY = ((globalTime * 1150) % (H - 180)) + 90;
-        targetCtx.fillStyle = 'rgba(255,255,255,0.12)';
-        targetCtx.fillRect(0, barY, W, 18);
-        targetCtx.fillStyle = 'rgba(56,189,248,0.14)';
-        targetCtx.fillRect(0, barY + 18, W, 6);
+        targetCtx.fillStyle = 'rgba(255,255,255,0.18)';
+        targetCtx.fillRect(0, barY, W, 22);
+        targetCtx.fillStyle = 'rgba(56,189,248,0.18)';
+        targetCtx.fillRect(0, barY + 22, W, 8);
       }
     }
 

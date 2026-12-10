@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.7", "totalLearnings": 11, "lastUpdated": "2026-12-10"} -->
+<!-- SKILL_META: {"version": "1.8", "totalLearnings": 12, "lastUpdated": "2026-12-10"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -12,6 +12,7 @@
 - **[2026-12-10 | v1.4 | PROMOTED] PS1/VHS 3D Mesh Craft (Organic Heads & Real Doorway/Window Cutouts)**: In Three.js PSX/VHS horror scenes, always map character faces onto sculpted oval SphereGeometry with sloped shoulders (never open cylinders), cut true open doorway/window apertures in back walls (openBack: true) so exterior props and lights are never occluded, and cache scene graphs per beat.id for zero-leak 1800-frame WebCodecs MP4 export. *(Context: Verified during Three.js PSX/VHS 7-episode visual QA and 3D MP4 export)*
 - **[2026-12-10 | v1.5 | PROMOTED] Push Horror Intensity Scarier Beyond Clean Low-Poly**: User likes the current Hybrid Three.js PSX/VHS + 2D studio foundation, but wants visuals pushed significantly scarier: darker oppressive shadows, deeper uncanny facial distortion, harsher contrast, and genuinely disturbing atmosphere rather than friendly or cartoon-like proportions. *(Context: User said 'I like it quite a lot, but I think we can make it scarier' after reviewing v2.0 studio)*
 - **[2026-12-10 | v1.6] 8-Bit Ditherpunk Uncanny Horror (No, I'm not a Human + Retro 3D)**: Combine No, I'm not a Human's asymmetrical, sunken-eyed, stippled chiaroscuro peephole faces and gaunt stretched proportions with 8-bit ordered 4x4 Bayer dithering, limited crushed color quantization, sickly sodium-green shadows, and 2-frame subliminal jaw/contrast glitches inside Three.js 3D scenes. *(Context: User liked No, I'm not a Human face style and requested fusing it into the existing 8-bit/retro 3D theme)*
+- **[2026-12-10 | v1.8] Action 3D Cutaways, Open-Front Hoods & Blackout Scare Rim-Lighting**: In Schema v3.0 Three.js Action scenes: build off-axis macro cutaways at OX with camera.position.x centered on OX and fog:false so text/props stay razor-sharp; wrap hood_up SphereGeometry around back/sides (phiStart=0.80*PI, phiLength=1.40*PI, DoubleSide) so gaunt faces stay 100% unobstructed; and activate an under-chin scare rim light (lungeKey) during entity_lunge so blackout climaxes remain terrifyingly readable. *(Context: Caught and verified across 7/7 Night Bus Route 00 keyframes during v4.0 live browser visual QA.)*
 
 ### Story & Pacing (`story`)
 - **[2026-12-06 | v1.0 | PROMOTED] Suffocating Absurdity + Survival Rules (*Creepy Dilemmas* DNA)**: Pair hyper-specific mundane time/flat anchors (`3:07 a.m.`, Flat 4B) with escalating physical claustrophobia, 2–3 numbered survival rules per episode that invert, surreal bureaucratic absurdity, and a full-series seamless loop finale. *(Context: User selected Creepy Dilemmas reference and approved 7-part FLAT 4B series arc.)*
@@ -36,3 +37,4 @@
 - `v1.5` (2026-12-10): [LIKE/visual] Push Horror Intensity Scarier Beyond Clean Low-Poly.
 - `v1.6` (2026-12-10): [LIKE/visual] 8-Bit Ditherpunk Uncanny Horror (No, I'm not a Human + Retro 3D).
 - `v1.7` (2026-12-10): [AVOID/visual] No Repetitive Static 3.5s Clips — Require Kinetic Action Every Beat.
+- `v1.8` (2026-12-10): [PATTERN/visual] Action 3D Cutaways, Open-Front Hoods & Blackout Scare Rim-Lighting.

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "nightbus",
+  "storyLabel": "NIGHT BUS — ROUTE 00",
+  "storySubtitle": "Schema v3.0 Kinetic Action · 60s",
+  "hudUnitLabel": "ROUTE 00",
+  "episodeNumber": 1,
+  "episodeTitle": "THE 2:14 A.M. NIGHT BUS — ROUTE 00",
+  "title": "2:14 AM: NEVER press STOP twice on Bus 00 🚌",
+  "description": "You boarded the last night bus alone. Your ticket printed: PASSENGERS: 2.\nWhat would YOU do? #horror #creepydilemmas #analoghorror #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [2, 14, 0],
+  "look": {
+    "style": "8-Bit Ditherpunk Uncanny 3D",
+    "bgHex": "#050810",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.78,
+    "grainOpacity": 0.08
+  },
+  "rules": [
+    "RULE 1: NEVER PRESS STOP TWICE",
+    "RULE 2: IGNORE THE WINDOW GLASS",
+    "RULE 3: STAY SEATED FOR INSPECTION"
+  ],
+  "clipArc": [
+    { "clipIndex": 1, "clipTitle": "BOARDING 00", "hudMode": "pulse", "hudStart": 92 },
+    { "clipIndex": 2, "clipTitle": "SEAT 14", "hudMode": "pulse", "hudStart": 108 },
+    { "clipIndex": 3, "clipTitle": "STOP DENIED", "hudMode": "countdown", "hudStart": 40 },
+    { "clipIndex": 4, "clipTitle": "THE GLASS", "hudMode": "pulse", "hudStart": 126 },
+    { "clipIndex": 5, "clipTitle": "NO DRIVER", "hudMode": "police", "hudStart": 144, "hudCustomHeader": "TRANSIT ALERT", "hudCustomLabel": "ROUTE: LOOP 00" },
+    { "clipIndex": 6, "clipTitle": "NEXT STOP: YOU", "hudMode": "pulse", "hudStart": 162 }
+  ]
+}

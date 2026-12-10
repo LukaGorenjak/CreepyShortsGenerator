@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "clips": 6,
+  "beats": 18,
+  "kineticBeats": 18,
+  "cutaways": 10,
+  "lightingPresetsUsed": [
+    "bus_cabin_amber",
+    "emergency_red",
+    "ir_nightvision",
+    "moonlit_fog",
+    "pitch_flashlight"
+  ],
+  "errors": []
+}

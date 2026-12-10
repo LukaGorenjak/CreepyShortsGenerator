@@ -402,10 +402,215 @@
       ctx.fillText('POLIS (REAL)', w / 2, 108);
     }, 1, 1);
 
+    // ---- SCHEMA v3.0 STORY-AGNOSTIC TRANSIT / RETAIL / STREET TEXTURES ----
+    const busSeatFabric = makeCanvasTex('busSeatFabric', 256, 256, (ctx, w, h) => {
+      // Grimy 1990s night-bus moquette pattern (teal/navy + ochre/rust flecks)
+      ctx.fillStyle = '#182534';
+      ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 32) {
+        for (let x = 0; x < w; x += 32) {
+          ctx.fillStyle = ((x + y) / 32) % 2 === 0 ? '#1f3347' : '#15202e';
+          ctx.fillRect(x + 2, y + 2, 28, 28);
+          ctx.fillStyle = '#7c2d12';
+          ctx.fillRect(x + 6, y + 10, 12, 4);
+          ctx.fillStyle = '#a16207';
+          ctx.fillRect(x + 14, y + 18, 10, 4);
+          ctx.fillStyle = '#0f766e';
+          ctx.fillRect(x + 18, y + 6, 6, 8);
+        }
+      }
+      addGrimeNoise(ctx, w, h, 0.3, 4114);
+    }, 1, 1);
+
+    const busFloorRubber = makeCanvasTex('busFloorRubber', 256, 256, (ctx, w, h) => {
+      // Ribbed dark grey industrial transit flooring with worn yellow aisle stripe
+      ctx.fillStyle = '#141820';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#1e2430';
+      for (let x = 0; x < w; x += 12) ctx.fillRect(x, 0, 5, h);
+      // Faint dirty yellow edge strips
+      ctx.fillStyle = 'rgba(202,138,4,0.45)';
+      ctx.fillRect(20, 0, 10, h);
+      ctx.fillRect(w - 30, 0, 10, h);
+      addGrimeNoise(ctx, w, h, 0.28, 5115);
+    }, 1, 6);
+
+    const metalPanel = makeCanvasTex('metalPanel', 256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#2d3744';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(4, 4, w - 8, h - 8);
+      // Rivets along seams
+      ctx.fillStyle = '#475569';
+      for (let i = 20; i < w; i += 36) {
+        ctx.beginPath(); ctx.arc(i, 16, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(i, h - 16, 4, 0, Math.PI * 2); ctx.fill();
+      }
+      addGrimeNoise(ctx, w, h, 0.24, 6116);
+    }, 2, 2);
+
+    const wetAsphalt = makeCanvasTex('wetAsphalt', 256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#11151d';
+      ctx.fillRect(0, 0, w, h);
+      // Subtle glossy rain puddles
+      for (let i = 0; i < 6; i++) {
+        const rx = (i * 47 + 30) % w;
+        const ry = (i * 63 + 20) % h;
+        const g = ctx.createRadialGradient(rx, ry, 4, rx, ry, 42);
+        g.addColorStop(0, 'rgba(56,189,248,0.16)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(rx - 44, ry - 44, 88, 88);
+      }
+      // Dashed yellow road centerline
+      ctx.fillStyle = 'rgba(202,138,4,0.65)';
+      ctx.fillRect(w / 2 - 6, 16, 12, 86);
+      ctx.fillRect(w / 2 - 6, 146, 12, 86);
+      addGrimeNoise(ctx, w, h, 0.34, 7117);
+    }, 2, 5);
+
+    const shelfGrocery = makeCanvasTex('shelfGrocery', 256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#131822';
+      ctx.fillRect(0, 0, w, h);
+      const colors = ['#7f1d1d', '#713f12', '#1e3a5f', '#365314', '#475569'];
+      for (let row = 0; row < 4; row++) {
+        const y = row * 64;
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(0, y + 54, w, 10);
+        // Price strip
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(10, y + 56, 26, 5);
+        ctx.fillRect(110, y + 56, 26, 5);
+        ctx.fillRect(190, y + 56, 26, 5);
+        for (let bx = 8; bx < w - 18; bx += 28) {
+          ctx.fillStyle = colors[(row * 5 + bx) % colors.length];
+          const bh = 28 + ((bx * 3 + row * 7) % 18);
+          ctx.fillRect(bx, y + 54 - bh, 22, bh);
+        }
+      }
+      addGrimeNoise(ctx, w, h, 0.28, 8118);
+    }, 3, 1);
+
+    const rainGlass = makeCanvasTex('rainGlass', 256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, w, h);
+      // Condensation fog along bottom rim
+      const g = ctx.createLinearGradient(0, h * 0.45, 0, h);
+      g.addColorStop(0, 'rgba(148,163,184,0)');
+      g.addColorStop(1, 'rgba(148,163,184,0.28)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      // Diagonal rain streaks & droplets
+      ctx.strokeStyle = 'rgba(186,230,253,0.34)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 42; i++) {
+        const x = (i * 29) % w;
+        const y = (i * 53) % h;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 6, y + 26 + (i % 3) * 12); ctx.stroke();
+      }
+      addGrimeNoise(ctx, w, h, 0.16, 9119);
+    }, 2, 1);
+
+    // Additional uncanny "No, I'm not a Human" face variants (hollow gaping jaw / wide staring passenger / shadowed driver)
+    function makeUncannyVariantTex(key, opts) {
+      return makeCanvasTex(key, 512, 256, (ctx, w, h) => {
+        ctx.fillStyle = opts.base || '#768077';
+        ctx.fillRect(0, 0, w, h);
+        const rad = ctx.createRadialGradient(256, 118, 22, 256, 128, 132);
+        rad.addColorStop(0, 'rgba(220,226,208,0.38)');
+        rad.addColorStop(0.55, 'rgba(22,28,26,0.32)');
+        rad.addColorStop(1, 'rgba(2,4,6,0.95)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = 256;
+        // Sunken cheek hollows
+        ctx.fillStyle = 'rgba(3,5,8,0.78)';
+        ctx.beginPath();
+        ctx.ellipse(cx - 64, 152, 26, 46, 0.25, 0, Math.PI * 2);
+        ctx.ellipse(cx + 66, 150, 26, 46, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        const eyes = [
+          { x: cx - 38, y: 112, rx: 30, ry: 23, pr: 3.6 },
+          { x: cx + 38, y: 108, rx: 33, ry: 27, pr: 5.8 }
+        ];
+        for (const eye of eyes) {
+          const orbG = ctx.createRadialGradient(eye.x, eye.y + 4, 6, eye.x, eye.y + 4, eye.rx + 20);
+          orbG.addColorStop(0, 'rgba(1,2,4,0.98)');
+          orbG.addColorStop(0.65, 'rgba(6,8,14,0.86)');
+          orbG.addColorStop(1, 'rgba(6,8,14,0)');
+          ctx.fillStyle = orbG;
+          ctx.beginPath();
+          ctx.ellipse(eye.x, eye.y + 4, eye.rx + 18, eye.ry + 16, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (!opts.blackVoidEyes) {
+            ctx.fillStyle = '#cfd2be';
+            ctx.beginPath();
+            ctx.ellipse(eye.x, eye.y, eye.rx * 0.78, eye.ry * 0.68, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#010204';
+            ctx.beginPath(); ctx.arc(eye.x, eye.y, eye.pr + 2, 0, Math.PI * 2); ctx.fill();
+          }
+          // Pinpoint glowing glint inside socket!
+          ctx.fillStyle = opts.eyeGlint || '#ffffff';
+          ctx.beginPath(); ctx.arc(eye.x - 1, eye.y - 1, opts.blackVoidEyes ? 3.5 : 2.3, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Nose cavity
+        ctx.fillStyle = '#020306';
+        ctx.beginPath();
+        ctx.ellipse(cx - 7, 150, 5.5, 4, 0.25, 0, Math.PI * 2);
+        ctx.ellipse(cx + 8, 149, 5.5, 4, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Mouth style
+        if (opts.mouth === 'gaping') {
+          // Unhinged tall pitch-black screaming/hollow jaw!
+          ctx.fillStyle = '#010204';
+          ctx.beginPath();
+          ctx.ellipse(cx, 196, 36, 40, 0.04, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#c8c3a2';
+          for (let tx = cx - 24; tx <= cx + 24; tx += 9) ctx.fillRect(tx, 160, 6, 11);
+          for (let tx = cx - 20; tx <= cx + 20; tx += 9) ctx.fillRect(tx, 222, 6, 9);
+        } else if (opts.mouth === 'stitched') {
+          ctx.strokeStyle = '#020306';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.moveTo(cx - 64, 184); ctx.quadraticCurveTo(cx, 206, cx + 68, 174);
+          ctx.stroke();
+          ctx.lineWidth = 3.5;
+          for (let sx = cx - 54; sx <= cx + 56; sx += 14) {
+            ctx.beginPath(); ctx.moveTo(sx, 172); ctx.lineTo(sx + 2, 202); ctx.stroke();
+          }
+        } else {
+          // Uncanny too-wide silent commuter smile
+          ctx.fillStyle = '#010204';
+          ctx.beginPath();
+          ctx.moveTo(cx - 66, 174);
+          ctx.bezierCurveTo(cx - 26, 220, cx + 30, 224, cx + 70, 164);
+          ctx.quadraticCurveTo(cx, 184, cx - 66, 174);
+          ctx.fill();
+          ctx.fillStyle = '#d4cfa8';
+          for (let tx = cx - 52; tx <= cx + 52; tx += 10) ctx.fillRect(tx, 176, 7.5, 22);
+        }
+        addGrimeNoise(ctx, w, h, 0.36, opts.seed || 7331);
+      }, 1, 1);
+    }
+
+    const faceHollow = makeUncannyVariantTex('faceHollow', { base: '#6b726c', blackVoidEyes: true, eyeGlint: '#f8fafc', mouth: 'gaping', seed: 9201 });
+    const faceStitched = makeUncannyVariantTex('faceStitched', { base: '#7c8276', blackVoidEyes: false, mouth: 'stitched', seed: 9202 });
+    const faceCommuter = makeUncannyVariantTex('faceCommuter', { base: '#81897e', blackVoidEyes: false, mouth: 'wide_grin', seed: 9203 });
+
     const bundle = {
       plasterWall, stripedWallpaper, floorboards, corridorTile, woodDoor,
       concreteWall, plywood, cardboard, coirMat, tapeRibbon, brassMetal,
-      faceGrin, faceScowl, faceCardboard, badgeNewYou, badgePolis
+      faceGrin, faceScowl, faceCardboard, badgeNewYou, badgePolis,
+      busSeatFabric, busFloorRubber, metalPanel, wetAsphalt, shelfGrocery, rainGlass,
+      faceHollow, faceStitched, faceCommuter
     };
     texCache.set('__bundle__', bundle);
     return bundle;
@@ -685,11 +890,252 @@
     return g;
   }
 
+  // ---- STORY-AGNOSTIC ARTICULATED UNCANNY 3D ENTITY RIG (Schema v3.0) ----
+  // Renders ANY character from characters[].appearance in No-I'm-not-a-Human x PSX 3D style!
+  function buildEntity3D(charDef, opts) {
+    const o = opts || {};
+    const app = (charDef && charDef.appearance) || {};
+    const tex = getTextures();
+    const g = new THREE.Group();
+
+    const outfitHex = app.outfitColor || o.outfitColor || '#2c3645';
+    const skinHex = app.skinTone || '#7a837b';
+    const hairHex = app.hairColor || '#151820';
+    const outfitMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(outfitHex), roughness: 0.68, metalness: 0.06 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x090c12, roughness: 0.9 });
+    const skinMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(skinHex), roughness: 0.82 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(hairHex), roughness: 0.88 });
+
+    const expr = o.expression || app.expression || 'grin';
+    let faceTex = tex.faceCommuter;
+    if (expr === 'scowl') faceTex = tex.faceScowl;
+    else if (expr === 'hollow' || expr === 'wide_eyed') faceTex = tex.faceHollow;
+    else if (expr === 'stitched_grin') faceTex = tex.faceStitched;
+    else if (expr === 'grin') faceTex = tex.faceGrin;
+
+    const torsoGroup = new THREE.Group();
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.33, 1.0, 10), outfitMat);
+    torso.position.y = 0.72;
+    torso.castShadow = true;
+    torsoGroup.add(torso);
+
+    const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.285, 10, 8), outfitMat);
+    shoulders.scale.set(1.18, 0.44, 0.82);
+    shoulders.position.y = 1.20;
+    torsoGroup.add(shoulders);
+
+    // Coat collar & buttons or uniform tie
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.24, 0.14, 8), outfitMat);
+    collar.position.y = 1.25;
+    torsoGroup.add(collar);
+    const vneck = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.24, 4), darkMat);
+    vneck.rotation.x = Math.PI;
+    vneck.position.set(0, 1.15, 0.225);
+    torsoGroup.add(vneck);
+
+    if (app.outfitType === 'uniform') {
+      // Transit / security reflective badge & collar tabs
+      const badge = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.06, 0.02), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6, roughness: 0.3 }));
+      badge.position.set(0.11, 1.04, 0.25);
+      torsoGroup.add(badge);
+    }
+
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.095, 0.19, 7), skinMat);
+    neck.position.y = 1.34;
+    torsoGroup.add(neck);
+
+    // Elongated uncanny head group
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 1.58, 0);
+    const skull = new THREE.Mesh(
+      new THREE.SphereGeometry(0.192, 14, 12),
+      new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.72 })
+    );
+    skull.scale.set(0.76, 1.28, 0.90);
+    skull.rotation.y = -Math.PI / 2;
+    skull.castShadow = true;
+    headGroup.add(skull);
+
+    // Nose ridge & ears
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.065, 4), skinMat);
+    nose.position.set(0, -0.02, 0.18);
+    nose.rotation.x = Math.PI * 0.42;
+    headGroup.add(nose);
+    for (const sx of [-0.155, 0.155]) {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 5), skinMat);
+      ear.scale.set(0.5, 1.3, 0.8);
+      ear.position.set(sx, -0.01, -0.01);
+      headGroup.add(ear);
+    }
+
+    // Optional pinhole emissive eye glints (pierce straight through pitch blackout & IR night vision!)
+    const eyeGlints = new THREE.Group();
+    const glintMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
+    for (const [ex, ey] of [[-0.056, 0.032], [0.054, 0.042]]) {
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.011, 6, 5), glintMat);
+      dot.position.set(ex, ey, 0.168);
+      eyeGlints.add(dot);
+    }
+    eyeGlints.visible = !!o.glowingEyes;
+    headGroup.add(eyeGlints);
+
+    // Hair / Hood / Driver Cap styles
+    const hs = app.hairStyle || 'short';
+    if (hs === 'hood_up') {
+      // Open-front raincoat hood wrapping left, back (-Z), and right so the ENTIRE gaunt face (+Z) stays 100% visible!
+      const hoodMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(outfitHex),
+        roughness: 0.72,
+        side: THREE.DoubleSide
+      });
+      const hood = new THREE.Mesh(
+        new THREE.SphereGeometry(0.242, 12, 10, Math.PI * 0.80, Math.PI * 1.40, 0, Math.PI * 0.84),
+        hoodMat
+      );
+      hood.scale.set(0.96, 1.24, 1.10);
+      hood.position.set(0, 0.03, -0.05);
+      headGroup.add(hood);
+    } else if (hs === 'cap' || app.outfitType === 'uniform') {
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.15, 0.10, 10), darkMat);
+      crown.position.set(0, 0.21, -0.01);
+      headGroup.add(crown);
+      const brim = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.018, 0.18), darkMat);
+      brim.position.set(0, 0.16, 0.12);
+      brim.rotation.x = 0.15;
+      headGroup.add(brim);
+    } else if (hs === 'long' || hs === 'bob') {
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.195, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
+      hairCap.scale.set(0.84, 1.18, 0.98);
+      hairCap.position.set(0, 0.06, -0.02);
+      headGroup.add(hairCap);
+      const dropLen = hs === 'long' ? 0.56 : 0.30;
+      for (const sx of [-0.145, 0.145]) {
+        const strand = new THREE.Mesh(new THREE.BoxGeometry(0.07, dropLen, 0.18), hairMat);
+        strand.position.set(sx, -dropLen * 0.42 + 0.04, -0.03);
+        headGroup.add(strand);
+      }
+    } else if (hs === 'short') {
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.188, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.48), hairMat);
+      hairCap.scale.set(0.83, 1.12, 0.96);
+      hairCap.position.set(0, 0.08, -0.015);
+      headGroup.add(hairCap);
+    }
+
+    torsoGroup.add(headGroup);
+
+    // Articulated arms
+    const leftArm = new THREE.Group();
+    leftArm.position.set(-0.29, 1.18, 0);
+    const lSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.062, 0.62, 7), outfitMat);
+    lSleeve.position.y = -0.29;
+    leftArm.add(lSleeve);
+    const lHand = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.12, 0.075), skinMat);
+    lHand.position.y = -0.62;
+    leftArm.add(lHand);
+    torsoGroup.add(leftArm);
+
+    const rightArm = new THREE.Group();
+    rightArm.position.set(0.29, 1.18, 0);
+    const rSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.062, 0.62, 7), outfitMat);
+    rSleeve.position.y = -0.29;
+    rightArm.add(rSleeve);
+    const rHand = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.12, 0.075), skinMat);
+    rHand.position.y = -0.62;
+    rightArm.add(rHand);
+
+    // Story-agnostic accessories
+    const acc = o.accessory || app.accessory || 'none';
+    if (acc === 'umbrella') {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.92, 6), darkMat);
+      pole.position.set(0, -0.82, 0.12);
+      rightArm.add(pole);
+      const canopy = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.66, 8), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }));
+      canopy.position.set(0, -0.94, 0.12);
+      rightArm.add(canopy);
+    } else if (acc === 'briefcase') {
+      const caseM = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.34, 0.44), new THREE.MeshStandardMaterial({ color: 0x291a10, roughness: 0.7 }));
+      caseM.position.set(0, -0.78, 0);
+      rightArm.add(caseM);
+    } else if (acc === 'ticket_punch') {
+      const punch = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.12, 0.16), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.75, roughness: 0.3 }));
+      punch.position.set(0, -0.62, 0.12);
+      rightArm.add(punch);
+      rightArm.rotation.x = -0.85;
+    } else if (acc === 'flashlight') {
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.24, 8), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6 }));
+      tube.rotation.x = Math.PI / 2;
+      tube.position.set(0, -0.60, 0.14);
+      rightArm.add(tube);
+      rightArm.rotation.x = -1.1;
+    } else if (acc === 'tape_measure') {
+      const reel = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.06), new THREE.MeshStandardMaterial({ map: tex.brassMetal, metalness: 0.6, roughness: 0.3 }));
+      reel.position.set(0, -0.64, 0.09);
+      rightArm.add(reel);
+      rightArm.rotation.x = -0.85;
+    }
+
+    torsoGroup.add(rightArm);
+    g.add(torsoGroup);
+
+    // Legs (can bend cleanly when seated!)
+    const leftLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.07, 0.58, 7), darkMat);
+    leftLeg.position.set(-0.12, 0.28, 0);
+    const rightLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.07, 0.58, 7), darkMat);
+    rightLeg.position.set(0.12, 0.28, 0);
+    g.add(leftLeg, rightLeg);
+
+    if (o.seated) {
+      torsoGroup.position.y = -0.26;
+      leftLeg.rotation.x = -Math.PI / 2.2;
+      leftLeg.position.set(-0.13, 0.42, 0.24);
+      rightLeg.rotation.x = -Math.PI / 2.2;
+      rightLeg.position.set(0.13, 0.42, 0.24);
+    }
+
+    if (o.tall) g.scale.set(0.95, 1.18, 0.95);
+
+    g.userData = { torsoGroup, head: headGroup, skull, leftArm, rightArm, leftLeg, rightLeg, eyeGlints };
+    return g;
+  }
+
+  // ---- SPLAYED PALE HORROR HAND FOR WINDOW / DOOR SLAM ACTIONS ----
+  function buildPaleHand3D() {
+    const g = new THREE.Group();
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0x9ca49b, roughness: 0.65 });
+    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.28, 0.06), skinMat);
+    palm.castShadow = true;
+    g.add(palm);
+
+    const fingerSpecs = [
+      [-0.12, 0.22, 0.24, 0.24],
+      [-0.045, 0.27, 0.28, 0.06],
+      [0.035, 0.28, 0.29, -0.05],
+      [0.11, 0.23, 0.23, -0.20]
+    ];
+    for (const [fx, fy, len, rz] of fingerSpecs) {
+      const f = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, len, 6), skinMat);
+      f.position.set(fx, fy, 0);
+      f.rotation.z = rz;
+      g.add(f);
+    }
+    const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.032, 0.19, 6), skinMat);
+    thumb.position.set(-0.17, 0.02, 0);
+    thumb.rotation.z = 0.85;
+    g.add(thumb);
+
+    const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.42, 7), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 }));
+    wrist.position.set(0, -0.32, -0.02);
+    g.add(wrist);
+    return g;
+  }
+
   global.HorrorThreeAssets = {
     getTextures,
     makeSignTexture,
     buildInspector3D,
     buildCardboardCopOnStool,
-    buildSofa3D
+    buildSofa3D,
+    buildEntity3D,
+    buildPaleHand3D
   };
 })(window);

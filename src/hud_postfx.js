@@ -196,10 +196,11 @@
     ctx.textAlign = 'left';
     ctx.fillText(clockStr, 108, 345);
 
-    // Subtle unit badge
+    // Subtle unit badge (story-agnostic: uses clip.hudUnitLabel or defaults to FLAT 4B!)
+    const unitLbl = (clip.hudUnitLabel || 'FLAT 4B').toUpperCase().slice(0, 10);
     ctx.fillStyle = 'rgba(226,232,240,0.76)';
     ctx.font = 'bold 20px monospace';
-    ctx.fillText(`FLAT 4B  ·  PART ${clip.episodeNumber || 1}  ·  C${clip.clipIndex || 1}/${clip.totalClips || 6}`, 80, 378);
+    ctx.fillText(`${unitLbl}  ·  PART ${clip.episodeNumber || 1}  ·  C${clip.clipIndex || 1}/${clip.totalClips || 6}`, 80, 378);
     ctx.restore();
 
     // ---- 2. TOP-RIGHT TELEMETRY BOX (right-aligned inside x: 900, y: 300) ----
@@ -230,7 +231,7 @@
       ctx.fillStyle = isBlue ? '#38bdf8' : '#ef4444';
       ctx.font = '900 22px monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('999 DISPATCH', boxX + 20, 332);
+      ctx.fillText((clip.hudCustomHeader || '999 DISPATCH').slice(0, 16), boxX + 20, 332);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 24px monospace';
       ctx.fillText((clip.hudCustomLabel || 'ETA: 00:00').slice(0, 18), boxX + 20, 372);

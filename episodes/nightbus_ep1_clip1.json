@@ -1,0 +1,389 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "nightbus",
+  "hudUnitLabel": "ROUTE 00",
+  "episodeNumber": 1,
+  "episodeTitle": "THE 2:14 A.M. NIGHT BUS \u2014 ROUTE 00",
+  "clipIndex": 1,
+  "totalClips": 6,
+  "clipTitle": "BOARDING 00",
+  "title": "2:14 AM: NEVER press STOP twice on Bus 00 \ud83d\ude8c",
+  "description": "You boarded the last night bus alone. Your ticket printed: PASSENGERS: 2.\nWhat would YOU do? #horror #creepydilemmas #analoghorror #shorts",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    0,
+    8
+  ],
+  "droneFreqHz": 46,
+  "look": {
+    "style": "8-Bit Ditherpunk Uncanny 3D",
+    "bgHex": "#050810",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.78,
+    "grainOpacity": 0.08
+  },
+  "clockStart": [
+    2,
+    14,
+    0
+  ],
+  "hudMode": "pulse",
+  "hudStart": 92,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+      "elevenLabsSettings": {
+        "stability": 0.42,
+        "similarity_boost": 0.78,
+        "style": 0.25
+      },
+      "appearance": null
+    },
+    {
+      "id": "commuter",
+      "name": "SEAT 14",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Unnervingly polite dry raspy whisper echoing down wet empty transit bus",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.8,
+        "style": 0.48
+      },
+      "appearance": {
+        "skinTone": "#7b847a",
+        "hairStyle": "hood_up",
+        "hairColor": "#141820",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#7c2d12",
+        "expression": "grin",
+        "accessory": "umbrella",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "twin_commuter",
+      "name": "SEAT 13",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "pipe_echo",
+      "elevenLabsPersona": "Identical hollow whispered double slightly out of phase",
+      "elevenLabsSettings": {
+        "stability": 0.25,
+        "similarity_boost": 0.8,
+        "style": 0.5
+      },
+      "appearance": {
+        "skinTone": "#727b72",
+        "hairStyle": "short",
+        "hairColor": "#11151c",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#365314",
+        "expression": "hollow",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": true
+      }
+    },
+    {
+      "id": "driver_pa",
+      "name": "INTERCOM",
+      "role": "operator",
+      "voiceSlot": "operator",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Flat robotic crackling night-bus PA announcement",
+      "elevenLabsSettings": {
+        "stability": 0.58,
+        "similarity_boost": 0.74,
+        "style": 0.18
+      },
+      "appearance": {
+        "skinTone": "#6e7670",
+        "hairStyle": "cap",
+        "hairColor": "#0f172a",
+        "outfitType": "uniform",
+        "outfitColor": "#1e293b",
+        "expression": "stitched_grin",
+        "accessory": "ticket_punch",
+        "eyeBags": true,
+        "bloodshot": false
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "nb_ep1_c1_b1",
+      "dur": 3.2,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Rainy alley bus stop as Route 00 headlights rush through fog; shadow peeks then ducks; watch cutaway 02:14:00",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "2:14 a.m. You board the last night bus home alone.",
+      "environment": {
+        "type": "alley_street",
+        "weather": "rain",
+        "signText": "ROUTE 00\n02:14 AM",
+        "approachingVehicle": true
+      },
+      "cameraMove": "handheld_walk",
+      "cameraPos": [
+        0.18,
+        1.38,
+        0.95
+      ],
+      "cameraLookAt": [
+        -0.35,
+        1.28,
+        -7.8
+      ],
+      "fov": 66,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            1.18,
+            0,
+            -3.4
+          ],
+          "rotY": -0.55,
+          "seated": false
+        }
+      ],
+      "actions": [
+        {
+          "type": "entity_peek_and_duck",
+          "target": "commuter",
+          "side": "right",
+          "at": 0.15,
+          "dur": 0.42
+        },
+        {
+          "type": "vhs_tracking_rip",
+          "at": 0.8,
+          "dur": 0.15
+        }
+      ],
+      "lighting": {
+        "preset": "moonlit_fog",
+        "fogDensity": 0.08,
+        "flicker": false
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "rain_thunder",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "bus_brakes",
+          "offsetSec": 1.3
+        }
+      ],
+      "pulse": 94,
+      "sceneProps": {},
+      "cutaway": {
+        "at": 0.58,
+        "dur": 0.3,
+        "type": "watch_clock_macro",
+        "text": "02:14:00",
+        "subtext": "LAST BUS HOME"
+      }
+    },
+    {
+      "id": "nb_ep1_c1_b2",
+      "dur": 3.4,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Pneumatic doors slam shut with bus jolt; ticket macro reveals PASSENGERS: 1 (2)",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Your paper ticket prints one strange line: Passengers, two.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 1.25,
+        "signText": "ROUTE 00 \u00b7 NO STOPS"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -7.2
+      ],
+      "fov": 66,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            0.76,
+            0,
+            -10.2
+          ],
+          "rotY": -0.15,
+          "seated": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "door_slam_open",
+          "angle": -0.85,
+          "at": 0.04,
+          "dur": 0.25
+        },
+        {
+          "type": "vehicle_jolt",
+          "at": 0.22,
+          "dur": 0.32
+        }
+      ],
+      "lighting": {
+        "preset": "bus_cabin_amber",
+        "fogDensity": 0.085,
+        "flicker": false
+      },
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "pneumatic_door",
+      "sfxOffsetSec": 0.1,
+      "actionSfx": [
+        {
+          "sfx": "static_beep",
+          "offsetSec": 1.7
+        }
+      ],
+      "pulse": 99,
+      "sceneProps": {},
+      "cutaway": {
+        "at": 0.5,
+        "dur": 0.38,
+        "type": "ticket_macro",
+        "text": "ROUTE 00 \u00b7 02:14",
+        "subtext": "PASSENGERS: 1 (2)"
+      }
+    },
+    {
+      "id": "nb_ep1_c1_b3",
+      "dur": 3.4,
+      "scene": "hallway_dark",
+      "schemaVersion": "3.0",
+      "visualNote": "Camera tilts up toward glowing overhead route display; LED sign macro glitches to RULE 1",
+      "cast": [
+        "commuter"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "RULE 1: NEVER PRESS STOP TWICE",
+      "highlightColor": "#FF4D2E",
+      "text": "Rule one flashes in red: never press Stop twice.",
+      "environment": {
+        "type": "vehicle_cabin",
+        "weather": "rain",
+        "speed": 1.25,
+        "signText": "ROUTE 00 \u00b7 NO STOPS"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "cameraPos": [
+        0,
+        1.36,
+        -0.25
+      ],
+      "cameraLookAt": [
+        0,
+        1.85,
+        -4.5
+      ],
+      "fov": 62,
+      "entities": [
+        {
+          "id": "commuter",
+          "charId": "commuter",
+          "pos": [
+            0.76,
+            0,
+            -10.2
+          ],
+          "rotY": 0,
+          "seated": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "power_surge",
+          "at": 0.15,
+          "dur": 0.28
+        },
+        {
+          "type": "vhs_tracking_rip",
+          "at": 0.78,
+          "dur": 0.14
+        }
+      ],
+      "lighting": {
+        "preset": "bus_cabin_amber",
+        "fogDensity": 0.09,
+        "flicker": true
+      },
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "sfx": "buzz",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "bus_bell",
+          "offsetSec": 1.5
+        }
+      ],
+      "pulse": 105,
+      "sceneProps": {},
+      "cutaway": {
+        "at": 0.44,
+        "dur": 0.4,
+        "type": "led_sign_macro",
+        "text": "ROUTE 00 \u00b7 RULE 1",
+        "subtext": "NEVER PRESS STOP 2X"
+      }
+    }
+  ]
+}

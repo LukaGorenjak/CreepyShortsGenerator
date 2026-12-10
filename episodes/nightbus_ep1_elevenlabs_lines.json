@@ -1,0 +1,362 @@
+[
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c1_b1",
+    "filename": "nb_ep1_c1_b1.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "Hushed, calm UK dread; pause slightly before 'alone'",
+    "elevenLabsPromptText": "[quietly] 2:14 a.m. You board the last night bus home... alone.",
+    "text": "2:14 a.m. You board the last night bus home alone."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c1_b2",
+    "filename": "nb_ep1_c1_b2.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Your paper ticket prints one strange line: Passengers, two.",
+    "text": "Your paper ticket prints one strange line: Passengers, two."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c1_b3",
+    "filename": "nb_ep1_c1_b3.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Rule one flashes in red: never press Stop twice.",
+    "text": "Rule one flashes in red: never press Stop twice."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c2_b1",
+    "filename": "nb_ep1_c2_b1.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "You turn around. A soaked man smiles from the back row.",
+    "text": "You turn around. A soaked man smiles from the back row."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c2_b2",
+    "filename": "nb_ep1_c2_b2.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "At every empty stop, he gets back on closer.",
+    "text": "At every empty stop, he gets back on closer."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c2_b3",
+    "filename": "nb_ep1_c2_b3.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.4,
+    "speaker": "SEAT 14",
+    "voiceSlot": "stalker",
+    "voiceFilter": "pipe_echo",
+    "elevenLabsPersona": "Unnervingly polite dry raspy whisper echoing down wet empty transit bus",
+    "elevenLabsSettings": {
+      "stability": 0.28,
+      "similarity_boost": 0.8,
+      "style": 0.48
+    },
+    "deliveryNote": "Polite smiling whisper right over viewer's shoulder",
+    "elevenLabsPromptText": "[whispering] Excuse me... You missed my stop three times.",
+    "text": "Excuse me. You missed my stop three times."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c3_b1",
+    "filename": "nb_ep1_c3_b1.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "You mash the red Stop button. Once. Then twice.",
+    "text": "You mash the red Stop button. Once. Then twice."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c3_b2",
+    "filename": "nb_ep1_c3_b2.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Every ceiling tube explodes black, racing straight toward you.",
+    "text": "Every ceiling tube explodes black, racing straight toward you."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c3_b3",
+    "filename": "nb_ep1_c3_b3.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Rule two flickers red: do not look in the window.",
+    "text": "Rule two flickers red: do not look in the window."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c4_b1",
+    "filename": "nb_ep1_c4_b1.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "The seat beside you is empty. Its reflection is smiling.",
+    "text": "The seat beside you is empty. Its reflection is smiling."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c4_b2",
+    "filename": "nb_ep1_c4_b2.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Your phone beam catches him stepping between every seat.",
+    "text": "Your phone beam catches him stepping between every seat."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c4_b3",
+    "filename": "nb_ep1_c4_b3.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Your GPS shows the bus circling one dark block forever.",
+    "text": "Your GPS shows the bus circling one dark block forever."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c5_b1",
+    "filename": "nb_ep1_c5_b1.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "You sprint to the front yelling at the driver.",
+    "text": "You sprint to the front yelling at the driver."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c5_b2",
+    "filename": "nb_ep1_c5_b2.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "The driver's seat is empty. Only his cap remains.",
+    "text": "The driver's seat is empty. Only his cap remains."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c5_b3",
+    "filename": "nb_ep1_c5_b3.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.4,
+    "speaker": "INTERCOM",
+    "voiceSlot": "operator",
+    "voiceFilter": "bluetooth_tinny",
+    "elevenLabsPersona": "Flat robotic crackling night-bus PA announcement",
+    "elevenLabsSettings": {
+      "stability": 0.58,
+      "similarity_boost": 0.74,
+      "style": 0.18
+    },
+    "deliveryNote": "Static crackling intercom; cheerful corporate menace",
+    "elevenLabsPromptText": "Rule three: stay seated. Ticket inspection begins right now.",
+    "text": "Rule three: stay seated. Ticket inspection begins right now."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c6_b1",
+    "filename": "nb_ep1_c6_b1.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "The emergency lever jams dead as he crawls down the aisle.",
+    "text": "The emergency lever jams dead as he crawls down the aisle."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c6_b2",
+    "filename": "nb_ep1_c6_b2.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "clean",
+    "elevenLabsPersona": "Hushed, breathless deadpan UK narrator with taut escalating dread",
+    "elevenLabsSettings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.25
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Your watch ticks backwards. Two identical smiles block both exits.",
+    "text": "Your watch ticks backwards. Two identical smiles block both exits."
+  },
+  {
+    "storyId": "nightbus",
+    "episodeNumber": 1,
+    "beatId": "nb_ep1_c6_b3",
+    "filename": "nb_ep1_c6_b3.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.3,
+    "speaker": "SEAT 14",
+    "voiceSlot": "stalker",
+    "voiceFilter": "pipe_echo",
+    "elevenLabsPersona": "Unnervingly polite dry raspy whisper echoing down wet empty transit bus",
+    "elevenLabsSettings": {
+      "stability": 0.28,
+      "similarity_boost": 0.8,
+      "style": 0.48
+    },
+    "deliveryNote": "Bone-chilling close-mic whisper cut right on 'open'",
+    "elevenLabsPromptText": "[whispering] Next stop is yours. Please keep your eyes open.",
+    "text": "Next stop is yours. Please keep your eyes open."
+  }
+]
