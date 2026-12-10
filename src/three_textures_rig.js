@@ -533,218 +533,326 @@
       addGrimeNoise(ctx, w, h, 0.24, 5531);
     }, 2, 2);
 
-    // HIGH-DETAIL ANATOMICAL UNCANNY HORROR FACE TEXTURE (1024x512!)
-    // Deep skin topography, crow's feet, bruised tear-troughs, patchy stubble, damp brow sheen,
-    // crooked nasal shadow, parted chapped lips, and realistic gaunt chiaroscuro!
+    // Dedicated 256x256 BLOODSHOT 3D EYEBALL texture (crimson capillary webs survive 8-Bit Bayer dithering!)
+    const eyeballBloodshot = makeCanvasTex('eyeballBloodshot', 256, 256, (ctx, w, h) => {
+      // Sickly yellow-ivory sclera
+      ctx.fillStyle = '#dddac4';
+      ctx.fillRect(0, 0, w, h);
+
+      // Raw crimson bloodshot irritation tightly focused on the VISIBLE front hemisphere (r = 16..76px)!
+      const cx = 128, cy = 128;
+      const rim = ctx.createRadialGradient(cx, cy, 14, cx, cy, 78);
+      rim.addColorStop(0, 'rgba(220,38,38,0)');
+      rim.addColorStop(0.36, 'rgba(220,38,38,0.22)');
+      rim.addColorStop(0.68, 'rgba(220,38,38,0.82)');
+      rim.addColorStop(1, 'rgba(127,29,29,0.98)');
+      ctx.fillStyle = rim;
+      ctx.fillRect(0, 0, w, h);
+
+      // Thick jagged crimson bloodshot capillary webs crawling right across front sclera toward pinpoint pupil!
+      for (let i = 0; i < 18; i++) {
+        const ang = (i / 18) * Math.PI * 2 + (i % 2 ? 0.12 : -0.09);
+        const rStart = 76;
+        const rMid = 44 + (i % 3) * 6;
+        const rEnd = 17 + (i % 3) * 4;
+        ctx.strokeStyle = i % 2 === 0 ? 'rgba(239,68,68,0.98)' : 'rgba(185,28,28,0.96)';
+        ctx.lineWidth = i % 3 === 0 ? 4.2 : 2.8;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * rStart, cy + Math.sin(ang) * rStart);
+        ctx.lineTo(cx + Math.cos(ang + 0.14) * rMid, cy + Math.sin(ang + 0.14) * rMid);
+        ctx.lineTo(cx + Math.cos(ang - 0.10) * rEnd, cy + Math.sin(ang - 0.10) * rEnd);
+        ctx.stroke();
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang + 0.14) * rMid, cy + Math.sin(ang + 0.14) * rMid);
+        ctx.lineTo(cx + Math.cos(ang + 0.36) * (rEnd + 10), cy + Math.sin(ang + 0.36) * (rEnd + 10));
+        ctx.stroke();
+      }
+
+      // Thin uncanny muddy-amber iris ring + tiny manic pinpoint black pupil + cold wet glint!
+      ctx.fillStyle = '#3b2c1a';
+      ctx.beginPath(); ctx.arc(cx, cy, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#010204';
+      ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(cx - 4, cy - 4, 3.8, 0, Math.PI * 2); ctx.fill();
+    }, 1, 1);
+
+    // HIGH-DETAIL MANIAC HORROR FACE TEXTURE (1024x512!)
+    // Deeply sunken black-plum eye sockets, bloodshot reddened rims, heavy sagging bruised eye bags,
+    // and an uncomfortably WIDE cheek-to-cheek creepy smile packed with uneven JAGGED teeth!
     function makeUncannyVariantTex(key, opts) {
       return makeCanvasTex(key, 1024, 512, (ctx, w, h) => {
         ctx.fillStyle = opts.base || '#868d82';
         ctx.fillRect(0, 0, w, h);
 
-        // Cranial illumination gradient (harsh overhead transit sodium falloff!)
-        const rad = ctx.createRadialGradient(512, 224, 38, 512, 256, 285);
-        rad.addColorStop(0, 'rgba(232,235,220,0.48)');
-        rad.addColorStop(0.45, 'rgba(145,152,138,0.16)');
-        rad.addColorStop(0.75, 'rgba(18,22,20,0.52)');
-        rad.addColorStop(1, 'rgba(2,4,6,0.96)');
+        // Stark chiaroscuro cranial lighting
+        const rad = ctx.createRadialGradient(512, 220, 42, 512, 256, 290);
+        rad.addColorStop(0, 'rgba(232,235,220,0.46)');
+        rad.addColorStop(0.46, 'rgba(138,144,132,0.16)');
+        rad.addColorStop(0.75, 'rgba(16,20,18,0.56)');
+        rad.addColorStop(1, 'rgba(2,4,6,0.97)');
         ctx.fillStyle = rad;
         ctx.fillRect(0, 0, w, h);
 
         const cx = 512;
 
-        // Forehead bone planes, damp brow highlight & deep worry creases
-        const browSheen = ctx.createRadialGradient(cx, 154, 12, cx, 154, 118);
-        browSheen.addColorStop(0, 'rgba(245,246,232,0.30)');
-        browSheen.addColorStop(1, 'rgba(245,246,232,0)');
-        ctx.fillStyle = browSheen;
-        ctx.fillRect(cx - 140, 90, 280, 110);
-
-        ctx.strokeStyle = 'rgba(10,12,14,0.62)';
+        // Forehead creases & tension furrows
+        ctx.strokeStyle = 'rgba(8,10,12,0.72)';
         for (let i = 0; i < 4; i++) {
-          const fy = 128 + i * 16;
-          ctx.lineWidth = i === 2 ? 3.5 : 2.2;
+          const fy = 122 + i * 16;
+          ctx.lineWidth = i === 2 ? 4.0 : 2.5;
           ctx.beginPath();
-          ctx.moveTo(cx - 104 + i * 6, fy + (i % 2 ? 4 : -2));
-          ctx.bezierCurveTo(cx - 38, fy - 12, cx + 38, fy - 9, cx + 106 - i * 6, fy + 2);
+          ctx.moveTo(cx - 112 + i * 6, fy + (i % 2 ? 4 : -2));
+          ctx.bezierCurveTo(cx - 40, fy - 14, cx + 40, fy - 10, cx + 114 - i * 6, fy + 2);
           ctx.stroke();
         }
-        // Glabella vertical tension furrows between brows
-        ctx.lineWidth = 3.2;
+        ctx.lineWidth = 4.0;
         ctx.beginPath();
-        ctx.moveTo(cx - 14, 174); ctx.lineTo(cx - 11, 212);
-        ctx.moveTo(cx + 12, 172); ctx.lineTo(cx + 15, 210);
+        ctx.moveTo(cx - 16, 166); ctx.lineTo(cx - 12, 212);
+        ctx.moveTo(cx + 14, 164); ctx.lineTo(cx + 18, 210);
         ctx.stroke();
 
-        // Gaunt zygomatic cheekbone highlights + deeply hollowed buccal cheeks
+        // Gaunt hollowed cheeks emphasizing stretched wide grin
         for (const side of [-1, 1]) {
-          // Pale sharp upper cheekbone highlight
-          const cg = ctx.createRadialGradient(cx + side * 112, 266, 8, cx + side * 112, 266, 62);
-          cg.addColorStop(0, 'rgba(235,238,224,0.34)');
-          cg.addColorStop(1, 'rgba(235,238,224,0)');
-          ctx.fillStyle = cg;
-          ctx.beginPath(); ctx.arc(cx + side * 112, 266, 64, 0, Math.PI * 2); ctx.fill();
-
-          // Deep sunken buccal cavity below cheekbone!
-          const hg = ctx.createRadialGradient(cx + side * 124, 336, 12, cx + side * 124, 336, 84);
-          hg.addColorStop(0, 'rgba(4,6,9,0.84)');
-          hg.addColorStop(0.65, 'rgba(12,16,18,0.48)');
-          hg.addColorStop(1, 'rgba(12,16,18,0)');
+          const hg = ctx.createRadialGradient(cx + side * 144, 320, 14, cx + side * 144, 320, 86);
+          hg.addColorStop(0, 'rgba(3,4,8,0.88)');
+          hg.addColorStop(0.65, 'rgba(12,14,18,0.50)');
+          hg.addColorStop(1, 'rgba(12,14,18,0)');
           ctx.fillStyle = hg;
           ctx.beginPath();
-          ctx.ellipse(cx + side * 124, 336, 62, 92, side * -0.26, 0, Math.PI * 2);
+          ctx.ellipse(cx + side * 144, 320, 58, 92, side * -0.28, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Recessed orbital sockets, bruised dark purple-olive eye bags & crow's feet wrinkles!
+        // ---- 1. VERY SUNKEN-IN EYE CAVITIES + BLOODSHOT RIMS + HEAVY BRUISED EYE BAGS ----
         const eyes = [
-          { x: cx - 74, y: 224, rx: 56, ry: 40, side: -1 },
-          { x: cx + 74, y: 218, rx: 60, ry: 44, side: 1 } // subtle disturbing asymmetry!
+          { x: cx - 76, y: 214, rx: 66, ry: 48, side: -1 },
+          { x: cx + 76, y: 208, rx: 70, ry: 52, side: 1 } // creepy asymmetry!
         ];
         for (const eye of eyes) {
-          // Deep bruised orbital hollow
-          const orbG = ctx.createRadialGradient(eye.x, eye.y + 8, 12, eye.x, eye.y + 8, eye.rx + 38);
-          orbG.addColorStop(0, 'rgba(1,2,4,0.98)');
-          orbG.addColorStop(0.55, 'rgba(18,14,24,0.85)');
+          // HUGE deeply sunken dark bruised orbital cavern!
+          const orbG = ctx.createRadialGradient(eye.x, eye.y + 12, 16, eye.x, eye.y + 14, eye.rx + 56);
+          orbG.addColorStop(0, 'rgba(1,1,3,0.99)');
+          orbG.addColorStop(0.45, 'rgba(14,8,18,0.94)');
+          orbG.addColorStop(0.72, 'rgba(42,24,38,0.68)');
           orbG.addColorStop(1, 'rgba(12,14,18,0)');
           ctx.fillStyle = orbG;
           ctx.beginPath();
-          ctx.ellipse(eye.x, eye.y + 8, eye.rx + 34, eye.ry + 32, 0, 0, Math.PI * 2);
+          ctx.ellipse(eye.x, eye.y + 14, eye.rx + 48, eye.ry + 48, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          // Under-eye swollen dark tear-trough creases
-          ctx.strokeStyle = 'rgba(6,8,12,0.78)';
-          ctx.lineWidth = 3;
-          for (const dy of [30, 42]) {
-            ctx.beginPath();
-            ctx.arc(eye.x, eye.y + 4, eye.rx * 0.85 + dy * 0.25, 0.25, Math.PI - 0.25);
-            ctx.stroke();
-          }
-
-          // Crow's-feet wrinkles radiating from outer corners
-          ctx.lineWidth = 2.2;
-          for (let k = -1; k <= 1; k++) {
-            ctx.beginPath();
-            ctx.moveTo(eye.x + eye.side * (eye.rx * 0.85), eye.y + k * 8);
-            ctx.lineTo(eye.x + eye.side * (eye.rx + 36), eye.y + k * 20);
-            ctx.stroke();
-          }
-
-          // Unkempt asymmetric dark brows
-          ctx.strokeStyle = '#090b0f';
-          ctx.lineWidth = 9;
+          // HEAVY SAGGING SWOLLEN EYE BAGS drooping far below each socket!
+          const bagG = ctx.createRadialGradient(eye.x, eye.y + 52, 8, eye.x, eye.y + 54, 68);
+          bagG.addColorStop(0, 'rgba(66,44,58,0.82)');
+          bagG.addColorStop(0.62, 'rgba(28,18,30,0.72)');
+          bagG.addColorStop(1, 'rgba(12,14,18,0)');
+          ctx.fillStyle = bagG;
           ctx.beginPath();
-          ctx.moveTo(eye.x - eye.side * 52, eye.y - 34 + (opts.mouth === 'scowl' ? 14 : -4));
-          ctx.quadraticCurveTo(eye.x, eye.y - 52, eye.x + eye.side * 54, eye.y - 30);
+          ctx.ellipse(eye.x, eye.y + 52, 66, 36, eye.side * -0.10, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Deep stacked eye-bag fold creases (3 nested dark sagging arcs!)
+          for (const [dy, lw, alpha] of [[34, 5.0, 0.90], [48, 4.2, 0.85], [64, 3.4, 0.78]]) {
+            ctx.strokeStyle = `rgba(6,4,10,${alpha})`;
+            ctx.lineWidth = lw;
+            ctx.beginPath();
+            ctx.arc(eye.x, eye.y + 6, eye.rx * 0.72 + dy * 0.52, 0.22, Math.PI - 0.22);
+            ctx.stroke();
+          }
+          // Pale puffy ridge highlight directly between eye-bag folds
+          ctx.strokeStyle = 'rgba(182,174,170,0.42)';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(eye.x, eye.y + 4, eye.rx * 0.72 + 21, 0.30, Math.PI - 0.30);
           ctx.stroke();
 
-          if (!opts.blackVoidEyes) {
-            ctx.fillStyle = '#cdd1bd';
+          // Bloodshot reddened raw inner/lower eyelid margin!
+          ctx.strokeStyle = 'rgba(185,28,28,0.92)';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.ellipse(eye.x, eye.y, eye.rx * 0.68, eye.ry * 0.50, eye.side * 0.04, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Crow's-feet wrinkles radiating from outer corners
+          ctx.strokeStyle = 'rgba(6,8,12,0.80)';
+          ctx.lineWidth = 2.6;
+          for (let k = -1; k <= 1; k++) {
             ctx.beginPath();
-            ctx.ellipse(eye.x, eye.y, eye.rx * 0.72, eye.ry * 0.56, eye.side * 0.05, 0, Math.PI * 2);
-            ctx.fill();
-            // Fine red capillary veins
-            ctx.strokeStyle = 'rgba(153,27,27,0.85)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(eye.x - eye.rx * 0.68, eye.y); ctx.lineTo(eye.x - 16, eye.y + 4);
-            ctx.moveTo(eye.x + eye.rx * 0.68, eye.y - 2); ctx.lineTo(eye.x + 16, eye.y + 2);
+            ctx.moveTo(eye.x + eye.side * (eye.rx * 0.82), eye.y + k * 9);
+            ctx.lineTo(eye.x + eye.side * (eye.rx + 42), eye.y + k * 24);
             ctx.stroke();
           }
+
+          // Harsh unkempt maniac eyebrows arched erratically
+          ctx.strokeStyle = '#06080c';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(eye.x - eye.side * 56, eye.y - 36 + (opts.mouth === 'scowl' ? 16 : -6));
+          ctx.quadraticCurveTo(eye.x, eye.y - 58, eye.x + eye.side * 58, eye.y - 30);
+          ctx.stroke();
+
+          // Bloodshot sclera painted directly into recessed orbital floor too (backs up 3D eyeballs!)
+          ctx.fillStyle = '#d4d1bc';
+          ctx.beginPath();
+          ctx.ellipse(eye.x, eye.y, eye.rx * 0.64, eye.ry * 0.46, eye.side * 0.04, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(220,38,38,0.95)';
+          ctx.lineWidth = 3.2;
+          for (let v = -2; v <= 2; v++) {
+            ctx.beginPath();
+            ctx.moveTo(eye.x - eye.rx * 0.62, eye.y + v * 6);
+            ctx.lineTo(eye.x - 14, eye.y + v * 2);
+            ctx.moveTo(eye.x + eye.rx * 0.62, eye.y + v * 6);
+            ctx.lineTo(eye.x + 14, eye.y + v * 2);
+            ctx.stroke();
+          }
+          // Pinpoint dilated black pupil
+          ctx.fillStyle = '#010204';
+          ctx.beginPath(); ctx.arc(eye.x, eye.y, eye.side < 0 ? 9 : 13, 0, Math.PI * 2); ctx.fill();
         }
 
-        // Sculpted crooked nasal bridge shading, philtrum & cavernous nostrils
-        ctx.fillStyle = 'rgba(6,8,12,0.72)';
+        // Crooked nasal shadow & cavernous nostrils
+        ctx.fillStyle = 'rgba(6,8,12,0.78)';
         ctx.beginPath();
-        ctx.moveTo(cx - 4, 212); ctx.lineTo(cx - 26, 302); ctx.lineTo(cx + 8, 308);
-        ctx.closePath(); ctx.fill();
-        ctx.fillStyle = 'rgba(240,242,228,0.32)';
-        ctx.beginPath();
-        ctx.moveTo(cx + 2, 216); ctx.lineTo(cx + 16, 296); ctx.lineTo(cx + 2, 302);
+        ctx.moveTo(cx - 4, 206); ctx.lineTo(cx - 26, 294); ctx.lineTo(cx + 8, 300);
         ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#020306';
         ctx.beginPath();
-        ctx.ellipse(cx - 14, 304, 11, 7, 0.28, 0, Math.PI * 2);
-        ctx.ellipse(cx + 16, 302, 11, 7, -0.28, 0, Math.PI * 2);
+        ctx.ellipse(cx - 14, 296, 12, 7.5, 0.28, 0, Math.PI * 2);
+        ctx.ellipse(cx + 16, 294, 12, 7.5, -0.28, 0, Math.PI * 2);
         ctx.fill();
 
-        // Deep nasolabial laugh/grimace folds framing mouth + patchy dark stubble dots around chin/jaw!
-        ctx.strokeStyle = 'rgba(5,7,10,0.85)';
-        ctx.lineWidth = 5;
+        // Deep stretched cheek-slash smile folds wrapping up toward outer cheekbones!
+        ctx.strokeStyle = 'rgba(4,5,8,0.92)';
+        ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.moveTo(cx - 42, 294); ctx.quadraticCurveTo(cx - 114, 338, cx - 102, 418);
-        ctx.moveTo(cx + 42, 292); ctx.quadraticCurveTo(cx + 118, 332, cx + 106, 414);
+        ctx.moveTo(cx - 38, 286); ctx.quadraticCurveTo(cx - 148, 304, cx - 176, 362);
+        ctx.moveTo(cx + 38, 284); ctx.quadraticCurveTo(cx + 152, 298, cx + 182, 354);
         ctx.stroke();
 
-        // Patchy dark unshaven beard stubble stippling across lower jaw & upper lip!
+        // Patchy dark stubble across lower jaw
         let stSeed = (opts.seed || 7331) + 99;
-        ctx.fillStyle = 'rgba(12,15,18,0.42)';
+        ctx.fillStyle = 'rgba(12,14,18,0.44)';
         for (let i = 0; i < 650; i++) {
           stSeed = (stSeed * 1664525 + 1013904223) >>> 0;
-          const rx = cx + (((stSeed >>> 16) % 240) - 120);
+          const rx = cx + (((stSeed >>> 16) % 280) - 140);
           stSeed = (stSeed * 1664525 + 1013904223) >>> 0;
-          const ry = 324 + ((stSeed >>> 16) % 150);
-          if (Math.hypot((rx - cx) / 118, (ry - 392) / 86) < 1.0) {
-            ctx.fillRect(rx, ry, 2.5, 2.5);
-          }
+          const ry = 320 + ((stSeed >>> 16) % 160);
+          if (Math.hypot((rx - cx) / 145, (ry - 396) / 86) < 1.0) ctx.fillRect(rx, ry, 2.5, 2.5);
         }
 
-        // Mouth cavity + chapped dark lip rim + irregular stained teeth (works seamlessly with 3D hinged jaw!)
-        if (opts.mouth === 'gaping') {
-          ctx.fillStyle = '#010204';
-          ctx.beginPath(); ctx.ellipse(cx, 386, 68, 72, 0.03, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#3b2424'; ctx.lineWidth = 6; ctx.stroke();
-          ctx.fillStyle = '#d4cfa8';
-          for (let tx = cx - 48; tx <= cx + 44; tx += 15) ctx.fillRect(tx, 322, 11, 20);
-        } else if (opts.mouth === 'stitched') {
+        // ---- 2. VERY WIDE CREEPY CHEEK-TO-CHEEK SMILE WITH JAGGED UNEVEN TEETH ----
+        if (opts.mouth === 'stitched') {
           ctx.strokeStyle = '#020306'; ctx.lineWidth = 10;
-          ctx.beginPath(); ctx.moveTo(cx - 118, 368); ctx.quadraticCurveTo(cx, 408, cx + 124, 352); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx - 154, 344); ctx.quadraticCurveTo(cx, 424, cx + 160, 330); ctx.stroke();
           ctx.lineWidth = 5;
-          for (let sx = cx - 98; sx <= cx + 104; sx += 24) {
-            ctx.beginPath(); ctx.moveTo(sx, 346); ctx.lineTo(sx + 4, 404); ctx.stroke();
+          for (let sx = cx - 134; sx <= cx + 140; sx += 22) {
+            ctx.beginPath(); ctx.moveTo(sx, 334); ctx.lineTo(sx + 4, 408); ctx.stroke();
           }
         } else {
-          // Uncanny taut wide smile with chapped lips, gum shadow & uneven teeth
+          const isWideOpen = opts.mouth === 'gaping';
+          const leftX = cx - 168, leftY = 324;
+          const rightX = cx + 174, rightY = 310; // lopsided maniac stretch!
+          const botDip = isWideOpen ? 468 : 434;
+          const topDip = isWideOpen ? 344 : 352;
+
+          // Pitch-black wide stretched smile cavern!
           ctx.fillStyle = '#010204';
           ctx.beginPath();
-          ctx.moveTo(cx - 118, 350);
-          ctx.bezierCurveTo(cx - 46, 428, cx + 52, 434, cx + 124, 336);
-          ctx.quadraticCurveTo(cx, 364, cx - 118, 350);
+          ctx.moveTo(leftX, leftY);
+          ctx.bezierCurveTo(cx - 88, botDip, cx + 92, botDip + 6, rightX, rightY);
+          ctx.quadraticCurveTo(cx, topDip, leftX, leftY);
           ctx.closePath();
           ctx.fill();
+
           ctx.save();
           ctx.clip();
-          ctx.fillStyle = '#d6d0ab';
-          ctx.fillRect(cx - 112, 344, 228, 74);
-          ctx.fillStyle = 'rgba(42,16,16,0.58)';
-          ctx.fillRect(cx - 112, 340, 228, 16);
-          ctx.strokeStyle = '#0a0c10'; ctx.lineWidth = 4;
-          for (let tx = cx - 96; tx <= cx + 96; tx += 18) {
-            ctx.beginPath(); ctx.moveTo(tx, 336); ctx.lineTo(tx + (tx % 4 === 0 ? 2 : -2), 426); ctx.stroke();
-          }
-          ctx.beginPath(); ctx.moveTo(cx - 112, 378); ctx.quadraticCurveTo(cx, 396, cx + 118, 366); ctx.stroke();
-          ctx.restore();
-          // Chapped bruised lip border
-          ctx.strokeStyle = '#2d1c1e'; ctx.lineWidth = 6;
+
+          // Dark crimson-brown exposed gum lines along top & bottom of stretched smile!
+          ctx.fillStyle = '#5c1418';
           ctx.beginPath();
-          ctx.moveTo(cx - 118, 350);
-          ctx.bezierCurveTo(cx - 46, 428, cx + 52, 434, cx + 124, 336);
+          ctx.moveTo(leftX, leftY - 8);
+          ctx.quadraticCurveTo(cx, topDip + 22, rightX, rightY - 8);
+          ctx.lineTo(rightX, leftY - 40);
+          ctx.lineTo(leftX, leftY - 40);
+          ctx.closePath();
+          ctx.fill();
+
+          // Draw 16 JAGGED, POINTED, UNEVEN UPPER TEETH hanging down across the entire wide grin!
+          const upperCount = 15;
+          for (let i = 0; i < upperCount; i++) {
+            const u = (i + 0.5) / upperCount;
+            const tx = leftX + (rightX - leftX) * u;
+            const archY = (1 - u) * (1 - u) * leftY + 2 * (1 - u) * u * topDip + u * u * rightY;
+            const toothW = 14 + ((i * 7) % 7);
+            const toothLen = 28 + ((i * 11) % 24); // wildly uneven jagged lengths!
+            const lean = ((i % 3) - 1) * 4;
+            ctx.fillStyle = i % 3 === 0 ? '#bfb57a' : '#e2dcb2';
+            ctx.beginPath();
+            ctx.moveTo(tx - toothW * 0.52, archY - 6);
+            ctx.lineTo(tx + toothW * 0.52, archY - 6);
+            ctx.lineTo(tx + lean + (i % 2 ? 2 : -3), archY + toothLen); // sharp jagged tapered point!
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#090b0f';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+
+          // Draw 14 JAGGED, UNEVEN LOWER TEETH spiking upward from lower jaw!
+          const lowerCount = 13;
+          for (let i = 0; i < lowerCount; i++) {
+            const u = (i + 0.5) / lowerCount;
+            const tx = leftX + 16 + (rightX - leftX - 32) * u;
+            const curveBot = leftY + 14 + Math.sin(u * Math.PI) * (botDip - leftY - 38);
+            const toothW = 13 + ((i * 5) % 6);
+            const toothLen = 24 + ((i * 13) % 22);
+            const lean = ((i % 3) - 1) * -3;
+            ctx.fillStyle = i % 2 === 0 ? '#d8d2a2' : '#b4aa70';
+            ctx.beginPath();
+            ctx.moveTo(tx - toothW * 0.50, curveBot + 14);
+            ctx.lineTo(tx + toothW * 0.50, curveBot + 14);
+            ctx.lineTo(tx + lean, curveBot - toothLen); // sharp jagged point!
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#090b0f';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+
+          ctx.restore();
+
+          // Chapped raw crimson-bruised stretched smile lip rim + corner tension creases!
+          ctx.strokeStyle = '#4a1518';
+          ctx.lineWidth = 6.5;
+          ctx.beginPath();
+          ctx.moveTo(leftX, leftY);
+          ctx.bezierCurveTo(cx - 88, botDip, cx + 92, botDip + 6, rightX, rightY);
+          ctx.quadraticCurveTo(cx, topDip, leftX, leftY);
           ctx.stroke();
+
+          ctx.strokeStyle = '#050608';
+          ctx.lineWidth = 4;
+          for (const [sx, sy] of [[leftX - 8, leftY - 4], [leftX - 2, leftY + 4], [rightX + 8, rightY - 4], [rightX + 2, rightY + 4]]) {
+            ctx.beginPath(); ctx.moveTo(sx, sy - 18); ctx.lineTo(sx, sy + 18); ctx.stroke();
+          }
         }
 
-        addGrimeNoise(ctx, w, h, 0.28, opts.seed || 7331);
+        addGrimeNoise(ctx, w, h, 0.26, opts.seed || 7331);
       }, 1, 1);
     }
 
-    const faceHollow = makeUncannyVariantTex('faceHollowHi', { base: '#737c73', blackVoidEyes: true, mouth: 'gaping', seed: 9201 });
-    const faceStitched = makeUncannyVariantTex('faceStitchedHi', { base: '#81877b', blackVoidEyes: false, mouth: 'stitched', seed: 9202 });
-    const faceCommuter = makeUncannyVariantTex('faceCommuterHi', { base: '#889083', blackVoidEyes: false, mouth: 'wide_grin', seed: 9203 });
+    const faceHollow = makeUncannyVariantTex('faceHollowManiac', { base: '#798278', mouth: 'gaping', seed: 9201 });
+    const faceStitched = makeUncannyVariantTex('faceStitchedManiac', { base: '#81877b', mouth: 'stitched', seed: 9202 });
+    const faceCommuter = makeUncannyVariantTex('faceCommuterManiac', { base: '#899184', mouth: 'wide_grin', seed: 9203 });
 
     const bundle = {
       plasterWall, stripedWallpaper, floorboards, corridorTile, woodDoor,
       concreteWall, plywood, cardboard, coirMat, tapeRibbon, brassMetal,
       faceGrin, faceScowl, faceCardboard, badgeNewYou, badgePolis,
       busSeatFabric, busFloorRubber, metalPanel, wetAsphalt, shelfGrocery, rainGlass,
-      coatWeave, faceHollow, faceStitched, faceCommuter
+      coatWeave, eyeballBloodshot, faceHollow, faceStitched, faceCommuter
     };
     texCache.set('__bundle__', bundle);
     return bundle;
@@ -1151,18 +1259,18 @@
     skull.castShadow = true;
     headGroup.add(skull);
 
-    // Organic arched sculpted brow ridges (no boxy straight bar!) casting eerie shadows into eye sockets
+    // Subtle organically blended overhanging brow ridges (recessed into skull curvature — zero stuck-on blobs!)
     for (const side of [-1, 1]) {
-      const browArch = new THREE.Mesh(new THREE.SphereGeometry(0.056, 10, 8), skinMat);
-      browArch.scale.set(1.18, 0.34, 0.72);
-      browArch.position.set(side * 0.052, 0.072, 0.140);
-      browArch.rotation.z = side * (expr === 'scowl' ? -0.22 : 0.08);
+      const browArch = new THREE.Mesh(new THREE.SphereGeometry(0.058, 12, 10), skinShadowMat);
+      browArch.scale.set(1.18, 0.30, 0.44);
+      browArch.position.set(side * 0.054, 0.074, 0.134);
+      browArch.rotation.z = side * (expr === 'scowl' ? -0.22 : 0.10);
       headGroup.add(browArch);
 
-      // Gaunt sculpted zygomatic cheekbones (subtly recessed into skull plane so they shade organically!)
-      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.044, 10, 8), skinShadowMat);
-      cheek.scale.set(0.88, 0.68, 0.56);
-      cheek.position.set(side * 0.086, -0.014, 0.114);
+      // Subtle sculpted zygomatic contour blended into gaunt cheeks
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.040, 10, 8), skinShadowMat);
+      cheek.scale.set(0.84, 0.62, 0.38);
+      cheek.position.set(side * 0.090, -0.022, 0.112);
       headGroup.add(cheek);
 
       // Sculpted ears tucked against skull
@@ -1172,81 +1280,114 @@
       headGroup.add(ear);
     }
 
-    // Organic sculpted crooked nasal bridge + tip (smooth tapered geometry, zero sharp box edges!)
-    const noseBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.020, 0.082, 7), skinMat);
-    noseBridge.position.set(0.002, 0.004, 0.168);
+    // Organic sculpted crooked nasal bridge + tip
+    const noseBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.019, 0.078, 8), skinMat);
+    noseBridge.position.set(0.002, 0.004, 0.164);
     noseBridge.rotation.x = -0.24;
     noseBridge.rotation.z = -0.05;
     headGroup.add(noseBridge);
-    const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.021, 8, 7), skinMat);
-    noseTip.scale.set(1.12, 0.84, 0.96);
-    noseTip.position.set(0.004, -0.034, 0.184);
+    const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.019, 8, 7), skinMat);
+    noseTip.scale.set(1.08, 0.80, 0.90);
+    noseTip.position.set(0.004, -0.032, 0.178);
     headGroup.add(noseTip);
 
-    // Real 3D Recessed Dark Eye Sockets + Wet Eyeballs + Mismatched Pupils + Glowing Pinhole Glints!
+    // ---- DEEPLY SUNKEN 3D ORBITAL CAVERNS + BLOODSHOT EYEBALLS + BLENDED BRUISED EYE BAGS ----
     const eyeGlints = new THREE.Group();
-    const scleraMat = new THREE.MeshStandardMaterial({ color: 0xd0d4be, roughness: 0.22 });
-    const pupilMat = new THREE.MeshBasicMaterial({ color: 0x010204 });
+    const bloodshotEyeMat = new THREE.MeshStandardMaterial({
+      map: tex.eyeballBloodshot,
+      emissiveMap: tex.eyeballBloodshot,
+      emissive: 0x3b0f0f,
+      emissiveIntensity: 0.42,
+      roughness: 0.18
+    });
+    const eyeBagMat = new THREE.MeshStandardMaterial({ color: 0x3a323b, roughness: 0.90 });
+    const rawRimMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.55 });
     const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const isHollowEyes = expr === 'hollow' || expr === 'wide_eyed';
 
     const eyeSpecs = [
-      { x: -0.054, y: 0.032, pr: 0.011, s: 1.0 },
-      { x:  0.055, y: 0.037, pr: 0.015, s: 1.10 } // subtle uncanny asymmetry!
+      { x: -0.056, y: 0.034, s: 1.00, side: -1 },
+      { x:  0.057, y: 0.039, s: 1.12, side:  1 } // disturbing maniac asymmetry!
     ];
     for (const es of eyeSpecs) {
-      // Deep organic orbital hollow
-      const socket = new THREE.Mesh(new THREE.SphereGeometry(0.038 * es.s, 10, 8), cavityMat);
-      socket.scale.set(1.18, 0.90, 0.48);
-      socket.position.set(es.x, es.y, 0.146);
+      // Deep wide pitch-black recessed orbital cavern framing the sunken eyeball!
+      const socket = new THREE.Mesh(new THREE.SphereGeometry(0.048 * es.s, 12, 10), cavityMat);
+      socket.scale.set(1.24, 1.02, 0.34);
+      socket.position.set(es.x, es.y, 0.142);
       headGroup.add(socket);
 
-      if (!isHollowEyes) {
-        const eyeball = new THREE.Mesh(new THREE.SphereGeometry(0.024 * es.s, 10, 8), scleraMat);
-        eyeball.position.set(es.x, es.y, 0.151);
-        headGroup.add(eyeball);
+      // Bloodshot 3D eyeball pushed DEEPLY BACK inside sunken cavity!
+      const eyeball = new THREE.Mesh(new THREE.SphereGeometry(0.025 * es.s, 12, 10), bloodshotEyeMat);
+      eyeball.rotation.y = -Math.PI / 2;
+      eyeball.position.set(es.x, es.y, 0.146);
+      headGroup.add(eyeball);
 
-        const pupil = new THREE.Mesh(new THREE.SphereGeometry(es.pr, 8, 6), pupilMat);
-        pupil.position.set(es.x, es.y, 0.173);
-        headGroup.add(pupil);
+      // Raw reddened lower eyelid rim
+      const redLid = new THREE.Mesh(new THREE.TorusGeometry(0.025 * es.s, 0.0042, 6, 12, Math.PI), rawRimMat);
+      redLid.rotation.z = Math.PI;
+      redLid.position.set(es.x, es.y - 0.004, 0.158);
+      headGroup.add(redLid);
 
-        // Soft curved drooping upper eyelid
-        const lid = new THREE.Mesh(new THREE.SphereGeometry(0.028 * es.s, 8, 6, 0, Math.PI * 2, 0, Math.PI * 0.48), skinShadowMat);
-        lid.scale.set(1.15, 0.65, 0.92);
-        lid.position.set(es.x, es.y + 0.008, 0.154);
-        headGroup.add(lid);
-      }
+      // Blended sagging bruised dark eye-bag contour tucked seamlessly below sunken socket!
+      const eyeBag = new THREE.Mesh(new THREE.SphereGeometry(0.034 * es.s, 12, 10), eyeBagMat);
+      eyeBag.scale.set(1.24, 0.40, 0.34);
+      eyeBag.position.set(es.x, es.y - 0.038, 0.136);
+      eyeBag.rotation.z = es.side * -0.14;
+      headGroup.add(eyeBag);
 
-      const glint = new THREE.Mesh(new THREE.SphereGeometry(isHollowEyes ? 0.009 : 0.0055, 6, 5), glintMat);
-      glint.position.set(es.x - 0.005, es.y + 0.004, 0.178);
+      // Sharp wet pinpoint reflection glint inside deeply sunken eye
+      const glint = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 6, 5), glintMat);
+      glint.position.set(es.x - 0.005, es.y + 0.004, 0.173);
       eyeGlints.add(glint);
     }
     eyeGlints.visible = true;
     headGroup.add(eyeGlints);
 
-    // ORGANIC ARTICULATED HINGED 3D LOWER JAW (tapered anatomical jaw, zero nutcracker box!)
+    // ---- VERY WIDE CREEPY 3D SMILE CAVERN + INDIVIDUAL JAGGED UPPER & LOWER TEETH ----
+    // Wide curved upper maxilla jagged fangs/teeth cleanly bounded inside pitch-black mouth cavern!
+    const upperSmileGroup = new THREE.Group();
+    upperSmileGroup.position.set(0, -0.072, 0.056);
+
+    const wideCavity = new THREE.Mesh(new THREE.SphereGeometry(0.090, 14, 10), cavityMat);
+    wideCavity.scale.set(1.42, 0.58, 0.68);
+    wideCavity.position.set(0, -0.012, 0.052);
+    upperSmileGroup.add(wideCavity);
+
+    const toothMatAlt = new THREE.MeshStandardMaterial({ color: 0xb8ad74, roughness: 0.55 });
+    for (let ti = -4; ti <= 4; ti++) {
+      const ang = ti * 0.195; // wide cheek-to-cheek grin while keeping outer fangs strictly inside black mouth cavern!
+      const cornerLift = Math.pow(Math.abs(ti) / 4, 2) * 0.032;
+      const hTooth = 0.018 + ((Math.abs(ti * 7 + 3) % 4) * 0.0055);
+      const fang = new THREE.Mesh(new THREE.ConeGeometry(0.009, hTooth, 5), ti % 2 === 0 ? toothMat : toothMatAlt);
+      fang.rotation.x = Math.PI; // sharp jagged point downward!
+      fang.rotation.z = ((ti % 3) - 1) * 0.14;
+      fang.position.set(Math.sin(ang) * 0.098, 0.005 + cornerLift - hTooth * 0.4, 0.058 + Math.cos(ang) * 0.072);
+      upperSmileGroup.add(fang);
+    }
+    headGroup.add(upperSmileGroup);
+
+    // HINGED ARTICULATED 3D LOWER JAW lined with matching uneven JAGGED LOWER TEETH!
     const jawGroup = new THREE.Group();
-    jawGroup.position.set(0, -0.072, 0.048);
+    jawGroup.position.set(0, -0.082, 0.048);
 
-    // Recessed pitch-black oval throat cavity revealed only when jaw drops open!
-    const innerMouth = new THREE.Mesh(new THREE.SphereGeometry(0.056, 10, 8), cavityMat);
-    innerMouth.scale.set(1.05, 0.72, 0.78);
-    innerMouth.position.set(0, -0.018, 0.078);
-    jawGroup.add(innerMouth);
+    const lowerCavity = new THREE.Mesh(new THREE.SphereGeometry(0.076, 12, 8), cavityMat);
+    lowerCavity.scale.set(1.30, 0.54, 0.68);
+    lowerCavity.position.set(0, -0.016, 0.058);
+    jawGroup.add(lowerCavity);
 
-    // Tapered organic chin & lower jawbone seamlessly matching skull curvature
-    const chinMesh = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 10), skinMat);
-    chinMesh.scale.set(0.92, 0.88, 1.06);
-    chinMesh.position.set(0, -0.076, 0.058);
+    // Tapered gaunt chin below the wide jagged smile
+    const chinMesh = new THREE.Mesh(new THREE.SphereGeometry(0.078, 12, 10), skinMat);
+    chinMesh.scale.set(0.96, 0.72, 1.00);
+    chinMesh.position.set(0, -0.084, 0.056);
     jawGroup.add(chinMesh);
 
-    // Curved row of irregular stained lower teeth inside jaw rim
-    for (let ti = -2; ti <= 2; ti++) {
-      const ang = ti * 0.22;
-      const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.018, 0.010), toothMat);
-      tooth.position.set(Math.sin(ang) * 0.052, -0.032, 0.064 + Math.cos(ang) * 0.056);
-      tooth.rotation.y = ang;
-      jawGroup.add(tooth);
+    for (let ti = -3; ti <= 3; ti++) {
+      const ang = ti * 0.21;
+      const cornerLift = Math.pow(Math.abs(ti) / 3, 2) * 0.026;
+      const hTooth = 0.017 + ((Math.abs(ti * 5 + 2) % 4) * 0.005);
+      const fang = new THREE.Mesh(new THREE.ConeGeometry(0.0085, hTooth, 5), ti % 2 === 0 ? toothMatAlt : toothMat);
+      fang.rotation.z = ((ti % 3) - 1) * -0.15;
+      fang.position.set(Math.sin(ang) * 0.090, -0.042 + cornerLift + hTooth * 0.4, 0.060 + Math.cos(ang) * 0.072);
+      jawGroup.add(fang);
     }
 
     headGroup.add(jawGroup);
@@ -1267,21 +1408,14 @@
       hood.scale.set(0.96, 1.24, 1.12);
       hood.position.set(0, 0.03, -0.05);
       headGroup.add(hood);
-      // Organic tousled wet dark fringe tucked naturally under hood brow (asymmetrical lengths & angles!)
-      const fringeSpecs = [
-        [-0.085, 0.155, 0.105, 0.075, 0.34],
-        [-0.045, 0.165, 0.118, 0.062, 0.18],
-        [ 0.008, 0.172, 0.122, 0.052, -0.10],
-        [ 0.058, 0.162, 0.114, 0.080, -0.28],
-        [ 0.092, 0.148, 0.100, 0.072, -0.42]
-      ];
-      for (const [fx, fy, fz, flen, frz] of fringeSpecs) {
-        const wisp = new THREE.Mesh(new THREE.ConeGeometry(0.018, flen, 5), hairMat);
-        wisp.position.set(fx, fy, fz);
-        wisp.rotation.z = Math.PI + frz;
-        wisp.rotation.x = 0.22;
-        headGroup.add(wisp);
-      }
+      // Natural shadowed dark hairline recessed cleanly under the hood crown (zero spiky geometric bars!)
+      const hairline = new THREE.Mesh(
+        new THREE.SphereGeometry(0.190, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.36),
+        hairMat
+      );
+      hairline.scale.set(0.81, 1.22, 0.94);
+      hairline.position.set(0, 0.02, -0.006);
+      headGroup.add(hairline);
     } else if (hs === 'cap' || app.outfitType === 'uniform') {
       const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.152, 0.10, 12), darkMat);
       crown.position.set(0, 0.21, -0.01);
