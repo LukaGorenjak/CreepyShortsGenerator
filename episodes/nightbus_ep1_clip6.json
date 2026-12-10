@@ -67,7 +67,7 @@
         "hairStyle": "hood_up",
         "hairColor": "#141820",
         "outfitType": "trenchcoat",
-        "outfitColor": "#7c2d12",
+        "outfitColor": "#4a2518",
         "expression": "grin",
         "accessory": "umbrella",
         "eyeBags": true,
@@ -248,9 +248,9 @@
           "id": "commuter",
           "charId": "commuter",
           "pos": [
-            -0.34,
+            -0.2,
             0,
-            -3.9
+            -4.1
           ],
           "rotY": 0.14,
           "seated": false,
@@ -261,9 +261,9 @@
           "id": "twin_commuter",
           "charId": "twin_commuter",
           "pos": [
-            0.36,
+            0.2,
             0,
-            -4.1
+            -4.5
           ],
           "rotY": -0.14,
           "seated": false,
@@ -284,7 +284,7 @@
           "type": "entity_seat_advance",
           "target": "twin_commuter",
           "deltaZ": 1.6,
-          "toX": 0.28,
+          "toX": 0.2,
           "at": 0.58,
           "dur": 0.28
         }
@@ -341,15 +341,15 @@
       "cameraMove": "slow_creep_push",
       "cameraPos": [
         0,
-        1.52,
-        0.45
+        1.44,
+        0.62
       ],
       "cameraLookAt": [
         0,
-        1.56,
+        1.44,
         -2.5
       ],
-      "fov": 62,
+      "fov": 68,
       "entities": [
         {
           "id": "commuter",
@@ -375,7 +375,7 @@
         {
           "type": "entity_lunge",
           "target": "commuter",
-          "endZ": -0.58,
+          "endZ": -0.95,
           "at": 0.24,
           "dur": 0.54
         },

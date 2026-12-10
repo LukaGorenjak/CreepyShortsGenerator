@@ -56,8 +56,9 @@ Verify **0 violations** (exact `10.0s`/clip, `≤14` words/beat, valid enums, an
 - Before any major renderer upgrade, archive a rendered `.mp4` baseline and tag the Git milestone.
 - Run `py build.py` to syntax-check all JS modules via `node --check` and auto-embed every story bundle into the zero-CORS `index.html` Story Switcher.
 
-### 4. Mandatory Visual, Kinetic Action & Export QA
+### 4. Mandatory Automated Episode-Wide Physics/Visual QA & Export Verification
 Before delivering any new story or renderer upgrade:
-1. Serve locally via a Node static server bound to `127.0.0.1` on a fresh port (`8748+`) and inspect keyframes across key kinetic beats, mid-beat cutaways, lighting shifts, and backwards-compatible stories in a live browser.
-2. **Strict Visual & Safe-Zone Audit:** Verify 8-Bit Ditherpunk contrast, legible diegetic props/cutaways, clear entity silhouettes, and TikTok Safe-Zone bounds (`x: 48..900, y: 290..1440`) with `hasRule` clearance below `y = 515`.
-3. Confirm **0 uncaught JS/WebGL errors**, verify WebCodecs H.264/AAC `.mp4` export, and cleanly stop the temporary Node QA server afterward.
+1. **Compile-Time Spatial Check (`merge_directors.py`):** Confirm **0 violations** (exact `10.0s`/clip, anti-repetition, and zero seat/chair clipping or seat misalignment).
+2. **Runtime Full-Episode Auto-QA (`▶ Scan Full 60s Episode` / `HorrorStudioAPI.runFullEpisodeQA()`):** Serve locally via a Node static server bound to `127.0.0.1` on a fresh port (`8748+`) and run the automated 90-frame inspector to confirm **0 errors** (`CHAIR_CLIPPING`, `SEAT_MISALIGNED`, `CAMERA_CLIPPING`, `TOO_DARK`, `FLAT_FRAME`, `FACE_CROPPED`).
+3. **Live Browser Visual & Safe-Zone Audit:** Visually inspect key close-ups, physical arm/jaw gestures, macro cutaways, and TikTok Safe-Zone bounds (`x: 48..900, y: 290..1440`) with `hasRule` clearance below `y = 515`.
+4. Confirm **0 uncaught JS/WebGL errors**, verify WebCodecs H.264/AAC `.mp4` export, and cleanly stop the temporary Node QA server afterward.

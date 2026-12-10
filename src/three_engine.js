@@ -1222,6 +1222,7 @@
   global.HorrorThreeEngine = {
     render3DFrame,
     resetCache,
+    getQAState: () => (scene && scene.userData ? scene.userData.qaState : null),
     isAvailable: () => typeof THREE !== 'undefined' && !webglFailed
   };
 })(window);

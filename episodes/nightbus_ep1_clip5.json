@@ -67,7 +67,7 @@
         "hairStyle": "hood_up",
         "hairColor": "#141820",
         "outfitType": "trenchcoat",
-        "outfitColor": "#7c2d12",
+        "outfitColor": "#4a2518",
         "expression": "grin",
         "accessory": "umbrella",
         "eyeBags": true,
@@ -161,11 +161,11 @@
           "id": "driver_pa",
           "charId": "driver_pa",
           "pos": [
-            -0.62,
+            -0.78,
             0,
-            -5.8
+            -6.8
           ],
-          "rotY": 0.4,
+          "rotY": 0.28,
           "seated": true,
           "glowingEyes": true
         }
@@ -319,12 +319,12 @@
       "cameraPos": [
         0,
         1.38,
-        -1.2
+        -4.8
       ],
       "cameraLookAt": [
         0,
         1.32,
-        -6.5
+        -9.5
       ],
       "fov": 62,
       "entities": [
@@ -332,9 +332,9 @@
           "id": "commuter",
           "charId": "commuter",
           "pos": [
-            0.45,
+            0.78,
             0,
-            1.8
+            -1.4
           ],
           "rotY": 3.14,
           "seated": true,

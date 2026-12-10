@@ -56,6 +56,94 @@ ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_FILTERS = {"clean", "door_muffle", "telephone", "pipe_echo", "bluetooth_tinny"}
 ALLOWED_SEAMS = {"hard_cut", "flash_cut", "match_zoom", "black_snap", "loop_seamless"}
 
+BUS_SEAT_ROWS_Z = [-1.4, -3.2, -5.0, -6.8, -8.6, -10.4]
+BUS_SEAT_X = [-0.78, 0.78]
+
+
+def audit_vehicle_spatial(bid: str, env: dict, entities: list, actions: list, errors: list):
+    """Compile-time 3D physics collision audit for vehicle_cabin seats & aisle clearance."""
+    if not isinstance(env, dict) or env.get("type") != "vehicle_cabin":
+        return
+
+    ent_map = {e.get("id") or e.get("charId"): e for e in entities}
+
+    def hits_bus_seat(px: float, pz: float):
+        if abs(px) > 1.32:  # intentionally outside bus glass
+            return None
+        for ri, rz in enumerate(BUS_SEAT_ROWS_Z):
+            for sx in BUS_SEAT_X:
+                # Seat box: x in [sx-0.42, sx+0.42], z in [rz-0.30, rz+0.28]; entity radius ~0.16 x 0.14
+                if abs(px - sx) < 0.52 and (pz > rz - 0.42 and pz < rz + 0.40):
+                    return f"Bus Seat Row {ri + 1} ({'Left' if sx < 0 else 'Right'} at x={sx}, z={rz})"
+        return None
+
+    def nearest_seat_dist(px: float, pz: float):
+        best = (999.0, None)
+        for ri, rz in enumerate(BUS_SEAT_ROWS_Z):
+            for sx in BUS_SEAT_X:
+                d = max(abs(px - sx), abs(pz - rz))
+                if d < best[0]:
+                    best = (d, f"Row {ri + 1} ({'Left' if sx < 0 else 'Right'} [{sx}, 0, {rz}])")
+        return best
+
+    for e in entities:
+        eid = e.get("id") or e.get("charId") or "entity"
+        p0 = e.get("pos", [0, 0, -4.5])
+        px, pz = float(p0[0]), float(p0[2])
+        if abs(px) > 1.32:
+            continue
+        if e.get("seated"):
+            dist, lbl = nearest_seat_dist(px, pz)
+            if dist > 0.25:
+                errors.append(
+                    f"{bid}: SPATIAL SEAT_MISALIGNED — seated '{eid}' at ({px:.2f}, {pz:.2f}) does not sit on a bus seat (nearest: {lbl})"
+                )
+        else:
+            hit = hits_bus_seat(px, pz)
+            if hit:
+                errors.append(
+                    f"{bid}: SPATIAL CHAIR_CLIPPING — standing '{eid}' at ({px:.2f}, {pz:.2f}) clips through {hit}"
+                )
+
+    # Audit kinetic action paths (entity_walk_across & entity_seat_advance!)
+    for act in actions:
+        atype = act.get("type")
+        target = ent_map.get(act.get("target")) or (entities[0] if entities else None)
+        if not target:
+            continue
+        eid = target.get("id") or "entity"
+        p0 = target.get("pos", [0, 0, -4.5])
+        if atype == "entity_walk_across":
+            fx = float(act.get("fromX", p0[0]))
+            tx = float(act.get("toX", p0[0]))
+            fz = float(act.get("fromZ", p0[2]))
+            tz = float(act.get("toZ", p0[2]))
+            for step in range(6):
+                u = step / 5.0
+                cx = fx + (tx - fx) * u
+                cz = fz + (tz - fz) * u
+                hit = hits_bus_seat(cx, cz)
+                if hit:
+                    errors.append(
+                        f"{bid}: SPATIAL CHAIR_CLIPPING — '{eid}' walk path ({cx:.2f}, {cz:.2f}) clips through {hit}"
+                    )
+                    break
+        elif atype == "entity_seat_advance":
+            nx = float(act.get("toX", p0[0]))
+            nz = float(p0[2]) + float(act.get("deltaZ", 3.6))
+            if target.get("seated"):
+                dist, lbl = nearest_seat_dist(nx, nz)
+                if dist > 0.25:
+                    errors.append(
+                        f"{bid}: SPATIAL SEAT_MISALIGNED — seated '{eid}' advance target ({nx:.2f}, {nz:.2f}) misses bus seat (nearest: {lbl})"
+                    )
+            else:
+                hit = hits_bus_seat(nx, nz)
+                if hit:
+                    errors.append(
+                        f"{bid}: SPATIAL CHAIR_CLIPPING — standing '{eid}' advance target ({nx:.2f}, {nz:.2f}) clips through {hit}"
+                    )
+
 
 def load_json(folder: pathlib.Path, name: str, required: bool = True):
     p = folder / name
@@ -204,12 +292,13 @@ def compile_directors(story_dir: pathlib.Path):
                 if asx.get("sfx") not in ALLOWED_SFX:
                     errors.append(f"{bid}: invalid actionSfx {asx.get('sfx')!r}")
 
-            # Validate entities charIds
+            # Validate entities charIds & run compile-time 3D spatial collision audit (Director 10!)
             entities = cb.get("entities", [])
             for ent in entities:
                 ecid = ent.get("charId") or ent.get("id")
                 if ecid and ecid not in char_map:
                     errors.append(f"{bid}: entity charId {ecid!r} not in 02_cast_bible.json")
+            audit_vehicle_spatial(bid, env, entities, actions, errors)
 
             beat_out = {
                 "id": bid,

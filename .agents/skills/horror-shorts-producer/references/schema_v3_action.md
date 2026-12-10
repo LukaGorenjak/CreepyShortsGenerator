@@ -39,6 +39,18 @@ Any beat carrying `environment`, `cameraMove`, `actions[]`, or `cutaway` routes 
   - `type`: `"stop_button_macro"` | `"led_sign_macro"` | `"mirror_eyes_macro"` | `"window_reflection_macro"` | `"watch_clock_macro"` | `"ticket_macro"` | `"phone_alert_macro"` | `"door_handle_macro"`
 - **`actionSfx[]`:** Secondary timed foley triggers `[{ sfx, offsetSec }]` supporting both classic SFX and Schema v3.0 foley (`bus_brakes`, `bus_bell`, `glass_slam`, `bulb_pop`, `pneumatic_door`, `heavy_footsteps`, `whisper_burst`, `rain_thunder`).
 
+## High-Detail Anatomical Rig & Physical Movement Standard (`v1.9` Promoted)
+Even inside 8-Bit Ditherpunk 3D (`270×480` → `1080×1920`), every character in `src/three_textures_rig.js` (`buildEntity3D`) MUST include:
+- **Sculpted Anatomical Face:** High-res (`1024×512`) stippled skin topography (crow's feet, bruised tear-troughs, patchy stubble, sunken buccal cheeks), sculpted 3D brow ridge, cheekbones, anatomical nose bridge, recessed 3D eyeballs with mismatched pupils + glints, and an **articulated hinged 3D lower jaw** that moves while speaking and unhinges during lunges.
+- **Open-Front Hoods & Layered Coats:** `hood_up` wraps back/sides (`phiStart=0.80*PI, phiLength=1.40*PI, DoubleSide`) so the gaunt face stays 100% unobstructed; coats use textured fabric weave (`coatWeave`), folded lapels, collar, belt, and buttons.
+- **Physical Multi-Joint Arm & Leg Choreography:** 2-segment arms (`upperArm → elbow → forearm → 5-fingered hand`) + bending knees that breathe, gesture while speaking, grip poles/edges when peeking, counter-swing while walking, claw forward while crawling, and reach wide during lunges — never stiff cylinders.
+- **Off-Axis Cutaways & Scare Rim Lighting:** Build macro cutaways at `OX` with camera centered on `OX` and `fog: false`; activate under-chin `lungeKey` rim lighting during `entity_lunge` so blackout climaxes stay terrifyingly legible.
+
+## Automated Episode-Wide 3D Spatial & Frame QA (`v1.10` Promoted)
+Every episode MUST pass **two-stage automated QA** before export:
+1. **Compile-Time Spatial Audit (`merge_directors.py`):** Verifies standing/walking paths stay clear of seats/obstacles (in `vehicle_cabin`: open aisle `x ∈ [-0.28, 0.28]` or clear row gaps `z ∈ {-2.3, -4.1, -5.9, -7.7, -9.5}`) and seated characters sit cleanly on real seats (`x = ±0.78`, `z ∈ seatRowZ`).
+2. **Runtime 90-Frame Auto-QA Inspector (`src/auto_qa_inspector.js` / `HorrorStudioAPI.runFullEpisodeQA()`):** Scans 5 frames/beat across the entire 60s episode for `CHAIR_CLIPPING`, `SEAT_MISALIGNED`, `POLE_CLIPPING`, `CAMERA_CLIPPING`, `FACE_CROPPED`, `TOO_DARK`, `FLAT_FRAME`, and `LOW_MOTION`.
+
 ## Anti-Repetition Contract (`v1.7`)
 1. Every Schema v3.0 beat MUST contain `actions.length >= 1` OR a mid-beat `cutaway`.
 2. No two consecutive beats may share the identical `(environment.type, cameraMove)` pair without a mid-beat `cutaway`.

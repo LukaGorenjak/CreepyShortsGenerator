@@ -109,20 +109,30 @@
     const yellowPoleMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.42, metalness: 0.22 });
 
     const seatRowZ = [-1.4, -3.2, -5.0, -6.8, -8.6, -10.4];
+    const qaObstacles = [];
+    const qaSeats = [];
     for (let r = 0; r < seatRowZ.length; r++) {
       const rz = seatRowZ[r];
       for (const side of [-1, 1]) {
         const sx = side * 0.78;
+        const sideLbl = side < 0 ? 'Left' : 'Right';
+        const seatLabel = `Bus Seat Row ${r + 1} (${sideLbl})`;
         const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.13, 0.56), seatMat);
         cushion.position.set(sx, 0.48, rz);
         cushion.castShadow = true;
         cushion.receiveShadow = true;
+        cushion.userData = { qaRole: 'obstacle', qaKind: 'seat', qaLabel: seatLabel, seatRow: r, seatSide: side };
         g.add(cushion);
 
         const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.72, 0.12), seatMat);
         backrest.position.set(sx, 0.86, rz - 0.24);
         backrest.castShadow = true;
+        backrest.userData = { qaRole: 'obstacle', qaKind: 'seat_back', qaLabel: seatLabel, seatRow: r, seatSide: side };
         g.add(backrest);
+
+        qaObstacles.push({ mesh: cushion, kind: 'seat', label: seatLabel, seatRow: r, seatSide: side, x: sx, z: rz });
+        qaObstacles.push({ mesh: backrest, kind: 'seat_back', label: seatLabel, seatRow: r, seatSide: side, x: sx, z: rz - 0.24 });
+        qaSeats.push({ row: r, side, x: sx, z: rz, label: seatLabel });
 
         // Chrome grab handle across top of seatback
         const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.82, 6), chromeMat);
@@ -141,7 +151,9 @@
         for (const side of [-1, 1]) {
           const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, h, 7), yellowPoleMat);
           pole.position.set(side * 0.42, h / 2, rz + 0.28);
+          pole.userData = { qaRole: 'obstacle', qaKind: 'pole', qaLabel: `Stanchion Pole Row ${r + 1}` };
           g.add(pole);
+          qaObstacles.push({ mesh: pole, kind: 'pole', label: `Stanchion Pole Row ${r + 1}`, x: side * 0.42, z: rz + 0.28 });
         }
       }
     }
@@ -252,7 +264,9 @@
       doorPivot,
       ceil,
       stopBtnMat,
-      seatRowZ
+      seatRowZ,
+      qaObstacles,
+      qaSeats
     };
   }
 
@@ -827,6 +841,7 @@
 
       const entry = {
         id: es.id || `ent_${idx}`,
+        charId: es.charId || es.id || `ent_${idx}`,
         rig,
         basePos: [...p0],
         baseRotY: rig.rotation.y,
@@ -915,14 +930,91 @@
         cl.mat.color.setHex(cl.baseColor);
       });
 
-      // Reset entities to baseline before applying action transforms
+      // Reset entities to lifelike physical breathing + multi-joint arm/hand/jaw baseline!
       entities.forEach((e, idx) => {
-        e.rig.position.set(e.basePos[0], e.basePos[1] + Math.sin(t * 2.2 + idx) * 0.012, e.basePos[2]);
-        e.rig.rotation.set(0, e.baseRotY, 0);
-        if (e.rig.userData.head) e.rig.userData.head.rotation.set(0, 0, Math.sin(t * 1.3 + idx) * 0.05);
-        if (e.rig.userData.skull) e.rig.userData.skull.scale.set(0.76, 1.28, 0.90);
-        if (e.rig.userData.leftArm) e.rig.userData.leftArm.rotation.set(0, 0, 0);
-        if (e.rig.userData.rightArm) e.rig.userData.rightArm.rotation.set(0, 0, 0);
+        const u = e.rig.userData || {};
+        const breath = Math.sin(t * 2.4 + idx * 1.3);
+        const sway = Math.sin(t * 1.15 + idx * 0.9);
+        const isSpeaking = beat.speakerCharacterId && (beat.speakerCharacterId === e.id || beat.speakerCharacterId === (e.charId || e.id));
+
+        e.rig.position.set(e.basePos[0], e.basePos[1] + breath * 0.010, e.basePos[2]);
+        e.rig.rotation.set(0, e.baseRotY, sway * 0.018);
+
+        if (u.torsoGroup) {
+          u.torsoGroup.position.y = e.seated ? -0.24 : 0;
+          u.torsoGroup.rotation.x = e.seated ? 0.06 + breath * 0.025 : 0.03 + breath * 0.02;
+          u.torsoGroup.rotation.y = sway * 0.04;
+        }
+        if (u.head) {
+          u.head.rotation.set(
+            e.seated ? -0.04 + breath * 0.03 : breath * 0.03,
+            Math.sin(t * 0.8 + idx) * 0.06,
+            Math.sin(t * 1.35 + idx) * 0.085
+          );
+        }
+        if (u.skull) u.skull.scale.set(0.79, 1.24, 0.92);
+
+        // Hinged 3D lower jaw: subtle eerie breathing parting, or active talking articulation when speaking!
+        if (u.jaw) {
+          if (isSpeaking) {
+            const talk = Math.abs(Math.sin(t * 14.5) * Math.cos(t * 6.3));
+            u.jaw.rotation.x = 0.08 + talk * 0.28;
+          } else {
+            u.jaw.rotation.x = 0.04 + Math.max(0, breath) * 0.05;
+          }
+        }
+
+        // Multi-joint physical arms: NEVER frozen stiff at sides!
+        if (e.seated) {
+          // Seated posture: elbows bent forward resting on knees/umbrella with subtle finger drumming & speaking gestures!
+          if (u.leftArm) u.leftArm.rotation.set(-0.52 + breath * 0.05, 0, -0.10);
+          if (u.leftForearm) u.leftForearm.rotation.set(-0.78 + Math.sin(t * 3.2 + idx) * 0.06, 0, 0.14);
+          if (u.rightArm) {
+            u.rightArm.rotation.set(
+              isSpeaking ? (-0.98 + Math.sin(t * 4.2) * 0.14) : (-0.58 + breath * 0.06),
+              0,
+              isSpeaking ? 0.18 : 0.10
+            );
+          }
+          if (u.rightForearm) {
+            u.rightForearm.rotation.set(
+              isSpeaking ? (-0.92 + Math.cos(t * 5.6) * 0.18) : (-0.82 + Math.sin(t * 2.6) * 0.06),
+              0,
+              -0.14
+            );
+          }
+          if (u.leftLeg) u.leftLeg.rotation.set(-Math.PI * 0.46, 0, 0);
+          if (u.leftKnee) u.leftKnee.rotation.set(Math.PI * 0.45, 0, 0);
+          if (u.rightLeg) u.rightLeg.rotation.set(-Math.PI * 0.46, 0, 0);
+          if (u.rightKnee) u.rightKnee.rotation.set(Math.PI * 0.45, 0, 0);
+        } else {
+          // Standing posture: subtle hunched menace, elbows slightly bent, hands twitching/beckoning!
+          if (u.leftArm) u.leftArm.rotation.set(-0.22 + sway * 0.14, 0, -0.12 - breath * 0.04);
+          if (u.leftForearm) u.leftForearm.rotation.set(-0.46 + Math.sin(t * 2.8 + idx) * 0.10, 0, 0.08);
+          if (u.rightArm) {
+            u.rightArm.rotation.set(
+              isSpeaking ? (-0.85 + Math.sin(t * 4.4) * 0.18) : (-0.34 - sway * 0.12),
+              0,
+              isSpeaking ? 0.22 : 0.12
+            );
+          }
+          if (u.rightForearm) {
+            u.rightForearm.rotation.set(
+              isSpeaking ? (-0.75 + Math.cos(t * 5.2) * 0.22) : (-0.62 + Math.sin(t * 2.3) * 0.10),
+              0,
+              -0.10
+            );
+          }
+          if (u.leftLeg) u.leftLeg.rotation.set(0, 0, 0);
+          if (u.leftKnee) u.leftKnee.rotation.set(0, 0, 0);
+          if (u.rightLeg) u.rightLeg.rotation.set(0, 0, 0);
+          if (u.rightKnee) u.rightKnee.rotation.set(0, 0, 0);
+        }
+
+        // Subtle eerie finger curl & beckoning twitch
+        if (u.leftFingers) u.leftFingers.rotation.x = 0.25 + Math.sin(t * 5.2 + idx) * 0.18;
+        if (u.rightFingers) u.rightFingers.rotation.x = 0.28 + Math.cos(t * 4.6 + idx) * 0.22;
+
         e.rig.visible = true;
       });
       if (slamHand) slamHand.visible = false;
@@ -1015,29 +1107,43 @@
 
           case 'entity_head_snap': {
             if (targetEnt && passed && targetEnt.rig.userData.head) {
+              const u = targetEnt.rig.userData;
               const startYaw = typeof act.fromYaw === 'number' ? act.fromYaw : Math.PI;
               const endYaw = typeof act.toYaw === 'number' ? act.toYaw : 0;
               const snapP = easeOutCubic(ap);
-              targetEnt.rig.userData.head.rotation.y = lerp(startYaw, endYaw, snapP);
-              targetEnt.rig.userData.head.rotation.z = active ? Math.sin(ap * Math.PI * 6) * 0.18 : 0.14;
-              if (targetEnt.rig.userData.eyeGlints) targetEnt.rig.userData.eyeGlints.visible = true;
+              u.head.rotation.y = lerp(startYaw, endYaw, snapP);
+              u.head.rotation.z = active ? Math.sin(ap * Math.PI * 6) * 0.20 : 0.14;
+              if (u.jaw) u.jaw.rotation.x = Math.max(u.jaw.rotation.x, 0.26 * snapP);
+              // Slow eerie raised right arm beckoning / pointing right after head snaps!
+              if (u.rightArm) u.rightArm.rotation.set(lerp(-0.35, -1.28, snapP), 0, 0.22 * snapP);
+              if (u.rightForearm) u.rightForearm.rotation.set(lerp(-0.55, -0.42 + Math.sin(t * 7) * 0.14, snapP), 0, -0.10);
+              if (u.rightFingers) u.rightFingers.rotation.x = 0.55 + Math.sin(t * 12) * 0.35;
+              if (u.eyeGlints) u.eyeGlints.visible = true;
             }
             break;
           }
 
           case 'entity_lunge': {
             if (targetEnt && passed) {
+              const u = targetEnt.rig.userData;
               const lp = easeOutCubic(ap);
               const endZ = typeof act.endZ === 'number' ? act.endZ : (camBase[2] - 0.88);
               targetEnt.rig.position.z = lerp(targetEnt.basePos[2], endZ, lp);
               targetEnt.rig.position.x = lerp(targetEnt.basePos[0], camBase[0], lp);
               targetEnt.rig.position.y = targetEnt.basePos[1] + Math.sin(lp * Math.PI) * 0.10;
-              if (targetEnt.rig.userData.leftArm) targetEnt.rig.userData.leftArm.rotation.x = -1.65 * lp;
-              if (targetEnt.rig.userData.rightArm) targetEnt.rig.userData.rightArm.rotation.x = -1.65 * lp;
-              if (targetEnt.rig.userData.skull) targetEnt.rig.userData.skull.scale.set(0.72, 1.46, 0.94);
+              // Violent grasping reach: upper arms throw forward, elbows flex wide, fingers clawing!
+              if (u.leftArm) u.leftArm.rotation.set(-1.55 * lp, 0, -0.34 * lp);
+              if (u.rightArm) u.rightArm.rotation.set(-1.55 * lp, 0, 0.34 * lp);
+              if (u.leftForearm) u.leftForearm.rotation.set(-0.55 * lp, 0, 0.28 * lp);
+              if (u.rightForearm) u.rightForearm.rotation.set(-0.55 * lp, 0, -0.28 * lp);
+              if (u.leftFingers) u.leftFingers.rotation.x = 0.65 * lp;
+              if (u.rightFingers) u.rightFingers.rotation.x = 0.65 * lp;
+              // Unhinged 3D lower jaw drops wide open during lunge!
+              if (u.jaw) u.jaw.rotation.x = lerp(0.10, 0.62, lp);
+              if (u.skull) u.skull.scale.set(0.74, 1.38, 0.94);
               // Harsh under-chin chiaroscuro scare light so lunging gaunt face cuts violently through blackout!
               lungeKey.position.set(camBase[0] + 0.18, camBase[1] - 0.05, camBase[2] + 0.05);
-              lungeKey.intensity = lerp(1.8, 5.8, lp);
+              lungeKey.intensity = lerp(2.2, 6.0, lp);
               fx.extraShake = Math.max(fx.extraShake, 14 * lp);
             }
             break;
@@ -1045,25 +1151,44 @@
 
           case 'entity_stand_up': {
             if (targetEnt && passed) {
-              const sp = easeOutCubic(ap);
-              if (targetEnt.rig.userData.torsoGroup) {
-                targetEnt.rig.userData.torsoGroup.position.y = lerp(-0.26, 0.32, sp);
-              }
-              targetEnt.rig.position.x = lerp(targetEnt.basePos[0], 0, sp * 0.7);
-              if (targetEnt.rig.userData.head) targetEnt.rig.userData.head.rotation.x = 0.25 * sp; // hunched under bus ceiling!
+              const u = targetEnt.rig.userData;
+              // Stage 1 (ap 0..0.42): rise straight up & step into clear legroom in front of knees; Stage 2: step cleanly into center aisle!
+              const riseP = easeOutCubic(clamp(ap / 0.42, 0, 1));
+              const stepP = easeOutCubic(clamp((ap - 0.42) / 0.58, 0, 1));
+              if (u.torsoGroup) u.torsoGroup.position.y = lerp(-0.24, 0.14, riseP);
+              if (u.leftLeg) u.leftLeg.rotation.x = lerp(-Math.PI * 0.46, 0, riseP);
+              if (u.leftKnee) u.leftKnee.rotation.x = lerp(Math.PI * 0.45, 0, riseP);
+              if (u.rightLeg) u.rightLeg.rotation.x = lerp(-Math.PI * 0.46, 0, riseP);
+              if (u.rightKnee) u.rightKnee.rotation.x = lerp(Math.PI * 0.45, 0, riseP);
+              // Left arm reaches HIGH overhead to grip bus ceiling rail while right arm gestures forward!
+              if (u.leftArm) u.leftArm.rotation.set(lerp(-0.5, -2.55, riseP), 0, -0.28 * riseP);
+              if (u.leftForearm) u.leftForearm.rotation.set(lerp(-0.7, -0.35, riseP), 0, 0);
+              if (u.rightArm) u.rightArm.rotation.set(lerp(-0.5, -1.15, stepP), 0, 0.18 * stepP);
+              if (u.rightForearm) u.rightForearm.rotation.set(-0.62, 0, -0.12);
+              const fwdZ = Math.cos(targetEnt.baseRotY || 0) * 0.68;
+              targetEnt.rig.position.z = lerp(targetEnt.basePos[2], targetEnt.basePos[2] + fwdZ, riseP);
+              targetEnt.rig.position.x = lerp(targetEnt.basePos[0], 0, stepP);
+              if (u.head) u.head.rotation.x = 0.20 * riseP;
+              if (u.jaw) u.jaw.rotation.x = 0.24 * riseP;
             }
             break;
           }
 
           case 'entity_peek_and_duck': {
             if (targetEnt) {
+              const u = targetEnt.rig.userData;
               const peekDir = act.side === 'left' ? -1 : 1;
               if (active) {
                 const curve = Math.sin(ap * Math.PI);
-                targetEnt.rig.position.x = targetEnt.basePos[0] - peekDir * curve * 0.62;
-                targetEnt.rig.rotation.z = peekDir * curve * 0.22;
+                targetEnt.rig.position.x = targetEnt.basePos[0] - peekDir * curve * 0.46;
+                targetEnt.rig.rotation.z = peekDir * curve * 0.18;
+                // Reach outer arm out to physically grip shelter post / seatback while leaning!
+                const reachArm = peekDir > 0 ? u.leftArm : u.rightArm;
+                const reachFore = peekDir > 0 ? u.leftForearm : u.rightForearm;
+                if (reachArm) reachArm.rotation.set(-1.15 * curve, 0, -peekDir * 0.45 * curve);
+                if (reachFore) reachFore.rotation.set(-0.55 * curve, 0, 0);
               } else {
-                targetEnt.rig.position.x = targetEnt.basePos[0] + peekDir * 0.35;
+                targetEnt.rig.position.x = targetEnt.basePos[0] + peekDir * 0.15;
               }
             }
             break;
@@ -1071,22 +1196,46 @@
 
           case 'entity_walk_across': {
             if (targetEnt && passed) {
-              const fromX = typeof act.fromX === 'number' ? act.fromX : -1.35;
-              const toX = typeof act.toX === 'number' ? act.toX : 1.35;
+              const u = targetEnt.rig.userData;
+              const fromX = typeof act.fromX === 'number' ? act.fromX : -0.32;
+              const toX = typeof act.toX === 'number' ? act.toX : 0.32;
+              const fromZ = typeof act.fromZ === 'number' ? act.fromZ : targetEnt.basePos[2];
+              const toZ = typeof act.toZ === 'number' ? act.toZ : targetEnt.basePos[2];
               targetEnt.rig.position.x = lerp(fromX, toX, ap);
-              targetEnt.rig.position.y = targetEnt.basePos[1] + Math.abs(Math.sin(ap * Math.PI * 6)) * 0.08;
-              targetEnt.rig.rotation.y = toX > fromX ? Math.PI / 2 : -Math.PI / 2;
+              targetEnt.rig.position.z = lerp(fromZ, toZ, ap);
+              const stride = Math.sin(ap * Math.PI * 5);
+              targetEnt.rig.position.y = targetEnt.basePos[1] + Math.abs(stride) * 0.06;
+              // Face actual travel direction!
+              const dx = toX - fromX, dz = toZ - fromZ;
+              if (Math.hypot(dx, dz) > 0.05) targetEnt.rig.rotation.y = Math.atan2(dx, dz);
+              // Physical counter-swinging arms, bent elbows & striding legs/knees!
+              if (u.leftArm) u.leftArm.rotation.set(stride * 0.72 - 0.15, 0, -0.10);
+              if (u.rightArm) u.rightArm.rotation.set(-stride * 0.72 - 0.15, 0, 0.10);
+              if (u.leftForearm) u.leftForearm.rotation.set(-0.55 - Math.max(0, -stride) * 0.45, 0, 0);
+              if (u.rightForearm) u.rightForearm.rotation.set(-0.55 - Math.max(0, stride) * 0.45, 0, 0);
+              if (u.leftLeg) u.leftLeg.rotation.set(-stride * 0.58, 0, 0);
+              if (u.rightLeg) u.rightLeg.rotation.set(stride * 0.58, 0, 0);
+              if (u.leftKnee) u.leftKnee.rotation.set(Math.max(0, stride) * 0.65, 0, 0);
+              if (u.rightKnee) u.rightKnee.rotation.set(Math.max(0, -stride) * 0.65, 0, 0);
             }
             break;
           }
 
           case 'entity_crawl_approach': {
             if (targetEnt && passed) {
+              const u = targetEnt.rig.userData;
               const cp = easeOutCubic(ap);
+              const crawlCycle = Math.sin(t * 13);
               targetEnt.rig.rotation.x = -1.25;
-              targetEnt.rig.position.y = 0.36 + Math.abs(Math.sin(t * 14)) * 0.07;
+              targetEnt.rig.position.y = 0.34 + Math.abs(crawlCycle) * 0.06;
               targetEnt.rig.position.z = lerp(targetEnt.basePos[2], camBase[2] - 1.15, cp);
-              if (targetEnt.rig.userData.head) targetEnt.rig.userData.head.rotation.x = 1.15;
+              if (u.head) u.head.rotation.x = 1.12;
+              if (u.jaw) u.jaw.rotation.x = 0.34 + Math.abs(crawlCycle) * 0.18;
+              // Alternating frantic reaching crawl strokes with arms & bent elbows!
+              if (u.leftArm) u.leftArm.rotation.set(-1.35 + crawlCycle * 0.75, 0, -0.25);
+              if (u.rightArm) u.rightArm.rotation.set(-1.35 - crawlCycle * 0.75, 0, 0.25);
+              if (u.leftForearm) u.leftForearm.rotation.set(-0.65 - crawlCycle * 0.45, 0, 0);
+              if (u.rightForearm) u.rightForearm.rotation.set(-0.65 + crawlCycle * 0.45, 0, 0);
             }
             break;
           }
@@ -1164,6 +1313,15 @@
         const cp = windowProg(p, cut.at ?? 0.45, cut.dur ?? 0.32);
         cutawayRig.anim(cp, t, camera);
         camera.updateProjectionMatrix();
+        scene.userData.qaState = {
+          beatId: beat.id,
+          envType,
+          activeCutaway: cut.type,
+          entities,
+          obstacles: envData.qaObstacles || [],
+          seats: envData.qaSeats || [],
+          camera
+        };
         return fx;
       }
 
@@ -1261,6 +1419,17 @@
       if (envData.ceil && ceilPx) {
         envData.ceil.position.y = Math.max(1.55, 2.5 - ceilPx * 0.003);
       }
+
+      // Expose live world-space scene state for Automated Episode QA Inspector!
+      scene.userData.qaState = {
+        beatId: beat.id,
+        envType,
+        activeCutaway: null,
+        entities,
+        obstacles: envData.qaObstacles || [],
+        seats: envData.qaSeats || [],
+        camera
+      };
 
       return fx;
     };

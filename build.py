@@ -18,6 +18,7 @@ JS_ORDER = [
     'hud_postfx.js',
     'audio.js',
     'exporter.js',
+    'auto_qa_inspector.js',
     'app.js',
 ]
 
@@ -268,6 +269,21 @@ HTML = f"""<!DOCTYPE html>
     }}
     .mini-btn:hover {{ background: #22304f; color: #fff; }}
 
+    .qa-summary {{
+      font-size: 12px; font-family: monospace; padding: 8px 10px; border-radius: 8px;
+      background: #0a0f1c; border: 1px solid var(--border); color: var(--muted);
+    }}
+    .qa-summary.pass {{ border-color: #22c55e; color: #86efac; background: rgba(34,197,94,0.1); }}
+    .qa-summary.fail {{ border-color: #ef4444; color: #fca5a5; background: rgba(239,68,68,0.12); }}
+    .qa-list {{ display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }}
+    .qa-item {{
+      background: #0b101d; border: 1px solid #26334f; border-left: 4px solid var(--red);
+      border-radius: 7px; padding: 7px 9px; font-size: 11px; display: flex; flex-direction: column; gap: 4px;
+    }}
+    .qa-item.warn {{ border-left-color: var(--yellow); }}
+    .qa-item-top {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: monospace; }}
+    .qa-fix {{ color: #93c5fd; font-family: monospace; font-size: 10.5px; }}
+
     details summary {{
       cursor: pointer; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px;
     }}
@@ -334,6 +350,16 @@ HTML = f"""<!DOCTYPE html>
       <div class="card">
         <h2>6 Modular 10-Second Clips (Click to Jump)</h2>
         <div id="clipTabs" class="clip-tabs"></div>
+      </div>
+
+      <!-- AUTOMATED FULL-EPISODE QA INSPECTOR -->
+      <div class="card">
+        <h2>
+          <span>🔍 Auto-QA Episode Inspector (Collision, Framing & Readability)</span>
+          <button id="btnRunAutoQA" class="mini-btn" style="background:#dc2626;color:#fff;border-color:#ef4444;">▶ Scan Full 60s Episode</button>
+        </h2>
+        <div id="qaSummary" class="qa-summary">Click "Scan Full 60s Episode" to detect chair/wall clipping, seat misalignment, dark frames, or cropped faces.</div>
+        <div id="qaFindingsList" class="qa-list"></div>
       </div>
 
       <!-- EXPORT ENGINE -->

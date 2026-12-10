@@ -79,7 +79,7 @@
             "hairStyle": "hood_up",
             "hairColor": "#141820",
             "outfitType": "trenchcoat",
-            "outfitColor": "#7c2d12",
+            "outfitColor": "#4a2518",
             "expression": "grin",
             "accessory": "umbrella",
             "eyeBags": true,
@@ -261,9 +261,9 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                0.76,
+                0.78,
                 0,
-                -10.2
+                -10.4
               ],
               "rotY": -0.15,
               "seated": true
@@ -348,9 +348,9 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                0.76,
+                0.78,
                 0,
-                -10.2
+                -10.4
               ],
               "rotY": 0,
               "seated": true
@@ -468,7 +468,7 @@
             "hairStyle": "hood_up",
             "hairColor": "#141820",
             "outfitType": "trenchcoat",
-            "outfitColor": "#7c2d12",
+            "outfitColor": "#4a2518",
             "expression": "grin",
             "accessory": "umbrella",
             "eyeBags": true,
@@ -563,7 +563,7 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                0.68,
+                0.78,
                 0,
                 -6.8
               ],
@@ -575,9 +575,9 @@
               "id": "commuter_rear",
               "charId": "commuter",
               "pos": [
-                0.18,
+                0.04,
                 0,
-                1.4
+                1.2
               ],
               "rotY": 3.14,
               "seated": false,
@@ -643,14 +643,14 @@
           },
           "cameraMove": "crouch_peek",
           "cameraPos": [
-            0.18,
+            0.1,
             1.32,
             0.15
           ],
           "cameraLookAt": [
-            0,
-            1.22,
-            -7.0
+            0.35,
+            1.24,
+            -6.4
           ],
           "fov": 64,
           "entities": [
@@ -658,11 +658,11 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                0.74,
+                0.78,
                 0,
-                -8.4
+                -8.6
               ],
-              "rotY": -0.15,
+              "rotY": -0.2,
               "seated": true,
               "glowingEyes": true
             }
@@ -682,8 +682,8 @@
             {
               "type": "entity_seat_advance",
               "target": "commuter",
-              "deltaZ": 4.0,
-              "toX": 0.56,
+              "deltaZ": 3.6,
+              "toX": 0.78,
               "at": 0.52,
               "dur": 0.32
             }
@@ -736,26 +736,26 @@
           },
           "cameraMove": "snap_zoom_scare",
           "cameraPos": [
-            0.08,
-            1.34,
-            -0.8
+            0.06,
+            1.32,
+            -0.3
           ],
           "cameraLookAt": [
-            0.22,
-            1.36,
-            -4.4
+            0.68,
+            1.18,
+            -3.2
           ],
-          "fov": 58,
+          "fov": 64,
           "entities": [
             {
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                0.28,
+                0.78,
                 0,
-                -3.5
+                -3.2
               ],
-              "rotY": -0.12,
+              "rotY": -0.38,
               "seated": true,
               "glowingEyes": true
             }
@@ -764,16 +764,16 @@
             {
               "type": "entity_head_snap",
               "target": "commuter",
-              "fromYaw": 0.9,
-              "toYaw": -0.05,
-              "at": 0.2,
-              "dur": 0.25
+              "fromYaw": 0.85,
+              "toYaw": 0.05,
+              "at": 0.18,
+              "dur": 0.26
             },
             {
               "type": "subliminal_face_flash",
               "target": "commuter",
-              "at": 0.68,
-              "dur": 0.16
+              "at": 0.72,
+              "dur": 0.14
             }
           ],
           "lighting": {
@@ -869,7 +869,7 @@
             "hairStyle": "hood_up",
             "hairColor": "#141820",
             "outfitType": "trenchcoat",
-            "outfitColor": "#7c2d12",
+            "outfitColor": "#4a2518",
             "expression": "grin",
             "accessory": "umbrella",
             "eyeBags": true,
@@ -948,7 +948,7 @@
           },
           "cameraMove": "sprint_bob",
           "cameraPos": [
-            0.12,
+            0.06,
             1.38,
             0.55
           ],
@@ -963,11 +963,11 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                0.66,
+                0.78,
                 0,
                 -5.0
               ],
-              "rotY": -0.1,
+              "rotY": -0.18,
               "seated": true
             }
           ],
@@ -1136,11 +1136,11 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                -0.55,
+                -0.14,
                 0,
-                -4.6
+                -4.1
               ],
-              "rotY": 0.2,
+              "rotY": 0.14,
               "seated": false,
               "glowingEyes": true
             }
@@ -1258,7 +1258,7 @@
             "hairStyle": "hood_up",
             "hairColor": "#141820",
             "outfitType": "trenchcoat",
-            "outfitColor": "#7c2d12",
+            "outfitColor": "#4a2518",
             "expression": "grin",
             "accessory": "umbrella",
             "eyeBags": true,
@@ -1434,8 +1434,8 @@
           ],
           "cameraLookAt": [
             0,
-            1.25,
-            -6.5
+            1.28,
+            -5.0
           ],
           "fov": 66,
           "entities": [
@@ -1443,11 +1443,11 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                -1.15,
+                -0.2,
                 0,
-                -3.6
+                -5.8
               ],
-              "rotY": 1.4,
+              "rotY": 0.15,
               "seated": false,
               "glowingEyes": true
             }
@@ -1461,10 +1461,12 @@
             {
               "type": "entity_walk_across",
               "target": "commuter",
-              "fromX": -1.15,
-              "toX": 1.05,
-              "at": 0.25,
-              "dur": 0.62
+              "fromX": -0.2,
+              "toX": 0.2,
+              "fromZ": -5.8,
+              "toZ": -2.4,
+              "at": 0.18,
+              "dur": 0.72
             }
           ],
           "lighting": {
@@ -1512,14 +1514,14 @@
           },
           "cameraMove": "crouch_peek",
           "cameraPos": [
-            -0.15,
+            -0.08,
             1.15,
             0.25
           ],
           "cameraLookAt": [
             0,
-            1.22,
-            -5.5
+            1.24,
+            -4.5
           ],
           "fov": 64,
           "entities": [
@@ -1527,11 +1529,11 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                0.72,
+                0.22,
                 0,
-                -3.8
+                -4.1
               ],
-              "rotY": -0.35,
+              "rotY": -0.22,
               "seated": false,
               "glowingEyes": true
             }
@@ -1651,7 +1653,7 @@
             "hairStyle": "hood_up",
             "hairColor": "#141820",
             "outfitType": "trenchcoat",
-            "outfitColor": "#7c2d12",
+            "outfitColor": "#4a2518",
             "expression": "grin",
             "accessory": "umbrella",
             "eyeBags": true,
@@ -1745,11 +1747,11 @@
               "id": "driver_pa",
               "charId": "driver_pa",
               "pos": [
-                -0.62,
+                -0.78,
                 0,
-                -5.8
+                -6.8
               ],
-              "rotY": 0.4,
+              "rotY": 0.28,
               "seated": true,
               "glowingEyes": true
             }
@@ -1903,12 +1905,12 @@
           "cameraPos": [
             0,
             1.38,
-            -1.2
+            -4.8
           ],
           "cameraLookAt": [
             0,
             1.32,
-            -6.5
+            -9.5
           ],
           "fov": 62,
           "entities": [
@@ -1916,9 +1918,9 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                0.45,
+                0.78,
                 0,
-                1.8
+                -1.4
               ],
               "rotY": 3.14,
               "seated": true,
@@ -2032,7 +2034,7 @@
             "hairStyle": "hood_up",
             "hairColor": "#141820",
             "outfitType": "trenchcoat",
-            "outfitColor": "#7c2d12",
+            "outfitColor": "#4a2518",
             "expression": "grin",
             "accessory": "umbrella",
             "eyeBags": true,
@@ -2213,9 +2215,9 @@
               "id": "commuter",
               "charId": "commuter",
               "pos": [
-                -0.34,
+                -0.2,
                 0,
-                -3.9
+                -4.1
               ],
               "rotY": 0.14,
               "seated": false,
@@ -2226,9 +2228,9 @@
               "id": "twin_commuter",
               "charId": "twin_commuter",
               "pos": [
-                0.36,
+                0.2,
                 0,
-                -4.1
+                -4.5
               ],
               "rotY": -0.14,
               "seated": false,
@@ -2249,7 +2251,7 @@
               "type": "entity_seat_advance",
               "target": "twin_commuter",
               "deltaZ": 1.6,
-              "toX": 0.28,
+              "toX": 0.2,
               "at": 0.58,
               "dur": 0.28
             }
@@ -2306,15 +2308,15 @@
           "cameraMove": "slow_creep_push",
           "cameraPos": [
             0,
-            1.52,
-            0.45
+            1.44,
+            0.62
           ],
           "cameraLookAt": [
             0,
-            1.56,
+            1.44,
             -2.5
           ],
-          "fov": 62,
+          "fov": 68,
           "entities": [
             {
               "id": "commuter",
@@ -2340,7 +2342,7 @@
             {
               "type": "entity_lunge",
               "target": "commuter",
-              "endZ": -0.58,
+              "endZ": -0.95,
               "at": 0.24,
               "dur": 0.54
             },

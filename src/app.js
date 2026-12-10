@@ -567,7 +567,54 @@
     rebuildClipTabsUI();
     rebuildBeatListUI();
     renderPreview();
+    const qaSum = document.getElementById('qaSummary');
+    const qaList = document.getElementById('qaFindingsList');
+    if (qaSum) { qaSum.className = 'qa-summary'; qaSum.textContent = 'Click "Scan Full 60s Episode" to detect chair/wall clipping, seat misalignment, dark frames, or cropped faces.'; }
+    if (qaList) qaList.innerHTML = '';
     setStatus(`Loaded ${story ? story.label : 'Story'} Ep ${state.timeline.episodeNumber}: ${state.timeline.clips.length} clips (${state.timeline.beats.length} beats, ${state.timeline.totalDuration.toFixed(1)}s). Ready.`, 0);
+  }
+
+  function runAutoQAUI() {
+    if (!state.timeline || !global.HorrorAutoQA) return null;
+    stopPlayback();
+    const sumEl = document.getElementById('qaSummary');
+    const listEl = document.getElementById('qaFindingsList');
+    if (sumEl) { sumEl.className = 'qa-summary'; sumEl.textContent = 'Scanning all beats & 3D bounding boxes...'; }
+    if (listEl) listEl.innerHTML = '';
+
+    const savedTime = state.currentTime;
+    const report = global.HorrorAutoQA.scanEpisode(state.timeline, renderFrameAt);
+    state.currentTime = savedTime;
+    renderPreview();
+
+    if (sumEl) {
+      sumEl.className = 'qa-summary ' + (report.passed ? 'pass' : 'fail');
+      sumEl.textContent = report.passed
+        ? `✅ PASS — Scanned ${report.beatsScanned} beats (${report.framesScanned} frames): 0 errors, ${report.warningCount} warning(s).`
+        : `⚠ ${report.errorCount} ERROR(S), ${report.warningCount} WARNING(S) across ${report.framesScanned} frames — click any item to inspect!`;
+    }
+    if (listEl) {
+      report.findings.forEach(f => {
+        const row = document.createElement('div');
+        row.className = 'qa-item' + (f.severity === 'WARN' ? ' warn' : '');
+        row.innerHTML = `
+          <div class="qa-item-top">
+            <strong style="color:${f.severity === 'ERROR' ? '#fca5a5' : '#fde047'}">[${f.severity}] ${f.code} · ${f.beatId}</strong>
+            <button class="beat-jump">Jump t=${f.timeSec.toFixed(2)}s</button>
+          </div>
+          <div>${f.message}</div>
+          <div class="qa-fix">Fix: ${f.suggestion}</div>
+        `;
+        row.querySelector('.beat-jump').onclick = () => {
+          stopPlayback();
+          state.currentTime = f.timeSec;
+          renderPreview();
+        };
+        listEl.appendChild(row);
+      });
+    }
+    setStatus(`Auto-QA finished: ${report.errorCount} error(s), ${report.warningCount} warning(s) across ${report.framesScanned} frames.`, 0);
+    return report;
   }
 
   function bindUI() {
@@ -610,6 +657,9 @@
     document.getElementById('btnExportPng').onclick = () => {
       global.HorrorExporter.exportFramePng(renderFrameAt, state.currentTime, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_t${state.currentTime.toFixed(1)}.png`);
     };
+
+    const qaBtn = document.getElementById('btnRunAutoQA');
+    if (qaBtn) qaBtn.onclick = () => runAutoQAUI();
 
     document.getElementById('btnVoiceSheet').onclick = downloadVoiceSheet;
 
@@ -758,6 +808,7 @@
     exportStitchedEpisode: async () => {
       return await runExport(0, state.timeline.totalDuration, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_full_60s`);
     },
+    runFullEpisodeQA: () => runAutoQAUI(),
     getStateSummary: () => ({
       storyId: state.activeStoryId,
       episodeNumber: state.timeline?.episodeNumber,

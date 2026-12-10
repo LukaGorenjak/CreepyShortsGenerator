@@ -12,7 +12,8 @@ Instead of asking one giant prompt to invent a story, camera moves, 3D lighting,
 | 06 | [06_lighting_dread_director.md](./06_lighting_dread_director.md) | `06_lighting.json` | Lighting presets (`ir_nightvision`, `emergency_red`, `pitch_flashlight`), fog, claustrophobia, shakes |
 | 07 | [07_voice_director.md](./07_voice_director.md) | `07_voice_sheet.json` | ElevenLabs delivery cues, stability sliders, spatial DSP filters |
 | 08 | [08_sound_foley_director.md](./08_sound_foley_director.md) | `08_audio.json` | Continuous drone frequency curve, primary `sfx`, timed `actionSfx[]`, BPM curve |
-| 09 | [09_critic_qa_director.md](./09_critic_qa_director.md) | `09_qa_report.json` | Audits all layers against `learned_preferences.md` & Kinetic Action laws |
+| 09 | [09_critic_qa_director.md](./09_critic_qa_director.md) | `09_qa_report.json` | Audits narrative/pacing/anti-repetition laws against `learned_preferences.md` |
+| 10 | [10_visual_physics_qa_director.md](./10_visual_physics_qa_director.md) | `auto_qa_inspector.js` | **Autonomous 3D Physics & Visual Inspector:** detects chair/wall clipping, floating seats, cropped faces & dead frames across the full 60s episode |
 
 ## How To Compile Any New Story Into The Studio
 1. Save your Director JSON files (`01_series_bible.json` .. `08_audio.json`) inside `stories/<story_id>/ep<N>/`.

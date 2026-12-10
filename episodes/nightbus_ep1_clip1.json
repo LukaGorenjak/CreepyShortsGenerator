@@ -67,7 +67,7 @@
         "hairStyle": "hood_up",
         "hairColor": "#141820",
         "outfitType": "trenchcoat",
-        "outfitColor": "#7c2d12",
+        "outfitColor": "#4a2518",
         "expression": "grin",
         "accessory": "umbrella",
         "eyeBags": true,
@@ -249,9 +249,9 @@
           "id": "commuter",
           "charId": "commuter",
           "pos": [
-            0.76,
+            0.78,
             0,
-            -10.2
+            -10.4
           ],
           "rotY": -0.15,
           "seated": true
@@ -336,9 +336,9 @@
           "id": "commuter",
           "charId": "commuter",
           "pos": [
-            0.76,
+            0.78,
             0,
-            -10.2
+            -10.4
           ],
           "rotY": 0,
           "seated": true

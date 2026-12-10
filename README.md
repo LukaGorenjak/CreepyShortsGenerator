@@ -11,9 +11,11 @@ Self-contained **1080×1920 @ 30fps Multi-Story Horror Shorts Studio** combining
   - 9 composable 3D environments (`vehicle_cabin`, `alley_street`, `corridor`, `store_aisle`, `stairwell`, `elevator`, `enclosed_box`, `small_room`, `threshold_peephole`).
   - 19 timed multi-event kinetic `actions[]` (`entity_lunge`, `entity_seat_advance`, `entity_head_snap`, `entity_stand_up`, `entity_crawl_approach`, `hand_slam_glass`, `light_cascade_off`, `light_shatter_blackout`, `vehicle_jolt`, `subliminal_face_flash`, `vhs_tracking_rip`, etc.).
   - 10 dynamic `cameraMove`s (`whip_pan_behind`, `dolly_zoom_vertigo`, `sprint_bob`, `window_pan_reflection`, `snap_zoom_scare`, etc.) + 8 off-axis 3D macro `cutaway` micro-shots (`stop_button_macro`, `ticket_macro`, `mirror_eyes_macro`, `window_reflection_macro`, `led_sign_macro`, `phone_alert_macro`, `watch_clock_macro`, `door_handle_macro`).
-- **9-Director Modular Production System (`directors/` + `merge_directors.py`):**
-  - 9 specialized reusable prompts (`01_showrunner_director.md` … `09_critic_qa_director.md`) that split story, cast, set, script, kinetic action, lighting, voice, foley, and QA into clean JSON layers.
-  - `merge_directors.py` compiles layers into validated Schema v3.0 bundles while enforcing **zero static beats** and **zero consecutive duplicate shot angles**.
+- **10-Director Modular Production System (`directors/` + `merge_directors.py` + `src/auto_qa_inspector.js`):**
+  - 10 specialized reusable prompts (`01_showrunner_director.md` … `10_visual_physics_qa_director.md`) that split story, cast, set, script, kinetic action, lighting, voice, foley, narrative QA, and **3D spatial physics QA** into clean modular layers.
+  - **Two-Stage Automated QA:** Compile-time 3D spatial seat/chair collision audit in `merge_directors.py` PLUS live in-studio **`🔍 Auto-QA Episode Inspector`** (`▶ Scan Full 60s Episode` / `HorrorStudioAPI.runFullEpisodeQA()`) that scans 90 frames across the full episode for chair/pole clipping, floating seats, camera occlusion, cropped faces, pitch-black frames, and static beats with clickable jump-to-timestamp diagnostics.
+- **High-Detail Sculpted Anatomical 3D Rigs (`src/three_textures_rig.js`):**
+  - High-res `1024×512` stippled skin topography, arched brow ridges, recessed 3D eyeballs with mismatched pupils, **articulated hinged 3D lower jaws** that move while speaking/lunging, textured wool coat lapels/belt/tie, and multi-joint physical arms (`upperArm → elbow → forearm → 5-fingered hand`) + bending knees.
 - **Pre-Loaded Multi-Story Catalog (`episodes/`):**
   - **Story #2 — `NIGHT BUS — ROUTE 00` (`nightbus_ep1_bundle.json`, `60.0s`):** Non-apartment Schema v3.0 kinetic action showcase compiled from `stories/night_bus/ep1/` (`18/18` kinetic beats, `10` 3D macro cutaways, `5` lighting presets including IR Night Vision).
   - **Series #1 — `FLAT 4B (3:07 A.M.)` (`episode1_bundle.json` … `episode7_bundle.json`, `7 × 60s = 420s`):** Complete 7-part apartment survival series with full-series seamless loop.
@@ -25,6 +27,7 @@ Self-contained **1080×1920 @ 30fps Multi-Story Horror Shorts Studio** combining
 - `v2.0-threejs-psx`: Hybrid Three.js PS1/VHS Analog 3D upgrade.
 - `v3.0-ditherpunk-uncanny`: 8-Bit Ditherpunk Uncanny 3D mode (*No, I'm not a Human* × 4×4 Bayer dithering).
 - `v4.0-action-directors`: Schema v3.0 Story-Agnostic Kinetic Action 3D Engine + 9-Director Modular System + Multi-Story Switcher + **Night Bus — Route 00** Episode 1.
+- `v4.1-sculpted-autoqa`: High-detail sculpted 3D faces with hinged jaws + physical multi-joint arm/hand/knee animation + **Director 10 & Live Auto-QA Episode Inspector** (`0 errors, 0 warnings` across 90 scanned frames).
 
 ## Quick Start
 1. Open **`index.html`** in Chrome or Edge (double-click directly or serve via a local HTTP server).

@@ -67,7 +67,7 @@
         "hairStyle": "hood_up",
         "hairColor": "#141820",
         "outfitType": "trenchcoat",
-        "outfitColor": "#7c2d12",
+        "outfitColor": "#4a2518",
         "expression": "grin",
         "accessory": "umbrella",
         "eyeBags": true,
@@ -162,7 +162,7 @@
           "id": "commuter",
           "charId": "commuter",
           "pos": [
-            0.68,
+            0.78,
             0,
             -6.8
           ],
@@ -174,9 +174,9 @@
           "id": "commuter_rear",
           "charId": "commuter",
           "pos": [
-            0.18,
+            0.04,
             0,
-            1.4
+            1.2
           ],
           "rotY": 3.14,
           "seated": false,
@@ -242,14 +242,14 @@
       },
       "cameraMove": "crouch_peek",
       "cameraPos": [
-        0.18,
+        0.1,
         1.32,
         0.15
       ],
       "cameraLookAt": [
-        0,
-        1.22,
-        -7.0
+        0.35,
+        1.24,
+        -6.4
       ],
       "fov": 64,
       "entities": [
@@ -257,11 +257,11 @@
           "id": "commuter",
           "charId": "commuter",
           "pos": [
-            0.74,
+            0.78,
             0,
-            -8.4
+            -8.6
           ],
-          "rotY": -0.15,
+          "rotY": -0.2,
           "seated": true,
           "glowingEyes": true
         }
@@ -281,8 +281,8 @@
         {
           "type": "entity_seat_advance",
           "target": "commuter",
-          "deltaZ": 4.0,
-          "toX": 0.56,
+          "deltaZ": 3.6,
+          "toX": 0.78,
           "at": 0.52,
           "dur": 0.32
         }
@@ -335,26 +335,26 @@
       },
       "cameraMove": "snap_zoom_scare",
       "cameraPos": [
-        0.08,
-        1.34,
-        -0.8
+        0.06,
+        1.32,
+        -0.3
       ],
       "cameraLookAt": [
-        0.22,
-        1.36,
-        -4.4
+        0.68,
+        1.18,
+        -3.2
       ],
-      "fov": 58,
+      "fov": 64,
       "entities": [
         {
           "id": "commuter",
           "charId": "commuter",
           "pos": [
-            0.28,
+            0.78,
             0,
-            -3.5
+            -3.2
           ],
-          "rotY": -0.12,
+          "rotY": -0.38,
           "seated": true,
           "glowingEyes": true
         }
@@ -363,16 +363,16 @@
         {
           "type": "entity_head_snap",
           "target": "commuter",
-          "fromYaw": 0.9,
-          "toYaw": -0.05,
-          "at": 0.2,
-          "dur": 0.25
+          "fromYaw": 0.85,
+          "toYaw": 0.05,
+          "at": 0.18,
+          "dur": 0.26
         },
         {
           "type": "subliminal_face_flash",
           "target": "commuter",
-          "at": 0.68,
-          "dur": 0.16
+          "at": 0.72,
+          "dur": 0.14
         }
       ],
       "lighting": {
