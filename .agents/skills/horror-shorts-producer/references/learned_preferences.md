@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.11", "totalLearnings": 15, "lastUpdated": "2026-12-10"} -->
+<!-- SKILL_META: {"version": "1.12", "totalLearnings": 16, "lastUpdated": "2026-12-10"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -15,6 +15,7 @@
 - **[2026-12-10 | v1.8 | PROMOTED] Action 3D Cutaways, Open-Front Hoods & Blackout Scare Rim-Lighting**: In Schema v3.0 Three.js Action scenes: build off-axis macro cutaways at OX with camera.position.x centered on OX and fog:false so text/props stay razor-sharp; wrap hood_up SphereGeometry around back/sides (phiStart=0.80*PI, phiLength=1.40*PI, DoubleSide) so gaunt faces stay 100% unobstructed; and activate an under-chin scare rim light (lungeKey) during entity_lunge so blackout climaxes remain terrifyingly readable. *(Context: Caught and verified across 7/7 Night Bus Route 00 keyframes during v4.0 live browser visual QA.)*
 - **[2026-12-10 | v1.9 | PROMOTED] High-Detail Sculpted Horror Faces & Physical Multi-Joint Arm Animation**: Even in 8-Bit Ditherpunk 3D mode, build high-detail anatomical horror characters with sculpted brow ridges, recessed 3D eyeballs, cheekbones, hinged articulated lower jaws that move when speaking/lunging, layered coat lapels/collars, and multi-joint upperArm+forearm+5-fingered hands that physically gesture, grip poles/seats, swing while walking, and reach during lunges — never stiff cylinders with frozen arms. *(Context: User liked v4.0 Night Bus overall but requested more detailed faces and physical arm movement.)*
 - **[2026-12-10 | v1.11] Maniac Face Signature: Deeply Sunken Bloodshot Eyes, Heavy Eye Bags & Wide Jagged Smile**: Sculpt horror antagonists with deeply recessed sunken orbital cavities (3D eyeballs pushed deep behind prominent brow ridges), unmistakably bloodshot crimson-veined sclera textures that survive 8-bit Bayer dithering, heavy sagging bruised 3D + painted eye bags, and an uncomfortably wide cheek-to-cheek creepy grin lined with uneven jagged 3D + painted yellowed teeth. *(Context: User specifically requested very sunken-in bloodshot eyes, heavy eye bags, and a very wide creepy smile with jagged teeth.)*
+- **[2026-12-10 | v1.12] 2D Flat-Vector Engine (FLAT 4B Style) + Higher-Detail Horror Faces**: Keep the crisp 2D Flat-Vector horror engine (FLAT 4B apartment aesthetic) as a first-class production style alongside 3D, and upgrade its 2D character faces with higher anatomical horror detail (very sunken bloodshot eyes, heavy bruised eye bags, wide creepy smile with jagged teeth, gaunt shading) rather than simple flat shapes. *(Context: User stated they really like the FLAT 4B 2D vector engine and want a more detailed horror face added to it next session.)*
 
 ### Story & Pacing (`story`)
 - **[2026-12-06 | v1.0 | PROMOTED] Suffocating Absurdity + Survival Rules (*Creepy Dilemmas* DNA)**: Pair hyper-specific mundane time/flat anchors (`3:07 a.m.`, Flat 4B) with escalating physical claustrophobia, 2–3 numbered survival rules per episode that invert, surreal bureaucratic absurdity, and a full-series seamless loop finale. *(Context: User selected Creepy Dilemmas reference and approved 7-part FLAT 4B series arc.)*
@@ -44,3 +45,4 @@
 - `v1.9` (2026-12-10): [LIKE/visual] High-Detail Sculpted Horror Faces & Physical Multi-Joint Arm Animation.
 - `v1.10` (2026-12-10): [PATTERN/pipeline] Automated Full-Episode 3D Spatial Clipping & Frame QA Inspector.
 - `v1.11` (2026-12-10): [LIKE/visual] Maniac Face Signature: Deeply Sunken Bloodshot Eyes, Heavy Eye Bags & Wide Jagged Smile.
+- `v1.12` (2026-12-10): [LIKE/visual] 2D Flat-Vector Engine (FLAT 4B Style) + Higher-Detail Horror Faces.
