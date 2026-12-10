@@ -263,7 +263,8 @@ HTML = f"""<!DOCTYPE html>
         <div class="toggle-row">
           <label>Engine:
             <select id="selRenderMode" style="background:#0b101d;color:#facc15;border:1px solid #334155;border-radius:6px;padding:3px 7px;font-size:12px;font-weight:700;">
-              <option value="3d" selected>🎮 Three.js 3D PSX/VHS</option>
+              <option value="dither8" selected>💀 8-Bit Ditherpunk 3D</option>
+              <option value="3d">🎮 3D PSX/VHS</option>
               <option value="2d">🎨 2D Flat-Vector</option>
             </select>
           </label>

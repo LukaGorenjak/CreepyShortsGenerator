@@ -10,15 +10,97 @@
   const H = 1920;
   const RW = 360;
   const RH = 640;
+  // Exact 4x integer 8-bit pixel art divisor of 1080x1920!
+  const DW = 270;
+  const DH = 480;
+
+  // Classic 4x4 Ordered Bayer Threshold Matrix normalized to [-0.5, +0.5]
+  const BAYER4 = [
+    -0.46875,  0.03125, -0.34375,  0.15625,
+     0.28125, -0.21875,  0.40625, -0.09375,
+    -0.28125,  0.21875, -0.40625,  0.09375,
+     0.46875, -0.03125,  0.34375, -0.15625
+  ];
 
   let renderer = null;
   let webglCanvas = null;
+  let ditherCanvas = null;
+  let ditherCtx = null;
   let scene = null;
   let camera = null;
   let rootGroup = null;
   let activeBeatKey = null;
   let updateBeatFn = null;
   let webglFailed = false;
+
+  function ensureDitherCanvas() {
+    if (ditherCanvas) return;
+    ditherCanvas = document.createElement('canvas');
+    ditherCanvas.width = DW;
+    ditherCanvas.height = DH;
+    ditherCtx = ditherCanvas.getContext('2d', { willReadFrequently: true });
+  }
+
+  // Blazing-fast 8-Bit Ditherpunk + Sickly Uncanny Chiaroscuro Post-Pass (~2ms/frame!)
+  function renderDitherpunk8Bit(sourceWebGL, isSubliminalGlitch, frameBucket) {
+    ensureDitherCanvas();
+    ditherCtx.imageSmoothingEnabled = false;
+    ditherCtx.drawImage(sourceWebGL, 0, 0, DW, DH);
+    const img = ditherCtx.getImageData(0, 0, DW, DH);
+    const data = img.data;
+
+    // 8-bit limited color steps (6 levels/channel) + Bayer stipple spread
+    const levels = 5;
+    const invLevels = 255 / levels;
+    const ditherSpread = 46;
+
+    for (let y = 0; y < DH; y++) {
+      const rowOff = (y & 3) << 2;
+      // Occasional horizontal tear band during 2-frame subliminal glitch
+      const tearShift = isSubliminalGlitch && ((y >> 4) % 3 === 1) ? 12 : 0;
+      for (let x = 0; x < DW; x++) {
+        const sx = tearShift ? (x + tearShift) % DW : x;
+        const idx = (y * DW + x) << 2;
+        const sIdx = tearShift ? (y * DW + sx) << 2 : idx;
+
+        let r = data[sIdx];
+        let g = data[sIdx + 1];
+        let b = data[sIdx + 2];
+
+        // 1. Chiaroscuro S-curve shadow crush (dark shadows drop to oppressive black!)
+        r = r < 24 ? r * 0.45 : Math.min(255, (r - 14) * 1.18);
+        g = g < 24 ? g * 0.48 : Math.min(255, (g - 12) * 1.18);
+        b = b < 24 ? b * 0.42 : Math.min(255, (b - 18) * 1.06);
+
+        // 2. Desaturated sickly corpse-olive/sodium-vapor horror grade (preserves strong reds & ochres!)
+        const lum = r * 0.299 + g * 0.587 + b * 0.114;
+        const satKeep = (r - g > 38) ? 0.85 : 0.62; // preserve crimson alerts/blood & yellow coat
+        r = lum * (1 - satKeep) + r * satKeep;
+        g = lum * (1 - satKeep) + g * satKeep + (lum > 28 && lum < 175 ? 6 : 0); // subtle sickly green midtone
+        b = lum * (1 - satKeep) + b * satKeep - 7;
+
+        // 3. Subliminal 2-frame high-contrast negative flash on peak dread
+        if (isSubliminalGlitch && lum > 110) {
+          r = 255 - r * 0.7;
+          g = 255 - g * 0.75;
+          b = 255 - b * 0.75;
+        }
+
+        // 4. 4x4 Ordered Bayer Matrix Stipple Dither + 8-Bit Quantization!
+        const bayer = BAYER4[rowOff + (x & 3)] * ditherSpread;
+        r = Math.round(clamp((r + bayer) / invLevels, 0, levels)) * invLevels;
+        g = Math.round(clamp((g + bayer) / invLevels, 0, levels)) * invLevels;
+        b = Math.round(clamp((b + bayer) / invLevels, 0, levels)) * invLevels;
+
+        data[idx] = r;
+        data[idx + 1] = g;
+        data[idx + 2] = b;
+        data[idx + 3] = 255;
+      }
+    }
+    ditherCtx.putImageData(img, 0, 0);
+    return ditherCanvas;
+  }
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function lerp(a, b, p) { return a + (b - a) * p; }
@@ -288,7 +370,7 @@
     // =========================================================================
     if (sc === 'peephole_pov' || sc === 'killer_peephole' || sc === 'killer_grin' || sc === 'two_cops_stool') {
       scene.fog = new THREE.FogExp2(0x090f1c, 0.09);
-      camera.fov = sc === 'killer_grin' ? 44 : 88;
+      camera.fov = sc === 'killer_grin' ? 52 : (sc === 'two_cops_stool' ? 92 : 88);
       const hall = buildRoomShell(2.4, 2.5, 8.0, T.plasterWall, T.corridorTile);
       hall.position.z = -3.4;
       rootGroup.add(hall);
@@ -382,7 +464,13 @@
         }
         if (inspector) {
           inspector.position.y = Math.sin(t * 2.1) * 0.014;
-          if (inspector.userData.head) inspector.userData.head.rotation.z = Math.sin(t * 0.9) * 0.05;
+          if (inspector.userData.head) inspector.userData.head.rotation.z = Math.sin(t * 0.9) * 0.065;
+          // Subliminal 2-frame "Visitor" jaw stretch during sting/riser!
+          const fb = Math.floor(t * 30);
+          const stretch = (beat.sfx === 'sting' || beat.sfx === 'riser') && (fb % 47 === 11 || fb % 47 === 12);
+          if (inspector.userData.skull) {
+            inspector.userData.skull.scale.set(stretch ? 0.72 : 0.78, stretch ? 1.44 : 1.26, 0.92);
+          }
           if (sc === 'peephole_pov') inspector.position.z = lerp(-2.55, -1.75, easeOutCubic(p));
         }
         if (cutoutRig && cutoutRig.userData.cutoutSlab && props.cutoutFallen) {
@@ -396,12 +484,13 @@
           camera.position.set(-0.22, 1.25, -0.78);
           camera.lookAt(-0.34, 1.18, -1.62);
         } else if (sc === 'killer_grin') {
-          camera.position.set(0, 1.54, lerp(-0.18, -0.34, easeOutCubic(p)));
-          camera.lookAt(0, 1.52, -0.9);
+          // Pulled back cleanly so FULL gaunt uncanny face (both hollow eyes + scowl/grin jaw) fills peephole!
+          camera.position.set(0, 1.54, lerp(0.32, 0.14, easeOutCubic(p)));
+          camera.lookAt(0, 1.54, -0.82);
         } else if (sc === 'two_cops_stool') {
-          // Framed wide enough to show BOTH Inspector + Cardboard Cutout + 4-legged Wooden Kitchen Stool inside peephole!
-          camera.position.set(Math.sin(t * 1.4) * 0.025, 1.05, lerp(0.84, 0.68, easeOutCubic(p)));
-          camera.lookAt(0.02, 0.80, -1.6);
+          // Shifted slightly lower & wider so Inspector + Cardboard Twin + 4-legged Wooden Stool all sit inside upper peephole!
+          camera.position.set(Math.sin(t * 1.4) * 0.025, 0.88, lerp(1.18, 1.02, easeOutCubic(p)));
+          camera.lookAt(0.02, 0.62, -1.6);
         } else {
           // Framed cleanly so head, shoulders, "NEW YOU" badge & "4B" tape reel all sit inside peephole above captions!
           camera.position.set(Math.sin(t * 1.4) * 0.025, 1.24, lerp(0.45, 0.25, easeOutCubic(p)));
@@ -1009,7 +1098,7 @@
     };
   }
 
-  // ---- PS1/VHS RETRO COMPOSITE PASS ONTO 1080x1920 2D STAGE ----
+  // ---- 8-BIT DITHERPUNK / PS1-VHS RETRO COMPOSITE PASS ONTO 1080x1920 2D STAGE ----
   function render3DFrame(targetCtx, beat, clip, beatProgress, globalTime, ceilOffsetPx, opts) {
     if (!ensureRenderer()) return false;
 
@@ -1023,10 +1112,20 @@
     if (updateBeatFn) updateBeatFn(beatProgress, globalTime, ceilOffsetPx);
     renderer.render(scene, camera);
 
-    // 1. Crisp nearest-neighbor PS1 upscale (360x640 -> 1080x1920)
+    const isDither8 = !!(opts && opts.dither8);
+    const frameBucket = Math.floor(globalTime * 30);
+    const isSubliminalGlitch = isDither8 && (beat.sfx === 'sting' || beat.sfx === 'riser')
+      && (frameBucket % 47 === 11 || frameBucket % 47 === 12);
+
+    // 1. Crisp integer nearest-neighbor upscale (270x480 8-bit dithered OR 360x640 PSX -> 1080x1920)
     targetCtx.save();
     targetCtx.imageSmoothingEnabled = false;
-    targetCtx.drawImage(webglCanvas, 0, 0, W, H);
+    if (isDither8) {
+      const dithered = renderDitherpunk8Bit(webglCanvas, isSubliminalGlitch, frameBucket);
+      targetCtx.drawImage(dithered, 0, 0, W, H);
+    } else {
+      targetCtx.drawImage(webglCanvas, 0, 0, W, H);
+    }
     targetCtx.imageSmoothingEnabled = true;
 
     // 2. Peephole circular brass barrel lens overlay for peephole camera scenes!

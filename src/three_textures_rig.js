@@ -200,119 +200,173 @@
       addGrimeNoise(ctx, w, h, 0.16, 1111);
     }, 1, 1);
 
-    // Hand-painted PS1/Silent-Hill-style equirectangular horror head texture (seamless on oval SphereGeometry!)
-    function makeHeadSphereTex(key, isScowl) {
+    // Hand-painted UNCANNY STIPPLED CHIAROSCURO horror head texture ("No, I'm not a Human" x 8-Bit Ditherpunk!)
+    // Deliberately asymmetrical eyes, pitch-black sunken orbital hollows, crosshatched gaunt cheeks, uneven yellowed grin!
+    function makeUncannyHeadTex(key, isScowl) {
       return makeCanvasTex(key, 512, 256, (ctx, w, h) => {
-        ctx.fillStyle = isScowl ? '#7c8691' : '#8e98a3';
-        ctx.fillRect(0, 0, w, h);
-        // Subtle vertical skull gradient (darker under chin & back of skull)
-        const vG = ctx.createLinearGradient(0, 0, 0, h);
-        vG.addColorStop(0, 'rgba(255,255,255,0.12)');
-        vG.addColorStop(0.55, 'rgba(0,0,0,0)');
-        vG.addColorStop(1, 'rgba(8,10,18,0.48)');
-        ctx.fillStyle = vG;
+        // Sickly pale corpse-olive / ash grey base (never clean flat cartoon grey!)
+        ctx.fillStyle = isScowl ? '#636d6a' : '#7b847c';
         ctx.fillRect(0, 0, w, h);
 
-        // Front face sits cleanly centered at u = 0.25 (x = 128 on SphereGeometry facing +Z when rotated -PI/2!) ->
-        // Even simpler: draw face centered at u = 0.5 (x = 256) and rotate skull.rotation.y = -Math.PI/2!
+        // Harsh chiaroscuro skull shadow: top/sides/chin plunge deep into pitch black!
+        const rad = ctx.createRadialGradient(252, 118, 22, 256, 128, 128);
+        rad.addColorStop(0, isScowl ? 'rgba(205,214,198,0.34)' : 'rgba(222,228,210,0.42)');
+        rad.addColorStop(0.55, 'rgba(30,36,34,0.28)');
+        rad.addColorStop(1, 'rgba(3,5,8,0.92)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, w, h);
+
         const cx = 256;
-        // Hollow brow shadow
-        const brow = ctx.createLinearGradient(0, 72, 0, 132);
-        brow.addColorStop(0, 'rgba(12,16,28,0.58)');
-        brow.addColorStop(1, 'rgba(12,16,28,0)');
-        ctx.fillStyle = brow;
-        ctx.fillRect(cx - 88, 72, 176, 60);
-
-        // Bruised dark eyebags
-        ctx.fillStyle = 'rgba(24,20,44,0.62)';
+        // Deep hollow sunken cheekbones & gaunt temple trenches (stippled hatching!)
+        ctx.fillStyle = 'rgba(4,6,10,0.72)';
         ctx.beginPath();
-        ctx.ellipse(cx - 34, 126, 26, 18, 0.08, 0, Math.PI * 2);
-        ctx.ellipse(cx + 34, 126, 26, 18, -0.08, 0, Math.PI * 2);
+        ctx.ellipse(cx - 64, 152, 24, 42, 0.28, 0, Math.PI * 2);
+        ctx.ellipse(cx + 66, 148, 25, 44, -0.25, 0, Math.PI * 2);
         ctx.fill();
 
-        // Wide bloodshot sclera + pinpoint contracted pupils
-        for (const sx of [-34, 34]) {
-          const ex = cx + sx;
-          ctx.fillStyle = '#f8fafc';
-          ctx.beginPath(); ctx.ellipse(ex, 118, 22, 16, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = 'rgba(220,38,38,0.82)';
+        // Forehead worry creases & stark crosshatch ink lines
+        ctx.strokeStyle = 'rgba(5,7,10,0.58)';
+        ctx.lineWidth = 2;
+        for (let fy = 66; fy <= 82; fy += 8) {
+          ctx.beginPath();
+          ctx.moveTo(cx - 46, fy + (fy % 16 === 0 ? 2 : -2));
+          ctx.quadraticCurveTo(cx, fy - 5, cx + 48, fy + 1);
+          ctx.stroke();
+        }
+        // Heavy vertical stipple hatch under cheekbones & temples
+        for (let hx = cx - 88; hx <= cx + 88; hx += 6) {
+          if (Math.abs(hx - cx) > 48) {
+            ctx.beginPath(); ctx.moveTo(hx, 96); ctx.lineTo(hx + 2, 198); ctx.stroke();
+          }
+        }
+
+        // ---- PITCH-BLACK SUNKEN ORBITAL HOLLOWS (No, I'm not a Human signature dread!) ----
+        // Deliberately slightly asymmetrical left vs right socket!
+        const leftEye = { x: cx - 38, y: 115, rx: 28, ry: 22 };
+        const rightEye = { x: cx + 36, y: 111, rx: 31, ry: 25 }; // slightly wider & higher!
+
+        for (const eye of [leftEye, rightEye]) {
+          // Deep pitch-black bruised orbital cavity
+          const orbG = ctx.createRadialGradient(eye.x, eye.y + 4, 8, eye.x, eye.y + 4, eye.rx + 18);
+          orbG.addColorStop(0, 'rgba(2,3,6,0.96)');
+          orbG.addColorStop(0.62, 'rgba(8,10,16,0.82)');
+          orbG.addColorStop(1, 'rgba(8,10,16,0)');
+          ctx.fillStyle = orbG;
+          ctx.beginPath();
+          ctx.ellipse(eye.x, eye.y + 5, eye.rx + 16, eye.ry + 15, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Sickly dull yellowed-grey sclera recessed deep inside dark shadow!
+          ctx.fillStyle = isScowl ? '#d6d3c9' : '#c8ccb8';
+          ctx.beginPath();
+          ctx.ellipse(eye.x, eye.y, eye.rx * 0.78, eye.ry * 0.64, eye === leftEye ? -0.05 : 0.06, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Dark bloodshot veins creeping from corners
+          ctx.strokeStyle = 'rgba(153,27,27,0.88)';
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(ex - 20, 116); ctx.lineTo(ex - 8, 118);
-          ctx.moveTo(ex + 20, 120); ctx.lineTo(ex + 8, 117);
+          ctx.moveTo(eye.x - eye.rx * 0.74, eye.y); ctx.lineTo(eye.x - 8, eye.y + 2);
+          ctx.moveTo(eye.x + eye.rx * 0.74, eye.y - 2); ctx.lineTo(eye.x + 8, eye.y + 1);
           ctx.stroke();
-          ctx.fillStyle = '#020617';
-          ctx.beginPath(); ctx.arc(ex, 118, 5.2, 0, Math.PI * 2); ctx.fill();
+
+          // Uncanny MISMATCHED pinpoint dilated pupils + piercing cold white pinhole glint!
+          const pr = eye === leftEye ? 4.2 : 6.0;
+          const px = eye.x + (eye === leftEye ? 2 : -1);
+          const py = eye.y + (eye === leftEye ? -1 : 1);
+          ctx.fillStyle = '#010204';
+          ctx.beginPath(); ctx.arc(px, py, pr + 2.5, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(ex - 1.8, 116, 1.8, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#090d18';
-          ctx.lineWidth = 3.5;
-          ctx.beginPath(); ctx.ellipse(ex, 118, 22, 16, 0, 0, Math.PI * 2); ctx.stroke();
-        }
+          ctx.beginPath(); ctx.arc(px - 1.5, py - 1.5, 2.2, 0, Math.PI * 2); ctx.fill();
 
-        // Brows & gaunt nose shadow
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = isScowl ? 7 : 4.5;
-        ctx.beginPath();
-        if (isScowl) {
-          ctx.moveTo(cx - 56, 94); ctx.lineTo(cx - 10, 108);
-          ctx.moveTo(cx + 56, 94); ctx.lineTo(cx + 10, 108);
-        } else {
-          ctx.moveTo(cx - 54, 98); ctx.quadraticCurveTo(cx - 34, 86, cx - 14, 98);
-          ctx.moveTo(cx + 14, 98); ctx.quadraticCurveTo(cx + 34, 86, cx + 54, 98);
-        }
-        ctx.stroke();
-
-        // Subtle nostril & nose bridge shadow
-        ctx.strokeStyle = 'rgba(15,23,42,0.65)';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(cx, 122); ctx.lineTo(cx - 4, 146); ctx.lineTo(cx + 7, 150);
-        ctx.stroke();
-
-        if (isScowl) {
-          ctx.strokeStyle = '#090d18';
-          ctx.lineWidth = 6.5;
+          // Heavy darkened upper/lower eyelid creases
+          ctx.strokeStyle = '#020305';
+          ctx.lineWidth = 4.5;
           ctx.beginPath();
-          ctx.moveTo(cx - 36, 182); ctx.quadraticCurveTo(cx, 170, cx + 36, 182);
+          ctx.ellipse(eye.x, eye.y, eye.rx * 0.80, eye.ry * 0.66, eye === leftEye ? -0.05 : 0.06, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Sharp shadowed crooked nasal bridge + dark cavernous nostrils
+        ctx.fillStyle = 'rgba(4,6,10,0.82)';
+        ctx.beginPath();
+        ctx.moveTo(cx - 2, 114); ctx.lineTo(cx - 12, 152); ctx.lineTo(cx + 3, 154);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#020306';
+        ctx.beginPath();
+        ctx.ellipse(cx - 7, 152, 5.5, 3.5, 0.25, 0, Math.PI * 2);
+        ctx.ellipse(cx + 8, 151, 5.5, 3.5, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Deep nasolabial laugh/grimace trenches framing the mouth!
+        ctx.strokeStyle = 'rgba(4,6,10,0.85)';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - 24, 146); ctx.quadraticCurveTo(cx - 58, 168, cx - 52, 206);
+        ctx.moveTo(cx + 22, 144); ctx.quadraticCurveTo(cx + 62, 162, cx + 56, 204);
+        ctx.stroke();
+
+        // ---- MOUTH: ASYMMETRICAL WIDE UNCANNY GRIN OR HOLLOW PREDATORY SCOWL ----
+        if (isScowl) {
+          // Hollow slightly parted jaw staring straight through you!
+          ctx.fillStyle = '#010204';
+          ctx.beginPath();
+          ctx.ellipse(cx, 188, 34, 14, -0.04, 0, Math.PI * 2);
+          ctx.fill();
+          // Faint upper teeth glint inside pitch-black mouth
+          ctx.fillStyle = '#9ea392';
+          for (let tx = cx - 22; tx <= cx + 22; tx += 9) ctx.fillRect(tx, 176, 6, 8);
+          // Harsh angled predatory brows
+          ctx.strokeStyle = '#020305';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(cx - 64, 86); ctx.lineTo(cx - 10, 104);
+          ctx.moveTo(cx + 64, 84); ctx.lineTo(cx + 10, 102);
           ctx.stroke();
         } else {
-          // Wide stretched calm stitched teeth grin!
-          ctx.fillStyle = '#090d18';
+          // Uncomfortably wide, slightly lopsided stretched smile exposing uneven yellowed teeth!
+          ctx.fillStyle = '#010204';
           ctx.beginPath();
-          ctx.moveTo(cx - 54, 168);
-          ctx.quadraticCurveTo(cx, 208, cx + 54, 168);
-          ctx.quadraticCurveTo(cx, 182, cx - 54, 168);
+          ctx.moveTo(cx - 62, 172);
+          ctx.bezierCurveTo(cx - 24, 214, cx + 28, 218, cx + 66, 162); // right corner pulled eerily higher!
+          ctx.quadraticCurveTo(cx, 184, cx - 62, 172);
           ctx.closePath();
           ctx.fill();
+
           ctx.save();
           ctx.clip();
-          ctx.fillStyle = '#e2e8f0';
-          ctx.fillRect(cx - 52, 168, 104, 34);
-          ctx.strokeStyle = '#1e293b';
-          ctx.lineWidth = 2.2;
-          for (let tx = cx - 44; tx <= cx + 44; tx += 11) {
-            ctx.beginPath(); ctx.moveTo(tx, 166); ctx.lineTo(tx, 206); ctx.stroke();
+          // Uneven sickly yellowed-ivory teeth
+          ctx.fillStyle = '#d4cfa8';
+          ctx.fillRect(cx - 60, 164, 124, 48);
+          ctx.fillStyle = 'rgba(20,18,12,0.52)';
+          ctx.fillRect(cx - 60, 162, 124, 10); // dark gum shadow
+          ctx.strokeStyle = '#090d10';
+          ctx.lineWidth = 2.6;
+          for (let tx = cx - 50; tx <= cx + 52; tx += 10.5) {
+            ctx.beginPath(); ctx.moveTo(tx, 160); ctx.lineTo(tx + (tx % 2 === 0 ? 1 : -1), 214); ctx.stroke();
           }
-          ctx.beginPath(); ctx.moveTo(cx - 52, 182); ctx.quadraticCurveTo(cx, 192, cx + 52, 182); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx - 60, 186); ctx.quadraticCurveTo(cx, 198, cx + 64, 178); ctx.stroke();
           ctx.restore();
-          ctx.strokeStyle = '#090d18';
-          ctx.lineWidth = 3;
-          for (const sx of [cx - 56, cx - 48, cx + 48, cx + 56]) {
-            ctx.beginPath(); ctx.moveTo(sx, 158); ctx.lineTo(sx, 176); ctx.stroke();
+
+          // Dark stretched corner folds
+          ctx.strokeStyle = '#020305';
+          ctx.lineWidth = 3.5;
+          for (const [sx, sy] of [[cx - 64, 170], [cx - 56, 175], [cx + 60, 166], [cx + 68, 160]]) {
+            ctx.beginPath(); ctx.moveTo(sx, sy - 10); ctx.lineTo(sx, sy + 10); ctx.stroke();
           }
         }
-        addGrimeNoise(ctx, w, h, 0.14, isScowl ? 1313 : 1212);
+
+        // Heavy grainy stipple noise so face melts naturally into 8-bit Bayer dithering!
+        addGrimeNoise(ctx, w, h, 0.34, isScowl ? 7713 : 6612);
       }, 1, 1);
     }
 
-    const faceGrin = makeHeadSphereTex('faceGrinSphere', false);
-    const faceScowl = makeHeadSphereTex('faceScowlSphere', true);
-    // Flat square face portrait specifically for the cardboard cutout twin!
+    const faceGrin = makeUncannyHeadTex('faceGrinUncanny', false);
+    const faceScowl = makeUncannyHeadTex('faceScowlUncanny', true);
     const faceCardboard = makeCanvasTex('faceCardboard', 256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#8e98a3';
+      ctx.fillStyle = '#7b847c';
       ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(faceGrin.image, 156, 42, 200, 196, 16, 16, 224, 224);
+      ctx.drawImage(faceGrin.image, 152, 42, 208, 196, 12, 12, 232, 232);
     }, 1, 1);
 
     const badgeNewYou = makeCanvasTex('badgeNewYou', 256, 160, (ctx, w, h) => {
@@ -374,12 +428,12 @@
       metalness: 0.08
     });
     const trenchMat = new THREE.MeshStandardMaterial({
-      color: 0xca8a04,
-      roughness: 0.45,
-      metalness: 0.1
+      color: 0x9e7316, // bruised sickly sodium-ochre raincoat (scarier than bright cartoon yellow!)
+      roughness: 0.56,
+      metalness: 0.08
     });
-    const darkMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.85 });
-    const skinMat = new THREE.MeshStandardMaterial({ color: 0x8b959e, roughness: 0.72 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x090c12, roughness: 0.9 });
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0x767f78, roughness: 0.82 });
     const faceTex = o.scowl ? tex.faceScowl : tex.faceGrin;
 
     // Tapered tall trenchcoat torso + tailored sloped shoulder cap + dark shirt V-neck & coat buttons!
@@ -436,17 +490,18 @@
     badge.position.set(0, 0.98, 0.275);
     g.add(badge);
 
-    // Sculpted Organic PS1/Silent-Hill Head (NO flat-topped cylinder! Seamless mapped oval skull + ears + nose ridge!)
+    // Uncanny Gaunt Elongated Head ("No, I'm not a Human" slightly wrong narrow-stretched skull proportions!)
     const headGroup = new THREE.Group();
-    headGroup.position.set(0, 1.54, 0);
+    headGroup.position.set(0, 1.56, 0);
     const skull = new THREE.Mesh(
       new THREE.SphereGeometry(0.195, 14, 12),
-      new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.65 })
+      new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.74 })
     );
-    skull.scale.set(0.86, 1.16, 0.94);
-    skull.rotation.y = -Math.PI / 2; // Centers u=0.5 painted face squarely forward (+Z)!
+    skull.scale.set(0.78, 1.26, 0.92); // Uncomfortably long gaunt skull!
+    skull.rotation.y = -Math.PI / 2;
     skull.castShadow = true;
     headGroup.add(skull);
+    g.userData.skull = skull;
 
     // Sculpted low-poly ears & subtle projecting gaunt nose ridge for real 3D lighting depth!
     for (const sx of [-0.165, 0.165]) {

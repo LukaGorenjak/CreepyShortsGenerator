@@ -21,7 +21,7 @@
     voiceNames: new Map(),   // beatId -> filename
     strictClipLock: true,
     showSafeZoneGuide: false,
-    renderMode: '3d', // '3d' (Hybrid Three.js PSX/VHS) or '2d' (Flat-Vector)
+    renderMode: 'dither8', // 'dither8' (8-Bit Ditherpunk Uncanny 3D), '3d' (PSX/VHS), or '2d' (Flat-Vector)
     vhsScanlines: true,
     droneVolume: 0.28,
     sfxVolume: 0.85,
@@ -172,7 +172,8 @@
     ctx.fillStyle = clip.look?.bgHex || '#090d18';
     ctx.fillRect(0, 0, W, H);
     ctx.translate(W / 2 + sx + panX, H / 2 + sy + panY);
-    const use3D = state.renderMode === '3d' && global.HorrorThreeEngine && global.HorrorThreeEngine.isAvailable();
+    const use3D = (state.renderMode === 'dither8' || state.renderMode === '3d')
+      && global.HorrorThreeEngine && global.HorrorThreeEngine.isAvailable();
     const effectiveZoom = use3D ? (1 + (zoom - 1) * 0.35) : zoom;
     ctx.scale(effectiveZoom, effectiveZoom);
     ctx.translate(-W / 2, -H / 2);
@@ -180,7 +181,8 @@
     let drew3D = false;
     if (use3D) {
       drew3D = global.HorrorThreeEngine.render3DFrame(ctx, beat, clip, beatProgress, t, ceilPx, {
-        disableScanlines: !state.vhsScanlines
+        disableScanlines: !state.vhsScanlines,
+        dither8: state.renderMode === 'dither8'
       });
     }
     if (!drew3D) {
@@ -588,7 +590,12 @@
         state.renderMode = e.target.value;
         if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
         renderPreview();
-        setStatus(`Switched renderer to ${state.renderMode === '3d' ? 'Three.js 3D PSX/VHS Horror' : '2D Flat-Vector Horror'}.`, 0);
+        const modeNames = {
+          dither8: '8-Bit Ditherpunk Uncanny 3D',
+          '3d': 'Three.js 3D PSX/VHS Horror',
+          '2d': '2D Flat-Vector Horror'
+        };
+        setStatus(`Switched renderer to ${modeNames[state.renderMode] || state.renderMode}.`, 0);
       };
     }
 
@@ -664,7 +671,7 @@
       renderPreview();
     },
     setRenderMode: (mode) => {
-      state.renderMode = mode === '2d' ? '2d' : '3d';
+      state.renderMode = ['dither8', '3d', '2d'].includes(mode) ? mode : 'dither8';
       const sel = document.getElementById('selRenderMode');
       if (sel) sel.value = state.renderMode;
       if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
