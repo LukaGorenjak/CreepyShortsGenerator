@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.6", "totalLearnings": 10, "lastUpdated": "2026-12-10"} -->
+<!-- SKILL_META: {"version": "1.7", "totalLearnings": 11, "lastUpdated": "2026-12-10"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -25,6 +25,7 @@
 
 ## Explicit Corrections & Anti-Patterns (Never Repeat)
 - **[2026-12-06 | v1.1 | PROMOTED] Reject Primitive Box/Circle Placeholders & Label Crutches**: Never represent props (trainers, lamps, mugs, beds, phones, coats, drains) as plain rectangles/ellipses with text labels pasted on top, and never allow `RULE X` banners to overlap tall focal UIs (`hasRule` dynamic clearance below `y = 515`). *(Context: Visual QA + user feedback on object recognizability.)*
+- **[2026-12-10 | v1.7] No Repetitive Static 3.5s Clips — Require Kinetic Action Every Beat**: Never hold a beat on a single slow zoom or reuse the same static room angles back-to-back. Every 3s beat must include kinetic horror action (e.g., entity lunge, peek-and-duck, head-snap, lights cascading off toward camera, door slam/rattle, whip-pan behind, sprint bob, or mid-beat cutaway) using story-agnostic composable 3D environments and timed actions[] rather than hardcoded single-story scene enums. *(Context: User flagged that current reels feel repetitive with too little action happening and wants the system built for many unique stories)*
 
 ## Versioned Evolution Log
 - `v1.0` (2026-12-06): Initial 9:16 modular 6×10s-clip horror Shorts skill (`SKILL.md`, Schema v2.0, validator script).
@@ -34,3 +35,4 @@
 - `v1.4` (2026-12-10): [PATTERN/visual] PS1/VHS 3D Mesh Craft (Organic Heads & Real Doorway/Window Cutouts).
 - `v1.5` (2026-12-10): [LIKE/visual] Push Horror Intensity Scarier Beyond Clean Low-Poly.
 - `v1.6` (2026-12-10): [LIKE/visual] 8-Bit Ditherpunk Uncanny Horror (No, I'm not a Human + Retro 3D).
+- `v1.7` (2026-12-10): [AVOID/visual] No Repetitive Static 3.5s Clips — Require Kinetic Action Every Beat.
