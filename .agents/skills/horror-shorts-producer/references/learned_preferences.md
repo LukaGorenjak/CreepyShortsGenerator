@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.3", "totalLearnings": 7, "lastUpdated": "2026-12-10"} -->
+<!-- SKILL_META: {"version": "1.4", "totalLearnings": 8, "lastUpdated": "2026-12-10"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -9,6 +9,7 @@
 ### Visual (`visual`)
 - **[2026-12-06 | v1.1 | PROMOTED] Illustrated Multi-Part Object Detail (`src/art_props.js`)**: Every object in a scene must read unmistakably in <0.5s without text labels using multi-part silhouettes, 3-tone directional shading + rim highlights, dark ink outlines, material micro-textures, and contact shadows. *(Context: User flagged early blocky props and requested real illustration quality before adding to skill.)*
 - **[2026-12-10 | v1.2] Hybrid Three.js PS1/VHS Analog 3D + Crisp 2D HUD**: Render 3D claustrophobic environments at retro low-res upscaled crisp (Bayer dithering, dynamic point-light shadows, volumetric fog, subtle handheld sway & diegetic `CanvasTexture` props) composited underneath crisp 1080x1920 2D Safe-Zone HUD and karaoke captions, keeping a live 3D/2D mode toggle. *(Context: User approved upgrading from 2D Canvas to stylized Three.js while preserving 2D video output.)*
+- **[2026-12-10 | v1.4] PS1/VHS 3D Mesh Craft (Organic Heads & Real Doorway/Window Cutouts)**: In Three.js PSX/VHS horror scenes, always map character faces onto sculpted oval SphereGeometry with sloped shoulders (never open cylinders), cut true open doorway/window apertures in back walls (openBack: true) so exterior props and lights are never occluded, and cache scene graphs per beat.id for zero-leak 1800-frame WebCodecs MP4 export. *(Context: Verified during Three.js PSX/VHS 7-episode visual QA and 3D MP4 export)*
 
 ### Story & Pacing (`story`)
 - **[2026-12-06 | v1.0 | PROMOTED] Suffocating Absurdity + Survival Rules (*Creepy Dilemmas* DNA)**: Pair hyper-specific mundane time/flat anchors (`3:07 a.m.`, Flat 4B) with escalating physical claustrophobia, 2–3 numbered survival rules per episode that invert, surreal bureaucratic absurdity, and a full-series seamless loop finale. *(Context: User selected Creepy Dilemmas reference and approved 7-part FLAT 4B series arc.)*
@@ -28,3 +29,4 @@
 - `v1.1` (2026-12-06): Promoted 5-Part Illustrated Object Craft Standard (`references/object_craft_standard.md`) after strict 14-scene object-recognizability QA.
 - `v1.2` (2026-12-10): Implemented closed-loop Recursive Learning System (`recursive_learning_protocol.md`, `learned_preferences.md`, `record_learning.py`) and logged Hybrid Three.js PS1/VHS 3D upgrade preference.
 - `v1.3` (2026-12-10): [PATTERN/pipeline] Automatic Recursive Learning on User Praise/Corrections.
+- `v1.4` (2026-12-10): [PATTERN/visual] PS1/VHS 3D Mesh Craft (Organic Heads & Real Doorway/Window Cutouts).

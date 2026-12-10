@@ -21,6 +21,8 @@
     voiceNames: new Map(),   // beatId -> filename
     strictClipLock: true,
     showSafeZoneGuide: false,
+    renderMode: '3d', // '3d' (Hybrid Three.js PSX/VHS) or '2d' (Flat-Vector)
+    vhsScanlines: true,
     droneVolume: 0.28,
     sfxVolume: 0.85,
     voiceVolume: 1.0,
@@ -162,21 +164,32 @@
     const sx = global.HorrorPostHUD.deterministicNoise(frameBucket * 1.37 + 11) * shakeAmt;
     const sy = global.HorrorPostHUD.deterministicNoise(frameBucket * 2.91 + 47) * shakeAmt;
 
-    // 1. Draw Scene with camera transform
+    // 1. Draw Scene (Hybrid Three.js 3D PSX/VHS default, or 2D Flat-Vector toggle!)
+    const cRange = Array.isArray(clip.ceilingOffsetPx) ? clip.ceilingOffsetPx : [0, 0];
+    const ceilPx = cRange[0] + (cRange[1] - cRange[0]) * clipProgress;
+
     ctx.save();
     ctx.fillStyle = clip.look?.bgHex || '#090d18';
     ctx.fillRect(0, 0, W, H);
     ctx.translate(W / 2 + sx + panX, H / 2 + sy + panY);
-    ctx.scale(zoom, zoom);
+    const use3D = state.renderMode === '3d' && global.HorrorThreeEngine && global.HorrorThreeEngine.isAvailable();
+    const effectiveZoom = use3D ? (1 + (zoom - 1) * 0.35) : zoom;
+    ctx.scale(effectiveZoom, effectiveZoom);
     ctx.translate(-W / 2, -H / 2);
 
-    global.HorrorScenes.drawScene(ctx, beat, clip, beatProgress, t);
+    let drew3D = false;
+    if (use3D) {
+      drew3D = global.HorrorThreeEngine.render3DFrame(ctx, beat, clip, beatProgress, t, ceilPx, {
+        disableScanlines: !state.vhsScanlines
+      });
+    }
+    if (!drew3D) {
+      global.HorrorScenes.drawScene(ctx, beat, clip, beatProgress, t);
+    }
     ctx.restore();
 
     // 2. Physical claustrophobia ceiling compression interpolated smoothly across clip
-    const cRange = Array.isArray(clip.ceilingOffsetPx) ? clip.ceilingOffsetPx : [0, 0];
-    const ceilPx = cRange[0] + (cRange[1] - cRange[0]) * clipProgress;
-    global.HorrorPostHUD.drawClaustrophobiaFrame(ctx, ceilPx);
+    global.HorrorPostHUD.drawClaustrophobiaFrame(ctx, drew3D ? ceilPx * 0.55 : ceilPx);
 
     // 3. Post-FX (vignette, chromatic edge split on heavy shake, procedural grain, flash decay)
     global.HorrorPostHUD.drawPostFx(ctx, beat, clip, beatProgress, t, rawShake);
@@ -568,6 +581,25 @@
       renderPreview();
     };
 
+    const modeSelect = document.getElementById('selRenderMode');
+    if (modeSelect) {
+      modeSelect.value = state.renderMode;
+      modeSelect.onchange = (e) => {
+        state.renderMode = e.target.value;
+        if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
+        renderPreview();
+        setStatus(`Switched renderer to ${state.renderMode === '3d' ? 'Three.js 3D PSX/VHS Horror' : '2D Flat-Vector Horror'}.`, 0);
+      };
+    }
+
+    const chkScan = document.getElementById('chkScanlines');
+    if (chkScan) {
+      chkScan.onchange = (e) => {
+        state.vhsScanlines = e.target.checked;
+        renderPreview();
+      };
+    }
+
     document.getElementById('btnApplyJson').onclick = () => {
       try {
         const parsed = JSON.parse(document.getElementById('jsonEditor').value);
@@ -630,6 +662,14 @@
       const chk = document.getElementById('chkSafeZone');
       if (chk) chk.checked = state.showSafeZoneGuide;
       renderPreview();
+    },
+    setRenderMode: (mode) => {
+      state.renderMode = mode === '2d' ? '2d' : '3d';
+      const sel = document.getElementById('selRenderMode');
+      if (sel) sel.value = state.renderMode;
+      if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
+      renderPreview();
+      return state.renderMode;
     },
     setBeatAudio: async (beatId, arrayBuffer) => {
       const buf = await decodeAudioArrayBuffer(arrayBuffer);

@@ -33,4 +33,10 @@ Enforce [object_craft_standard.md](./object_craft_standard.md) across every prop
 - **Peephole / Focal Props vs Captions:** Keep circular peepholes centered near `y ≈ 805` (`R ≈ 405`) so character chest badges and held props stay cleanly above captions (`y ≈ 1250+`).
 - **Right-Edge Overlays:** Keep rulers, tags, or doorframe props inset at least `80px` from `x = 1080` so nothing clips at the right edge or gets buried beneath descending ceiling slabs.
 - **Door Chains & Hardware:** Always render multi-link brass chains and mounting plates rather than single flat strokes.
-- **Zero-CORS Standalone Delivery:** Embed episode JSON and bundled JS directly in `index.html` via a Python build script (`node --check` on every module first) so users can double-click `index.html` directly from `file://`.
+## 6. Hybrid Three.js PS1/VHS Analog 3D Horror Mode (`src/three_textures_rig.js`, `src/three_engine.js`)
+- Bundle local `vendor/three.min.js` (classic UMD build r147) so `index.html` works offline via `file://` or local HTTP with zero ESM import-map friction.
+- Render WebGL at retro `360×640` (`antialias: false`, `preserveDrawingBuffer: true`, `PCFShadowMap`, `FogExp2`), upscale crisp (`imageSmoothingEnabled = false`) onto the `1080×1920` 2D canvas, add optional VHS scanlines & peephole barrel mask, then draw crisp 1080p Safe-Zone HUD & karaoke captions on top.
+- **Zero GPU Leaks on Export:** Cache the Three.js scene graph per `beat.id` and dispose old geometries/materials only on beat transitions—never allocate meshes inside the 30fps frame loop.
+- **Avoid Plastic 3D:** Apply procedural grime/wood/concrete/plaster `CanvasTexture`s (`THREE.NearestFilter`) on every surface; map character faces seamlessly onto sculpted oval `SphereGeometry` skulls (`rotation.y = -Math.PI/2`) with sloped shoulder caps (never open cylinders); cut true open doorway/window apertures in room walls (`openBack: true`) so exterior lighting & props are never occluded behind a solid back wall.
+- Keep a live header selector toggling **Three.js 3D PSX/VHS** ↔ **2D Flat-Vector** at any time.
+

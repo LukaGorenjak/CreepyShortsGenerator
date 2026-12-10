@@ -12,6 +12,8 @@ JS_ORDER = [
     'art_characters.js',
     'art_scenes_series.js',
     'art_scenes.js',
+    'three_textures_rig.js',
+    'three_engine.js',
     'hud_postfx.js',
     'audio.js',
     'exporter.js',
@@ -259,8 +261,15 @@ HTML = f"""<!DOCTYPE html>
           </div>
         </div>
         <div class="toggle-row">
-          <label><input id="chkSafeZone" type="checkbox" /> Show TikTok Safe-Zone Guide</label>
-          <label><input id="chkStrictLock" type="checkbox" checked /> Strict 10.0s Clip Lock</label>
+          <label>Engine:
+            <select id="selRenderMode" style="background:#0b101d;color:#facc15;border:1px solid #334155;border-radius:6px;padding:3px 7px;font-size:12px;font-weight:700;">
+              <option value="3d" selected>🎮 Three.js 3D PSX/VHS</option>
+              <option value="2d">🎨 2D Flat-Vector</option>
+            </select>
+          </label>
+          <label><input id="chkScanlines" type="checkbox" checked /> VHS Scanlines</label>
+          <label><input id="chkSafeZone" type="checkbox" /> Safe-Zone Guide</label>
+          <label><input id="chkStrictLock" type="checkbox" checked /> Strict 10s Lock</label>
         </div>
       </header>
 
@@ -318,6 +327,7 @@ HTML = f"""<!DOCTYPE html>
     </section>
   </div>
 
+  <script src="./vendor/three.min.js"></script>
   <script>
     window.__EMBEDDED_SERIES_EPISODES__ = {series_embedded};
   </script>
