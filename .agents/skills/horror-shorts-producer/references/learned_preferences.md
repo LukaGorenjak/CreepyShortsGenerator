@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.17", "totalLearnings": 21, "lastUpdated": "2026-12-17"} -->
+<!-- SKILL_META: {"version": "1.19", "totalLearnings": 23, "lastUpdated": "2026-12-17"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -25,12 +25,14 @@
 
 ### Audio (`audio`)
 - **[2026-12-06 | v1.0] Continuous Cross-Seam Horror Drone + Diegetic Voice Filters**: Run a continuous detuned sub-bass drone seamlessly across all 6 × 10s clip boundaries with zero pops, paired with character-specific DSP filters (`door_muffle`, `telephone`, `pipe_echo`, `bluetooth_tinny`) and bulk ElevenLabs MP3 auto-mapping by beat ID. *(Context: Approved in Episode 1–7 production pipeline.)*
+- **[2026-12-17 | v1.18] Approved FLAT 4B Episode 1 Reference Mix & Voice Pipeline**: Keep FLAT 4B Episode 1 v4.6.1 as the gold-standard baseline for future stories: natural 1.0x pitch ElevenLabs voices via in-browser Voice Studio, Auto-Fit beat timing (+0.24s breathing gap, zero overlap), warm close-mic narrator EQ, Pro Audio Mix (~110 BPM thriller pulse + auto-ducking + silence drops + room tone), Minimal HUD option, and approved v1.14 2D horror face. *(Context: User listened to Episode 1 after v4.6.1 voice pitch/overlap fix and confirmed they like the finished episode.)*
 
 ### Pipeline (`pipeline`)
 - **[2026-12-10 | v1.2 | PROMOTED] Archive Baseline Video Before Major Renderer Upgrades**: Always render and save a verified `.mp4` snapshot (and tag the git milestone) before replacing or upgrading the rendering engine, so previous outputs are never lost. *(Context: User requested saving the 2D Episode 1 video before upgrading to Three.js.)*
 - **[2026-12-10 | v1.3 | PROMOTED] Automatic Recursive Learning on User Praise/Corrections**: Whenever the user likes or corrects a visual, narrative, audio, or workflow element, distill it into a reusable rule via record_learning.py, auto-sync global and workspace skill roots, and consolidate categories at >=3 items. *(Context: User requested automatic recursive skill evolution whenever they say they like something)*
 - **[2026-12-10 | v1.10 | PROMOTED] Automated Full-Episode 3D Spatial Clipping & Frame QA Inspector**: Include an automated episode-wide QA Inspector (auto_qa_inspector.js + Director 10) that scans every beat/frame of an episode for 3D bounding-box clipping (e.g., characters passing through chairs/walls), floating/misaligned seated entities, camera occlusion, cropped/backwards faces, pitch-black dead frames, and frozen static beats before shipping. *(Context: User spotted character clipping through a bus chair at 35.50s and requested a dedicated system to automatically spot weird features and collisions across the whole episode.)*
 - **[2026-12-17 | v1.15] Zero-PowerShell 1-Click Browser UI Controls**: Provide 1-click browser UI controls inside index.html (API key input, voice picker, batch/per-beat generation, IndexedDB persistence, and ZIP backup) so the user never needs PowerShell or CLI commands for routine voiceover or export tasks. *(Context: User asked to move ElevenLabs voice generation fully into the studio UI instead of running PowerShell commands.)*
+- **[2026-12-17 | v1.19] Update Living HANDOFF.md at Session End**: At the end of every session or milestone before pushing to GitHub, update HANDOFF.md at the repository root with current version, recent changes, confirmed user preferences, and next steps so Remote Projects and future sessions pick up seamlessly. *(Context: User explicitly asked for a living HANDOFF.md file that updates whenever a session ends.)*
 
 ## Explicit Corrections & Anti-Patterns (Never Repeat)
 - **[2026-12-06 | v1.1 | PROMOTED] Reject Primitive Box/Circle Placeholders & Label Crutches**: Never represent props (trainers, lamps, mugs, beds, phones, coats, drains) as plain rectangles/ellipses with text labels pasted on top, and never allow `RULE X` banners to overlap tall focal UIs (`hasRule` dynamic clearance below `y = 515`). *(Context: Visual QA + user feedback on object recognizability.)*
@@ -56,3 +58,5 @@
 - `v1.15` (2026-12-17): [LIKE/pipeline] Zero-PowerShell 1-Click Browser UI Controls.
 - `v1.16` (2026-12-17): [LIKE/story] Viral Tower-Block Horror Blueprint (Spatial Math, Silence Vacuum & Wordless Climax).
 - `v1.17` (2026-12-17): [AVOID/audio] Never Pitch-Shift Voices or Overlap Beats.
+- `v1.18` (2026-12-17): [LIKE/audio] Approved FLAT 4B Episode 1 Reference Mix & Voice Pipeline.
+- `v1.19` (2026-12-17): [PATTERN/pipeline] Update Living HANDOFF.md at Session End.

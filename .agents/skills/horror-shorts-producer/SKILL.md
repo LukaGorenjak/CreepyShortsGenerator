@@ -62,3 +62,7 @@ Before delivering any new story or renderer upgrade:
 2. **Runtime Full-Episode Auto-QA (`▶ Scan Full 60s Episode` / `HorrorStudioAPI.runFullEpisodeQA()`):** Serve locally via a Node static server bound to `127.0.0.1` on a fresh port (`8748+`) and run the automated 90-frame inspector to confirm **0 errors** (`CHAIR_CLIPPING`, `SEAT_MISALIGNED`, `CAMERA_CLIPPING`, `TOO_DARK`, `FLAT_FRAME`, `FACE_CROPPED`).
 3. **Live Browser Visual & Safe-Zone Audit:** Visually inspect key close-ups, physical arm/jaw gestures, macro cutaways, and TikTok Safe-Zone bounds (`x: 48..900, y: 290..1440`) with `hasRule` clearance below `y = 515`.
 4. Confirm **0 uncaught JS/WebGL errors**, verify WebCodecs H.264/AAC `.mp4` export, and cleanly stop the temporary Node QA server afterward.
+
+## Living Session Handoff (`HANDOFF.md`)
+- **Start of Session:** Read `HANDOFF.md` at the repository root alongside `AGENTS.md` and `references/learned_preferences.md` to pick up exact version state, confirmed user preferences, and open next steps.
+- **End of Every Session / Milestone (before pushing to GitHub):** Update `HANDOFF.md` at the repository root with the current version/tag, recent changes, confirmed gold-standard preferences, and clear next steps (zero secrets/API keys) so Remote Projects and future sessions resume seamlessly.

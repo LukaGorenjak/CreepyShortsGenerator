@@ -16,3 +16,7 @@ This repository uses the **`horror-shorts-producer`** skill (`.agents/skills/hor
    - If the script outputs `PROMOTION_READY`, consolidate the category's rules into `SKILL.md` / reference specs and mark them `[PROMOTED]`.
 2. **Pre-Flight Check:** Before modifying scenes, scripts, or rendering code, always read `.agents/skills/horror-shorts-producer/references/learned_preferences.md` so all previously liked patterns are preserved and all logged anti-patterns are prevented.
 3. **Baseline Preservation:** Before major rendering engine upgrades, save a rendered `.mp4` sample in `exports/` and tag the current Git commit.
+
+## Living Session Handoff (`HANDOFF.md`)
+- **Session Start:** Read `HANDOFF.md` at the repo root together with `.agents/skills/horror-shorts-producer/references/learned_preferences.md` so you immediately know the current studio version, approved audio/visual baseline, and where we left off.
+- **Session End (Mandatory before every GitHub push / milestone wrap-up):** Update `HANDOFF.md` at the repository root with the latest version/tag, recent changes, confirmed user preferences, and next steps (never store API keys or secrets) so Remote Projects and future sessions pick up cleanly.
