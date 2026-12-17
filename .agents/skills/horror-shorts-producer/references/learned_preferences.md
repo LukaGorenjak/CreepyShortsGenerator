@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.14", "totalLearnings": 18, "lastUpdated": "2026-12-17"} -->
+<!-- SKILL_META: {"version": "1.15", "totalLearnings": 19, "lastUpdated": "2026-12-17"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -29,6 +29,7 @@
 - **[2026-12-10 | v1.2 | PROMOTED] Archive Baseline Video Before Major Renderer Upgrades**: Always render and save a verified `.mp4` snapshot (and tag the git milestone) before replacing or upgrading the rendering engine, so previous outputs are never lost. *(Context: User requested saving the 2D Episode 1 video before upgrading to Three.js.)*
 - **[2026-12-10 | v1.3 | PROMOTED] Automatic Recursive Learning on User Praise/Corrections**: Whenever the user likes or corrects a visual, narrative, audio, or workflow element, distill it into a reusable rule via record_learning.py, auto-sync global and workspace skill roots, and consolidate categories at >=3 items. *(Context: User requested automatic recursive skill evolution whenever they say they like something)*
 - **[2026-12-10 | v1.10 | PROMOTED] Automated Full-Episode 3D Spatial Clipping & Frame QA Inspector**: Include an automated episode-wide QA Inspector (auto_qa_inspector.js + Director 10) that scans every beat/frame of an episode for 3D bounding-box clipping (e.g., characters passing through chairs/walls), floating/misaligned seated entities, camera occlusion, cropped/backwards faces, pitch-black dead frames, and frozen static beats before shipping. *(Context: User spotted character clipping through a bus chair at 35.50s and requested a dedicated system to automatically spot weird features and collisions across the whole episode.)*
+- **[2026-12-17 | v1.15] Zero-PowerShell 1-Click Browser UI Controls**: Provide 1-click browser UI controls inside index.html (API key input, voice picker, batch/per-beat generation, IndexedDB persistence, and ZIP backup) so the user never needs PowerShell or CLI commands for routine voiceover or export tasks. *(Context: User asked to move ElevenLabs voice generation fully into the studio UI instead of running PowerShell commands.)*
 
 ## Explicit Corrections & Anti-Patterns (Never Repeat)
 - **[2026-12-06 | v1.1 | PROMOTED] Reject Primitive Box/Circle Placeholders & Label Crutches**: Never represent props (trainers, lamps, mugs, beds, phones, coats, drains) as plain rectangles/ellipses with text labels pasted on top, and never allow `RULE X` banners to overlap tall focal UIs (`hasRule` dynamic clearance below `y = 515`). *(Context: Visual QA + user feedback on object recognizability.)*
@@ -50,3 +51,4 @@
 - `v1.12` (2026-12-10): [LIKE/visual] 2D Flat-Vector Engine (FLAT 4B Style) + Higher-Detail Horror Faces.
 - `v1.13` (2026-12-17): [LIKE/story] 3-Part (~3-Minute) Serialized Cliffhanger Arc + Breathing Tension (Not Nonstop Chaos).
 - `v1.14` (2026-12-17): [LIKE/visual] 2D Flat-Vector Graphic Horror Face Approved (FLAT 4B Peephole Standard).
+- `v1.15` (2026-12-17): [LIKE/pipeline] Zero-PowerShell 1-Click Browser UI Controls.

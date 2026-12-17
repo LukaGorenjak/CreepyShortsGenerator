@@ -20,6 +20,8 @@
     rafId: null,
     voiceBuffers: new Map(), // beatId -> AudioBuffer
     voiceNames: new Map(),   // beatId -> filename
+    voiceRawBytes: new Map(), // beatId -> ArrayBuffer (for ZIP export & cache)
+    singleAuditionCtx: null,
     strictClipLock: true,
     showSafeZoneGuide: false,
     renderMode: 'dither8', // 'dither8' (8-Bit Ditherpunk Uncanny 3D), '3d' (PSX/VHS), or '2d' (Flat-Vector)
@@ -357,6 +359,47 @@
     }
   }
 
+  async function attachBeatAudioBytes(beatId, filename, arrayBuffer, persistToCache) {
+    const copy = arrayBuffer.slice(0);
+    const buf = await decodeAudioArrayBuffer(copy);
+    state.voiceBuffers.set(beatId, buf);
+    state.voiceNames.set(beatId, filename);
+    state.voiceRawBytes.set(beatId, copy);
+    if (persistToCache && global.HorrorElevenLabs) {
+      await global.HorrorElevenLabs.cachePutClip(state.activeStoryId, beatId, filename, copy);
+    }
+    state.timeline = buildTimeline(state.rawJson);
+    rebuildBeatListUI();
+    renderPreview();
+    if (global.HorrorElevenLabs) global.HorrorElevenLabs.refreshUI();
+    return buf;
+  }
+
+  function playSingleBeatVoice(beatId) {
+    const buf = state.voiceBuffers.get(beatId);
+    if (!buf) return;
+    if (state.singleAuditionCtx) {
+      state.singleAuditionCtx.close().catch(() => {});
+      state.singleAuditionCtx = null;
+    }
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      state.singleAuditionCtx = ctx;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.onended = () => {
+        if (state.singleAuditionCtx === ctx) {
+          ctx.close().catch(() => {});
+          state.singleAuditionCtx = null;
+        }
+      };
+      src.start(0);
+    } catch (e) {
+      console.warn('Single-beat audition failed:', e);
+    }
+  }
+
   async function mapVoiceFiles(fileList) {
     if (!state.timeline) return;
     const files = Array.from(fileList || []);
@@ -377,6 +420,10 @@
         const buf = await decodeAudioArrayBuffer(ab);
         state.voiceBuffers.set(targetBeat.beat.id, buf);
         state.voiceNames.set(targetBeat.beat.id, file.name);
+        state.voiceRawBytes.set(targetBeat.beat.id, ab.slice(0));
+        if (global.HorrorElevenLabs) {
+          await global.HorrorElevenLabs.cachePutClip(state.activeStoryId, targetBeat.beat.id, file.name, ab);
+        }
         matched++;
       }
     }
@@ -384,17 +431,13 @@
     state.timeline = buildTimeline(state.rawJson);
     rebuildBeatListUI();
     renderPreview();
-    setStatus(`Mapped ${matched}/${files.length} voiceover file(s) automatically.`, 0);
+    if (global.HorrorElevenLabs) global.HorrorElevenLabs.refreshUI();
+    setStatus(`Mapped ${matched}/${files.length} voiceover file(s) automatically (saved in browser cache).`, 0);
   }
 
   async function assignSingleBeatAudio(beatId, file) {
     const ab = await file.arrayBuffer();
-    const buf = await decodeAudioArrayBuffer(ab);
-    state.voiceBuffers.set(beatId, buf);
-    state.voiceNames.set(beatId, file.name);
-    state.timeline = buildTimeline(state.rawJson);
-    rebuildBeatListUI();
-    renderPreview();
+    const buf = await attachBeatAudioBytes(beatId, file.name, ab, true);
     setStatus(`Attached ${file.name} (${buf.duration.toFixed(2)}s) to ${beatId}.`, 0);
   }
 
@@ -435,6 +478,10 @@
       const cutBadge = item.beat.cutaway ? ` · ✂ ${item.beat.cutaway.type}` : '';
       const kineticBadge = actCount ? ` · ⚡${actCount} act` : '';
 
+      const hearBtn = mappedName
+        ? `<button class="mini-btn hear-beat-btn" title="Listen to this beat voiceover">▶ Hear</button>`
+        : '';
+
       row.innerHTML = `
         <div class="beat-top">
           <button class="beat-jump" data-t="${item.globalStart}">${item.beat.id}</button>
@@ -443,8 +490,12 @@
         <div class="beat-text">${item.beat.text}</div>
         <div class="beat-actions">
           ${badge}
-          <label class="mini-btn">Upload MP3<input type="file" accept="audio/*" style="display:none"></label>
-          <button class="mini-btn export-beat-btn">Export Beat</button>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            ${hearBtn}
+            <button class="mini-btn gen-beat-btn" title="Generate just this 1 line with ElevenLabs">🎙 Gen</button>
+            <label class="mini-btn">Upload MP3<input type="file" accept="audio/*" style="display:none"></label>
+            <button class="mini-btn export-beat-btn">Export Beat</button>
+          </div>
         </div>
       `;
 
@@ -453,6 +504,16 @@
         state.currentTime = item.globalStart + 0.08;
         renderPreview();
       };
+
+      const hearEl = row.querySelector('.hear-beat-btn');
+      if (hearEl) hearEl.onclick = () => playSingleBeatVoice(item.beat.id);
+
+      const genEl = row.querySelector('.gen-beat-btn');
+      if (genEl) {
+        genEl.onclick = () => {
+          if (global.HorrorElevenLabs) global.HorrorElevenLabs.generateSingleBeat(item.beat.id);
+        };
+      }
 
       const fileInput = row.querySelector('input[type="file"]');
       fileInput.onchange = async (e) => {
@@ -575,6 +636,10 @@
     rebuildClipTabsUI();
     rebuildBeatListUI();
     renderPreview();
+    if (global.HorrorElevenLabs) {
+      global.HorrorElevenLabs.refreshUI();
+      global.HorrorElevenLabs.restoreEpisodeCache(state.activeStoryId, state.timeline);
+    }
     const qaSum = document.getElementById('qaSummary');
     const qaList = document.getElementById('qaFindingsList');
     if (qaSum) { qaSum.className = 'qa-summary'; qaSum.textContent = 'Click "Scan Full 60s Episode" to detect chair/wall clipping, seat misalignment, dark frames, or cropped faces.'; }
@@ -756,6 +821,30 @@
       if (e.dataTransfer && e.dataTransfer.files) mapVoiceFiles(e.dataTransfer.files);
     };
 
+    // Initialize built-in ElevenLabs Browser Voice Studio (zero PowerShell needed!)
+    if (global.HorrorElevenLabs) {
+      global.HorrorElevenLabs.init({
+        getTimeline: () => state.timeline,
+        getStoryId: () => state.activeStoryId,
+        getExportPrefix,
+        hasBeatAudio: (beatId) => state.voiceBuffers.has(beatId),
+        getBeatRawBytes: (beatId) => state.voiceRawBytes.get(beatId) || null,
+        getBeatFilename: (beatId) => state.voiceNames.get(beatId) || `${beatId}.mp3`,
+        attachBeatAudioBytes,
+        clearCurrentEpisodeAudio: () => {
+          if (!state.timeline) return;
+          state.timeline.beats.forEach(item => {
+            state.voiceBuffers.delete(item.beat.id);
+            state.voiceNames.delete(item.beat.id);
+            state.voiceRawBytes.delete(item.beat.id);
+          });
+          state.timeline = buildTimeline(state.rawJson);
+          rebuildBeatListUI();
+          renderPreview();
+        }
+      });
+    }
+
     // Load default featured story (Schema v3.0 Night Bus if present, else FLAT 4B Ep 1)
     const stories = getStoriesCatalog();
     if (stories.length && stories[0].episodes.length) {
@@ -809,12 +898,7 @@
       return state.renderMode;
     },
     setBeatAudio: async (beatId, arrayBuffer) => {
-      const buf = await decodeAudioArrayBuffer(arrayBuffer);
-      state.voiceBuffers.set(beatId, buf);
-      state.voiceNames.set(beatId, `${beatId}.mp3`);
-      state.timeline = buildTimeline(state.rawJson);
-      rebuildBeatListUI();
-      renderPreview();
+      await attachBeatAudioBytes(beatId, `${beatId}.mp3`, arrayBuffer, true);
     },
     exportClip: async (clipIdxZeroBased) => {
       const cm = state.timeline.clipsMeta[clipIdxZeroBased];

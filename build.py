@@ -19,6 +19,7 @@ JS_ORDER = [
     'audio.js',
     'exporter.js',
     'auto_qa_inspector.js',
+    'elevenlabs_ui.js',
     'app.js',
 ]
 
@@ -77,7 +78,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HORROR SHORTS STUDIO v4.0 — Multi-Story 8-Bit Ditherpunk 3D Engine</title>
+  <title>HORROR SHORTS STUDIO v4.5 — Multi-Story Horror & ElevenLabs Voice Studio</title>
   <style>
     :root {{
       --bg: #080b13;
@@ -246,6 +247,52 @@ HTML = f"""<!DOCTYPE html>
     }}
     .drop-zone.dragover {{ border-color: var(--yellow); color: var(--yellow); background: rgba(250,204,21,0.08); }}
 
+    .el-studio {{
+      background: #090e1a; border: 1px solid #263554; border-radius: 10px;
+      padding: 10px 11px; display: flex; flex-direction: column; gap: 8px;
+    }}
+    .el-row {{
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+    }}
+    .el-input {{
+      flex: 1 1 200px; min-width: 170px; background: #050811; color: #f8fafc;
+      border: 1px solid #2d3e61; border-radius: 7px; padding: 7px 9px;
+      font-family: Consolas, monospace; font-size: 12px;
+    }}
+    .el-input:focus {{ outline: none; border-color: var(--yellow); }}
+    .el-select {{
+      background: #050811; color: #e2e8f0; border: 1px solid #2d3e61;
+      border-radius: 7px; padding: 6px 8px; font-size: 12px;
+    }}
+    .el-role-list {{
+      display: flex; flex-direction: column; gap: 6px;
+    }}
+    .el-role-row {{
+      display: grid; grid-template-columns: minmax(120px, 155px) 1fr auto; gap: 7px;
+      align-items: center; background: #0c1324; border: 1px solid #1e2c48;
+      border-radius: 7px; padding: 6px 8px;
+    }}
+    .el-role-meta {{ display: flex; flex-direction: column; gap: 1px; }}
+    .el-role-meta strong {{ font-size: 11px; color: var(--yellow); font-family: monospace; }}
+    .el-role-meta span {{ font-size: 10.5px; color: var(--muted); font-family: monospace; }}
+    .el-voice-select {{
+      width: 100%; background: #060a14; color: #f1f5f9; border: 1px solid #2b3c5e;
+      border-radius: 6px; padding: 5px 7px; font-size: 11.5px;
+    }}
+    .el-empty {{
+      font-size: 11.5px; color: var(--muted); background: #0b1120;
+      border: 1px dashed #2b3c5e; border-radius: 7px; padding: 8px 10px;
+    }}
+    .el-status {{
+      font-size: 11.5px; font-family: monospace; color: var(--muted);
+    }}
+    .el-status.ok {{ color: #86efac; }}
+    .el-status.warn {{ color: #fde047; }}
+    .el-status.err {{ color: #fca5a5; }}
+    .el-cost {{
+      font-size: 11px; font-family: monospace; color: #93c5fd; margin-left: auto;
+    }}
+
     .beat-list {{
       display: flex; flex-direction: column; gap: 7px; max-height: 270px; overflow-y: auto; padding-right: 4px;
     }}
@@ -375,14 +422,47 @@ HTML = f"""<!DOCTYPE html>
         <div id="exportStatus" class="status-line">Ready. Switch episodes above or click Play to preview.</div>
       </div>
 
-      <!-- ELEVENLABS VOICEOVER MAPPER -->
+      <!-- ELEVENLABS IN-UI VOICE STUDIO + MANUAL MAPPER -->
       <div class="card">
         <h2>
-          <span>ElevenLabs Voiceover Tracks (18 Beats / Episode)</span>
-          <button id="btnVoiceSheet" class="mini-btn">⬇ Download Voiceover Script JSON</button>
+          <span>🎙 ElevenLabs Voiceover Studio (1-Click In-Browser — No PowerShell Needed)</span>
+          <button id="btnVoiceSheet" class="mini-btn">⬇ Script JSON</button>
         </h2>
+        <div class="el-studio">
+          <div class="el-row">
+            <input id="elApiKey" class="el-input" type="password" autocomplete="off" placeholder="Paste ElevenLabs API Key (sk_...) — stays in your browser only" />
+            <button id="btnElToggleKey" type="button" class="mini-btn" title="Show / hide API key">👁</button>
+            <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;cursor:pointer;">
+              <input id="chkElRemember" type="checkbox" checked /> Remember
+            </label>
+            <button id="btnElLoadVoices" type="button" class="btn btn-accent" style="padding:6px 10px;font-size:12px;">🔄 Load My Voices</button>
+          </div>
+          <div class="el-row">
+            <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;">
+              Model:
+              <select id="elModelSelect" class="el-select">
+                <option value="eleven_multilingual_v2" selected>Multilingual v2 (Best Horror Tone)</option>
+                <option value="eleven_turbo_v2_5">Turbo v2.5 (Fast / Half Credits)</option>
+                <option value="eleven_v3">Eleven v3 (Expressive)</option>
+              </select>
+            </label>
+            <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;cursor:pointer;">
+              <input id="chkElOverwrite" type="checkbox" /> Overwrite existing
+            </label>
+            <span id="elCostSummary" class="el-cost">0/18 voiced</span>
+          </div>
+          <div id="elRoleRows" class="el-role-list"></div>
+          <div class="el-row">
+            <button id="btnElGenAll" type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;">🎙 Generate Episode Voices</button>
+            <button id="btnElCancel" type="button" class="btn" style="display:none;padding:7px 10px;font-size:12px;">⏹ Cancel</button>
+            <button id="btnElDownloadZip" type="button" class="btn" style="padding:7px 10px;font-size:12px;">💾 Download MP3s (.zip)</button>
+            <button id="btnElClearEp" type="button" class="mini-btn" style="margin-left:auto;">🗑 Clear Episode</button>
+          </div>
+          <div class="progress-track"><div id="elProgressFill" class="progress-fill"></div></div>
+          <div id="elStatus" class="el-status">Ready. Paste your ElevenLabs API key → Load My Voices → Generate Episode Voices (auto-saved in browser cache!).</div>
+        </div>
         <div id="voiceDropZone" class="drop-zone">
-          Drop ElevenLabs <code>.mp3</code> / <code>.wav</code> files here (or click to browse) — auto-maps by beat ID (e.g. <code>ep1_c1_b1.mp3</code> … <code>ep7_c6_b3.mp3</code>).
+          Or drop existing <code>.mp3</code> / <code>.wav</code> files here (click to browse) — auto-maps by beat ID (e.g. <code>ep1_c1_b1.mp3</code>).
           <input id="bulkVoiceInput" type="file" accept="audio/*" multiple style="display:none" />
         </div>
         <div id="beatList" class="beat-list"></div>
