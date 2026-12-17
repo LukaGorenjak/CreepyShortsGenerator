@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.12", "totalLearnings": 16, "lastUpdated": "2026-12-10"} -->
+<!-- SKILL_META: {"version": "1.13", "totalLearnings": 17, "lastUpdated": "2026-12-17"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -19,6 +19,7 @@
 
 ### Story & Pacing (`story`)
 - **[2026-12-06 | v1.0 | PROMOTED] Suffocating Absurdity + Survival Rules (*Creepy Dilemmas* DNA)**: Pair hyper-specific mundane time/flat anchors (`3:07 a.m.`, Flat 4B) with escalating physical claustrophobia, 2–3 numbered survival rules per episode that invert, surreal bureaucratic absurdity, and a full-series seamless loop finale. *(Context: User selected Creepy Dilemmas reference and approved 7-part FLAT 4B series arc.)*
+- **[2026-12-17 | v1.13] 3-Part (~3-Minute) Serialized Cliffhanger Arc + Breathing Tension (Not Nonstop Chaos)**: Default new horror series to tight 3-part (~3-minute total: 3 x 60s episodes) serialized arcs where every 60s part ends on a sharp cliffhanger (Part 3 delivers the recontextualization twist or loop). Let suspense breathe across parts instead of forcing nonstop action every 10s; use Verbalized Sampling anti-cliché ideation, adrenaline escalation with False Relief Dips, information asymmetry, and a Script Doctor twist pass. *(Context: User clarified stories are 60s parts of a ~3-minute series where every part ends on a cliffhanger, tension can breathe instead of nonstop 10s action, and approved the 4 horror-story-director pillars.)*
 
 ### Audio (`audio`)
 - **[2026-12-06 | v1.0] Continuous Cross-Seam Horror Drone + Diegetic Voice Filters**: Run a continuous detuned sub-bass drone seamlessly across all 6 × 10s clip boundaries with zero pops, paired with character-specific DSP filters (`door_muffle`, `telephone`, `pipe_echo`, `bluetooth_tinny`) and bulk ElevenLabs MP3 auto-mapping by beat ID. *(Context: Approved in Episode 1–7 production pipeline.)*
@@ -46,3 +47,4 @@
 - `v1.10` (2026-12-10): [PATTERN/pipeline] Automated Full-Episode 3D Spatial Clipping & Frame QA Inspector.
 - `v1.11` (2026-12-10): [LIKE/visual] Maniac Face Signature: Deeply Sunken Bloodshot Eyes, Heavy Eye Bags & Wide Jagged Smile.
 - `v1.12` (2026-12-10): [LIKE/visual] 2D Flat-Vector Engine (FLAT 4B Style) + Higher-Detail Horror Faces.
+- `v1.13` (2026-12-17): [LIKE/story] 3-Part (~3-Minute) Serialized Cliffhanger Arc + Breathing Tension (Not Nonstop Chaos).

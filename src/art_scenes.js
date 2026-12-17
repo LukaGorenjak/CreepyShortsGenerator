@@ -537,8 +537,8 @@
     if (charObj) {
       global.HorrorCharacters.drawCharacterRig(ctx, charObj, {
         x: cx,
-        y: cy + 165,
-        scale: 2.55 + easeOutCubic(p) * 0.22,
+        y: cy + 75,
+        scale: 2.38 + easeOutCubic(p) * 0.20,
         t,
         macroFace: true,
         expressionOverride: props.expressionOverride || charObj.appearance?.expression

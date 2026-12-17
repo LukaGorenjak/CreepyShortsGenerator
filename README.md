@@ -28,6 +28,8 @@ Self-contained **1080×1920 @ 30fps Multi-Story Horror Shorts Studio** combining
 - `v3.0-ditherpunk-uncanny`: 8-Bit Ditherpunk Uncanny 3D mode (*No, I'm not a Human* × 4×4 Bayer dithering).
 - `v4.0-action-directors`: Schema v3.0 Story-Agnostic Kinetic Action 3D Engine + 9-Director Modular System + Multi-Story Switcher + **Night Bus — Route 00** Episode 1.
 - `v4.1-sculpted-autoqa`: High-detail sculpted 3D faces with hinged jaws + physical multi-joint arm/hand/knee animation + **Director 10 & Live Auto-QA Episode Inspector** (`0 errors, 0 warnings` across 90 scanned frames).
+- `v4.2-maniac-face`: 3D maniac face overhaul — deeply sunken bloodshot eyes, heavy eye bags & wide jagged-toothed smile.
+- `v4.3-story-director-2d-face`: New **`horror-story-director`** skill (Verbalized Sampling, 3-part ~3-minute serialized cliffhanger arcs, suspense-by-delay, False Relief Dips, polite subtext dialogue, lore wiki & 3-pass Script Doctor) + upgraded high-detail **FLAT 4B 2D Flat-Vector** horror faces.
 
 ## Quick Start
 1. Open **`index.html`** in Chrome or Edge (double-click directly or serve via a local HTTP server).
