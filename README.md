@@ -1,4 +1,4 @@
-# CreepyShortsGenerator — Multi-Story 8-Bit Ditherpunk 3D Horror Video Studio (v4.0)
+# CreepyShortsGenerator — Multi-Story Horror Video Studio (v4.4)
 
 Self-contained **1080×1920 @ 30fps Multi-Story Horror Shorts Studio** combining **8-Bit Ditherpunk Uncanny 3D** (*No, I'm not a Human* × 4×4 Ordered Bayer Dither), **Three.js PS1/VHS Analog 3D**, **2D Flat-Vector**, a **Schema v3.0 Story-Agnostic Kinetic Action 3D Engine**, a **9-Director Modular Prompt System**, synthesized Web Audio horror foley, ElevenLabs auto-sync, and deterministic WebCodecs `.mp4` export.
 
@@ -19,6 +19,11 @@ Self-contained **1080×1920 @ 30fps Multi-Story Horror Shorts Studio** combining
 - **Pre-Loaded Multi-Story Catalog (`episodes/`):**
   - **Story #2 — `NIGHT BUS — ROUTE 00` (`nightbus_ep1_bundle.json`, `60.0s`):** Non-apartment Schema v3.0 kinetic action showcase compiled from `stories/night_bus/ep1/` (`18/18` kinetic beats, `10` 3D macro cutaways, `5` lighting presets including IR Night Vision).
   - **Series #1 — `FLAT 4B (3:07 A.M.)` (`episode1_bundle.json` … `episode7_bundle.json`, `7 × 60s = 420s`):** Complete 7-part apartment survival series with full-series seamless loop.
+- **1-Click ElevenLabs Batch Voiceover Pipeline (`generate_elevenlabs_voices.py` + `voices_config.example.json`):**
+  - Stdlib-only Python generator that reads any episode bundle (`episodes/episode1_bundle.json` … `episode7_bundle.json` or custom stories), queries your ElevenLabs account (`--list-voices`), stitches line-to-line cadence with `previous_text`/`next_text`, and outputs auto-named `<beatId>.mp3` files (`voices/ep1/ep1_c1_b1.mp3`, etc.) ready for 1-drop loading into `index.html`.
+- **Voice-Synced Captions & Pro Audio Mix (`src/app.js`, `src/hud_postfx.js`, `src/audio.js`):**
+  - Active karaoke word highlighting locks to the real uploaded `.mp3` duration (`🎯 Synced (X.XXs)` badge) instead of fixed beat length.
+  - **`🎚 Pro Audio Mix`** (on by default in live preview and WebCodecs `.mp4` export) adds smooth `-6 dB` drone ducking under narration, `0.22–0.24s` pre-scare vacuum silence-drops before `sting`/`glass_slam`/heavy `bang`, and an adaptive 3 a.m. apartment mains/fridge hum (or night-bus rain-on-roof bed).
 - **Recursive Self-Learning Skill (`.agents/skills/horror-shorts-producer/` + `AGENTS.md`):**
   - Continuously records user likes and fixes via `record_learning.py`, auto-syncs global & workspace skill copies, and promotes recurring rules into core specs.
 
@@ -30,12 +35,33 @@ Self-contained **1080×1920 @ 30fps Multi-Story Horror Shorts Studio** combining
 - `v4.1-sculpted-autoqa`: High-detail sculpted 3D faces with hinged jaws + physical multi-joint arm/hand/knee animation + **Director 10 & Live Auto-QA Episode Inspector** (`0 errors, 0 warnings` across 90 scanned frames).
 - `v4.2-maniac-face`: 3D maniac face overhaul — deeply sunken bloodshot eyes, heavy eye bags & wide jagged-toothed smile.
 - `v4.3-story-director-2d-face`: New **`horror-story-director`** skill (Verbalized Sampling, 3-part ~3-minute serialized cliffhanger arcs, suspense-by-delay, False Relief Dips, polite subtext dialogue, lore wiki & 3-pass Script Doctor) + upgraded high-detail **FLAT 4B 2D Flat-Vector** horror faces.
+- `v4.4-voice-mix-polish`: 1-Click ElevenLabs batch voiceover generator (`generate_elevenlabs_voices.py` + `voices_config.example.json`), real voice-synced karaoke captions, and **`🎚 Pro Audio Mix`** (smooth `-6 dB` auto-ducking, pre-scare vacuum silence-drops, and adaptive 3 a.m. apartment/transit room-tone bed).
 
 ## Quick Start
 1. Open **`index.html`** in Chrome or Edge (double-click directly or serve via a local HTTP server).
 2. Switch between **`NIGHT BUS — ROUTE 00`** and **`FLAT 4B (3:07 A.M.)`** in the Story Switcher, and toggle **`💀 8-Bit Ditherpunk 3D`**, **`🎮 3D PSX/VHS`**, or **`🎨 2D Flat-Vector`**.
 3. *(Optional)* Drag-and-drop ElevenLabs `.mp3` clips named `<beatId>.mp3` onto the voiceover drop zone.
 4. Click **`⬇ Export Stitched 60s Episode (.mp4)`** or **`⬇ Batch Export All 6 × 10s Clips`**.
+
+## ElevenLabs 1-Click Batch Voiceovers (FLAT 4B & Any Episode)
+```powershell
+# 1. Set your ElevenLabs API key for this PowerShell session:
+$env:ELEVENLABS_API_KEY = "sk_your_key_here"
+
+# 2. List the voices available in your ElevenLabs account and pick voice_ids:
+py generate_elevenlabs_voices.py --list-voices
+
+# 3. Copy voices_config.example.json -> voices_config.json and paste your chosen voice_ids
+#    (voices_config.json and voices/ are gitignored so keys/audio are never committed).
+Copy-Item voices_config.example.json voices_config.json
+
+# 4. Preview beat count & character cost (Ep 1 is ~1,063 chars; all 7 FLAT 4B eps ~7,500 chars):
+py generate_elevenlabs_voices.py --episode 1 --dry-run
+
+# 5. Generate MP3s for Episode 1 (or use --all for Episodes 1–7):
+py generate_elevenlabs_voices.py --episode 1
+```
+Then open **`index.html`**, select your Episode, drag all MP3s from `voices/ep1/` onto the Voiceover Drop Zone (they auto-map by `ep1_c1_b1.mp3` and show **`🎯 Synced`**), keep **`🎚 Pro Audio Mix`** checked, and click **`⬇ Export Stitched 60s Episode (.mp4)`**.
 
 ## Creating Unlimited New Stories (9-Director Pipeline)
 ```powershell

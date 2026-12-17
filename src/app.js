@@ -24,6 +24,7 @@
     showSafeZoneGuide: false,
     renderMode: 'dither8', // 'dither8' (8-Bit Ditherpunk Uncanny 3D), '3d' (PSX/VHS), or '2d' (Flat-Vector)
     vhsScanlines: true,
+    proMix: true,
     droneVolume: 0.28,
     sfxVolume: 0.85,
     voiceVolume: 1.0,
@@ -108,6 +109,7 @@
           clipCharMap: charMap,
           dur,
           audioPlaybackRate,
+          voiceDurSec: vBuf ? Math.min(dur, vBuf.duration / audioPlaybackRate) : null,
           globalStart: cursor,
           globalEnd: cursor + dur
         };
@@ -228,11 +230,15 @@
     const targetBpm = beat.pulse || startBpm;
     const liveBpm = startBpm + (targetBpm - startBpm) * beatProgress;
 
-    // 6. Safe-Zone HUD & Karaoke Captions (Safe-zone guide auto-disabled on export!)
+    // 6. Safe-Zone HUD & Voice-Synced Karaoke Captions (Safe-zone guide auto-disabled on export!)
+    const captionProgress = item.voiceDurSec
+      ? Math.max(0, Math.min(1, beatLocalT / Math.max(0.25, item.voiceDurSec)))
+      : beatProgress;
     global.HorrorPostHUD.drawSafeZoneHudAndCaptions(ctx, {
       beat,
       clip,
       beatProgress,
+      captionProgress,
       clipLocalTime: clipLocalT,
       globalTime: t,
       totalDuration: tl.totalDuration,
@@ -270,6 +276,7 @@
       state.liveAudioCtx = actx;
       global.HorrorAudio.scheduleAudioSegment(actx, actx.destination, tl, start, end, state.voiceBuffers, {
         ctxStartOffset: actx.currentTime + 0.03,
+        proMix: state.proMix,
         droneVolume: state.droneVolume,
         sfxVolume: state.sfxVolume,
         voiceVolume: state.voiceVolume
@@ -420,7 +427,7 @@
       row.className = 'beat-row';
       const mappedName = state.voiceNames.get(item.beat.id);
       const badge = mappedName
-        ? `<span class="audio-ok">🔊 ${mappedName}</span>`
+        ? `<span class="audio-ok">🔊 ${mappedName} · 🎯 Synced (${item.voiceDurSec ? item.voiceDurSec.toFixed(2) + 's' : ''})</span>`
         : `<span class="audio-none">No voice MP3</span>`;
 
       const sceneLbl = item.beat.environment ? `${item.beat.environment.type}/${item.beat.cameraMove || 'cam'}` : item.beat.scene;
@@ -476,6 +483,7 @@
         renderFrameAt,
         voiceMap: state.voiceBuffers,
         audioOpts: {
+          proMix: state.proMix,
           droneVolume: state.droneVolume,
           sfxVolume: state.sfxVolume,
           voiceVolume: state.voiceVolume
@@ -704,6 +712,14 @@
       chkScan.onchange = (e) => {
         state.vhsScanlines = e.target.checked;
         renderPreview();
+      };
+    }
+
+    const chkProMix = document.getElementById('chkProMix');
+    if (chkProMix) {
+      chkProMix.onchange = (e) => {
+        state.proMix = e.target.checked;
+        setStatus(`Pro Audio Mix (auto-ducking, silence drops & room tone) ${state.proMix ? 'enabled' : 'disabled'}.`, 0);
       };
     }
 

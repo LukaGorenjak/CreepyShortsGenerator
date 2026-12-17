@@ -334,6 +334,7 @@ HTML = f"""<!DOCTYPE html>
             </select>
           </label>
           <label><input id="chkScanlines" type="checkbox" checked /> VHS Scanlines</label>
+          <label><input id="chkProMix" type="checkbox" checked /> Pro Audio Mix</label>
           <label><input id="chkSafeZone" type="checkbox" /> Safe-Zone Guide</label>
           <label><input id="chkStrictLock" type="checkbox" checked /> Strict 10s Lock</label>
         </div>

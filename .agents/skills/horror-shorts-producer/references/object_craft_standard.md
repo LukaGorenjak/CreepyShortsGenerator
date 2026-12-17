@@ -38,3 +38,10 @@ Every physical object rendered on the `1080×1920` Canvas MUST read unmistakably
 
 ## Recommended Module Architecture (`src/art_props.js`)
 Always isolate reusable illustrated prop & material helpers (`fillWoodRect`, `fillBrassMetal`, `drawScrewHead`, `drawDetailedDoor`, plus series-specific hero props) into `src/art_props.js` and load it **first** before `art_characters.js` and scene modules so every episode shares consistent graphic-novel craft.
+
+## Approved Graphic Horror Face Standard (`src/art_characters.js` & `src/three_textures_rig.js` — Promoted `v1.11`–`v1.14`)
+In **both** the 2D Flat-Vector engine (kept as a first-class production mode alongside 3D) and 3D modes, render horror antagonists with this verified uncanny signature:
+- **Deeply Sunken Eyes:** Wide dark plum-black recessed orbital cavities beneath overhanging brow/eyelid shadows, forehead furrows, and subtle left/right eye asymmetry.
+- **Bloodshot Sclera:** Sickly ivory sclera webbed with branching crimson capillaries, raw reddened lower waterlines, and tiny asymmetrical contracted pinpoint pupils with sharp white pinhole glints.
+- **Heavy Bruised Eye Bags:** Layered sagging dark violet-slate pouches with 3 nested crease arcs and radiating outer crow's-feet lines.
+- **Wide Cheek-to-Cheek Jagged Smile:** Stretched manic grin lined with uneven pointed yellowed upper & lower teeth, dark crimson gums, hollow crosshatched cheekbones, and crooked shadowed nostrils — lifted cleanly above speaker tag pills in macro close-ups.

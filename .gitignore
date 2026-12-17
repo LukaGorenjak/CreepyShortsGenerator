@@ -7,3 +7,6 @@ node_modules/
 *.webm
 *.wav
 *.mp3
+.env
+voices_config.json
+voices/

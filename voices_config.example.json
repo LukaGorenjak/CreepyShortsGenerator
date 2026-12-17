@@ -1,0 +1,49 @@
+{
+  "model_id": "eleven_multilingual_v2",
+  "output_format": "mp3_44100_128",
+  "roles": {
+    "narrator": {
+      "voice_id": "PASTE_NARRATOR_VOICE_ID_HERE",
+      "stability": 0.60,
+      "similarity_boost": 0.78,
+      "style": 0.15,
+      "speed": 1.04,
+      "use_speaker_boost": true,
+      "notes": "Calm, hushed, deadpan UK or deep neutral close-mic narrator"
+    },
+    "stalker": {
+      "voice_id": "PASTE_INSPECTOR_VOICE_ID_HERE",
+      "stability": 0.34,
+      "similarity_boost": 0.80,
+      "style": 0.45,
+      "speed": 0.98,
+      "use_speaker_boost": true,
+      "notes": "Unnervingly polite, soft smiling customer-service/estate-agent tone (studio auto-applies door_muffle/pipe_echo)"
+    },
+    "operator": {
+      "voice_id": "PASTE_OPERATOR_VOICE_ID_HERE",
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.10,
+      "speed": 1.02,
+      "use_speaker_boost": true,
+      "notes": "Clipped, tired UK 999 dispatcher or transit PA (studio auto-applies telephone/bluetooth_tinny)"
+    },
+    "companion": {
+      "voice_id": "PASTE_NARRATOR_VOICE_ID_HERE",
+      "stability": 0.48,
+      "similarity_boost": 0.78,
+      "style": 0.25,
+      "speed": 1.02,
+      "use_speaker_boost": true
+    },
+    "elder": {
+      "voice_id": "PASTE_INSPECTOR_VOICE_ID_HERE",
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.30,
+      "speed": 0.95,
+      "use_speaker_boost": true
+    }
+  }
+}

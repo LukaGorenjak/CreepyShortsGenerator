@@ -329,19 +329,21 @@
     }
 
     // ---- 5. BOLD KARAOKE CAPTIONS (2-4 word bursts strictly inside safe zone y: 1230..1420) ----
+    // Uses real voice-synced progress (`captionProgress`) when an ElevenLabs MP3 is mapped!
+    const capP = typeof state.captionProgress === 'number' ? state.captionProgress : beatProgress;
     const weighted = splitWordsWeighted(beat.text);
     if (weighted.length) {
       const chunks = groupWordChunks(weighted, 3);
       let activeChunk = chunks[chunks.length - 1];
       let activeWordIdx = weighted[weighted.length - 1].idx;
       for (const ch of chunks) {
-        if (beatProgress >= ch[0].start && beatProgress <= ch[ch.length - 1].end + 0.001) {
+        if (capP >= ch[0].start && capP <= ch[ch.length - 1].end + 0.001) {
           activeChunk = ch;
           break;
         }
       }
       for (const w of activeChunk) {
-        if (beatProgress >= w.start && beatProgress <= w.end + 0.001) {
+        if (capP >= w.start && capP <= w.end + 0.001) {
           activeWordIdx = w.idx;
           break;
         }

@@ -579,12 +579,17 @@
 
     const noiseBuf = createNoiseBuffer(ctx, Math.min(4.0, Math.max(1.5, duration)));
 
-    // ---- 1. CONTINUOUS SUB-BASS HORROR DRONE (uninterrupted across clip seams!) ----
+    // ---- 1. CONTINUOUS SUB-BASS HORROR DRONE + 3 A.M. ROOM-TONE BED (uninterrupted across seams!) ----
+    const proMix = opts?.proMix !== false;
     const droneBus = ctx.createGain();
     droneBus.gain.setValueAtTime(0.001, ctxStart);
     droneBus.gain.linearRampToValueAtTime(droneVolume, ctxStart + 0.18);
     droneBus.gain.setValueAtTime(droneVolume, Math.max(ctxStart + 0.2, ctxStart + duration - 0.12));
     droneBus.gain.linearRampToValueAtTime(0.001, ctxStart + duration);
+
+    // Pro Mix dynamic ducking + pre-scare vacuum silence-drop bus!
+    const duckGain = ctx.createGain();
+    duckGain.gain.value = 1.0;
 
     const droneFilter = ctx.createBiquadFilter();
     droneFilter.type = 'lowpass';
@@ -635,13 +640,47 @@
     air.start(ctxStart);
     air.stop(ctxStart + duration + 0.05);
 
-    droneFilter.connect(droneBus);
-    droneBus.connect(comp);
+    // ---- 1b. SUBTLE 3 A.M. APARTMENT / TRANSIT ROOM-TONE FOLEY BED (Pro Mix) ----
+    if (proMix) {
+      const isRainTransit = timeline.beats.some(it => it.beat.environment && (it.beat.environment.type === 'vehicle_cabin' || it.beat.environment.weather === 'rain'));
+      if (isRainTransit) {
+        // Distant wet rain-on-bus-roof hiss + deep diesel idle thrum
+        const rainSrc = ctx.createBufferSource();
+        rainSrc.buffer = noiseBuf;
+        rainSrc.loop = true;
+        const rainBp = ctx.createBiquadFilter();
+        rainBp.type = 'bandpass'; rainBp.frequency.value = 1450; rainBp.Q.value = 0.7;
+        const rainG = ctx.createGain();
+        rainG.gain.value = 0.055;
+        rainSrc.connect(rainBp); rainBp.connect(rainG); rainG.connect(droneBus);
+        rainSrc.start(ctxStart); rainSrc.stop(ctxStart + duration + 0.05);
+      } else {
+        // Subtle 3 a.m. quiet apartment mains/fridge 60Hz + 120Hz fluorescent hum!
+        for (const [hz, amp] of [[60, 0.055], [120, 0.028], [180, 0.012]]) {
+          const hum = ctx.createOscillator();
+          const hg = ctx.createGain();
+          const lp = ctx.createBiquadFilter();
+          hum.type = hz === 60 ? 'sine' : 'triangle';
+          hum.frequency.value = hz;
+          lp.type = 'lowpass'; lp.frequency.value = 260;
+          hg.gain.value = amp;
+          hum.connect(lp); lp.connect(hg); hg.connect(droneBus);
+          hum.start(ctxStart); hum.stop(ctxStart + duration + 0.05);
+        }
+      }
+    }
 
-    // ---- 2. PER-BEAT SFX & MAPPED ELEVENLABS VOICEOVERS ----
+    droneFilter.connect(droneBus);
+    droneBus.connect(duckGain);
+    duckGain.connect(comp);
+
+    // ---- 2. PER-BEAT SFX, MAPPED ELEVENLABS VOICEOVERS & DUCKING / SILENCE-DROP WINDOWS ----
     const sfxBus = ctx.createGain();
     sfxBus.gain.value = sfxVolume;
     sfxBus.connect(comp);
+
+    const voiceWindows = [];    // [localStart, localEnd]
+    const silenceDrops = [];    // [localStart, localEnd]
 
     for (const item of timeline.beats) {
       const bStart = item.globalStart;
@@ -650,7 +689,15 @@
 
       const sfxTimeGlobal = bStart + (item.beat.sfxOffsetSec || 0);
       if (sfxTimeGlobal >= windowStartSec - 0.02 && sfxTimeGlobal < windowEndSec) {
-        triggerSfx(ctx, sfxBus, noiseBuf, item.beat.sfx, ctxStart + Math.max(0, sfxTimeGlobal - windowStartSec), item.dur);
+        const localHit = Math.max(0, sfxTimeGlobal - windowStartSec);
+        triggerSfx(ctx, sfxBus, noiseBuf, item.beat.sfx, ctxStart + localHit, item.dur);
+
+        // Schedule 0.24s vacuum silence-drop right before major scare stingers!
+        const isMajorScare = item.beat.sfx === 'sting' || item.beat.sfx === 'glass_slam'
+          || (item.beat.sfx === 'bang' && (item.beat.shake || 0) >= 10);
+        if (proMix && isMajorScare && localHit > 0.28) {
+          silenceDrops.push([Math.max(0, localHit - 0.24), Math.max(0.02, localHit - 0.01)]);
+        }
       }
 
       // Secondary timed kinetic action SFX (`beat.actionSfx: [{ sfx, offsetSec }]`)
@@ -658,7 +705,11 @@
         for (const asfx of item.beat.actionSfx) {
           const atGlobal = bStart + (Number(asfx.offsetSec) || 0);
           if (atGlobal >= windowStartSec - 0.02 && atGlobal < windowEndSec) {
-            triggerSfx(ctx, sfxBus, noiseBuf, asfx.sfx, ctxStart + Math.max(0, atGlobal - windowStartSec), Math.max(0.4, item.dur - (Number(asfx.offsetSec) || 0)));
+            const localHit = Math.max(0, atGlobal - windowStartSec);
+            triggerSfx(ctx, sfxBus, noiseBuf, asfx.sfx, ctxStart + localHit, Math.max(0.4, item.dur - (Number(asfx.offsetSec) || 0)));
+            if (proMix && (asfx.sfx === 'sting' || asfx.sfx === 'glass_slam') && localHit > 0.26) {
+              silenceDrops.push([Math.max(0, localHit - 0.22), Math.max(0.02, localHit - 0.01)]);
+            }
           }
         }
       }
@@ -678,16 +729,52 @@
         if (bStart >= windowStartSec) {
           const maxPlay = Math.min(audioBuf.duration / rate, windowEndSec - bStart);
           if (maxPlay > 0.02) {
-            src.start(ctxStart + (bStart - windowStartSec), 0, maxPlay * rate);
+            const localStart = bStart - windowStartSec;
+            src.start(ctxStart + localStart, 0, maxPlay * rate);
+            voiceWindows.push([localStart, localStart + maxPlay]);
           }
         } else {
           const skipSec = (windowStartSec - bStart) * rate;
           const remain = audioBuf.duration - skipSec;
           if (remain > 0.02) {
-            src.start(ctxStart, skipSec, Math.min(remain, (windowEndSec - windowStartSec) * rate));
+            const playDur = Math.min(remain / rate, windowEndSec - windowStartSec);
+            src.start(ctxStart, skipSec, playDur * rate);
+            voiceWindows.push([0, playDur]);
           }
         }
       }
+    }
+
+    // Apply smooth zero-glitch Pro Mix auto-ducking & vacuum silence-drop gain curve!
+    if (proMix && (voiceWindows.length || silenceDrops.length) && duration > 0.15) {
+      const steps = Math.max(8, Math.min(3600, Math.ceil(duration * 40)));
+      const curve = new Float32Array(steps);
+      for (let i = 0; i < steps; i++) {
+        const lt = (i / (steps - 1)) * duration;
+        let g = 1.0;
+
+        // Smooth voice auto-ducking (-6 dB while narrator/character speaks, gentle 0.08s/0.20s ramps)
+        for (let vi = 0; vi < voiceWindows.length; vi++) {
+          const [vs, ve] = voiceWindows[vi];
+          if (lt >= vs - 0.08 && lt <= ve + 0.20) {
+            let amt = 1.0;
+            if (lt < vs) amt = (lt - (vs - 0.08)) / 0.08;
+            else if (lt > ve) amt = 1.0 - (lt - ve) / 0.20;
+            g = Math.min(g, 1.0 - 0.50 * Math.max(0, Math.min(1, amt)));
+          }
+        }
+
+        // Sharp vacuum silence-drop right before sting / glass_slam impact!
+        for (let si = 0; si < silenceDrops.length; si++) {
+          const [ss, se] = silenceDrops[si];
+          if (lt >= ss && lt <= se) {
+            const edge = Math.min(1, (lt - ss) / 0.04, (se - lt) / 0.03);
+            g = Math.min(g, 1.0 - 0.94 * Math.max(0, edge));
+          }
+        }
+        curve[i] = Math.max(0.04, Math.min(1.0, g));
+      }
+      duckGain.gain.setValueCurveAtTime(curve, ctxStart, duration);
     }
 
     return { comp };
