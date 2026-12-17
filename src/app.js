@@ -7,6 +7,13 @@
   const W = 1080;
   const H = 1920;
 
+  const CUTAWAY_2D_SCENES = new Set([
+    'building_grid_counter',
+    'wall_split_blueprint',
+    'vertical_floor_distance',
+    'under_door_shadows'
+  ]);
+
   const state = {
     activeStoryId: 'nightbus',
     rawJson: null,
@@ -27,6 +34,7 @@
     renderMode: 'dither8', // 'dither8' (8-Bit Ditherpunk Uncanny 3D), '3d' (PSX/VHS), or '2d' (Flat-Vector)
     vhsScanlines: true,
     proMix: true,
+    minimalHud: false,
     droneVolume: 0.28,
     sfxVolume: 0.85,
     voiceVolume: 1.0,
@@ -173,29 +181,64 @@
       return;
     }
 
-    // Camera Zoom, Pan & Deterministic Spring-Damped Shake
-    const z0 = (beat.zoom && beat.zoom[0]) || 1.0;
-    const z1 = (beat.zoom && beat.zoom[1]) || 1.08;
-    const zoom = z0 + (z1 - z0) * global.HorrorScenes.easeOutCubic(beatProgress);
-    const panX = ((beat.pan && beat.pan[0]) || 0) * beatProgress;
-    const panY = ((beat.pan && beat.pan[1]) || 0) * beatProgress;
+    // Optional climax rapidCuts sub-beat cycling (default 0.48s per sub-cut)
+    let activeBeat = beat;
+    let renderBeatProgress = beatProgress;
+    if (Array.isArray(beat.rapidCuts) && beat.rapidCuts.length > 0) {
+      const segDurs = beat.rapidCuts.map(rc => Math.max(0.08, Number(rc && rc.durSec) || 0.48));
+      const cycleDur = segDurs.reduce((a, b) => a + b, 0);
+      let rem = beatLocalT % cycleDur;
+      let subIdx = 0;
+      for (let i = 0; i < segDurs.length; i++) {
+        if (rem < segDurs[i] || i === segDurs.length - 1) {
+          subIdx = i;
+          break;
+        }
+        rem -= segDurs[i];
+      }
+      const sub = beat.rapidCuts[subIdx] || {};
+      const segDur = segDurs[subIdx];
+      renderBeatProgress = Math.max(0, Math.min(1, rem / segDur));
+      activeBeat = Object.assign({}, beat, {
+        scene: sub.scene || beat.scene,
+        cutaway2d: sub.cutaway2d !== undefined ? sub.cutaway2d : beat.cutaway2d,
+        zoom: sub.zoom !== undefined ? sub.zoom : beat.zoom,
+        shake: sub.shake !== undefined ? sub.shake : beat.shake,
+        flash: sub.flash !== undefined ? sub.flash : beat.flash,
+        rgbSplit: sub.rgbSplit !== undefined ? sub.rgbSplit : beat.rgbSplit,
+        sceneProps: sub.sceneProps ? Object.assign({}, beat.sceneProps || {}, sub.sceneProps) : beat.sceneProps
+      });
+    }
 
-    const rawShake = Number(beat.shake) || 0;
-    const shakeDecay = Math.exp(-beatProgress * 2.4) * 0.7 + 0.3;
+    // Camera Zoom, Pan & Deterministic Spring-Damped Shake
+    const z0 = (activeBeat.zoom && activeBeat.zoom[0]) || 1.0;
+    const z1 = (activeBeat.zoom && activeBeat.zoom[1]) || 1.08;
+    const zoom = z0 + (z1 - z0) * global.HorrorScenes.easeOutCubic(renderBeatProgress);
+    const panX = ((activeBeat.pan && activeBeat.pan[0]) || 0) * renderBeatProgress;
+    const panY = ((activeBeat.pan && activeBeat.pan[1]) || 0) * renderBeatProgress;
+
+    const rawShake = Number(activeBeat.shake) || 0;
+    const shakeDecay = Math.exp(-renderBeatProgress * 2.4) * 0.7 + 0.3;
     const shakeAmt = rawShake * shakeDecay;
     const frameBucket = Math.floor(t * 30);
     const sx = global.HorrorPostHUD.deterministicNoise(frameBucket * 1.37 + 11) * shakeAmt;
     const sy = global.HorrorPostHUD.deterministicNoise(frameBucket * 2.91 + 47) * shakeAmt;
 
-    // 1. Draw Scene (Hybrid Three.js 3D PSX/VHS default, or 2D Flat-Vector toggle!)
+    // 1. Draw Scene (Hybrid Three.js 3D PSX/VHS default, 2D Flat-Vector toggle, or forced 2D cutaway!)
     const cRange = Array.isArray(clip.ceilingOffsetPx) ? clip.ceilingOffsetPx : [0, 0];
     const ceilPx = cRange[0] + (cRange[1] - cRange[0]) * clipProgress;
+
+    const cutaway2dScene = (typeof activeBeat.cutaway2d === 'string' && activeBeat.cutaway2d.trim())
+      ? activeBeat.cutaway2d.trim()
+      : (CUTAWAY_2D_SCENES.has(activeBeat.scene) ? activeBeat.scene : null);
+    const force2DCutaway = !!cutaway2dScene;
 
     ctx.save();
     ctx.fillStyle = clip.look?.bgHex || '#090d18';
     ctx.fillRect(0, 0, W, H);
     ctx.translate(W / 2 + sx + panX, H / 2 + sy + panY);
-    const use3D = (state.renderMode === 'dither8' || state.renderMode === '3d')
+    const use3D = !force2DCutaway
+      && (state.renderMode === 'dither8' || state.renderMode === '3d')
       && global.HorrorThreeEngine && global.HorrorThreeEngine.isAvailable();
     const effectiveZoom = use3D ? (1 + (zoom - 1) * 0.35) : zoom;
     ctx.scale(effectiveZoom, effectiveZoom);
@@ -203,21 +246,24 @@
 
     let drew3D = false;
     if (use3D) {
-      drew3D = global.HorrorThreeEngine.render3DFrame(ctx, beat, clip, beatProgress, t, ceilPx, {
+      drew3D = global.HorrorThreeEngine.render3DFrame(ctx, activeBeat, clip, renderBeatProgress, t, ceilPx, {
         disableScanlines: !state.vhsScanlines,
         dither8: state.renderMode === 'dither8'
       });
     }
     if (!drew3D) {
-      global.HorrorScenes.drawScene(ctx, beat, clip, beatProgress, t);
+      const sceneBeat = (cutaway2dScene && activeBeat.scene !== cutaway2dScene)
+        ? Object.assign({}, activeBeat, { scene: cutaway2dScene })
+        : activeBeat;
+      global.HorrorScenes.drawScene(ctx, sceneBeat, clip, renderBeatProgress, t);
     }
     ctx.restore();
 
     // 2. Physical claustrophobia ceiling compression interpolated smoothly across clip
     global.HorrorPostHUD.drawClaustrophobiaFrame(ctx, drew3D ? ceilPx * 0.55 : ceilPx);
 
-    // 3. Post-FX (vignette, chromatic edge split on heavy shake, procedural grain, flash decay)
-    global.HorrorPostHUD.drawPostFx(ctx, beat, clip, beatProgress, t, rawShake);
+    // 3. Post-FX (vignette, chromatic edge/RGB split on heavy shake, crimson wash, procedural grain, flash decay)
+    global.HorrorPostHUD.drawPostFx(ctx, activeBeat, clip, renderBeatProgress, t, rawShake);
 
     // 4. Seam flash transition at clip boundary if seamIn === 'flash_cut'
     if (clip.seamIn === 'flash_cut' && clipLocalT < 0.14) {
@@ -237,7 +283,7 @@
       ? Math.max(0, Math.min(1, beatLocalT / Math.max(0.25, item.voiceDurSec)))
       : beatProgress;
     global.HorrorPostHUD.drawSafeZoneHudAndCaptions(ctx, {
-      beat,
+      beat: activeBeat,
       clip,
       beatProgress,
       captionProgress,
@@ -245,6 +291,8 @@
       globalTime: t,
       totalDuration: tl.totalDuration,
       liveBpm,
+      minimalHud: state.minimalHud || clip.hudStyle === 'minimal',
+      wordless: !!activeBeat.wordless,
       showSafeZoneGuide: !(opts && opts.exportMode) && state.showSafeZoneGuide
     });
   }
@@ -322,9 +370,12 @@
       timeReadout.textContent = `${state.currentTime.toFixed(2)}s / ${state.timeline.totalDuration.toFixed(1)}s`;
     }
     if (beatReadout) {
-      const envTag = item.beat.environment ? item.beat.environment.type : item.beat.scene;
+      const envTag = item.beat.cutaway2d
+        ? `2D:${item.beat.cutaway2d}`
+        : (item.beat.environment ? item.beat.environment.type : item.beat.scene);
       const actN = Array.isArray(item.beat.actions) ? item.beat.actions.length : 0;
-      beatReadout.textContent = `Clip ${item.clipIndex + 1}/${state.timeline.clips.length} · ${item.beat.id} (${envTag}${actN ? ` · ⚡${actN}` : ''})`;
+      const cutN = Array.isArray(item.beat.rapidCuts) ? item.beat.rapidCuts.length : 0;
+      beatReadout.textContent = `Clip ${item.clipIndex + 1}/${state.timeline.clips.length} · ${item.beat.id} (${envTag}${actN ? ` · ⚡${actN}` : ''}${cutN ? ` · 🎞${cutN}` : ''})`;
     }
     highlightActiveClipTab();
   }
@@ -475,7 +526,13 @@
 
       const sceneLbl = item.beat.environment ? `${item.beat.environment.type}/${item.beat.cameraMove || 'cam'}` : item.beat.scene;
       const actCount = Array.isArray(item.beat.actions) ? item.beat.actions.length : 0;
-      const cutBadge = item.beat.cutaway ? ` · ✂ ${item.beat.cutaway.type}` : '';
+      const cutBadge = item.beat.cutaway
+        ? ` · ✂ ${item.beat.cutaway.type}`
+        : (item.beat.cutaway2d ? ` · 📐 2D:${item.beat.cutaway2d}` : '');
+      const rapidBadge = (Array.isArray(item.beat.rapidCuts) && item.beat.rapidCuts.length)
+        ? ` · 🎞 ${item.beat.rapidCuts.length} cuts`
+        : '';
+      const wordlessBadge = item.beat.wordless ? ' · 🔇 wordless' : '';
       const kineticBadge = actCount ? ` · ⚡${actCount} act` : '';
 
       const hearBtn = mappedName
@@ -485,9 +542,9 @@
       row.innerHTML = `
         <div class="beat-top">
           <button class="beat-jump" data-t="${item.globalStart}">${item.beat.id}</button>
-          <span class="beat-meta">${item.dur.toFixed(1)}s · ${sceneLbl}${kineticBadge}${cutBadge} · ${item.beat.sfx}</span>
+          <span class="beat-meta">${item.dur.toFixed(1)}s · ${sceneLbl}${kineticBadge}${cutBadge}${rapidBadge}${wordlessBadge} · ${item.beat.sfx}</span>
         </div>
-        <div class="beat-text">${item.beat.text}</div>
+        <div class="beat-text">${item.beat.text || (item.beat.wordless ? '[WORDLESS CLIMAX]' : '')}</div>
         <div class="beat-actions">
           ${badge}
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
@@ -572,7 +629,7 @@
         speaker: ch.name || 'NARRATOR',
         voiceFilter: ch.voiceFilter || 'clean',
         elevenLabsPersona: ch.elevenLabsPersona || '',
-        text: item.beat.text
+        text: item.beat.text || ''
       };
     });
     const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
@@ -788,6 +845,16 @@
       };
     }
 
+    const chkMinimalHud = document.getElementById('chkMinimalHud');
+    if (chkMinimalHud) {
+      chkMinimalHud.checked = state.minimalHud;
+      chkMinimalHud.onchange = (e) => {
+        state.minimalHud = e.target.checked;
+        renderPreview();
+        setStatus(`Minimal HUD ${state.minimalHud ? 'enabled' : 'disabled'}.`, 0);
+      };
+    }
+
     document.getElementById('btnApplyJson').onclick = () => {
       try {
         const parsed = JSON.parse(document.getElementById('jsonEditor').value);
@@ -889,6 +956,13 @@
       if (chk) chk.checked = state.showSafeZoneGuide;
       renderPreview();
     },
+    setMinimalHud: (flag) => {
+      state.minimalHud = !!flag;
+      const chk = document.getElementById('chkMinimalHud');
+      if (chk) chk.checked = state.minimalHud;
+      renderPreview();
+      return state.minimalHud;
+    },
     setRenderMode: (mode) => {
       state.renderMode = ['dither8', '3d', '2d'].includes(mode) ? mode : 'dither8';
       const sel = document.getElementById('selRenderMode');
@@ -915,7 +989,8 @@
       clips: state.timeline?.clips.length,
       beats: state.timeline?.beats.length,
       totalDuration: state.timeline?.totalDuration,
-      currentTime: state.currentTime
+      currentTime: state.currentTime,
+      minimalHud: state.minimalHud
     })
   };
 

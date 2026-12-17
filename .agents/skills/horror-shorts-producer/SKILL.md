@@ -26,19 +26,19 @@ Follow [Recursive Learning Protocol](./references/recursive_learning_protocol.md
    Confirm briefly in chat: `🧠 Recursive Learning saved to horror-shorts-producer (vX.Y): <Principle Title>`.
 3. **Recursive Consolidation:** When `record_learning.py` emits `PROMOTION_READY` (≥3 unpromoted items in a category), promote those distilled rules into the core reference docs (`object_craft_standard.md`, `studio_renderer_spec.md`, `schema_v3_action.md`, or this `SKILL.md`) and mark them `[PROMOTED]` so the skill stays concise and gets sharper every iteration.
 
-## Core Creative Formula
-1. **Immediate Hook (0–3s):** Open on an uncanny close-up + concrete time anchor (`2:14 a.m.`, `3:07 a.m.`) with zero intro or fade-in.
-2. **Relentless Kinetic Pacing (`v1.7`):** NEVER hold a beat on a static zoom or reuse the same angle back-to-back. Every beat MUST carry ≥1 timed kinetic action (`actions[]`) OR a mid-beat 3D `cutaway`, aiming for visible visual/lighting/action shifts every `1.0–1.5s`.
-3. **Rule Escalation:** Embed **2–3 numbered survival rules per 60s episode** (`RULE X: ...`) that sound tactically sound before getting inverted or weaponized.
-4. **Zero Gore / Platform-Safe:** Rely on 8-Bit Ditherpunk uncanny faces, sunken pinhole eyes, dynamic shadows, audio foley, props, and cliffhangers—never gore or self-harm.
-5. **Ending Contract:** Episodes 1..N-1 end in `"cliffhanger"` (`seamOut: "black_snap"` on peak exposure); finales end in `"loop"`, grammatically and visually looping straight into Episode 1, Clip 1, Beat 1.
+## Core Creative Formula (v4.6 Viral Horror Blueprint)
+1. **Immediate Hook (0–3s):** Open on an uncanny close-up + concrete time anchor (`2:14 a.m.`, `2:58 a.m.`) + instant spatial threat with a sharp delayed drop (*"He doesn't know which flat is yours. [pause] Yet."*) — zero intro or fade-in.
+2. **Kinetic Pacing + Sanctioned Dread Holds (`v1.7` reconciled with `v1.13`):** NEVER reuse a lazy static zoom or duplicate angle back-to-back. Every beat MUST carry ≥1 timed kinetic action (`actions[]`), a mid-beat 3D `cutaway` / 2D spatial infographic (`cutaway2d`), `rapidCuts`, **OR** an intentional dread-hold / silence-vacuum beat (`audioMode: "silence_vacuum" | "hush_drop"`, `dreadHold: true`, or visual telemetry `overlay` like `silence_stopwatch_ecg`). Letting silence breathe for `2–5s` before snapping multiplies adrenaline.
+3. **Spatial Countdown & Rule Inversion:** Quantify shrinking distance/odds (`32 doors → Floor 5 / 2.7 m → door crack → chain`) using 2D blueprint/grid cutaways when helpful. Embed either **1 sharp in-media-res inverted rule** (`Rule 4: Not a sound`) OR 2–3 escalating rules, paired with **2–3 stacked False Relief Dips**, **mundane tech betrayal**, and **silent visual breadcrumbs** planted 10–30s before payoff.
+4. **Zero Gore / Platform-Safe:** Rely on 8-Bit Ditherpunk uncanny faces, pale icy-cyan pinhole eyes, dynamic shadows, grounded everyday foley (`phone_vibrate`, `dtmf_dial`, `handle_turn`, `door_bash_chain`, `ui_tick_cascade`), props, and cliffhangers—never gore or self-harm.
+5. **Polite 1-Line Reveal & Wordless Hard-Cut Ending Contract:** Save antagonist speech for hushed, hyper-polite menace (≤6 words at peak proximity), optionally followed by a **4–5s wordless rapid-cut kinetic climax** (`wordless: true`, `rapidCuts[]`, `audioMode: "hard_cut_end"`). Episodes 1..N-1 end in `"cliffhanger"` (`seamOut: "black_snap"` on peak exposure); finales end in `"loop"`, grammatically and visually looping straight into Episode 1, Clip 1, Beat 1.
 
 ## Standard Production Procedure (Schema v3.0 + 9-Director Room)
 
 ### 1. Recall Learned Preferences & Run the 9-Director Pipeline
 - Read [Learned Preferences](./references/learned_preferences.md), [Schema v3.0 Action Spec](./references/schema_v3_action.md), and [9-Director Workflow](./references/directors_room_workflow.md).
 - Author the 8 modular JSON layers (`01_series_bible.json` .. `08_audio.json`) inside `stories/<story_id>/ep<N>/` using the prompt templates in `directors/`.
-- Enforce `6 clips × exact 10.0s`, **`≤ 14 words/beat`**, **`speakerTag ≤ 14 chars`**, and **zero consecutive static/duplicate angles**.
+- Enforce `6 clips × exact 10.0s`, **`≤ 14 words/beat`** (`wordless: true` exempt for kinetic climax beats), **`speakerTag ≤ 14 chars`**, and **zero unmotivated static/duplicate angles** (intentional `dreadHold` / `silence_vacuum` / `hush_drop` / `overlay` / `cutaway2d` / `rapidCuts` beats are explicitly sanctioned).
 
 ### 2. Compile, Audit & Split Clips (`merge_directors.py` + `validate_bundle.py`)
 Compile any new Schema v3.0 story directly from its 9-Director layers:

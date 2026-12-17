@@ -7,6 +7,164 @@
   const W = 1080;
   const H = 1920;
 
+  // Lightweight cached downscaled offscreen canvas for fast shallow-DOF blur (zero getImageData, <0.3ms/frame!)
+  let cachedDofCanvas = null;
+  let cachedDofCtx = null;
+  function getDofLayer() {
+    if (!cachedDofCanvas) {
+      cachedDofCanvas = document.createElement('canvas');
+      cachedDofCanvas.width = 180;
+      cachedDofCanvas.height = 320;
+      cachedDofCtx = cachedDofCanvas.getContext('2d');
+    }
+    return { canvas: cachedDofCanvas, ctx: cachedDofCtx };
+  }
+
+  function applyFastDofEdgeBlur(ctx, strength) {
+    if (!ctx || !ctx.canvas) return;
+    const amt = typeof strength === 'number' ? clamp(strength, 0.15, 1.0) : 0.72;
+    const { canvas: dc, ctx: dctx } = getDofLayer();
+    // 1. Hardware bilinear downscale to 180x320 creates fast creamy lens bokeh
+    dctx.save();
+    dctx.clearRect(0, 0, dc.width, dc.height);
+    dctx.imageSmoothingEnabled = true;
+    dctx.drawImage(ctx.canvas, 0, 0, dc.width, dc.height);
+    // Soft 2-tap jitter pass on tiny 180x320 buffer for extra bokeh smoothness
+    dctx.globalAlpha = 0.38;
+    dctx.drawImage(dc, -2, -1);
+    dctx.drawImage(dc, 2, 1);
+    dctx.restore();
+
+    // 2. Composite blurred layer over outer periphery while keeping central focal subject sharp!
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, H);
+    // Punch elliptical sharp focal window around center subject using evenodd rule
+    ctx.ellipse(W * 0.5, H * 0.48, W * 0.34, H * 0.25, 0, 0, Math.PI * 2, true);
+    ctx.clip('evenodd');
+    ctx.globalAlpha = 0.55 * amt;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(dc, 0, 0, W, H);
+    ctx.restore();
+  }
+
+  // Reusable terrified flat-vector protagonist crouching & breathing into sleeve (for spatial cutaways)
+  function drawCrouchingProtagonist(ctx, x, y, scale, t, jacketColor) {
+    const tremor = Math.sin(t * 22) * 1.6;
+    const breath = Math.sin(t * 4.4) * 2.5;
+    const coat = jacketColor || '#D9C52B';
+    ctx.save();
+    ctx.translate(x + tremor, y + breath);
+    ctx.scale(scale, scale);
+
+    // Subtle floor shadow
+    ctx.fillStyle = 'rgba(2,6,14,0.65)';
+    ctx.beginPath();
+    ctx.ellipse(0, 128, 86, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Dark trousers / knees pulled tightly to chest
+    ctx.fillStyle = '#1f2633';
+    ctx.beginPath();
+    ctx.roundRect(-58, 12, 48, 108, 22);
+    ctx.roundRect(10, 12, 48, 108, 22);
+    ctx.fill();
+    // Shoes
+    ctx.fillStyle = '#0f131b';
+    ctx.beginPath();
+    ctx.ellipse(-34, 120, 26, 12, 0, 0, Math.PI * 2);
+    ctx.ellipse(34, 120, 26, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // High-vis delivery jacket torso
+    ctx.fillStyle = coat;
+    ctx.beginPath();
+    ctx.roundRect(-64, -74, 128, 114, 24);
+    ctx.fill();
+    // Silver hi-vis reflective band
+    ctx.fillStyle = 'rgba(226,232,240,0.75)';
+    ctx.fillRect(-64, -10, 128, 16);
+
+    // Subtle ripped sleeve fabric snag on left shoulder
+    ctx.fillStyle = '#cbd5e1';
+    ctx.beginPath();
+    ctx.moveTo(-64, -22); ctx.lineTo(-78, 18); ctx.lineTo(-56, 8); ctx.closePath();
+    ctx.fill();
+
+    // Head + dark charcoal beanie
+    ctx.fillStyle = '#c4a690';
+    ctx.beginPath();
+    ctx.ellipse(0, -112, 36, 44, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#22252A';
+    ctx.beginPath();
+    ctx.arc(0, -124, 38, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#2e333b';
+    ctx.beginPath();
+    ctx.roundRect(-39, -134, 78, 16, 7);
+    ctx.fill();
+
+    // Wide terrified eyes staring forward/up
+    for (const sx of [-13, 13]) {
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.ellipse(sx, -110, 8.5, 9.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(sx, -110, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(sx - 1.8, -112, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Arm raised pressing ribbed grey cuff over mouth to muffle breathing
+    ctx.fillStyle = coat;
+    ctx.beginPath();
+    ctx.moveTo(-58, -42);
+    ctx.lineTo(-28, -94);
+    ctx.lineTo(18, -82);
+    ctx.lineTo(-22, -16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#64748b';
+    ctx.beginPath();
+    ctx.roundRect(-24, -100, 48, 28, 10);
+    ctx.fill();
+    // Ribbed cuff texture lines
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    for (let cx = -16; cx <= 16; cx += 8) {
+      ctx.beginPath(); ctx.moveTo(cx, -98); ctx.lineTo(cx, -74); ctx.stroke();
+    }
+
+    // Other arm hugging knees
+    ctx.fillStyle = coat;
+    ctx.beginPath();
+    ctx.roundRect(-22, 14, 86, 26, 12);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function getAntagonistOrFallback(beat, clip) {
+    const chars = (clip && clip.characters) || [];
+    const found = chars.find(c => (beat.cast || []).includes(c.id))
+      || chars.find(c => c.role === 'antagonist');
+    if (found) return found;
+    return {
+      id: 'stalker_fallback',
+      role: 'antagonist',
+      appearance: {
+        skinTone: '#A39D8E',
+        outfitColor: '#C2B296',
+        outfitType: 'trenchcoat',
+        hairStyle: 'short',
+        hairColor: '#1f1a1c',
+        expression: 'stitched_grin',
+        bloodshot: true,
+        eyeBags: true,
+        irisHex: '#8EB4B2'
+      }
+    };
+  }
+
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function lerp(a, b, p) { return a + (b - a) * p; }
   function easeOutCubic(p) { return 1 - Math.pow(1 - clamp(p, 0, 1), 3); }
@@ -1600,9 +1758,560 @@
     drawHallwayDark(ctx, beat, clip, p, t);
   }
 
+  // ---- VIRAL 2D CUTAWAY A: building_grid_counter (32-door elevation countdown + YOU target) ----
+  function drawBuildingGridCounter(ctx, beat, clip, p, t) {
+    const props = beat.sceneProps || {};
+    const floors = clamp(Math.round(props.floors || 8), 3, 10);
+    const cols = clamp(Math.round(props.cols || 4), 2, 6);
+    const totalDoors = props.totalDoors || (floors * cols);
+    const targetFloor = clamp(Math.round(props.targetFloor || 6), 1, floors);
+    const targetCol = clamp(Math.round(props.targetCol ?? Math.floor(cols / 2)), 0, cols - 1);
+    const targetLabel = (props.targetLabel || 'YOU').toUpperCase();
+
+    // Deep architectural navy gradient + faint drafting grid
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.46, 120, W * 0.5, H * 0.5, 1180);
+    bg.addColorStop(0, '#131d33');
+    bg.addColorStop(1, '#060a14');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+    ctx.lineWidth = 2;
+    for (let gx = 0; gx <= W; gx += 72) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (let gy = 0; gy <= H; gy += 72) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    // Illumination ramp across first 62% of beat, then crimson lock-on to YOU!
+    const fillProg = clamp(p / 0.60, 0, 1);
+    const litFloors = Math.max(1, Math.ceil(fillProg * floors));
+    const litDoors = Math.min(totalDoors, Math.max(cols, Math.round(fillProg * totalDoors / cols) * cols));
+    const lockOnP = clamp((p - 0.62) / 0.28, 0, 1);
+
+    // Top-center live climbing door counter (clear of top-left HUD clock at x:56..340)
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = lockOnP > 0 ? '#ef4444' : '#f5b727';
+    ctx.font = '900 92px "Montserrat", "Poppins", "Arial Black", sans-serif';
+    ctx.fillText(String(lockOnP > 0 ? totalDoors : litDoors), W * 0.5, 425);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '800 30px "Montserrat", "Arial Black", sans-serif';
+    ctx.fillText(props.unitWord || 'DOORS', W * 0.5, 466);
+    ctx.restore();
+
+    // Building elevation outer frame (kept safely between y: 495..1240 above captions!)
+    const gridX = 165;
+    const gridY = 495;
+    const gridW = 750;
+    const gridH = 740;
+    ctx.fillStyle = '#0c1322';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 5;
+    ctx.fillRect(gridX, gridY, gridW, gridH);
+    ctx.strokeRect(gridX, gridY, gridW, gridH);
+
+    const rowH = gridH / floors;
+    const cellW = gridW / cols;
+    let targetCenterX = gridX + gridW * 0.5;
+    let targetCenterY = gridY + gridH * 0.5;
+
+    for (let fl = 1; fl <= floors; fl++) {
+      // Floor 1 at bottom, top floor at top
+      const rowIdx = floors - fl;
+      const ry = gridY + rowIdx * rowH;
+
+      // Floor divider slab line
+      if (rowIdx > 0) {
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(gridX, ry); ctx.lineTo(gridX + gridW, ry); ctx.stroke();
+      }
+
+      // Left margin floor number
+      ctx.fillStyle = fl === targetFloor && lockOnP > 0 ? '#ef4444' : 'rgba(203,213,225,0.62)';
+      ctx.font = '800 28px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(fl), gridX - 24, ry + rowH * 0.62);
+
+      const isFloorLit = fl <= litFloors;
+      for (let c = 0; c < cols; c++) {
+        const dx = gridX + c * cellW + cellW * 0.20;
+        const dy = ry + rowH * 0.14;
+        const dw = cellW * 0.60;
+        const dh = rowH * 0.74;
+        const isTarget = fl === targetFloor && c === targetCol;
+
+        if (isTarget) {
+          targetCenterX = dx + dw * 0.5;
+          targetCenterY = dy + dh * 0.5;
+        }
+
+        if (isTarget && lockOnP > 0) {
+          const pulse = 0.82 + 0.18 * Math.sin(t * 14);
+          ctx.fillStyle = `rgba(220,38,38,${pulse})`;
+          ctx.strokeStyle = '#fca5a5';
+        } else if (isFloorLit) {
+          ctx.fillStyle = '#cfa03c';
+          ctx.strokeStyle = '#fde68a';
+        } else {
+          ctx.fillStyle = '#1d2a42';
+          ctx.strokeStyle = '#2d3f5e';
+        }
+        ctx.lineWidth = 3;
+        ctx.fillRect(dx, dy, dw, dh);
+        ctx.strokeRect(dx, dy, dw, dh);
+
+        // Minimal door knob & threshold
+        ctx.fillStyle = isFloorLit ? '#3b2608' : '#0b1220';
+        ctx.beginPath();
+        ctx.arc(dx + dw * 0.78, dy + dh * 0.54, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Animated crimson hand-drawn marker circle + curved arrow + "YOU" callout!
+    if (lockOnP > 0) {
+      const circleP = clamp(lockOnP / 0.55, 0, 1);
+      const arrowP = clamp((lockOnP - 0.35) / 0.55, 0, 1);
+      ctx.save();
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(239,68,68,0.65)';
+      ctx.shadowBlur = 16;
+
+      // Double-stroke hand-drawn marker circle around target door
+      ctx.beginPath();
+      ctx.arc(targetCenterX, targetCenterY, Math.max(48, rowH * 0.56), -Math.PI * 0.7, -Math.PI * 0.7 + Math.PI * 2.15 * easeOutCubic(circleP));
+      ctx.stroke();
+
+      if (arrowP > 0) {
+        const startX = Math.min(W - 95, gridX + gridW + 78);
+        const startY = Math.max(515, targetCenterY - 88);
+        const endX = targetCenterX + Math.max(66, rowH * 0.68);
+        const endY = targetCenterY - 6;
+        const cpX = (startX + endX) * 0.5 + 34;
+        const cpY = targetCenterY - 72;
+
+        // Progressive quadratic curve
+        const steps = 16;
+        const maxStep = Math.max(1, Math.floor(steps * easeOutCubic(arrowP)));
+        ctx.beginPath();
+        for (let i = 0; i <= maxStep; i++) {
+          const u = i / steps;
+          const ax = (1 - u) * (1 - u) * startX + 2 * (1 - u) * u * cpX + u * u * endX;
+          const ay = (1 - u) * (1 - u) * startY + 2 * (1 - u) * u * cpY + u * u * endY;
+          if (i === 0) ctx.moveTo(ax, ay);
+          else ctx.lineTo(ax, ay);
+        }
+        ctx.stroke();
+
+        // Arrowhead once line reaches tip
+        if (arrowP > 0.72) {
+          ctx.beginPath();
+          ctx.moveTo(endX + 28, endY - 18);
+          ctx.lineTo(endX, endY);
+          ctx.lineTo(endX + 24, endY + 22);
+          ctx.stroke();
+        }
+
+        // Bold crimson label ("YOU")
+        ctx.fillStyle = '#ef4444';
+        ctx.font = '900 44px "Montserrat", "Arial Black", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(targetLabel, Math.min(W - 76, startX - 8), startY - 22);
+      }
+      ctx.restore();
+    }
+  }
+
+  // ---- VIRAL 2D CUTAWAY B: wall_split_blueprint (LANDING | FLAT navy blueprint cross-section) ----
+  function drawWallSplitBlueprint(ctx, beat, clip, p, t) {
+    const props = beat.sceneProps || {};
+    const leftLabel = (props.leftLabel || 'LANDING').toUpperCase();
+    const rightLabel = (props.rightLabel || 'FLAT').toUpperCase();
+
+    // Blueprint navy radial background
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 90, W * 0.5, H * 0.5, 1180);
+    bg.addColorStop(0, '#142642');
+    bg.addColorStop(1, '#081224');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Fine blueprint grid (minor 36px + major 144px)
+    ctx.strokeStyle = 'rgba(96,165,250,0.09)';
+    ctx.lineWidth = 1.5;
+    for (let x = 0; x <= W; x += 36) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 36) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(147,197,253,0.16)';
+    ctx.lineWidth = 2.5;
+    for (let x = 0; x <= W; x += 144) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 144) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    // Architectural room headers (below top clock)
+    ctx.fillStyle = 'rgba(191,219,254,0.72)';
+    ctx.font = '800 30px "Montserrat", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(leftLabel, 260, 472);
+    ctx.fillText(rightLabel, 820, 472);
+
+    // Center cutaway door/wall cross-section divider (x: 518..562, y: 505..1145)
+    const wallX = 518, wallW = 44, wallTop = 505, wallBot = 1145;
+    // Top concrete lintel cap
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(wallX - 24, wallTop - 22, wallW + 48, 28);
+    // Door/wall wood-hatch core
+    ctx.fillStyle = '#5b3828';
+    ctx.fillRect(wallX, wallTop, wallW, wallBot - wallTop);
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 3;
+    for (let hy = wallTop + 12; hy < wallBot; hy += 22) {
+      ctx.beginPath(); ctx.moveTo(wallX + 4, hy); ctx.lineTo(wallX + wallW - 4, hy + 14); ctx.stroke();
+    }
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(wallX, wallTop, wallW, wallBot - wallTop);
+
+    // Floor baseline across both halves
+    ctx.strokeStyle = 'rgba(148,163,184,0.42)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(64, wallBot); ctx.lineTo(W - 64, wallBot); ctx.stroke();
+
+    // Left side: Antagonist leaning near the wall listening!
+    const antag = getAntagonistOrFallback(beat, clip);
+    const leanX = lerp(290, 345, easeOutCubic(p));
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 480, wallX - 2, wallBot - 480);
+    ctx.clip();
+    global.HorrorCharacters.drawCharacterRig(ctx, antag, {
+      x: leanX,
+      y: 985,
+      scale: 0.96,
+      t,
+      expressionOverride: props.expressionOverride || 'stitched_grin'
+    });
+    ctx.restore();
+
+    // Animated golden listening sound-wave arcs radiating across the door!
+    const waveOriginX = wallX + wallW + 10;
+    const waveOriginY = 835;
+    ctx.save();
+    for (let w = 0; w < 3; w++) {
+      const wavePhase = ((t * 1.4 + w * 0.33) % 1);
+      const r = 34 + wavePhase * 110;
+      const alpha = (1 - wavePhase) * 0.85;
+      ctx.strokeStyle = `rgba(250,204,21,${alpha})`;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(waveOriginX, waveOriginY, r, -0.58, 0.58);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Right side: Terrified protagonist crouching on dark floor holding sleeve to mouth
+    drawCrouchingProtagonist(ctx, 785, 975, 1.24, t, props.jacketColor);
+
+    // Bottom mini door-check status strip (safely above captions at y: 1172..1234!)
+    const stripCount = 8;
+    const activeIdx = Math.min(stripCount - 1, Math.floor(p * stripCount));
+    const slotW = 58, slotH = 54, gap = 22;
+    const totalW = stripCount * slotW + (stripCount - 1) * gap;
+    const startX = (W - totalW) / 2;
+    const stripY = 1174;
+    for (let i = 0; i < stripCount; i++) {
+      const sx = startX + i * (slotW + gap);
+      const isCur = i === activeIdx;
+      const isPast = i < activeIdx;
+      ctx.fillStyle = isCur ? '#dc2626' : (isPast ? 'rgba(51,65,85,0.75)' : 'rgba(30,41,59,0.52)');
+      ctx.strokeStyle = isCur ? '#fca5a5' : 'rgba(148,163,184,0.32)';
+      ctx.lineWidth = isCur ? 3.5 : 2;
+      ctx.fillRect(sx, stripY, slotW, slotH);
+      ctx.strokeRect(sx, stripY, slotW, slotH);
+      ctx.fillStyle = isCur ? '#fef2f2' : 'rgba(148,163,184,0.45)';
+      ctx.beginPath();
+      ctx.arc(sx + slotW * 0.78, stripY + slotH * 0.55, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // ---- VIRAL 2D CUTAWAY C: vertical_floor_distance (2-floor cutaway + dashed red 2.7 m arrow) ----
+  function drawVerticalFloorDistance(ctx, beat, clip, p, t) {
+    const props = beat.sceneProps || {};
+    const floorLabel = (props.floorLabel || '5 FLOOR').toUpperCase();
+    const distanceLabel = props.distanceLabel || '2.7 m';
+    const leftDoorNum = props.leftDoorNum || '17';
+    const rightDoorNum = props.rightDoorNum || '18';
+
+    const slabY = 820;
+    const slabH = 44;
+
+    // 1. UPPER HALF: Pitch-dark flat interior where protagonist crouches
+    const upBg = ctx.createLinearGradient(0, 0, 0, slabY);
+    upBg.addColorStop(0, '#070a12');
+    upBg.addColorStop(1, '#111622');
+    ctx.fillStyle = upBg;
+    ctx.fillRect(0, 0, W, slabY);
+
+    // Subtle dark hanging coat silhouettes on upper wall
+    ctx.fillStyle = 'rgba(20,27,40,0.75)';
+    for (const cx of [190, 310, 770, 890]) {
+      ctx.beginPath();
+      ctx.roundRect(cx - 38, 460, 76, 260, 32);
+      ctx.fill();
+    }
+
+    // Terrified protagonist dead-center upstairs
+    drawCrouchingProtagonist(ctx, W * 0.5, slabY - 118, 0.92, t, props.jacketColor);
+
+    // 2. LOWER HALF: Institutional council-block landing directly underneath!
+    const lowY = slabY + slabH;
+    const lowH = H - lowY;
+    // Upper putty plaster wall + lower institutional dark teal dado
+    ctx.fillStyle = '#8b8774';
+    ctx.fillRect(0, lowY, W, 320);
+    ctx.fillStyle = '#1f4a42';
+    ctx.fillRect(0, lowY + 320, W, lowH - 320);
+
+    // Flanking council-block doors (Navy left + Mahogany right)
+    const doorY = lowY + 86;
+    const doorH = 430;
+    // Left Navy Door
+    ctx.fillStyle = '#253754';
+    ctx.fillRect(68, doorY, 276, doorH);
+    ctx.strokeStyle = '#162236';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(68, doorY, 276, doorH);
+    ctx.fillStyle = '#facc15';
+    ctx.font = '800 34px "Montserrat", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(leftDoorNum, 206, doorY + 88);
+
+    // Right Mahogany Door
+    ctx.fillStyle = '#5b3828';
+    ctx.fillRect(W - 344, doorY, 276, doorH);
+    ctx.strokeStyle = '#3b2217';
+    ctx.strokeRect(W - 344, doorY, 276, doorH);
+    ctx.fillStyle = '#facc15';
+    ctx.fillText(rightDoorNum, W - 206, doorY + 88);
+
+    // Dripping crimson floor number stencil on center wall
+    ctx.save();
+    ctx.fillStyle = '#b91c1c';
+    ctx.font = '900 54px "Montserrat", "Arial Black", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(floorLabel, W * 0.5, lowY + 128);
+    // Subtle paint drip streaks
+    ctx.fillRect(W * 0.5 - 78, lowY + 130, 5, 22);
+    ctx.fillRect(W * 0.5 + 42, lowY + 130, 4, 30);
+    ctx.restore();
+
+    // Antagonist standing motionless dead-center directly beneath protagonist!
+    const antag = getAntagonistOrFallback(beat, clip);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, lowY, W, lowH);
+    ctx.clip();
+    global.HorrorCharacters.drawCharacterRig(ctx, antag, {
+      x: W * 0.5,
+      y: lowY + 345,
+      scale: 0.46,
+      t,
+      expressionOverride: props.expressionOverride || 'grin'
+    });
+    ctx.restore();
+
+    // 3. CONCRETE FLOOR SLAB CROSS-SECTION separating them
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(0, slabY, W, slabH);
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(0, slabY, W, 6);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, slabY + slabH - 6, W, 6);
+
+    // Horizontal 8-pip floor progress bar centered on top of slab
+    const pips = 8;
+    const filledPips = clamp(Math.round(props.filledPips || 5), 1, pips);
+    const pipW = 28, pipH = 14, pipGap = 8;
+    const barW = pips * pipW + (pips - 1) * pipGap;
+    const barX = (W - barW) / 2;
+    for (let i = 0; i < pips; i++) {
+      ctx.fillStyle = i < filledPips ? '#e2e8f0' : 'rgba(148,163,184,0.28)';
+      ctx.fillRect(barX + i * (pipW + pipGap), slabY + 15, pipW, pipH);
+    }
+
+    // 4. ANIMATED VERTICAL DASHED RED DISTANCE ARROW + "2.7 m" BADGE!
+    const arrowP = easeOutCubic(clamp((p - 0.14) / 0.48, 0, 1));
+    if (arrowP > 0) {
+      const botY = lowY + 230;
+      const topY = lerp(botY, slabY - 48, arrowP);
+      ctx.save();
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 7;
+      ctx.setLineDash([18, 12]);
+      ctx.shadowColor = 'rgba(239,68,68,0.65)';
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5, botY);
+      ctx.lineTo(W * 0.5, topY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Upward arrowhead
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5, topY - 14);
+      ctx.lineTo(W * 0.5 - 18, topY + 16);
+      ctx.lineTo(W * 0.5 + 18, topY + 16);
+      ctx.closePath();
+      ctx.fill();
+
+      // Crisp dark-pill crimson distance badge ("2.7 m") to right of arrow
+      if (arrowP > 0.4) {
+        const badgeX = W * 0.5 + 48;
+        const badgeY = slabY + 22;
+        ctx.fillStyle = 'rgba(7,10,18,0.92)';
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.roundRect(badgeX, badgeY - 30, 152, 60, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '900 34px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(distanceLabel, badgeX + 76, badgeY + 2);
+      }
+      ctx.restore();
+    }
+  }
+
+  // ---- VIRAL 2D CUTAWAY D: under_door_shadows (Glowing threshold crack + approaching twin boot shadows) ----
+  function drawUnderDoorShadows(ctx, beat, clip, p, t) {
+    const props = beat.sceneProps || {};
+    const flick = flickerFactor(t, props.flickerLight);
+    const doorBottomY = 895;
+
+    // Upper pitch-dark interior door face
+    ctx.fillStyle = '#14161c';
+    ctx.fillRect(0, 0, W, doorBottomY);
+    // Subtle recessed door panels
+    ctx.fillStyle = '#0e1016';
+    ctx.fillRect(110, 120, W - 220, 680);
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(110, 120, W - 220, 680);
+
+    // Lower dark perspective wooden floorboards
+    const floorGrad = ctx.createLinearGradient(0, doorBottomY, 0, H);
+    floorGrad.addColorStop(0, '#4f3a27');
+    floorGrad.addColorStop(0.45, '#2b1e14');
+    floorGrad.addColorStop(1, '#0b0806');
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(0, doorBottomY, W, H - doorBottomY);
+
+    // Perspective floorboard seams fanning out toward camera
+    ctx.strokeStyle = 'rgba(10,7,4,0.75)';
+    ctx.lineWidth = 5;
+    for (let i = -5; i <= 5; i++) {
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5 + i * 94, doorBottomY);
+      ctx.lineTo(W * 0.5 + i * 260, H);
+      ctx.stroke();
+    }
+
+    // Warm golden hallway light fan spilling onto floorboards
+    const lightFan = ctx.createLinearGradient(0, doorBottomY, 0, H * 0.88);
+    lightFan.addColorStop(0, `rgba(254,240,138,${0.62 * flick})`);
+    lightFan.addColorStop(0.28, `rgba(234,179,8,${0.26 * flick})`);
+    lightFan.addColorStop(1, 'rgba(12,9,6,0)');
+    ctx.fillStyle = lightFan;
+    ctx.beginPath();
+    ctx.moveTo(105, doorBottomY);
+    ctx.lineTo(W - 105, doorBottomY);
+    ctx.lineTo(W + 120, H);
+    ctx.lineTo(-120, H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Brushed metal threshold strip + bright hallway light crack directly underneath
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(92, doorBottomY - 22, W - 184, 22);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(92, doorBottomY - 22, W - 184, 5);
+    ctx.fillStyle = `rgba(254,249,195,${0.95 * flick})`;
+    ctx.fillRect(102, doorBottomY - 2, W - 204, 14);
+
+    // Approaching twin boot shadows stepping into the strip & stretching forward across beatProgress!
+    const approach = easeOutCubic(clamp((p - 0.12) / 0.78, 0, 1));
+    if (approach > 0) {
+      // Rhythmic left-right subtle weight shift as he walks up and stops right at the crack
+      const stepBobL = approach < 0.82 ? Math.max(0, Math.sin(approach * Math.PI * 3)) * 16 : 0;
+      const stepBobR = approach < 0.82 ? Math.max(0, -Math.sin(approach * Math.PI * 3)) * 16 : 0;
+      const shadowLen = lerp(160, H - doorBottomY + 60, approach);
+      const bootW = lerp(52, 128, approach);
+      const spreadX = lerp(155, 118, approach);
+      const shadowAlpha = lerp(0.55, 0.94, approach);
+
+      for (const [side, bob] of [[-1, stepBobL], [1, stepBobR]]) {
+        const bx = W * 0.5 + side * spreadX;
+        // Solid dark silhouette blocking the bright light crack itself
+        ctx.fillStyle = `rgba(6,7,11,${shadowAlpha})`;
+        ctx.fillRect(bx - bootW * 0.5, doorBottomY - 4, bootW, 18);
+
+        // Long perspective trapezoidal shadow stretching toward camera!
+        const shGrad = ctx.createLinearGradient(0, doorBottomY, 0, doorBottomY + shadowLen);
+        shGrad.addColorStop(0, `rgba(4,5,9,${shadowAlpha})`);
+        shGrad.addColorStop(0.75, `rgba(4,5,9,${shadowAlpha * 0.78})`);
+        shGrad.addColorStop(1, 'rgba(4,5,9,0)');
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.moveTo(bx - bootW * 0.5, doorBottomY + 10);
+        ctx.lineTo(bx + bootW * 0.5, doorBottomY + 10);
+        ctx.lineTo(bx + side * 95 + bootW * 1.45, doorBottomY + shadowLen - bob);
+        ctx.lineTo(bx + side * 45 - bootW * 1.45, doorBottomY + shadowLen - bob);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // Subtle rising crimson dread edge as boots arrive right against the threshold
+    if (approach > 0.55) {
+      const redA = ((approach - 0.55) / 0.45) * 0.34;
+      const rv = ctx.createRadialGradient(W * 0.5, doorBottomY + 120, 260, W * 0.5, H * 0.5, 1100);
+      rv.addColorStop(0, 'rgba(0,0,0,0)');
+      rv.addColorStop(1, `rgba(140,15,18,${redA})`);
+      ctx.fillStyle = rv;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
   function drawScene(ctx, beat, clip, beatProgress, globalTime) {
-    const scene = beat.scene || beat.fallbackScene || 'hallway_dark';
+    const scene = beat.cutaway2d || beat.scene || beat.fallbackScene || 'hallway_dark';
     switch (scene) {
+      case 'building_grid_counter':
+        drawBuildingGridCounter(ctx, beat, clip, beatProgress, globalTime);
+        break;
+      case 'wall_split_blueprint':
+        drawWallSplitBlueprint(ctx, beat, clip, beatProgress, globalTime);
+        break;
+      case 'vertical_floor_distance':
+        drawVerticalFloorDistance(ctx, beat, clip, beatProgress, globalTime);
+        break;
+      case 'under_door_shadows':
+        drawUnderDoorShadows(ctx, beat, clip, beatProgress, globalTime);
+        break;
       case 'tape_measure_slot':
         drawTapeMeasureSlot(ctx, beat, clip, beatProgress, globalTime);
         break;
@@ -1638,6 +2347,11 @@
           drawSeriesFallbackScene(ctx, scene, beat, clip, beatProgress, globalTime);
         }
         break;
+    }
+
+    // Optional fast shallow-DOF blur via cached 180x320 offscreen layer (zero per-pixel loops)
+    if (beat.dofBlur) {
+      applyFastDofEdgeBlur(ctx, beat.dofBlur);
     }
   }
 

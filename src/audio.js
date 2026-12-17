@@ -18,11 +18,83 @@
     return buf;
   }
 
-  function connectWithVoiceFilter(ctx, source, dest, filterType, gainVal) {
+  function connectWithVoiceFilter(ctx, source, dest, filterType, gainVal, proMix) {
     const outGain = ctx.createGain();
     outGain.gain.value = gainVal ?? 1.0;
 
-    if (filterType === 'door_muffle') {
+    // In Pro Mix, automatically elevate clean/unspecified narration through broadcast close-mic EQ
+    const resolvedFilter = (!filterType || filterType === 'clean') && proMix
+      ? 'narrator_intimate'
+      : (filterType || 'clean');
+
+    if (resolvedFilter === 'narrator_intimate') {
+      // Broadcast close-mic chain: 80Hz HPF clears sub-drone clash, +2.5dB 180Hz chest warmth, +3dB 3.2kHz phone clarity
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 80;
+      hp.Q.value = 0.7;
+
+      const warmth = ctx.createBiquadFilter();
+      warmth.type = 'peaking';
+      warmth.frequency.value = 180;
+      warmth.Q.value = 0.9;
+      warmth.gain.value = 2.5;
+
+      const presence = ctx.createBiquadFilter();
+      presence.type = 'peaking';
+      presence.frequency.value = 3200;
+      presence.Q.value = 1.1;
+      presence.gain.value = 3.0;
+
+      source.connect(hp);
+      hp.connect(warmth);
+      warmth.connect(presence);
+      presence.connect(outGain);
+      outGain.connect(dest);
+    } else if (resolvedFilter === 'letterbox_hush') {
+      // Quiet polite menace through a door slot: 280-2400Hz band-limit + subtle 18ms concrete hallway slapback
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 280;
+      hp.Q.value = 0.8;
+
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 2400;
+      lp.Q.value = 0.9;
+
+      const dryG = ctx.createGain();
+      dryG.gain.value = 0.86;
+
+      const slap1 = ctx.createDelay(0.1);
+      slap1.delayTime.value = 0.018;
+      const slapLp = ctx.createBiquadFilter();
+      slapLp.type = 'lowpass';
+      slapLp.frequency.value = 1800;
+      const wet1 = ctx.createGain();
+      wet1.gain.value = 0.22;
+
+      const slap2 = ctx.createDelay(0.1);
+      slap2.delayTime.value = 0.036;
+      const wet2 = ctx.createGain();
+      wet2.gain.value = 0.09;
+
+      source.connect(hp);
+      hp.connect(lp);
+      lp.connect(dryG);
+      dryG.connect(outGain);
+
+      lp.connect(slap1);
+      slap1.connect(slapLp);
+      slapLp.connect(wet1);
+      wet1.connect(outGain);
+
+      slap1.connect(slap2);
+      slap2.connect(wet2);
+      wet2.connect(outGain);
+
+      outGain.connect(dest);
+    } else if (resolvedFilter === 'door_muffle') {
       const lp = ctx.createBiquadFilter();
       lp.type = 'lowpass';
       lp.frequency.value = 720;
@@ -36,15 +108,15 @@
       hp.connect(lp);
       lp.connect(outGain);
       outGain.connect(dest);
-    } else if (filterType === 'telephone' || filterType === 'bluetooth_tinny') {
+    } else if (resolvedFilter === 'telephone' || resolvedFilter === 'bluetooth_tinny') {
       const bp = ctx.createBiquadFilter();
       bp.type = 'bandpass';
-      bp.frequency.value = filterType === 'telephone' ? 1350 : 1900;
+      bp.frequency.value = resolvedFilter === 'telephone' ? 1350 : 1900;
       bp.Q.value = 1.6;
       source.connect(bp);
       bp.connect(outGain);
       outGain.connect(dest);
-    } else if (filterType === 'pipe_echo') {
+    } else if (resolvedFilter === 'pipe_echo') {
       const bp = ctx.createBiquadFilter();
       bp.type = 'bandpass';
       bp.frequency.value = 680;
@@ -556,6 +628,249 @@
         n.start(t); n.stop(t + dur + 0.05);
         break;
       }
+
+      // ---- SCHEMA v4.6 GROUNDED EVERYDAY TACTICAL FOLEY ----
+      case 'phone_vibrate': {
+        // Visceral hardwood-surface smartphone vibration: AM-modulated 140Hz + 280Hz buzz + wood rattle
+        const dur = Math.min(1.05, Math.max(0.45, (beatDur || 0.85) * 0.65));
+        const bus = ctx.createGain();
+        bus.gain.setValueAtTime(0.001, t);
+        bus.gain.linearRampToValueAtTime(0.52, t + 0.018);
+        bus.gain.setValueAtTime(0.48, t + Math.max(0.05, dur - 0.08));
+        bus.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.06);
+
+        // 26Hz AM motor rattle
+        const amNode = ctx.createGain();
+        amNode.gain.value = 0.72;
+        const amLfo = ctx.createOscillator();
+        const amDepth = ctx.createGain();
+        amLfo.type = 'sine';
+        amLfo.frequency.value = 26;
+        amDepth.gain.value = 0.28;
+        amLfo.connect(amDepth);
+        amDepth.connect(amNode.gain);
+        amLfo.start(t);
+        amLfo.stop(t + dur + 0.08);
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 260;
+        bp.Q.value = 1.4;
+
+        for (const [type, freq, amp] of [['sawtooth', 140, 0.58], ['triangle', 280, 0.42], ['sine', 420, 0.16]]) {
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          osc.frequency.linearRampToValueAtTime(freq * 0.96, t + dur);
+          og.gain.value = amp;
+          osc.connect(og);
+          og.connect(bp);
+          osc.start(t);
+          osc.stop(t + dur + 0.08);
+        }
+
+        // Subtle hardwood surface contact buzz noise
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf;
+        const nbp = ctx.createBiquadFilter();
+        nbp.type = 'bandpass'; nbp.frequency.value = 520; nbp.Q.value = 3.2;
+        const ng = ctx.createGain();
+        ng.gain.value = 0.22;
+        n.connect(nbp); nbp.connect(ng); ng.connect(bp);
+        n.start(t); n.stop(t + dur + 0.08);
+
+        bp.connect(amNode);
+        amNode.connect(bus);
+        bus.connect(dest);
+        break;
+      }
+
+      case 'dtmf_dial': {
+        // Authentic UK emergency 9-9-9 dual-tone keypad beeps (DTMF '9' = 852Hz + 1477Hz)
+        const spacing = 0.22;
+        const toneDur = 0.11;
+        for (let i = 0; i < 3; i++) {
+          const dt = t + i * spacing;
+          for (const freq of [852, 1477]) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0.001, dt);
+            g.gain.linearRampToValueAtTime(0.18, dt + 0.006);
+            g.gain.setValueAtTime(0.18, dt + toneDur - 0.008);
+            g.gain.exponentialRampToValueAtTime(0.001, dt + toneDur);
+            osc.connect(g); g.connect(dest);
+            osc.start(dt); osc.stop(dt + toneDur + 0.01);
+          }
+          // Subtle screen finger-tap transient
+          const tap = ctx.createBufferSource();
+          tap.buffer = noiseBuf;
+          const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600;
+          const tg = ctx.createGain();
+          tg.gain.setValueAtTime(0.12, dt);
+          tg.gain.exponentialRampToValueAtTime(0.001, dt + 0.015);
+          tap.connect(hp); hp.connect(tg); tg.connect(dest);
+          tap.start(dt); tap.stop(dt + 0.02);
+        }
+        break;
+      }
+
+      case 'handle_turn': {
+        // Slow metallic door lever depressing + internal spring tension + sharp latch click
+        const turnDur = Math.min(0.85, Math.max(0.45, (beatDur || 1.2) * 0.45));
+        // Phase 1: metallic spring tension & lever friction
+        const spring = ctx.createOscillator();
+        const sf = ctx.createBiquadFilter();
+        const sg = ctx.createGain();
+        spring.type = 'triangle';
+        spring.frequency.setValueAtTime(340, t);
+        spring.frequency.linearRampToValueAtTime(245, t + turnDur);
+        sf.type = 'bandpass'; sf.frequency.value = 1050; sf.Q.value = 6.5;
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.13, t + 0.08);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + turnDur);
+        spring.connect(sf); sf.connect(sg); sg.connect(dest);
+        spring.start(t); spring.stop(t + turnDur + 0.04);
+
+        const scrape = ctx.createBufferSource();
+        scrape.buffer = noiseBuf;
+        const scf = ctx.createBiquadFilter();
+        scf.type = 'bandpass';
+        scf.frequency.setValueAtTime(1100, t);
+        scf.frequency.linearRampToValueAtTime(1950, t + turnDur);
+        scf.Q.value = 7.0;
+        const scg = ctx.createGain();
+        scg.gain.setValueAtTime(0.001, t);
+        scg.gain.linearRampToValueAtTime(0.14, t + 0.12);
+        scg.gain.exponentialRampToValueAtTime(0.001, t + turnDur);
+        scrape.connect(scf); scf.connect(scg); scg.connect(dest);
+        scrape.start(t); scrape.stop(t + turnDur + 0.04);
+
+        // Phase 2: crisp metallic latch bolt click at end of turn
+        const clickT = t + turnDur * 0.92;
+        for (const freq of [2240, 3860]) {
+          const cOsc = ctx.createOscillator();
+          const cg = ctx.createGain();
+          cOsc.type = 'triangle';
+          cOsc.frequency.value = freq;
+          cg.gain.setValueAtTime(0.001, clickT);
+          cg.gain.linearRampToValueAtTime(0.16, clickT + 0.004);
+          cg.gain.exponentialRampToValueAtTime(0.001, clickT + 0.09);
+          cOsc.connect(cg); cg.connect(dest);
+          cOsc.start(clickT); cOsc.stop(clickT + 0.11);
+        }
+        const cn = ctx.createBufferSource();
+        cn.buffer = noiseBuf;
+        const chp = ctx.createBiquadFilter(); chp.type = 'highpass'; chp.frequency.value = 2100;
+        const cng = ctx.createGain();
+        cng.gain.setValueAtTime(0.38, clickT);
+        cng.gain.exponentialRampToValueAtTime(0.001, clickT + 0.032);
+        cn.connect(chp); chp.connect(cng); cng.connect(dest);
+        cn.start(clickT); cn.stop(clickT + 0.045);
+
+        const body = ctx.createOscillator();
+        const bg = ctx.createGain();
+        body.type = 'sine';
+        body.frequency.setValueAtTime(150, clickT);
+        body.frequency.exponentialRampToValueAtTime(58, clickT + 0.06);
+        bg.gain.setValueAtTime(0.28, clickT);
+        bg.gain.exponentialRampToValueAtTime(0.001, clickT + 0.08);
+        body.connect(bg); bg.connect(dest);
+        body.start(clickT); body.stop(clickT + 0.09);
+        break;
+      }
+
+      case 'door_bash_chain': {
+        // Climax barrage: heavy escalating door slams + straining metallic security chain rattle + wood splinter
+        const totalSpan = Math.max(0.9, Math.min(5.5, beatDur || 3.2));
+        const stepSec = 0.50;
+        const hits = Math.max(2, Math.floor(totalSpan / stepSec));
+        for (let i = 0; i < hits; i++) {
+          const ht = t + i * stepSec;
+          const intensity = Math.min(1.0, 0.76 + (i / Math.max(1, hits - 1)) * 0.24);
+
+          // Heavy door impact sub-thud
+          const sub = ctx.createOscillator();
+          const sg = ctx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(132 - (i % 2) * 10, ht);
+          sub.frequency.exponentialRampToValueAtTime(32, ht + 0.22);
+          sg.gain.setValueAtTime(0.85 * intensity, ht);
+          sg.gain.exponentialRampToValueAtTime(0.001, ht + 0.34);
+          sub.connect(sg); sg.connect(dest);
+          sub.start(ht); sub.stop(ht + 0.36);
+
+          // Door panel noise slam
+          const n = ctx.createBufferSource();
+          n.buffer = noiseBuf;
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 980;
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.56 * intensity, ht);
+          ng.gain.exponentialRampToValueAtTime(0.001, ht + 0.20);
+          n.connect(lp); lp.connect(ng); ng.connect(dest);
+          n.start(ht); n.stop(ht + 0.22);
+
+          // Straining metallic chain links rattling right after slam
+          const chainBase = ht + 0.035;
+          for (let c = 0; c < 4; c++) {
+            const ct = chainBase + c * 0.048;
+            const freq = 2680 + ((i * 5 + c * 3) % 7) * 390;
+            const co = ctx.createOscillator();
+            const cg = ctx.createGain();
+            co.type = 'triangle';
+            co.frequency.value = freq;
+            cg.gain.setValueAtTime(0.001, ct);
+            cg.gain.linearRampToValueAtTime(0.14 * intensity * (1 - c * 0.16), ct + 0.004);
+            cg.gain.exponentialRampToValueAtTime(0.001, ct + 0.11);
+            co.connect(cg); cg.connect(dest);
+            co.start(ct); co.stop(ct + 0.12);
+          }
+          const cn = ctx.createBufferSource();
+          cn.buffer = noiseBuf;
+          const cbp = ctx.createBiquadFilter(); cbp.type = 'bandpass'; cbp.frequency.value = 3450; cbp.Q.value = 3.2;
+          const cng = ctx.createGain();
+          cng.gain.setValueAtTime(0.24 * intensity, chainBase);
+          cng.gain.exponentialRampToValueAtTime(0.001, chainBase + 0.22);
+          cn.connect(cbp); cbp.connect(cng); cng.connect(dest);
+          cn.start(chainBase); cn.stop(chainBase + 0.24);
+
+          // Wood-frame splinter crack on alternate heavy impacts
+          if (i % 2 === 1) {
+            const sp = ctx.createBufferSource();
+            sp.buffer = noiseBuf;
+            const spf = ctx.createBiquadFilter(); spf.type = 'bandpass'; spf.frequency.value = 1850; spf.Q.value = 4.0;
+            const spg = ctx.createGain();
+            spg.gain.setValueAtTime(0.22 * intensity, ht + 0.02);
+            spg.gain.exponentialRampToValueAtTime(0.001, ht + 0.09);
+            sp.connect(spf); spf.connect(spg); spg.connect(dest);
+            sp.start(ht + 0.02); sp.stop(ht + 0.11);
+          }
+        }
+        break;
+      }
+
+      case 'ui_tick_cascade': {
+        // Rapid crisp infographic counter blips (e.g. 4 -> 20 -> 32 DOORS lighting up)
+        const span = Math.min(1.6, Math.max(0.55, (beatDur || 1.6) * 0.68));
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const frac = i / Math.max(1, count - 1);
+          const tt = t + Math.pow(frac, 0.88) * span;
+          const isFinal = i === count - 1;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = isFinal ? 'sine' : 'triangle';
+          osc.frequency.value = isFinal ? 1760 : (780 + frac * 780);
+          g.gain.setValueAtTime(0.001, tt);
+          g.gain.linearRampToValueAtTime(isFinal ? 0.22 : 0.12, tt + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.001, tt + (isFinal ? 0.18 : 0.036));
+          osc.connect(g); g.connect(dest);
+          osc.start(tt); osc.stop(tt + (isFinal ? 0.20 : 0.045));
+        }
+        break;
+      }
     }
   }
 
@@ -581,10 +896,22 @@
 
     // ---- 1. CONTINUOUS SUB-BASS HORROR DRONE + 3 A.M. ROOM-TONE BED (uninterrupted across seams!) ----
     const proMix = opts?.proMix !== false;
+    const totalDur = Math.max(1, timeline.totalDuration);
+    const lastBeatObj = timeline.beats.length ? timeline.beats[timeline.beats.length - 1].beat : null;
+    const lastClipObj = timeline.clips.length ? timeline.clips[timeline.clips.length - 1] : null;
+    const isHardCutEnd = windowEndSec >= totalDur - 0.05 && (
+      (lastBeatObj && lastBeatObj.audioMode === 'hard_cut_end') ||
+      (lastClipObj && lastClipObj.seamOut === 'black_snap')
+    );
+
+    const fadeInDur = Math.min(0.18, duration * 0.25);
+    const tailFadeDur = isHardCutEnd ? Math.min(0.006, duration * 0.1) : Math.min(0.12, duration * 0.25);
+    const holdEndTime = Math.max(ctxStart + fadeInDur, ctxStart + duration - tailFadeDur);
+
     const droneBus = ctx.createGain();
     droneBus.gain.setValueAtTime(0.001, ctxStart);
-    droneBus.gain.linearRampToValueAtTime(droneVolume, ctxStart + 0.18);
-    droneBus.gain.setValueAtTime(droneVolume, Math.max(ctxStart + 0.2, ctxStart + duration - 0.12));
+    droneBus.gain.linearRampToValueAtTime(droneVolume, ctxStart + fadeInDur);
+    droneBus.gain.setValueAtTime(droneVolume, holdEndTime);
     droneBus.gain.linearRampToValueAtTime(0.001, ctxStart + duration);
 
     // Pro Mix dynamic ducking + pre-scare vacuum silence-drop bus!
@@ -607,7 +934,6 @@
 
     const baseFreq = timeline.clips[0]?.droneFreqHz || 42;
     const endFreq = timeline.clips[timeline.clips.length - 1]?.droneFreqHz || 36;
-    const totalDur = Math.max(1, timeline.totalDuration);
 
     for (const [type, detuneHz, gainLvl] of [['sine', 0, 0.65], ['sawtooth', 0.65, 0.22], ['triangle', -0.45, 0.25]]) {
       const osc = ctx.createOscillator();
@@ -674,6 +1000,96 @@
     droneBus.connect(duckGain);
     duckGain.connect(comp);
 
+    // ---- 1c. BEAT/TENSION-DRIVEN ~110 BPM DARK THRILLER SYNTH-BASS OSTINATO BED (Pro Mix) ----
+    if (proMix && droneVolume > 0.01) {
+      const ostFadeIn = Math.min(0.22, duration * 0.25);
+      const ostHoldEnd = Math.max(ctxStart + ostFadeIn, ctxStart + duration - tailFadeDur);
+      const ostinatoBus = ctx.createGain();
+      ostinatoBus.gain.setValueAtTime(0.001, ctxStart);
+      ostinatoBus.gain.linearRampToValueAtTime(droneVolume * 0.9, ctxStart + ostFadeIn);
+      ostinatoBus.gain.setValueAtTime(droneVolume * 0.9, ostHoldEnd);
+      ostinatoBus.gain.linearRampToValueAtTime(0.001, ctxStart + duration);
+
+      // Warm dark LPF keeps ostinato safely underneath narrator vocal presence (never fights 800Hz-4kHz)
+      const ostLp = ctx.createBiquadFilter();
+      ostLp.type = 'lowpass';
+      const lpStart = 240 + 150 * Math.max(0, Math.min(1, windowStartSec / totalDur));
+      const lpEnd = 240 + 150 * Math.max(0, Math.min(1, windowEndSec / totalDur));
+      ostLp.frequency.setValueAtTime(lpStart, ctxStart);
+      ostLp.frequency.linearRampToValueAtTime(lpEnd, ctxStart + duration);
+      ostLp.Q.value = 2.1;
+
+      ostinatoBus.connect(ostLp);
+      ostLp.connect(duckGain);
+
+      const bpm = 110;
+      const stepSec = 60 / bpm / 2; // eighth-note pulse (~0.2727s)
+      const rootHz = Math.max(44, Math.min(62, (baseFreq || 42) * 1.25)); // dark ~52-55Hz thriller root
+      // Minor-key phrygian/thriller 8-step ostinato contour (root, root, b3, root, 4th, root, b2, root)
+      const ratios = [1.0, 1.0, 1.1892, 1.0, 1.3348, 1.0, 1.0595, 1.0];
+      const firstIdx = Math.ceil(windowStartSec / stepSec);
+      const lastIdx = Math.floor((windowEndSec - 0.04) / stepSec);
+
+      for (let si = firstIdx; si <= lastIdx; si++) {
+        const gTime = si * stepSec;
+        const localT = gTime - windowStartSec;
+        if (localT < 0 || localT >= duration - 0.03) continue;
+
+        // Locate governing beat for tension / silence_vacuum gating
+        let activeBeat = null;
+        for (let bi = 0; bi < timeline.beats.length; bi++) {
+          const it = timeline.beats[bi];
+          if (gTime >= it.globalStart && gTime < it.globalEnd) {
+            activeBeat = it.beat;
+            break;
+          }
+        }
+        if (activeBeat && activeBeat.audioMode === 'silence_vacuum') continue;
+
+        const pulseVal = activeBeat
+          ? (typeof activeBeat.pulse === 'number' ? activeBeat.pulse : (activeBeat.pulse ? 0.85 : 0.25))
+          : 0.25;
+        const shakeBoost = activeBeat && activeBeat.shake ? Math.min(0.25, activeBeat.shake * 0.015) : 0;
+        const arcProgress = Math.max(0, Math.min(1, gTime / totalDur));
+        const tension = Math.max(0.15, Math.min(1.0, 0.28 + pulseVal * 0.42 + arcProgress * 0.22 + shakeBoost));
+
+        const stepInBar = ((si % 8) + 8) % 8;
+        const accent = stepInBar === 0 ? 1.0 : (stepInBar === 4 ? 0.82 : 0.62);
+        const noteFreq = rootHz * ratios[stepInBar];
+        const noteDur = stepSec * 0.78;
+        const t0 = ctxStart + localT;
+
+        // Muted dark synth-bass pulse (triangle body + gentle saw edge)
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = stepInBar % 2 === 0 ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(noteFreq, t0);
+        const peak = (0.14 + tension * 0.14) * accent;
+        og.gain.setValueAtTime(0.001, t0);
+        og.gain.linearRampToValueAtTime(peak, t0 + 0.012);
+        og.gain.exponentialRampToValueAtTime(0.001, t0 + noteDur);
+        osc.connect(og);
+        og.connect(ostinatoBus);
+        osc.start(t0);
+        osc.stop(t0 + noteDur + 0.02);
+
+        // Subtle muted thriller clock-tick on quarter-note beats when tension builds
+        if (stepInBar % 2 === 0 && tension >= 0.42) {
+          const tk = ctx.createBufferSource();
+          tk.buffer = noiseBuf;
+          const tkf = ctx.createBiquadFilter();
+          tkf.type = 'bandpass';
+          tkf.frequency.value = stepInBar === 0 ? 1950 : 1450;
+          tkf.Q.value = 5.0;
+          const tkg = ctx.createGain();
+          tkg.gain.setValueAtTime(0.045 * tension * accent, t0);
+          tkg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.022);
+          tk.connect(tkf); tkf.connect(tkg); tkg.connect(ostinatoBus);
+          tk.start(t0); tk.stop(t0 + 0.03);
+        }
+      }
+    }
+
     // ---- 2. PER-BEAT SFX, MAPPED ELEVENLABS VOICEOVERS & DUCKING / SILENCE-DROP WINDOWS ----
     const sfxBus = ctx.createGain();
     sfxBus.gain.value = sfxVolume;
@@ -681,11 +1097,55 @@
 
     const voiceWindows = [];    // [localStart, localEnd]
     const silenceDrops = [];    // [localStart, localEnd]
+    const silenceVacuums = [];  // [localStart, localEnd]
+    const hushDrops = [];       // [localStart, localEnd]
 
     for (const item of timeline.beats) {
       const bStart = item.globalStart;
       const bEnd = item.globalEnd;
       if (bEnd <= windowStartSec || bStart >= windowEndSec) continue;
+
+      const localBeatStart = Math.max(0, bStart - windowStartSec);
+      const localBeatEnd = Math.min(duration, bEnd - windowStartSec);
+
+      // Beat-level audioMode: silence_vacuum (dead air + 1Hz timer/heartbeat pulse) & hush_drop (-16 dB)
+      if (proMix && item.beat.audioMode === 'silence_vacuum' && localBeatEnd > localBeatStart + 0.05) {
+        silenceVacuums.push([localBeatStart, localBeatEnd]);
+
+        // Faint crisp 1Hz timer / heartbeat monitor pulse inside the silence vacuum
+        const vacStartGlobal = Math.max(bStart, windowStartSec);
+        const vacEndGlobal = Math.min(bEnd, windowEndSec);
+        const firstTickOffset = Math.ceil(Math.max(0, vacStartGlobal - bStart));
+        for (let sec = firstTickOffset; bStart + sec < vacEndGlobal - 0.05; sec += 1.0) {
+          const hitLocal = (bStart + sec) - windowStartSec;
+          const ht = ctxStart + hitLocal;
+
+          // Subtle muted sub-heartbeat thump
+          const hb = ctx.createOscillator();
+          const hbg = ctx.createGain();
+          hb.type = 'sine';
+          hb.frequency.setValueAtTime(64, ht);
+          hb.frequency.exponentialRampToValueAtTime(34, ht + 0.09);
+          hbg.gain.setValueAtTime(0.001, ht);
+          hbg.gain.linearRampToValueAtTime(0.16, ht + 0.01);
+          hbg.gain.exponentialRampToValueAtTime(0.001, ht + 0.12);
+          hb.connect(hbg); hbg.connect(sfxBus);
+          hb.start(ht); hb.stop(ht + 0.14);
+
+          // Crisp faint 1Hz ECG/stopwatch micro-blip
+          const pip = ctx.createOscillator();
+          const pipg = ctx.createGain();
+          pip.type = 'sine';
+          pip.frequency.value = 1420;
+          pipg.gain.setValueAtTime(0.001, ht);
+          pipg.gain.linearRampToValueAtTime(0.055, ht + 0.004);
+          pipg.gain.exponentialRampToValueAtTime(0.001, ht + 0.032);
+          pip.connect(pipg); pipg.connect(sfxBus);
+          pip.start(ht); pip.stop(ht + 0.04);
+        }
+      } else if (proMix && item.beat.audioMode === 'hush_drop' && localBeatEnd > localBeatStart + 0.05) {
+        hushDrops.push([localBeatStart, localBeatEnd]);
+      }
 
       const sfxTimeGlobal = bStart + (item.beat.sfxOffsetSec || 0);
       if (sfxTimeGlobal >= windowStartSec - 0.02 && sfxTimeGlobal < windowEndSec) {
@@ -694,6 +1154,7 @@
 
         // Schedule 0.24s vacuum silence-drop right before major scare stingers!
         const isMajorScare = item.beat.sfx === 'sting' || item.beat.sfx === 'glass_slam'
+          || item.beat.sfx === 'door_bash_chain'
           || (item.beat.sfx === 'bang' && (item.beat.shake || 0) >= 10);
         if (proMix && isMajorScare && localHit > 0.28) {
           silenceDrops.push([Math.max(0, localHit - 0.24), Math.max(0.02, localHit - 0.01)]);
@@ -707,7 +1168,7 @@
           if (atGlobal >= windowStartSec - 0.02 && atGlobal < windowEndSec) {
             const localHit = Math.max(0, atGlobal - windowStartSec);
             triggerSfx(ctx, sfxBus, noiseBuf, asfx.sfx, ctxStart + localHit, Math.max(0.4, item.dur - (Number(asfx.offsetSec) || 0)));
-            if (proMix && (asfx.sfx === 'sting' || asfx.sfx === 'glass_slam') && localHit > 0.26) {
+            if (proMix && (asfx.sfx === 'sting' || asfx.sfx === 'glass_slam' || asfx.sfx === 'door_bash_chain') && localHit > 0.26) {
               silenceDrops.push([Math.max(0, localHit - 0.22), Math.max(0.02, localHit - 0.01)]);
             }
           }
@@ -723,8 +1184,8 @@
         src.playbackRate.value = rate;
 
         const charObj = item.clipCharMap[item.beat.speakerCharacterId];
-        const filterType = charObj ? charObj.voiceFilter : 'clean';
-        connectWithVoiceFilter(ctx, src, comp, filterType, voiceVolume);
+        const filterType = item.beat.voiceFilter || (charObj ? charObj.voiceFilter : 'clean');
+        connectWithVoiceFilter(ctx, src, comp, filterType, voiceVolume, proMix);
 
         if (bStart >= windowStartSec) {
           const maxPlay = Math.min(audioBuf.duration / rate, windowEndSec - bStart);
@@ -745,8 +1206,8 @@
       }
     }
 
-    // Apply smooth zero-glitch Pro Mix auto-ducking & vacuum silence-drop gain curve!
-    if (proMix && (voiceWindows.length || silenceDrops.length) && duration > 0.15) {
+    // Apply smooth zero-glitch Pro Mix auto-ducking, hush-drops & vacuum silence-drop gain curve!
+    if (proMix && (voiceWindows.length || silenceDrops.length || silenceVacuums.length || hushDrops.length) && duration > 0.15) {
       const steps = Math.max(8, Math.min(3600, Math.ceil(duration * 40)));
       const curve = new Float32Array(steps);
       for (let i = 0; i < steps; i++) {
@@ -764,7 +1225,27 @@
           }
         }
 
-        // Sharp vacuum silence-drop right before sting / glass_slam impact!
+        // Deep hush_drop (-16 dB, ~0.16 linear) for hushed intimate maniac reveals
+        for (let hi = 0; hi < hushDrops.length; hi++) {
+          const [hs, he] = hushDrops[hi];
+          if (lt >= hs - 0.08 && lt <= he + 0.14) {
+            let amt = 1.0;
+            if (lt < hs) amt = (lt - (hs - 0.08)) / 0.08;
+            else if (lt > he) amt = 1.0 - (lt - he) / 0.14;
+            g = Math.min(g, 1.0 - 0.84 * Math.max(0, Math.min(1, amt)));
+          }
+        }
+
+        // Sustained silence_vacuum: strip drone + ostinato + room tone down to near-zero (~-46 dB)
+        for (let svi = 0; svi < silenceVacuums.length; svi++) {
+          const [svs, sve] = silenceVacuums[svi];
+          if (lt >= svs && lt <= sve) {
+            const edge = Math.min(1, (lt - svs) / 0.045, (sve - lt) / 0.045);
+            g = Math.min(g, 1.0 - 0.995 * Math.max(0, edge));
+          }
+        }
+
+        // Sharp pre-scare vacuum silence-drop right before sting / glass_slam / door_bash_chain impact!
         for (let si = 0; si < silenceDrops.length; si++) {
           const [ss, se] = silenceDrops[si];
           if (lt >= ss && lt <= se) {
@@ -772,7 +1253,7 @@
             g = Math.min(g, 1.0 - 0.94 * Math.max(0, edge));
           }
         }
-        curve[i] = Math.max(0.04, Math.min(1.0, g));
+        curve[i] = Math.max(0.004, Math.min(1.0, g));
       }
       duckGain.gain.setValueCurveAtTime(curve, ctxStart, duration);
     }

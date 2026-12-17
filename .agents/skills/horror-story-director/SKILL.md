@@ -24,23 +24,25 @@ Read [Verbalized Sampling & Cliché Ban](./references/verbalized_sampling_cliche
 ### Stage 2 — Architect the 3-Part (~3-Minute) Cliffhanger Arc
 Read [3-Part Serialized Cliffhanger Arc](./references/three_part_cliffhanger_arc.md).
 Map the entire 3-minute story across **3 × 60-second parts** (`6 × 10s` clips each, `18` beats/part):
-- **Part 1 (0:00–1:00) — Hook, Delay & First Breach:**
-  - *Enter late, leave early:* Drop mid-anomaly at `0–3s` (no backstory).
-  - Build dread via **suspense-by-delay** and **precise physical props**, introduce `Rule 1` (and optionally `Rule 2`), let tension breathe, and snap-cut on a **high-stakes Cliffhanger #1** (unresolved physical reveal).
-- **Part 2 (1:00–2:00) — Escalation, False Relief Dip & Rule Crack:**
+- **Part 1 (0:00–1:00) — Hook, Spatial Countdown & First Breach:**
+  - *Enter late, leave early:* Drop mid-anomaly at `0–3s` (zero backstory; open on an immediate spatial threat + delayed turn like *"...Yet."*).
+  - Quantify **Spatial Countdown Math** (`32 doors → Floor 5 / 2.7 m → door crack → chain`) so the viewer feels the margin physically shrinking.
+  - Build dread via **suspense-by-delay** and **precise physical props**, introduce **1 sharp in-media-res rule** (e.g., `Rule 4: Not a sound` — or `Rule 1` + `Rule 2`), let tension breathe with intentional `silence_vacuum` / `dreadHold` beats, and snap-cut on a **high-stakes Cliffhanger #1** (unresolved physical reveal).
+- **Part 2 (1:00–2:00) — Escalation, False Relief Dips & Mundane Tech Betrayal:**
   - Pick up cleanly from Cliffhanger #1 (`0–3s` immediate consequence).
-  - Engineer a **False Relief Dip** (a 2–5 second window where escape/rescue seems to work — then rip it away for maximum adrenaline!).
-  - Invert or weaponize a rule and snap-cut on **Cliffhanger #2** (the point of no return).
-- **Part 3 (2:00–3:00) — Full Inversion & Recontextualization Twist:**
+  - Stack **2–3 False Relief Dips** (brief 2–5s windows where hope/escape genuinely seems to work — footprints stop, dead phone boots to `3%`, footsteps freeze for 10s — then rip it away).
+  - Trigger betrayal via **Mundane Tech / Everyday Friction** (e.g., gig-app support call overriding `999` and buzzing *once* on floorboards) rather than making the protagonist act stupid.
+  - Invert or weaponize the rule (e.g., normal neighbors snore/watch TV, so unnatural stillness marks you) and snap-cut on **Cliffhanger #2** (point of no return).
+- **Part 3 (2:00–3:00) — Full Inversion, 1-Line Polite Reveal & Wordless Kinetic Climax:**
   - Compress sentence cadence (**staccato rhythm**: `11 words → 7 words → 3 words`) as panic peaks.
-  - Deliver a **Recontextualization Twist** in the final 6 seconds that flips the *meaning* of Part 1, Beat 1 (forcing viewers to rewatch) — ending either in a devastating `black_snap` reveal or a grammatical seamless `loop` back into Part 1, Beat 1.
+  - Withhold the antagonist's voice for a **single ≤6-word hushed, polite personal reveal** (*"Reece. You forgot your bag."*), then drop narration completely for a **4–5s wordless rapid-cut kinetic hard-cut climax** (`wordless: true`, `audioMode: "hard_cut_end"`) — OR deliver a **Recontextualization Twist** in the final 6 seconds that flips Part 1, Beat 1 into a `black_snap` or grammatical seamless `loop`.
 
 ### Stage 3 — Write Subtext Dialogue & Information Asymmetry
 Read [Subtext Dialogue & Information Asymmetry](./references/subtext_dialogue_and_asymmetry.md).
 - Apply **Said / Unsaid / Unsayable**: make antagonists polite, helpful, bureaucratic, or eerily calm on the surface while the subtext is terrifying. Zero on-the-nose threats.
 - Pass the **Cover-the-Names Test**: every speaker (`NARRATOR`, `MANIAC`, `OPERATOR`) has an unmistakable cadence without speaker tags.
-- Plant at least **2 Information Asymmetry beats per part** where the viewer sees/hears a tiny wrong detail *before* the protagonist realizes it.
-- Respect hard platform limits: **`≤ 14 words/beat`**, **`speakerTag ≤ 14 chars`**, **zero gore / zero self-harm**.
+- Plant at least **2–3 Silent Visual Breadcrumbs / Information Asymmetry beats per part** — un-narrated clues planted **10–30s before payoff** (e.g., ripped sleeve, order number, antagonist carrying the victim's named bag before speaking their name) to reward rewatches and spark comment debate.
+- Respect hard platform limits: **`≤ 14 words/beat`** (except `wordless: true` kinetic climax beats), **`speakerTag ≤ 14 chars`**, **zero gore / zero self-harm**.
 
 ### Stage 4 — Continuity Lore Sheet & 3-Pass Script Doctor
 Read [Critic & Continuity Revision Passes](./references/critic_and_continuity_passes.md).

@@ -455,13 +455,23 @@
         ctx.stroke();
       }
 
-      // Contracted uncanny muddy iris + pinpoint dilated black pupil
+      // Contracted uncanny iris (icy-cyan default for bloodshot antagonists for high phone-screen pop!) + pinpoint black pupil
       const px = ex + pupilDartX;
       const py = ey + pupilDartY;
-      ctx.fillStyle = '#2e241b';
-      ctx.beginPath(); ctx.arc(px, py, ir, 0, Math.PI * 2); ctx.fill();
+      const isBloodshotAntag = app.bloodshot !== false && charObj.role !== 'protagonist';
+      const irisColor = app.irisHex || (isBloodshotAntag ? '#8EB4B2' : '#2e241b');
+      const irisRad = (isBloodshotAntag || app.irisHex) ? ir * 1.18 : ir;
+      const pupilRad = (isBloodshotAntag || app.irisHex) ? Math.max(2.8, pr * 0.68) : pr;
+      ctx.fillStyle = irisColor;
+      ctx.beginPath(); ctx.arc(px, py, irisRad, 0, Math.PI * 2); ctx.fill();
+      if (isBloodshotAntag || app.irisHex) {
+        // Subtle dark limbal ring sharpens pale icy-cyan iris contrast at mobile viewing scale
+        ctx.strokeStyle = 'rgba(15,23,30,0.78)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
       ctx.fillStyle = '#02040a';
-      ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, py, pupilRad, 0, Math.PI * 2); ctx.fill();
 
       // Piercing cold pinhole specular glint
       ctx.fillStyle = '#ffffff';

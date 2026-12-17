@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HORROR SHORTS STUDIO v4.5 — Multi-Story Horror & ElevenLabs Voice Studio</title>
+  <title>HORROR SHORTS STUDIO v4.6 — Viral Horror & ElevenLabs Voice Studio</title>
   <style>
     :root {
       --bg: #080b13;
@@ -307,6 +307,7 @@
           </label>
           <label><input id="chkScanlines" type="checkbox" checked /> VHS Scanlines</label>
           <label><input id="chkProMix" type="checkbox" checked /> Pro Audio Mix</label>
+          <label><input id="chkMinimalHud" type="checkbox" /> Minimal HUD</label>
           <label><input id="chkSafeZone" type="checkbox" /> Safe-Zone Guide</label>
           <label><input id="chkStrictLock" type="checkbox" checked /> Strict 10s Lock</label>
         </div>
@@ -1990,13 +1991,23 @@
         ctx.stroke();
       }
 
-      // Contracted uncanny muddy iris + pinpoint dilated black pupil
+      // Contracted uncanny iris (icy-cyan default for bloodshot antagonists for high phone-screen pop!) + pinpoint black pupil
       const px = ex + pupilDartX;
       const py = ey + pupilDartY;
-      ctx.fillStyle = '#2e241b';
-      ctx.beginPath(); ctx.arc(px, py, ir, 0, Math.PI * 2); ctx.fill();
+      const isBloodshotAntag = app.bloodshot !== false && charObj.role !== 'protagonist';
+      const irisColor = app.irisHex || (isBloodshotAntag ? '#8EB4B2' : '#2e241b');
+      const irisRad = (isBloodshotAntag || app.irisHex) ? ir * 1.18 : ir;
+      const pupilRad = (isBloodshotAntag || app.irisHex) ? Math.max(2.8, pr * 0.68) : pr;
+      ctx.fillStyle = irisColor;
+      ctx.beginPath(); ctx.arc(px, py, irisRad, 0, Math.PI * 2); ctx.fill();
+      if (isBloodshotAntag || app.irisHex) {
+        // Subtle dark limbal ring sharpens pale icy-cyan iris contrast at mobile viewing scale
+        ctx.strokeStyle = 'rgba(15,23,30,0.78)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
       ctx.fillStyle = '#02040a';
-      ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, py, pupilRad, 0, Math.PI * 2); ctx.fill();
 
       // Piercing cold pinhole specular glint
       ctx.fillStyle = '#ffffff';
@@ -4121,6 +4132,164 @@
   const W = 1080;
   const H = 1920;
 
+  // Lightweight cached downscaled offscreen canvas for fast shallow-DOF blur (zero getImageData, <0.3ms/frame!)
+  let cachedDofCanvas = null;
+  let cachedDofCtx = null;
+  function getDofLayer() {
+    if (!cachedDofCanvas) {
+      cachedDofCanvas = document.createElement('canvas');
+      cachedDofCanvas.width = 180;
+      cachedDofCanvas.height = 320;
+      cachedDofCtx = cachedDofCanvas.getContext('2d');
+    }
+    return { canvas: cachedDofCanvas, ctx: cachedDofCtx };
+  }
+
+  function applyFastDofEdgeBlur(ctx, strength) {
+    if (!ctx || !ctx.canvas) return;
+    const amt = typeof strength === 'number' ? clamp(strength, 0.15, 1.0) : 0.72;
+    const { canvas: dc, ctx: dctx } = getDofLayer();
+    // 1. Hardware bilinear downscale to 180x320 creates fast creamy lens bokeh
+    dctx.save();
+    dctx.clearRect(0, 0, dc.width, dc.height);
+    dctx.imageSmoothingEnabled = true;
+    dctx.drawImage(ctx.canvas, 0, 0, dc.width, dc.height);
+    // Soft 2-tap jitter pass on tiny 180x320 buffer for extra bokeh smoothness
+    dctx.globalAlpha = 0.38;
+    dctx.drawImage(dc, -2, -1);
+    dctx.drawImage(dc, 2, 1);
+    dctx.restore();
+
+    // 2. Composite blurred layer over outer periphery while keeping central focal subject sharp!
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, H);
+    // Punch elliptical sharp focal window around center subject using evenodd rule
+    ctx.ellipse(W * 0.5, H * 0.48, W * 0.34, H * 0.25, 0, 0, Math.PI * 2, true);
+    ctx.clip('evenodd');
+    ctx.globalAlpha = 0.55 * amt;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(dc, 0, 0, W, H);
+    ctx.restore();
+  }
+
+  // Reusable terrified flat-vector protagonist crouching & breathing into sleeve (for spatial cutaways)
+  function drawCrouchingProtagonist(ctx, x, y, scale, t, jacketColor) {
+    const tremor = Math.sin(t * 22) * 1.6;
+    const breath = Math.sin(t * 4.4) * 2.5;
+    const coat = jacketColor || '#D9C52B';
+    ctx.save();
+    ctx.translate(x + tremor, y + breath);
+    ctx.scale(scale, scale);
+
+    // Subtle floor shadow
+    ctx.fillStyle = 'rgba(2,6,14,0.65)';
+    ctx.beginPath();
+    ctx.ellipse(0, 128, 86, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Dark trousers / knees pulled tightly to chest
+    ctx.fillStyle = '#1f2633';
+    ctx.beginPath();
+    ctx.roundRect(-58, 12, 48, 108, 22);
+    ctx.roundRect(10, 12, 48, 108, 22);
+    ctx.fill();
+    // Shoes
+    ctx.fillStyle = '#0f131b';
+    ctx.beginPath();
+    ctx.ellipse(-34, 120, 26, 12, 0, 0, Math.PI * 2);
+    ctx.ellipse(34, 120, 26, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // High-vis delivery jacket torso
+    ctx.fillStyle = coat;
+    ctx.beginPath();
+    ctx.roundRect(-64, -74, 128, 114, 24);
+    ctx.fill();
+    // Silver hi-vis reflective band
+    ctx.fillStyle = 'rgba(226,232,240,0.75)';
+    ctx.fillRect(-64, -10, 128, 16);
+
+    // Subtle ripped sleeve fabric snag on left shoulder
+    ctx.fillStyle = '#cbd5e1';
+    ctx.beginPath();
+    ctx.moveTo(-64, -22); ctx.lineTo(-78, 18); ctx.lineTo(-56, 8); ctx.closePath();
+    ctx.fill();
+
+    // Head + dark charcoal beanie
+    ctx.fillStyle = '#c4a690';
+    ctx.beginPath();
+    ctx.ellipse(0, -112, 36, 44, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#22252A';
+    ctx.beginPath();
+    ctx.arc(0, -124, 38, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#2e333b';
+    ctx.beginPath();
+    ctx.roundRect(-39, -134, 78, 16, 7);
+    ctx.fill();
+
+    // Wide terrified eyes staring forward/up
+    for (const sx of [-13, 13]) {
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.ellipse(sx, -110, 8.5, 9.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(sx, -110, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(sx - 1.8, -112, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Arm raised pressing ribbed grey cuff over mouth to muffle breathing
+    ctx.fillStyle = coat;
+    ctx.beginPath();
+    ctx.moveTo(-58, -42);
+    ctx.lineTo(-28, -94);
+    ctx.lineTo(18, -82);
+    ctx.lineTo(-22, -16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#64748b';
+    ctx.beginPath();
+    ctx.roundRect(-24, -100, 48, 28, 10);
+    ctx.fill();
+    // Ribbed cuff texture lines
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    for (let cx = -16; cx <= 16; cx += 8) {
+      ctx.beginPath(); ctx.moveTo(cx, -98); ctx.lineTo(cx, -74); ctx.stroke();
+    }
+
+    // Other arm hugging knees
+    ctx.fillStyle = coat;
+    ctx.beginPath();
+    ctx.roundRect(-22, 14, 86, 26, 12);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function getAntagonistOrFallback(beat, clip) {
+    const chars = (clip && clip.characters) || [];
+    const found = chars.find(c => (beat.cast || []).includes(c.id))
+      || chars.find(c => c.role === 'antagonist');
+    if (found) return found;
+    return {
+      id: 'stalker_fallback',
+      role: 'antagonist',
+      appearance: {
+        skinTone: '#A39D8E',
+        outfitColor: '#C2B296',
+        outfitType: 'trenchcoat',
+        hairStyle: 'short',
+        hairColor: '#1f1a1c',
+        expression: 'stitched_grin',
+        bloodshot: true,
+        eyeBags: true,
+        irisHex: '#8EB4B2'
+      }
+    };
+  }
+
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function lerp(a, b, p) { return a + (b - a) * p; }
   function easeOutCubic(p) { return 1 - Math.pow(1 - clamp(p, 0, 1), 3); }
@@ -5714,9 +5883,560 @@
     drawHallwayDark(ctx, beat, clip, p, t);
   }
 
+  // ---- VIRAL 2D CUTAWAY A: building_grid_counter (32-door elevation countdown + YOU target) ----
+  function drawBuildingGridCounter(ctx, beat, clip, p, t) {
+    const props = beat.sceneProps || {};
+    const floors = clamp(Math.round(props.floors || 8), 3, 10);
+    const cols = clamp(Math.round(props.cols || 4), 2, 6);
+    const totalDoors = props.totalDoors || (floors * cols);
+    const targetFloor = clamp(Math.round(props.targetFloor || 6), 1, floors);
+    const targetCol = clamp(Math.round(props.targetCol ?? Math.floor(cols / 2)), 0, cols - 1);
+    const targetLabel = (props.targetLabel || 'YOU').toUpperCase();
+
+    // Deep architectural navy gradient + faint drafting grid
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.46, 120, W * 0.5, H * 0.5, 1180);
+    bg.addColorStop(0, '#131d33');
+    bg.addColorStop(1, '#060a14');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+    ctx.lineWidth = 2;
+    for (let gx = 0; gx <= W; gx += 72) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (let gy = 0; gy <= H; gy += 72) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    // Illumination ramp across first 62% of beat, then crimson lock-on to YOU!
+    const fillProg = clamp(p / 0.60, 0, 1);
+    const litFloors = Math.max(1, Math.ceil(fillProg * floors));
+    const litDoors = Math.min(totalDoors, Math.max(cols, Math.round(fillProg * totalDoors / cols) * cols));
+    const lockOnP = clamp((p - 0.62) / 0.28, 0, 1);
+
+    // Top-center live climbing door counter (clear of top-left HUD clock at x:56..340)
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = lockOnP > 0 ? '#ef4444' : '#f5b727';
+    ctx.font = '900 92px "Montserrat", "Poppins", "Arial Black", sans-serif';
+    ctx.fillText(String(lockOnP > 0 ? totalDoors : litDoors), W * 0.5, 425);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '800 30px "Montserrat", "Arial Black", sans-serif';
+    ctx.fillText(props.unitWord || 'DOORS', W * 0.5, 466);
+    ctx.restore();
+
+    // Building elevation outer frame (kept safely between y: 495..1240 above captions!)
+    const gridX = 165;
+    const gridY = 495;
+    const gridW = 750;
+    const gridH = 740;
+    ctx.fillStyle = '#0c1322';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 5;
+    ctx.fillRect(gridX, gridY, gridW, gridH);
+    ctx.strokeRect(gridX, gridY, gridW, gridH);
+
+    const rowH = gridH / floors;
+    const cellW = gridW / cols;
+    let targetCenterX = gridX + gridW * 0.5;
+    let targetCenterY = gridY + gridH * 0.5;
+
+    for (let fl = 1; fl <= floors; fl++) {
+      // Floor 1 at bottom, top floor at top
+      const rowIdx = floors - fl;
+      const ry = gridY + rowIdx * rowH;
+
+      // Floor divider slab line
+      if (rowIdx > 0) {
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(gridX, ry); ctx.lineTo(gridX + gridW, ry); ctx.stroke();
+      }
+
+      // Left margin floor number
+      ctx.fillStyle = fl === targetFloor && lockOnP > 0 ? '#ef4444' : 'rgba(203,213,225,0.62)';
+      ctx.font = '800 28px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(fl), gridX - 24, ry + rowH * 0.62);
+
+      const isFloorLit = fl <= litFloors;
+      for (let c = 0; c < cols; c++) {
+        const dx = gridX + c * cellW + cellW * 0.20;
+        const dy = ry + rowH * 0.14;
+        const dw = cellW * 0.60;
+        const dh = rowH * 0.74;
+        const isTarget = fl === targetFloor && c === targetCol;
+
+        if (isTarget) {
+          targetCenterX = dx + dw * 0.5;
+          targetCenterY = dy + dh * 0.5;
+        }
+
+        if (isTarget && lockOnP > 0) {
+          const pulse = 0.82 + 0.18 * Math.sin(t * 14);
+          ctx.fillStyle = `rgba(220,38,38,${pulse})`;
+          ctx.strokeStyle = '#fca5a5';
+        } else if (isFloorLit) {
+          ctx.fillStyle = '#cfa03c';
+          ctx.strokeStyle = '#fde68a';
+        } else {
+          ctx.fillStyle = '#1d2a42';
+          ctx.strokeStyle = '#2d3f5e';
+        }
+        ctx.lineWidth = 3;
+        ctx.fillRect(dx, dy, dw, dh);
+        ctx.strokeRect(dx, dy, dw, dh);
+
+        // Minimal door knob & threshold
+        ctx.fillStyle = isFloorLit ? '#3b2608' : '#0b1220';
+        ctx.beginPath();
+        ctx.arc(dx + dw * 0.78, dy + dh * 0.54, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Animated crimson hand-drawn marker circle + curved arrow + "YOU" callout!
+    if (lockOnP > 0) {
+      const circleP = clamp(lockOnP / 0.55, 0, 1);
+      const arrowP = clamp((lockOnP - 0.35) / 0.55, 0, 1);
+      ctx.save();
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(239,68,68,0.65)';
+      ctx.shadowBlur = 16;
+
+      // Double-stroke hand-drawn marker circle around target door
+      ctx.beginPath();
+      ctx.arc(targetCenterX, targetCenterY, Math.max(48, rowH * 0.56), -Math.PI * 0.7, -Math.PI * 0.7 + Math.PI * 2.15 * easeOutCubic(circleP));
+      ctx.stroke();
+
+      if (arrowP > 0) {
+        const startX = Math.min(W - 95, gridX + gridW + 78);
+        const startY = Math.max(515, targetCenterY - 88);
+        const endX = targetCenterX + Math.max(66, rowH * 0.68);
+        const endY = targetCenterY - 6;
+        const cpX = (startX + endX) * 0.5 + 34;
+        const cpY = targetCenterY - 72;
+
+        // Progressive quadratic curve
+        const steps = 16;
+        const maxStep = Math.max(1, Math.floor(steps * easeOutCubic(arrowP)));
+        ctx.beginPath();
+        for (let i = 0; i <= maxStep; i++) {
+          const u = i / steps;
+          const ax = (1 - u) * (1 - u) * startX + 2 * (1 - u) * u * cpX + u * u * endX;
+          const ay = (1 - u) * (1 - u) * startY + 2 * (1 - u) * u * cpY + u * u * endY;
+          if (i === 0) ctx.moveTo(ax, ay);
+          else ctx.lineTo(ax, ay);
+        }
+        ctx.stroke();
+
+        // Arrowhead once line reaches tip
+        if (arrowP > 0.72) {
+          ctx.beginPath();
+          ctx.moveTo(endX + 28, endY - 18);
+          ctx.lineTo(endX, endY);
+          ctx.lineTo(endX + 24, endY + 22);
+          ctx.stroke();
+        }
+
+        // Bold crimson label ("YOU")
+        ctx.fillStyle = '#ef4444';
+        ctx.font = '900 44px "Montserrat", "Arial Black", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(targetLabel, Math.min(W - 76, startX - 8), startY - 22);
+      }
+      ctx.restore();
+    }
+  }
+
+  // ---- VIRAL 2D CUTAWAY B: wall_split_blueprint (LANDING | FLAT navy blueprint cross-section) ----
+  function drawWallSplitBlueprint(ctx, beat, clip, p, t) {
+    const props = beat.sceneProps || {};
+    const leftLabel = (props.leftLabel || 'LANDING').toUpperCase();
+    const rightLabel = (props.rightLabel || 'FLAT').toUpperCase();
+
+    // Blueprint navy radial background
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 90, W * 0.5, H * 0.5, 1180);
+    bg.addColorStop(0, '#142642');
+    bg.addColorStop(1, '#081224');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Fine blueprint grid (minor 36px + major 144px)
+    ctx.strokeStyle = 'rgba(96,165,250,0.09)';
+    ctx.lineWidth = 1.5;
+    for (let x = 0; x <= W; x += 36) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 36) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(147,197,253,0.16)';
+    ctx.lineWidth = 2.5;
+    for (let x = 0; x <= W; x += 144) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 144) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    // Architectural room headers (below top clock)
+    ctx.fillStyle = 'rgba(191,219,254,0.72)';
+    ctx.font = '800 30px "Montserrat", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(leftLabel, 260, 472);
+    ctx.fillText(rightLabel, 820, 472);
+
+    // Center cutaway door/wall cross-section divider (x: 518..562, y: 505..1145)
+    const wallX = 518, wallW = 44, wallTop = 505, wallBot = 1145;
+    // Top concrete lintel cap
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(wallX - 24, wallTop - 22, wallW + 48, 28);
+    // Door/wall wood-hatch core
+    ctx.fillStyle = '#5b3828';
+    ctx.fillRect(wallX, wallTop, wallW, wallBot - wallTop);
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 3;
+    for (let hy = wallTop + 12; hy < wallBot; hy += 22) {
+      ctx.beginPath(); ctx.moveTo(wallX + 4, hy); ctx.lineTo(wallX + wallW - 4, hy + 14); ctx.stroke();
+    }
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(wallX, wallTop, wallW, wallBot - wallTop);
+
+    // Floor baseline across both halves
+    ctx.strokeStyle = 'rgba(148,163,184,0.42)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(64, wallBot); ctx.lineTo(W - 64, wallBot); ctx.stroke();
+
+    // Left side: Antagonist leaning near the wall listening!
+    const antag = getAntagonistOrFallback(beat, clip);
+    const leanX = lerp(290, 345, easeOutCubic(p));
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 480, wallX - 2, wallBot - 480);
+    ctx.clip();
+    global.HorrorCharacters.drawCharacterRig(ctx, antag, {
+      x: leanX,
+      y: 985,
+      scale: 0.96,
+      t,
+      expressionOverride: props.expressionOverride || 'stitched_grin'
+    });
+    ctx.restore();
+
+    // Animated golden listening sound-wave arcs radiating across the door!
+    const waveOriginX = wallX + wallW + 10;
+    const waveOriginY = 835;
+    ctx.save();
+    for (let w = 0; w < 3; w++) {
+      const wavePhase = ((t * 1.4 + w * 0.33) % 1);
+      const r = 34 + wavePhase * 110;
+      const alpha = (1 - wavePhase) * 0.85;
+      ctx.strokeStyle = `rgba(250,204,21,${alpha})`;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(waveOriginX, waveOriginY, r, -0.58, 0.58);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Right side: Terrified protagonist crouching on dark floor holding sleeve to mouth
+    drawCrouchingProtagonist(ctx, 785, 975, 1.24, t, props.jacketColor);
+
+    // Bottom mini door-check status strip (safely above captions at y: 1172..1234!)
+    const stripCount = 8;
+    const activeIdx = Math.min(stripCount - 1, Math.floor(p * stripCount));
+    const slotW = 58, slotH = 54, gap = 22;
+    const totalW = stripCount * slotW + (stripCount - 1) * gap;
+    const startX = (W - totalW) / 2;
+    const stripY = 1174;
+    for (let i = 0; i < stripCount; i++) {
+      const sx = startX + i * (slotW + gap);
+      const isCur = i === activeIdx;
+      const isPast = i < activeIdx;
+      ctx.fillStyle = isCur ? '#dc2626' : (isPast ? 'rgba(51,65,85,0.75)' : 'rgba(30,41,59,0.52)');
+      ctx.strokeStyle = isCur ? '#fca5a5' : 'rgba(148,163,184,0.32)';
+      ctx.lineWidth = isCur ? 3.5 : 2;
+      ctx.fillRect(sx, stripY, slotW, slotH);
+      ctx.strokeRect(sx, stripY, slotW, slotH);
+      ctx.fillStyle = isCur ? '#fef2f2' : 'rgba(148,163,184,0.45)';
+      ctx.beginPath();
+      ctx.arc(sx + slotW * 0.78, stripY + slotH * 0.55, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // ---- VIRAL 2D CUTAWAY C: vertical_floor_distance (2-floor cutaway + dashed red 2.7 m arrow) ----
+  function drawVerticalFloorDistance(ctx, beat, clip, p, t) {
+    const props = beat.sceneProps || {};
+    const floorLabel = (props.floorLabel || '5 FLOOR').toUpperCase();
+    const distanceLabel = props.distanceLabel || '2.7 m';
+    const leftDoorNum = props.leftDoorNum || '17';
+    const rightDoorNum = props.rightDoorNum || '18';
+
+    const slabY = 820;
+    const slabH = 44;
+
+    // 1. UPPER HALF: Pitch-dark flat interior where protagonist crouches
+    const upBg = ctx.createLinearGradient(0, 0, 0, slabY);
+    upBg.addColorStop(0, '#070a12');
+    upBg.addColorStop(1, '#111622');
+    ctx.fillStyle = upBg;
+    ctx.fillRect(0, 0, W, slabY);
+
+    // Subtle dark hanging coat silhouettes on upper wall
+    ctx.fillStyle = 'rgba(20,27,40,0.75)';
+    for (const cx of [190, 310, 770, 890]) {
+      ctx.beginPath();
+      ctx.roundRect(cx - 38, 460, 76, 260, 32);
+      ctx.fill();
+    }
+
+    // Terrified protagonist dead-center upstairs
+    drawCrouchingProtagonist(ctx, W * 0.5, slabY - 118, 0.92, t, props.jacketColor);
+
+    // 2. LOWER HALF: Institutional council-block landing directly underneath!
+    const lowY = slabY + slabH;
+    const lowH = H - lowY;
+    // Upper putty plaster wall + lower institutional dark teal dado
+    ctx.fillStyle = '#8b8774';
+    ctx.fillRect(0, lowY, W, 320);
+    ctx.fillStyle = '#1f4a42';
+    ctx.fillRect(0, lowY + 320, W, lowH - 320);
+
+    // Flanking council-block doors (Navy left + Mahogany right)
+    const doorY = lowY + 86;
+    const doorH = 430;
+    // Left Navy Door
+    ctx.fillStyle = '#253754';
+    ctx.fillRect(68, doorY, 276, doorH);
+    ctx.strokeStyle = '#162236';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(68, doorY, 276, doorH);
+    ctx.fillStyle = '#facc15';
+    ctx.font = '800 34px "Montserrat", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(leftDoorNum, 206, doorY + 88);
+
+    // Right Mahogany Door
+    ctx.fillStyle = '#5b3828';
+    ctx.fillRect(W - 344, doorY, 276, doorH);
+    ctx.strokeStyle = '#3b2217';
+    ctx.strokeRect(W - 344, doorY, 276, doorH);
+    ctx.fillStyle = '#facc15';
+    ctx.fillText(rightDoorNum, W - 206, doorY + 88);
+
+    // Dripping crimson floor number stencil on center wall
+    ctx.save();
+    ctx.fillStyle = '#b91c1c';
+    ctx.font = '900 54px "Montserrat", "Arial Black", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(floorLabel, W * 0.5, lowY + 128);
+    // Subtle paint drip streaks
+    ctx.fillRect(W * 0.5 - 78, lowY + 130, 5, 22);
+    ctx.fillRect(W * 0.5 + 42, lowY + 130, 4, 30);
+    ctx.restore();
+
+    // Antagonist standing motionless dead-center directly beneath protagonist!
+    const antag = getAntagonistOrFallback(beat, clip);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, lowY, W, lowH);
+    ctx.clip();
+    global.HorrorCharacters.drawCharacterRig(ctx, antag, {
+      x: W * 0.5,
+      y: lowY + 345,
+      scale: 0.46,
+      t,
+      expressionOverride: props.expressionOverride || 'grin'
+    });
+    ctx.restore();
+
+    // 3. CONCRETE FLOOR SLAB CROSS-SECTION separating them
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(0, slabY, W, slabH);
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(0, slabY, W, 6);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, slabY + slabH - 6, W, 6);
+
+    // Horizontal 8-pip floor progress bar centered on top of slab
+    const pips = 8;
+    const filledPips = clamp(Math.round(props.filledPips || 5), 1, pips);
+    const pipW = 28, pipH = 14, pipGap = 8;
+    const barW = pips * pipW + (pips - 1) * pipGap;
+    const barX = (W - barW) / 2;
+    for (let i = 0; i < pips; i++) {
+      ctx.fillStyle = i < filledPips ? '#e2e8f0' : 'rgba(148,163,184,0.28)';
+      ctx.fillRect(barX + i * (pipW + pipGap), slabY + 15, pipW, pipH);
+    }
+
+    // 4. ANIMATED VERTICAL DASHED RED DISTANCE ARROW + "2.7 m" BADGE!
+    const arrowP = easeOutCubic(clamp((p - 0.14) / 0.48, 0, 1));
+    if (arrowP > 0) {
+      const botY = lowY + 230;
+      const topY = lerp(botY, slabY - 48, arrowP);
+      ctx.save();
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 7;
+      ctx.setLineDash([18, 12]);
+      ctx.shadowColor = 'rgba(239,68,68,0.65)';
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5, botY);
+      ctx.lineTo(W * 0.5, topY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Upward arrowhead
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5, topY - 14);
+      ctx.lineTo(W * 0.5 - 18, topY + 16);
+      ctx.lineTo(W * 0.5 + 18, topY + 16);
+      ctx.closePath();
+      ctx.fill();
+
+      // Crisp dark-pill crimson distance badge ("2.7 m") to right of arrow
+      if (arrowP > 0.4) {
+        const badgeX = W * 0.5 + 48;
+        const badgeY = slabY + 22;
+        ctx.fillStyle = 'rgba(7,10,18,0.92)';
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.roundRect(badgeX, badgeY - 30, 152, 60, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '900 34px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(distanceLabel, badgeX + 76, badgeY + 2);
+      }
+      ctx.restore();
+    }
+  }
+
+  // ---- VIRAL 2D CUTAWAY D: under_door_shadows (Glowing threshold crack + approaching twin boot shadows) ----
+  function drawUnderDoorShadows(ctx, beat, clip, p, t) {
+    const props = beat.sceneProps || {};
+    const flick = flickerFactor(t, props.flickerLight);
+    const doorBottomY = 895;
+
+    // Upper pitch-dark interior door face
+    ctx.fillStyle = '#14161c';
+    ctx.fillRect(0, 0, W, doorBottomY);
+    // Subtle recessed door panels
+    ctx.fillStyle = '#0e1016';
+    ctx.fillRect(110, 120, W - 220, 680);
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(110, 120, W - 220, 680);
+
+    // Lower dark perspective wooden floorboards
+    const floorGrad = ctx.createLinearGradient(0, doorBottomY, 0, H);
+    floorGrad.addColorStop(0, '#4f3a27');
+    floorGrad.addColorStop(0.45, '#2b1e14');
+    floorGrad.addColorStop(1, '#0b0806');
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(0, doorBottomY, W, H - doorBottomY);
+
+    // Perspective floorboard seams fanning out toward camera
+    ctx.strokeStyle = 'rgba(10,7,4,0.75)';
+    ctx.lineWidth = 5;
+    for (let i = -5; i <= 5; i++) {
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5 + i * 94, doorBottomY);
+      ctx.lineTo(W * 0.5 + i * 260, H);
+      ctx.stroke();
+    }
+
+    // Warm golden hallway light fan spilling onto floorboards
+    const lightFan = ctx.createLinearGradient(0, doorBottomY, 0, H * 0.88);
+    lightFan.addColorStop(0, `rgba(254,240,138,${0.62 * flick})`);
+    lightFan.addColorStop(0.28, `rgba(234,179,8,${0.26 * flick})`);
+    lightFan.addColorStop(1, 'rgba(12,9,6,0)');
+    ctx.fillStyle = lightFan;
+    ctx.beginPath();
+    ctx.moveTo(105, doorBottomY);
+    ctx.lineTo(W - 105, doorBottomY);
+    ctx.lineTo(W + 120, H);
+    ctx.lineTo(-120, H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Brushed metal threshold strip + bright hallway light crack directly underneath
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(92, doorBottomY - 22, W - 184, 22);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(92, doorBottomY - 22, W - 184, 5);
+    ctx.fillStyle = `rgba(254,249,195,${0.95 * flick})`;
+    ctx.fillRect(102, doorBottomY - 2, W - 204, 14);
+
+    // Approaching twin boot shadows stepping into the strip & stretching forward across beatProgress!
+    const approach = easeOutCubic(clamp((p - 0.12) / 0.78, 0, 1));
+    if (approach > 0) {
+      // Rhythmic left-right subtle weight shift as he walks up and stops right at the crack
+      const stepBobL = approach < 0.82 ? Math.max(0, Math.sin(approach * Math.PI * 3)) * 16 : 0;
+      const stepBobR = approach < 0.82 ? Math.max(0, -Math.sin(approach * Math.PI * 3)) * 16 : 0;
+      const shadowLen = lerp(160, H - doorBottomY + 60, approach);
+      const bootW = lerp(52, 128, approach);
+      const spreadX = lerp(155, 118, approach);
+      const shadowAlpha = lerp(0.55, 0.94, approach);
+
+      for (const [side, bob] of [[-1, stepBobL], [1, stepBobR]]) {
+        const bx = W * 0.5 + side * spreadX;
+        // Solid dark silhouette blocking the bright light crack itself
+        ctx.fillStyle = `rgba(6,7,11,${shadowAlpha})`;
+        ctx.fillRect(bx - bootW * 0.5, doorBottomY - 4, bootW, 18);
+
+        // Long perspective trapezoidal shadow stretching toward camera!
+        const shGrad = ctx.createLinearGradient(0, doorBottomY, 0, doorBottomY + shadowLen);
+        shGrad.addColorStop(0, `rgba(4,5,9,${shadowAlpha})`);
+        shGrad.addColorStop(0.75, `rgba(4,5,9,${shadowAlpha * 0.78})`);
+        shGrad.addColorStop(1, 'rgba(4,5,9,0)');
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.moveTo(bx - bootW * 0.5, doorBottomY + 10);
+        ctx.lineTo(bx + bootW * 0.5, doorBottomY + 10);
+        ctx.lineTo(bx + side * 95 + bootW * 1.45, doorBottomY + shadowLen - bob);
+        ctx.lineTo(bx + side * 45 - bootW * 1.45, doorBottomY + shadowLen - bob);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // Subtle rising crimson dread edge as boots arrive right against the threshold
+    if (approach > 0.55) {
+      const redA = ((approach - 0.55) / 0.45) * 0.34;
+      const rv = ctx.createRadialGradient(W * 0.5, doorBottomY + 120, 260, W * 0.5, H * 0.5, 1100);
+      rv.addColorStop(0, 'rgba(0,0,0,0)');
+      rv.addColorStop(1, `rgba(140,15,18,${redA})`);
+      ctx.fillStyle = rv;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
   function drawScene(ctx, beat, clip, beatProgress, globalTime) {
-    const scene = beat.scene || beat.fallbackScene || 'hallway_dark';
+    const scene = beat.cutaway2d || beat.scene || beat.fallbackScene || 'hallway_dark';
     switch (scene) {
+      case 'building_grid_counter':
+        drawBuildingGridCounter(ctx, beat, clip, beatProgress, globalTime);
+        break;
+      case 'wall_split_blueprint':
+        drawWallSplitBlueprint(ctx, beat, clip, beatProgress, globalTime);
+        break;
+      case 'vertical_floor_distance':
+        drawVerticalFloorDistance(ctx, beat, clip, beatProgress, globalTime);
+        break;
+      case 'under_door_shadows':
+        drawUnderDoorShadows(ctx, beat, clip, beatProgress, globalTime);
+        break;
       case 'tape_measure_slot':
         drawTapeMeasureSlot(ctx, beat, clip, beatProgress, globalTime);
         break;
@@ -5752,6 +6472,11 @@
           drawSeriesFallbackScene(ctx, scene, beat, clip, beatProgress, globalTime);
         }
         break;
+    }
+
+    // Optional fast shallow-DOF blur via cached 180x320 offscreen layer (zero per-pixel loops)
+    if (beat.dofBlur) {
+      applyFastDofEdgeBlur(ctx, beat.dofBlur);
     }
   }
 
@@ -10101,6 +10826,63 @@
   const W = 1080;
   const H = 1920;
 
+  // Reusable cached quarter-res (270x480) offscreen canvases for blazing-fast GPU full-frame RGB chromatic split (NO getImageData!)
+  let rgbSrcCanvas = null;
+  let rgbSrcCtx = null;
+  let rgbTintCanvas = null;
+  let rgbTintCtx = null;
+  function getRgbSplitBuffers() {
+    if (!rgbSrcCanvas) {
+      rgbSrcCanvas = document.createElement('canvas');
+      rgbSrcCanvas.width = 270;
+      rgbSrcCanvas.height = 480;
+      rgbSrcCtx = rgbSrcCanvas.getContext('2d');
+      rgbTintCanvas = document.createElement('canvas');
+      rgbTintCanvas.width = 270;
+      rgbTintCanvas.height = 480;
+      rgbTintCtx = rgbTintCanvas.getContext('2d');
+    }
+    return { src: rgbSrcCanvas, sctx: rgbSrcCtx, tint: rgbTintCanvas, tctx: rgbTintCtx };
+  }
+
+  function drawFastFullFrameRgbSplit(ctx, shiftPx, alpha) {
+    if (!ctx || !ctx.canvas || shiftPx < 1 || alpha <= 0.01) return;
+    const { src, sctx, tint, tctx } = getRgbSplitBuffers();
+    const rw = src.width, rh = src.height;
+
+    // Snapshot current rendered 1080x1920 frame into tiny 270x480 buffer
+    sctx.clearRect(0, 0, rw, rh);
+    sctx.drawImage(ctx.canvas, 0, 0, rw, rh);
+
+    // 1. Red channel pass shifted left (-shiftPx)
+    tctx.save();
+    tctx.globalCompositeOperation = 'source-over';
+    tctx.clearRect(0, 0, rw, rh);
+    tctx.drawImage(src, 0, 0);
+    tctx.globalCompositeOperation = 'multiply';
+    tctx.fillStyle = '#ff1e27';
+    tctx.fillRect(0, 0, rw, rh);
+    tctx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(tint, -shiftPx, 0, W, H);
+
+    // 2. Cyan channel pass shifted right (+shiftPx)
+    tctx.save();
+    tctx.globalCompositeOperation = 'source-over';
+    tctx.clearRect(0, 0, rw, rh);
+    tctx.drawImage(src, 0, 0);
+    tctx.globalCompositeOperation = 'multiply';
+    tctx.fillStyle = '#14e8ff';
+    tctx.fillRect(0, 0, rw, rh);
+    tctx.restore();
+
+    ctx.drawImage(tint, shiftPx, 0, W, H);
+    ctx.restore();
+  }
+
   let cachedGrainCanvas = null;
   function getGrainCanvas() {
     if (cachedGrainCanvas) return cachedGrainCanvas;
@@ -10137,6 +10919,16 @@
     const mm = Math.floor((totalSec % 3600) / 60);
     const ss = totalSec % 60;
     return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')} AM`;
+  }
+
+  function formatClockMinimal(clockStart, elapsedSec) {
+    const baseH = (clockStart && clockStart[0]) || 3;
+    const baseM = (clockStart && clockStart[1]) || 7;
+    const baseS = (clockStart && clockStart[2]) || 0;
+    const totalSec = Math.floor(baseH * 3600 + baseM * 60 + baseS + elapsedSec);
+    const hh = Math.floor(totalSec / 3600) % 24;
+    const mm = Math.floor((totalSec % 3600) / 60);
+    return `${hh}:${String(mm).padStart(2, '0')}`;
   }
 
   function splitWordsWeighted(text) {
@@ -10193,7 +10985,31 @@
   }
 
   function drawPostFx(ctx, beat, clip, beatProgress, globalTime, shakeAmt) {
-    const look = clip.look || {};
+    const look = (clip && clip.look) || {};
+
+    // Optional crimson / cold-blue radial dread color wash (`beat.colorWash`)
+    const colorWash = (beat && beat.colorWash) || look.colorWash;
+    if (colorWash === 'crimson') {
+      const pulse = 0.88 + 0.12 * Math.sin(globalTime * 4.4);
+      const cw = ctx.createRadialGradient(W * 0.5, H * 0.45, 140, W * 0.5, H * 0.5, 1140);
+      cw.addColorStop(0, `rgba(127,17,17,${0.26 * pulse})`);
+      cw.addColorStop(0.55, `rgba(145,20,24,${0.40 * pulse})`);
+      cw.addColorStop(1, `rgba(92,8,12,${0.64 * pulse})`);
+      ctx.save();
+      ctx.fillStyle = cw;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    } else if (colorWash === 'cold_blue') {
+      const pulse = 0.90 + 0.10 * Math.sin(globalTime * 3.1);
+      const cw = ctx.createRadialGradient(W * 0.5, H * 0.46, 160, W * 0.5, H * 0.5, 1140);
+      cw.addColorStop(0, `rgba(14,44,78,${0.22 * pulse})`);
+      cw.addColorStop(0.58, `rgba(12,38,70,${0.38 * pulse})`);
+      cw.addColorStop(1, `rgba(5,18,40,${0.60 * pulse})`);
+      ctx.save();
+      ctx.fillStyle = cw;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
 
     // Subtle radial dark horror vignette
     const vigStr = look.vignetteStrength ?? 0.74;
@@ -10204,8 +11020,17 @@
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle chromatic edge tint on high camera shake
-    if (shakeAmt >= 10) {
+    // Impact chromatic aberration: fast full-frame RGB split on heavy shake (>=14) or explicit beat.rgbSplit!
+    const forceSplit = !!(beat && beat.rgbSplit);
+    if (shakeAmt >= 14 || forceSplit) {
+      const strength = typeof (beat && beat.rgbSplit) === 'number'
+        ? Math.max(0.25, Math.min(1.5, beat.rgbSplit))
+        : Math.min(1.4, Math.max(0.55, (shakeAmt - 10) * 0.08));
+      const decay = forceSplit ? (0.72 + 0.28 * Math.abs(Math.sin(globalTime * 28))) : (1 - beatProgress * 0.45);
+      const shiftPx = Math.round((8 + strength * 8) * decay);
+      const splitAlpha = Math.min(0.46, (0.24 + strength * 0.14) * decay);
+      drawFastFullFrameRgbSplit(ctx, shiftPx, splitAlpha);
+    } else if (shakeAmt >= 10) {
       const splitAlpha = Math.min(0.16, (shakeAmt - 8) * 0.015) * (1 - beatProgress * 0.5);
       ctx.fillStyle = `rgba(239,68,68,${splitAlpha})`;
       ctx.fillRect(0, 0, 26, H);
@@ -10237,10 +11062,198 @@
     }
   }
 
+  // ---- BEAT-TRIGGERED CONTEXTUAL IN-SCENE OVERLAYS (`beat.overlay`) ----
+  function drawContextualOverlay(ctx, state) {
+    const { beat, beatProgress, globalTime } = state;
+    if (!beat || !beat.overlay) return;
+    const raw = beat.overlay;
+    const cfg = typeof raw === 'string' ? { type: raw } : raw;
+    const type = cfg.type;
+    if (!type) return;
+
+    if (type === 'silence_stopwatch_ecg') {
+      const cx = cfg.x ?? 540;
+      const cy = cfg.y ?? 590;
+      const R = cfg.radius ?? 126;
+      const maxSec = cfg.maxSec ?? 10;
+      const curSec = Math.min(maxSec, Math.floor(beatProgress * (maxSec + 0.8)));
+
+      ctx.save();
+      // Subtle crimson aura behind stopwatch
+      const glow = ctx.createRadialGradient(cx, cy, 18, cx, cy, R + 85);
+      glow.addColorStop(0, 'rgba(220,38,38,0.28)');
+      glow.addColorStop(1, 'rgba(220,38,38,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(cx, cy, R + 85, 0, Math.PI * 2); ctx.fill();
+
+      // Dark translucent dial face
+      ctx.fillStyle = 'rgba(10,12,18,0.68)';
+      ctx.beginPath(); ctx.arc(cx, cy, R - 10, 0, Math.PI * 2); ctx.fill();
+
+      // 36 radial perimeter ticks sweeping bright crimson with elapsed progress
+      const ticks = 36;
+      const litTicks = Math.floor(beatProgress * ticks);
+      for (let i = 0; i < ticks; i++) {
+        const ang = -Math.PI / 2 + (i / ticks) * Math.PI * 2;
+        const isMajor = i % 3 === 0;
+        const rIn = R - (isMajor ? 22 : 14);
+        const rOut = R + (isMajor ? 10 : 4);
+        ctx.strokeStyle = i <= litTicks ? '#ef4444' : 'rgba(239,68,68,0.28)';
+        ctx.lineWidth = isMajor ? 5 : 3;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
+        ctx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+        ctx.stroke();
+      }
+
+      // Live counting seconds integer + SEC subtitle
+      ctx.fillStyle = '#ef4444';
+      ctx.shadowColor = 'rgba(239,68,68,0.75)';
+      ctx.shadowBlur = 18;
+      ctx.font = '900 94px "Montserrat", "Courier New", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(curSec), cx, cy - 10);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(252,165,165,0.88)';
+      ctx.font = '800 26px monospace';
+      ctx.fillText(cfg.unit || 'SEC', cx, cy + 56);
+
+      // Full-width live glowing red ECG flatline + nervous heartbeat spike right beneath dial
+      const ecgY = cy + R + 48;
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 4.5;
+      ctx.shadowColor = 'rgba(239,68,68,0.8)';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      const leftX = 64, rightX = W - 64;
+      const sweepPos = ((globalTime * 0.85) % 1);
+      for (let x = leftX; x <= rightX; x += 6) {
+        const u = (x - leftX) / (rightX - leftX);
+        const d = u - sweepPos;
+        let dy = 0;
+        if (Math.abs(d) < 0.045) {
+          const k = (d + 0.045) / 0.09; // 0..1
+          if (k < 0.25) dy = -12 * Math.sin(k * Math.PI * 4);
+          else if (k < 0.42) dy = 20;
+          else if (k < 0.60) dy = -58;
+          else if (k < 0.78) dy = 28;
+          else dy = -10;
+        }
+        if (x === leftX) ctx.moveTo(x, ecgY + dy);
+        else ctx.lineTo(x, ecgY + dy);
+      }
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    if (type === 'sonar_ring') {
+      const cx = cfg.x ?? 540;
+      const cy = cfg.y ?? 920;
+      const waves = cfg.waves ?? 3;
+      ctx.save();
+      for (let i = 0; i < waves; i++) {
+        const phase = ((beatProgress * 1.45 + i / waves) % 1);
+        const r = 45 + phase * (cfg.maxRadius ?? 520);
+        const alpha = Math.pow(1 - phase, 1.35) * 0.9;
+        ctx.strokeStyle = `rgba(239,68,68,${alpha})`;
+        ctx.lineWidth = Math.max(3, 12 * (1 - phase));
+        ctx.shadowColor = 'rgba(239,68,68,0.65)';
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+
+      // Optional kinetic popText ("BZZZ", "CLICK", "THUD") + vibration arcs
+      if (cfg.popText) {
+        const tx = cx + Math.sin(globalTime * 75) * 6;
+        const ty = (cfg.textY ?? (cy - 270)) + Math.cos(globalTime * 68) * 5;
+        const popScale = beatProgress < 0.14 ? (0.75 + (beatProgress / 0.14) * 0.35) : 1.0;
+        ctx.translate(tx, ty);
+        ctx.scale(popScale, popScale);
+        ctx.font = '900 96px "Montserrat", "Arial Black", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#020617';
+        ctx.lineWidth = 16;
+        const txt = String(cfg.popText).toUpperCase();
+        ctx.strokeText(txt, 0, 0);
+        ctx.fillStyle = cfg.textColor || '#f8fafc';
+        ctx.fillText(txt, 0, 0);
+
+        // Vibration parentheses flanking text
+        const tw = ctx.measureText(txt).width * 0.5 + 34;
+        ctx.strokeStyle = 'rgba(248,250,252,0.8)';
+        ctx.lineWidth = 6;
+        for (const side of [-1, 1]) {
+          for (let k = 0; k < 2; k++) {
+            const rad = 28 + k * 20;
+            ctx.beginPath();
+            ctx.arc(side * tw, 0, rad, side < 0 ? Math.PI * 0.72 : -Math.PI * 0.28, side < 0 ? Math.PI * 1.28 : Math.PI * 0.28);
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.restore();
+      return;
+    }
+
+    if (type === 'red_marker_annotation') {
+      const cx = cfg.x ?? 540;
+      const cy = cfg.y ?? 940;
+      const r = cfg.radius ?? cfg.r ?? 112;
+      const label = cfg.label || '?';
+      const drawP = Math.min(1, Math.max(0, (beatProgress - 0.06) / 0.38));
+      if (drawP <= 0) return;
+
+      ctx.save();
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(239,68,68,0.65)';
+      ctx.shadowBlur = 14;
+
+      // Progressive hand-drawn red marker loop (slightly organic elliptical wobble)
+      const segs = 36;
+      const maxSeg = Math.max(1, Math.floor(segs * drawP));
+      ctx.beginPath();
+      for (let i = 0; i <= maxSeg; i++) {
+        const u = i / segs;
+        const ang = -Math.PI * 0.65 + u * Math.PI * 2.15;
+        const wobR = r * (1 + Math.sin(u * Math.PI * 5) * 0.045);
+        const px = cx + Math.cos(ang) * wobR * 1.18;
+        const py = cy + Math.sin(ang) * wobR * 0.72;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Animated "?" or label pop above/beside circle
+      if (drawP > 0.45) {
+        const lblAlpha = Math.min(1, (drawP - 0.45) / 0.35);
+        ctx.globalAlpha = lblAlpha;
+        ctx.fillStyle = '#ef4444';
+        ctx.font = label.length <= 2
+          ? '900 108px "Montserrat", "Arial Black", sans-serif'
+          : '900 46px "Montserrat", "Arial Black", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(label).toUpperCase(), cfg.labelX ?? (cx + r * 0.55), cfg.labelY ?? (cy - r * 0.95));
+      }
+      ctx.restore();
+    }
+  }
+
   function drawSafeZoneHudAndCaptions(ctx, state) {
     const { beat, clip, beatProgress, clipLocalTime, globalTime, totalDuration, liveBpm, showSafeZoneGuide } = state;
-    const look = clip.look || {};
+    const look = (clip && clip.look) || {};
     const accent = look.accentHex || '#ef4444';
+    const isMinimal = !!(state.minimalHud || (clip && clip.hudStyle === 'minimal'));
+    const isWordless = !!(state.wordless || (beat && beat.wordless));
 
     // SAFE ZONE: x = 48..900 (width 852, center 474), y = 290..1440
     const SAFE_X = 48;
@@ -10265,107 +11278,151 @@
       ctx.restore();
     }
 
-    // ---- 1. TOP-LEFT CLOCK + REC PILL (x: 56, y: 300) ----
-    ctx.save();
-    ctx.fillStyle = 'rgba(7,10,18,0.84)';
-    ctx.strokeStyle = 'rgba(239,68,68,0.72)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.roundRect(56, 300, 344, 92, 14);
-    ctx.fill();
-    ctx.stroke();
-
-    // Blinking REC dot
-    const recPulse = Math.sin(globalTime * 5.2) > -0.25 ? 1 : 0.25;
-    ctx.fillStyle = `rgba(239,68,68,${recPulse})`;
-    ctx.beginPath();
-    ctx.arc(86, 333, 10, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Advancing red digital clock
-    const clockStr = formatClock(clip.clockStart, clipLocalTime);
-    ctx.fillStyle = accent;
-    ctx.font = '900 34px "Courier New", monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText(clockStr, 108, 345);
-
-    // Subtle unit badge (story-agnostic: uses clip.hudUnitLabel or defaults to FLAT 4B!)
-    const unitLbl = (clip.hudUnitLabel || 'FLAT 4B').toUpperCase().slice(0, 10);
-    ctx.fillStyle = 'rgba(226,232,240,0.76)';
-    ctx.font = 'bold 20px monospace';
-    ctx.fillText(`${unitLbl}  ·  PART ${clip.episodeNumber || 1}  ·  C${clip.clipIndex || 1}/${clip.totalClips || 6}`, 80, 378);
-    ctx.restore();
-
-    // ---- 2. TOP-RIGHT TELEMETRY BOX (right-aligned inside x: 900, y: 300) ----
-    ctx.save();
-    const boxW = 312;
-    const boxX = 894 - boxW;
-    ctx.fillStyle = 'rgba(7,10,18,0.84)';
-    ctx.strokeStyle = clip.hudMode === 'police'
-      ? (Math.sin(globalTime * 12) > 0 ? '#38bdf8' : '#ef4444')
-      : 'rgba(239,68,68,0.72)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.roundRect(boxX, 300, boxW, 92, 14);
-    ctx.fill();
-    ctx.stroke();
-
-    if (clip.hudMode === 'countdown') {
-      const rem = Math.max(0, (clip.hudStart ?? 60) - globalTime);
-      ctx.fillStyle = 'rgba(226,232,240,0.72)';
-      ctx.font = 'bold 18px monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText('TIME REMAINING', boxX + 20, 328);
-      ctx.fillStyle = accent;
-      ctx.font = '900 42px "Courier New", monospace';
-      ctx.fillText(`00:${rem.toFixed(1).padStart(4, '0')}s`, boxX + 20, 376);
-    } else if (clip.hudMode === 'police') {
-      const isBlue = Math.sin(globalTime * 12) > 0;
-      ctx.fillStyle = isBlue ? '#38bdf8' : '#ef4444';
-      ctx.font = '900 22px monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText((clip.hudCustomHeader || '999 DISPATCH').slice(0, 16), boxX + 20, 332);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 24px monospace';
-      ctx.fillText((clip.hudCustomLabel || 'ETA: 00:00').slice(0, 18), boxX + 20, 372);
-    } else {
-      // Live scrolling ECG heartbeat monitor!
-      const bpm = Math.round(liveBpm || beat.pulse || clip.hudStart || 105);
-      ctx.fillStyle = '#ef4444';
-      ctx.font = '900 40px "Courier New", monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(`${bpm}`, boxX + boxW - 18, 355);
-      ctx.fillStyle = 'rgba(226,232,240,0.75)';
-      ctx.font = 'bold 18px monospace';
-      ctx.fillText('BPM', boxX + boxW - 18, 380);
-
-      // Scrolling ECG trace inside left half of telemetry box
+    // ---- 1. TOP-LEFT CLOCK + REC INDICATOR ----
+    if (isMinimal) {
+      // Minimal viral HUD: borderless glowing red digital clock + subtle badge (no dark pill box!)
       ctx.save();
+      const clockStr = formatClockMinimal(clip.clockStart, clipLocalTime);
+      const unitLbl = (clip.hudUnitLabel || '').toUpperCase().slice(0, 10);
+
+      // Soft dark-crimson readability halo behind clock
+      const halo = ctx.createRadialGradient(148, 338, 12, 148, 338, 130);
+      halo.addColorStop(0, 'rgba(60,6,10,0.58)');
+      halo.addColorStop(1, 'rgba(60,6,10,0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(36, 260, 260, 148);
+
+      // Subtle blinking REC LED dot
+      const recPulse = Math.sin(globalTime * 4.8) > -0.25 ? 0.95 : 0.30;
+      ctx.fillStyle = `rgba(239,68,68,${recPulse})`;
+      ctx.shadowColor = 'rgba(239,68,68,0.85)';
+      ctx.shadowBlur = 12;
       ctx.beginPath();
-      ctx.rect(boxX + 14, 310, 178, 72);
-      ctx.clip();
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      const freq = bpm / 60;
-      for (let ix = 0; ix <= 178; ix += 3) {
-        const phase = ((ix / 90) - globalTime * freq) % 1;
-        const norm = phase < 0 ? phase + 1 : phase;
-        let ecg = 0;
-        if (norm > 0.12 && norm < 0.18) ecg = -8;
-        else if (norm >= 0.18 && norm < 0.22) ecg = 10;
-        else if (norm >= 0.22 && norm < 0.26) ecg = -30;
-        else if (norm >= 0.26 && norm < 0.30) ecg = 16;
-        else if (norm >= 0.36 && norm < 0.44) ecg = -7;
-        const px = boxX + 14 + ix;
-        const py = 352 + ecg;
-        if (ix === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+      ctx.arc(76, 334, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Glowing red digital time
+      ctx.fillStyle = '#ef4444';
+      ctx.font = '900 46px "Courier New", monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(clockStr, 98, 336);
+      ctx.shadowBlur = 0;
+
+      if (unitLbl) {
+        ctx.fillStyle = 'rgba(226,232,240,0.62)';
+        ctx.font = '700 18px "Montserrat", monospace';
+        ctx.fillText(unitLbl, 98, 370);
       }
+      ctx.restore();
+    } else {
+      // Classic boxed TOP-LEFT CLOCK + REC PILL (x: 56, y: 300)
+      ctx.save();
+      ctx.fillStyle = 'rgba(7,10,18,0.84)';
+      ctx.strokeStyle = 'rgba(239,68,68,0.72)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(56, 300, 344, 92, 14);
+      ctx.fill();
       ctx.stroke();
+
+      // Blinking REC dot
+      const recPulse = Math.sin(globalTime * 5.2) > -0.25 ? 1 : 0.25;
+      ctx.fillStyle = `rgba(239,68,68,${recPulse})`;
+      ctx.beginPath();
+      ctx.arc(86, 333, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Advancing red digital clock
+      const clockStr = formatClock(clip.clockStart, clipLocalTime);
+      ctx.fillStyle = accent;
+      ctx.font = '900 34px "Courier New", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(clockStr, 108, 345);
+
+      // Subtle unit badge (story-agnostic: uses clip.hudUnitLabel or defaults to FLAT 4B!)
+      const unitLbl = (clip.hudUnitLabel || 'FLAT 4B').toUpperCase().slice(0, 10);
+      ctx.fillStyle = 'rgba(226,232,240,0.76)';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText(`${unitLbl}  ·  PART ${clip.episodeNumber || 1}  ·  C${clip.clipIndex || 1}/${clip.totalClips || 6}`, 80, 378);
       ctx.restore();
     }
-    ctx.restore();
+
+    // ---- 2. TOP-RIGHT TELEMETRY BOX (hidden in Minimal HUD unless beat.showTelemetry === true) ----
+    if (!isMinimal || (beat && beat.showTelemetry === true)) {
+      ctx.save();
+      const boxW = 312;
+      const boxX = 894 - boxW;
+      ctx.fillStyle = 'rgba(7,10,18,0.84)';
+      ctx.strokeStyle = clip.hudMode === 'police'
+        ? (Math.sin(globalTime * 12) > 0 ? '#38bdf8' : '#ef4444')
+        : 'rgba(239,68,68,0.72)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(boxX, 300, boxW, 92, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      if (clip.hudMode === 'countdown') {
+        const rem = Math.max(0, (clip.hudStart ?? 60) - globalTime);
+        ctx.fillStyle = 'rgba(226,232,240,0.72)';
+        ctx.font = 'bold 18px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('TIME REMAINING', boxX + 20, 328);
+        ctx.fillStyle = accent;
+        ctx.font = '900 42px "Courier New", monospace';
+        ctx.fillText(`00:${rem.toFixed(1).padStart(4, '0')}s`, boxX + 20, 376);
+      } else if (clip.hudMode === 'police') {
+        const isBlue = Math.sin(globalTime * 12) > 0;
+        ctx.fillStyle = isBlue ? '#38bdf8' : '#ef4444';
+        ctx.font = '900 22px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText((clip.hudCustomHeader || '999 DISPATCH').slice(0, 16), boxX + 20, 332);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 24px monospace';
+        ctx.fillText((clip.hudCustomLabel || 'ETA: 00:00').slice(0, 18), boxX + 20, 372);
+      } else {
+        // Live scrolling ECG heartbeat monitor!
+        const bpm = Math.round(liveBpm || beat.pulse || clip.hudStart || 105);
+        ctx.fillStyle = '#ef4444';
+        ctx.font = '900 40px "Courier New", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${bpm}`, boxX + boxW - 18, 355);
+        ctx.fillStyle = 'rgba(226,232,240,0.75)';
+        ctx.font = 'bold 18px monospace';
+        ctx.fillText('BPM', boxX + boxW - 18, 380);
+
+        // Scrolling ECG trace inside left half of telemetry box
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(boxX + 14, 310, 178, 72);
+        ctx.clip();
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        const freq = bpm / 60;
+        for (let ix = 0; ix <= 178; ix += 3) {
+          const phase = ((ix / 90) - globalTime * freq) % 1;
+          const norm = phase < 0 ? phase + 1 : phase;
+          let ecg = 0;
+          if (norm > 0.12 && norm < 0.18) ecg = -8;
+          else if (norm >= 0.18 && norm < 0.22) ecg = 10;
+          else if (norm >= 0.22 && norm < 0.26) ecg = -30;
+          else if (norm >= 0.26 && norm < 0.30) ecg = 16;
+          else if (norm >= 0.36 && norm < 0.44) ecg = -7;
+          const px = boxX + 14 + ix;
+          const py = 352 + ecg;
+          if (ix === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // ---- 2b. BEAT-TRIGGERED CONTEXTUAL IN-SCENE OVERLAYS ----
+    drawContextualOverlay(ctx, state);
 
     // ---- 3. SLAMMING RULE ALERT BANNER (y: 432) ----
     if (beat.rule) {
@@ -10394,134 +11451,153 @@
       ctx.fill();
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 36px Impact, "Arial Black", sans-serif';
+      ctx.font = isMinimal
+        ? '900 34px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif'
+        : '900 36px Impact, "Arial Black", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(beat.rule.toUpperCase(), 6, 2);
       ctx.restore();
     }
 
-    // ---- 4. SPEAKER TAG PILL (y: 1170) ----
-    if (beat.speakerTag) {
-      ctx.save();
-      ctx.font = '900 26px monospace';
-      const label = beat.speakerTag.toUpperCase().slice(0, 14);
-      const tw = Math.max(150, ctx.measureText(label).width + 44);
-      ctx.fillStyle = 'rgba(9,13,24,0.92)';
-      ctx.strokeStyle = beat.highlightColor || '#f59e0b';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      ctx.roundRect(SAFE_CX - tw / 2, 1146, tw, 46, 23);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = beat.highlightColor || '#f59e0b';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, SAFE_CX, 1170);
-      ctx.restore();
-    }
-
-    // ---- 5. BOLD KARAOKE CAPTIONS (2-4 word bursts strictly inside safe zone y: 1230..1420) ----
-    // Uses real voice-synced progress (`captionProgress`) when an ElevenLabs MP3 is mapped!
-    const capP = typeof state.captionProgress === 'number' ? state.captionProgress : beatProgress;
-    const weighted = splitWordsWeighted(beat.text);
-    if (weighted.length) {
-      const chunks = groupWordChunks(weighted, 3);
-      let activeChunk = chunks[chunks.length - 1];
-      let activeWordIdx = weighted[weighted.length - 1].idx;
-      for (const ch of chunks) {
-        if (capP >= ch[0].start && capP <= ch[ch.length - 1].end + 0.001) {
-          activeChunk = ch;
-          break;
-        }
-      }
-      for (const w of activeChunk) {
-        if (capP >= w.start && capP <= w.end + 0.001) {
-          activeWordIdx = w.idx;
-          break;
-        }
-      }
-
-      ctx.save();
-      const baseFontSize = 72;
-      ctx.font = `900 ${baseFontSize}px Impact, "Arial Black", "Segoe UI Black", sans-serif`;
-      ctx.textBaseline = 'middle';
-      ctx.lineJoin = 'round';
-      ctx.miterLimit = 2;
-
-      // Wrap activeChunk onto 1 or 2 lines inside SAFE_W - 40
-      const maxLineW = SAFE_W - 44;
-      const lines = [];
-      let line = [];
-      let lineW = 0;
-      const spaceW = 20;
-      for (const w of activeChunk) {
-        const txt = w.word.toUpperCase();
-        const ww = ctx.measureText(txt).width;
-        if (line.length > 0 && lineW + spaceW + ww > maxLineW) {
-          lines.push({ words: line, width: lineW });
-          line = [{ ...w, upper: txt, width: ww }];
-          lineW = ww;
-        } else {
-          if (line.length > 0) lineW += spaceW;
-          line.push({ ...w, upper: txt, width: ww });
-          lineW += ww;
-        }
-      }
-      if (line.length) lines.push({ words: line, width: lineW });
-
-      const startY = lines.length === 1 ? 1315 : 1272;
-      const lineH = 88;
-
-      lines.forEach((ln, li) => {
-        let curX = SAFE_CX - ln.width / 2;
-        const cy = startY + li * lineH;
-
-        for (const w of ln.words) {
-          const isActive = w.idx === activeWordIdx;
-          const isPast = w.idx < activeWordIdx;
-          const popScale = isActive ? 1.09 : 1.0;
-
-          ctx.save();
-          ctx.translate(curX + w.width / 2, cy);
-          ctx.scale(popScale, popScale);
+    // ---- 4 & 5. SPEAKER TAG + KARAOKE CAPTIONS (suppressed cleanly on wordless climax beats!) ----
+    if (!isWordless) {
+      // ---- 4. SPEAKER TAG (borderless "— SPEAKER —" in minimal mode, pill in classic mode) ----
+      if (beat.speakerTag) {
+        ctx.save();
+        const label = beat.speakerTag.toUpperCase().slice(0, 18);
+        if (isMinimal) {
+          ctx.font = '800 24px "Montserrat", "Poppins", "Arial Black", sans-serif';
           ctx.textAlign = 'center';
-
-          // Hard black drop shadow
-          ctx.shadowColor = 'rgba(0,0,0,0.92)';
-          ctx.shadowBlur = 14;
-          ctx.shadowOffsetY = 8;
-
-          // Thick black rounded stroke
-          ctx.strokeStyle = '#020617';
-          ctx.lineWidth = 16;
-          ctx.strokeText(w.upper, 0, 0);
-
-          ctx.shadowBlur = 0;
-          ctx.shadowOffsetY = 0;
-
-          // Active word highlight color vs crisp white
-          if (isActive) {
-            ctx.fillStyle = beat.highlightColor || look.highlightHex || '#FACC15';
-          } else {
-            ctx.fillStyle = isPast ? 'rgba(255,255,255,0.92)' : (look.captionColor || '#FFFFFF');
-          }
-          ctx.fillText(w.upper, 0, 0);
-          ctx.restore();
-
-          curX += w.width + spaceW;
+          ctx.textBaseline = 'middle';
+          ctx.shadowColor = 'rgba(0,0,0,0.9)';
+          ctx.shadowBlur = 8;
+          ctx.fillStyle = beat.highlightColor || '#f87171';
+          ctx.fillText(`— ${label} —`, SAFE_CX, 1188);
+        } else {
+          ctx.font = '900 26px monospace';
+          const tw = Math.max(150, ctx.measureText(label.slice(0, 14)).width + 44);
+          ctx.fillStyle = 'rgba(9,13,24,0.92)';
+          ctx.strokeStyle = beat.highlightColor || '#f59e0b';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.roundRect(SAFE_CX - tw / 2, 1146, tw, 46, 23);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = beat.highlightColor || '#f59e0b';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label.slice(0, 14), SAFE_CX, 1170);
         }
-      });
-      ctx.restore();
+        ctx.restore();
+      }
+
+      // ---- 5. BOLD KARAOKE CAPTIONS (2-4 word bursts strictly inside safe zone y: 1230..1420) ----
+      // Uses real voice-synced progress (`captionProgress`) when an ElevenLabs MP3 is mapped!
+      const capP = typeof state.captionProgress === 'number' ? state.captionProgress : beatProgress;
+      const weighted = splitWordsWeighted(beat.text);
+      if (weighted.length) {
+        const chunks = groupWordChunks(weighted, 3);
+        let activeChunk = chunks[chunks.length - 1];
+        let activeWordIdx = weighted[weighted.length - 1].idx;
+        for (const ch of chunks) {
+          if (capP >= ch[0].start && capP <= ch[ch.length - 1].end + 0.001) {
+            activeChunk = ch;
+            break;
+          }
+        }
+        for (const w of activeChunk) {
+          if (capP >= w.start && capP <= w.end + 0.001) {
+            activeWordIdx = w.idx;
+            break;
+          }
+        }
+
+        ctx.save();
+        const baseFontSize = isMinimal ? 68 : 72;
+        ctx.font = isMinimal
+          ? `900 ${baseFontSize}px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif`
+          : `900 ${baseFontSize}px Impact, "Arial Black", "Segoe UI Black", sans-serif`;
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        ctx.miterLimit = 2;
+
+        // Wrap activeChunk onto 1 or 2 lines inside SAFE_W - 40
+        const maxLineW = SAFE_W - 44;
+        const lines = [];
+        let line = [];
+        let lineW = 0;
+        const spaceW = isMinimal ? 18 : 20;
+        for (const w of activeChunk) {
+          const txt = w.word.toUpperCase();
+          const ww = ctx.measureText(txt).width;
+          if (line.length > 0 && lineW + spaceW + ww > maxLineW) {
+            lines.push({ words: line, width: lineW });
+            line = [{ ...w, upper: txt, width: ww }];
+            lineW = ww;
+          } else {
+            if (line.length > 0) lineW += spaceW;
+            line.push({ ...w, upper: txt, width: ww });
+            lineW += ww;
+          }
+        }
+        if (line.length) lines.push({ words: line, width: lineW });
+
+        const startY = lines.length === 1 ? 1315 : 1272;
+        const lineH = 88;
+
+        lines.forEach((ln, li) => {
+          let curX = SAFE_CX - ln.width / 2;
+          const cy = startY + li * lineH;
+
+          for (const w of ln.words) {
+            const isActive = w.idx === activeWordIdx;
+            const isPast = w.idx < activeWordIdx;
+            const popScale = isActive ? (isMinimal ? 1.06 : 1.09) : 1.0;
+
+            ctx.save();
+            ctx.translate(curX + w.width / 2, cy);
+            ctx.scale(popScale, popScale);
+            ctx.textAlign = 'center';
+
+            // Hard black drop shadow
+            ctx.shadowColor = 'rgba(0,0,0,0.92)';
+            ctx.shadowBlur = isMinimal ? 12 : 14;
+            ctx.shadowOffsetY = isMinimal ? 6 : 8;
+
+            // Thick black rounded stroke (tighter 11px in minimal mode)
+            ctx.strokeStyle = '#020617';
+            ctx.lineWidth = isMinimal ? 11 : 16;
+            ctx.strokeText(w.upper, 0, 0);
+
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+
+            // Active word highlight color vs crisp white
+            if (isActive) {
+              ctx.fillStyle = beat.highlightColor || look.highlightHex || '#FACC15';
+            } else {
+              ctx.fillStyle = isPast ? 'rgba(255,255,255,0.92)' : (look.captionColor || '#FFFFFF');
+            }
+            ctx.fillText(w.upper, 0, 0);
+            ctx.restore();
+
+            curX += w.width + spaceW;
+          }
+        });
+        ctx.restore();
+      }
     }
 
-    // Subtle thin bottom timeline progress bar at very bottom of safe zone (y: 1432)
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,0.14)';
-    ctx.fillRect(56, 1430, SAFE_W - 16, 5);
-    ctx.fillStyle = accent;
-    ctx.fillRect(56, 1430, (SAFE_W - 16) * Math.min(1, globalTime / Math.max(0.1, totalDuration)), 5);
-    ctx.restore();
+    // Subtle thin bottom timeline progress bar (hidden in Minimal HUD unless beat.showProgressBar === true)
+    if (!isMinimal || (beat && beat.showProgressBar === true)) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      ctx.fillRect(56, 1430, SAFE_W - 16, 5);
+      ctx.fillStyle = accent;
+      ctx.fillRect(56, 1430, (SAFE_W - 16) * Math.min(1, globalTime / Math.max(0.1, totalDuration)), 5);
+      ctx.restore();
+    }
   }
 
   global.HorrorPostHUD = {
@@ -10554,11 +11630,83 @@
     return buf;
   }
 
-  function connectWithVoiceFilter(ctx, source, dest, filterType, gainVal) {
+  function connectWithVoiceFilter(ctx, source, dest, filterType, gainVal, proMix) {
     const outGain = ctx.createGain();
     outGain.gain.value = gainVal ?? 1.0;
 
-    if (filterType === 'door_muffle') {
+    // In Pro Mix, automatically elevate clean/unspecified narration through broadcast close-mic EQ
+    const resolvedFilter = (!filterType || filterType === 'clean') && proMix
+      ? 'narrator_intimate'
+      : (filterType || 'clean');
+
+    if (resolvedFilter === 'narrator_intimate') {
+      // Broadcast close-mic chain: 80Hz HPF clears sub-drone clash, +2.5dB 180Hz chest warmth, +3dB 3.2kHz phone clarity
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 80;
+      hp.Q.value = 0.7;
+
+      const warmth = ctx.createBiquadFilter();
+      warmth.type = 'peaking';
+      warmth.frequency.value = 180;
+      warmth.Q.value = 0.9;
+      warmth.gain.value = 2.5;
+
+      const presence = ctx.createBiquadFilter();
+      presence.type = 'peaking';
+      presence.frequency.value = 3200;
+      presence.Q.value = 1.1;
+      presence.gain.value = 3.0;
+
+      source.connect(hp);
+      hp.connect(warmth);
+      warmth.connect(presence);
+      presence.connect(outGain);
+      outGain.connect(dest);
+    } else if (resolvedFilter === 'letterbox_hush') {
+      // Quiet polite menace through a door slot: 280-2400Hz band-limit + subtle 18ms concrete hallway slapback
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 280;
+      hp.Q.value = 0.8;
+
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 2400;
+      lp.Q.value = 0.9;
+
+      const dryG = ctx.createGain();
+      dryG.gain.value = 0.86;
+
+      const slap1 = ctx.createDelay(0.1);
+      slap1.delayTime.value = 0.018;
+      const slapLp = ctx.createBiquadFilter();
+      slapLp.type = 'lowpass';
+      slapLp.frequency.value = 1800;
+      const wet1 = ctx.createGain();
+      wet1.gain.value = 0.22;
+
+      const slap2 = ctx.createDelay(0.1);
+      slap2.delayTime.value = 0.036;
+      const wet2 = ctx.createGain();
+      wet2.gain.value = 0.09;
+
+      source.connect(hp);
+      hp.connect(lp);
+      lp.connect(dryG);
+      dryG.connect(outGain);
+
+      lp.connect(slap1);
+      slap1.connect(slapLp);
+      slapLp.connect(wet1);
+      wet1.connect(outGain);
+
+      slap1.connect(slap2);
+      slap2.connect(wet2);
+      wet2.connect(outGain);
+
+      outGain.connect(dest);
+    } else if (resolvedFilter === 'door_muffle') {
       const lp = ctx.createBiquadFilter();
       lp.type = 'lowpass';
       lp.frequency.value = 720;
@@ -10572,15 +11720,15 @@
       hp.connect(lp);
       lp.connect(outGain);
       outGain.connect(dest);
-    } else if (filterType === 'telephone' || filterType === 'bluetooth_tinny') {
+    } else if (resolvedFilter === 'telephone' || resolvedFilter === 'bluetooth_tinny') {
       const bp = ctx.createBiquadFilter();
       bp.type = 'bandpass';
-      bp.frequency.value = filterType === 'telephone' ? 1350 : 1900;
+      bp.frequency.value = resolvedFilter === 'telephone' ? 1350 : 1900;
       bp.Q.value = 1.6;
       source.connect(bp);
       bp.connect(outGain);
       outGain.connect(dest);
-    } else if (filterType === 'pipe_echo') {
+    } else if (resolvedFilter === 'pipe_echo') {
       const bp = ctx.createBiquadFilter();
       bp.type = 'bandpass';
       bp.frequency.value = 680;
@@ -11092,6 +12240,249 @@
         n.start(t); n.stop(t + dur + 0.05);
         break;
       }
+
+      // ---- SCHEMA v4.6 GROUNDED EVERYDAY TACTICAL FOLEY ----
+      case 'phone_vibrate': {
+        // Visceral hardwood-surface smartphone vibration: AM-modulated 140Hz + 280Hz buzz + wood rattle
+        const dur = Math.min(1.05, Math.max(0.45, (beatDur || 0.85) * 0.65));
+        const bus = ctx.createGain();
+        bus.gain.setValueAtTime(0.001, t);
+        bus.gain.linearRampToValueAtTime(0.52, t + 0.018);
+        bus.gain.setValueAtTime(0.48, t + Math.max(0.05, dur - 0.08));
+        bus.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.06);
+
+        // 26Hz AM motor rattle
+        const amNode = ctx.createGain();
+        amNode.gain.value = 0.72;
+        const amLfo = ctx.createOscillator();
+        const amDepth = ctx.createGain();
+        amLfo.type = 'sine';
+        amLfo.frequency.value = 26;
+        amDepth.gain.value = 0.28;
+        amLfo.connect(amDepth);
+        amDepth.connect(amNode.gain);
+        amLfo.start(t);
+        amLfo.stop(t + dur + 0.08);
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 260;
+        bp.Q.value = 1.4;
+
+        for (const [type, freq, amp] of [['sawtooth', 140, 0.58], ['triangle', 280, 0.42], ['sine', 420, 0.16]]) {
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          osc.frequency.linearRampToValueAtTime(freq * 0.96, t + dur);
+          og.gain.value = amp;
+          osc.connect(og);
+          og.connect(bp);
+          osc.start(t);
+          osc.stop(t + dur + 0.08);
+        }
+
+        // Subtle hardwood surface contact buzz noise
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf;
+        const nbp = ctx.createBiquadFilter();
+        nbp.type = 'bandpass'; nbp.frequency.value = 520; nbp.Q.value = 3.2;
+        const ng = ctx.createGain();
+        ng.gain.value = 0.22;
+        n.connect(nbp); nbp.connect(ng); ng.connect(bp);
+        n.start(t); n.stop(t + dur + 0.08);
+
+        bp.connect(amNode);
+        amNode.connect(bus);
+        bus.connect(dest);
+        break;
+      }
+
+      case 'dtmf_dial': {
+        // Authentic UK emergency 9-9-9 dual-tone keypad beeps (DTMF '9' = 852Hz + 1477Hz)
+        const spacing = 0.22;
+        const toneDur = 0.11;
+        for (let i = 0; i < 3; i++) {
+          const dt = t + i * spacing;
+          for (const freq of [852, 1477]) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0.001, dt);
+            g.gain.linearRampToValueAtTime(0.18, dt + 0.006);
+            g.gain.setValueAtTime(0.18, dt + toneDur - 0.008);
+            g.gain.exponentialRampToValueAtTime(0.001, dt + toneDur);
+            osc.connect(g); g.connect(dest);
+            osc.start(dt); osc.stop(dt + toneDur + 0.01);
+          }
+          // Subtle screen finger-tap transient
+          const tap = ctx.createBufferSource();
+          tap.buffer = noiseBuf;
+          const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600;
+          const tg = ctx.createGain();
+          tg.gain.setValueAtTime(0.12, dt);
+          tg.gain.exponentialRampToValueAtTime(0.001, dt + 0.015);
+          tap.connect(hp); hp.connect(tg); tg.connect(dest);
+          tap.start(dt); tap.stop(dt + 0.02);
+        }
+        break;
+      }
+
+      case 'handle_turn': {
+        // Slow metallic door lever depressing + internal spring tension + sharp latch click
+        const turnDur = Math.min(0.85, Math.max(0.45, (beatDur || 1.2) * 0.45));
+        // Phase 1: metallic spring tension & lever friction
+        const spring = ctx.createOscillator();
+        const sf = ctx.createBiquadFilter();
+        const sg = ctx.createGain();
+        spring.type = 'triangle';
+        spring.frequency.setValueAtTime(340, t);
+        spring.frequency.linearRampToValueAtTime(245, t + turnDur);
+        sf.type = 'bandpass'; sf.frequency.value = 1050; sf.Q.value = 6.5;
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.13, t + 0.08);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + turnDur);
+        spring.connect(sf); sf.connect(sg); sg.connect(dest);
+        spring.start(t); spring.stop(t + turnDur + 0.04);
+
+        const scrape = ctx.createBufferSource();
+        scrape.buffer = noiseBuf;
+        const scf = ctx.createBiquadFilter();
+        scf.type = 'bandpass';
+        scf.frequency.setValueAtTime(1100, t);
+        scf.frequency.linearRampToValueAtTime(1950, t + turnDur);
+        scf.Q.value = 7.0;
+        const scg = ctx.createGain();
+        scg.gain.setValueAtTime(0.001, t);
+        scg.gain.linearRampToValueAtTime(0.14, t + 0.12);
+        scg.gain.exponentialRampToValueAtTime(0.001, t + turnDur);
+        scrape.connect(scf); scf.connect(scg); scg.connect(dest);
+        scrape.start(t); scrape.stop(t + turnDur + 0.04);
+
+        // Phase 2: crisp metallic latch bolt click at end of turn
+        const clickT = t + turnDur * 0.92;
+        for (const freq of [2240, 3860]) {
+          const cOsc = ctx.createOscillator();
+          const cg = ctx.createGain();
+          cOsc.type = 'triangle';
+          cOsc.frequency.value = freq;
+          cg.gain.setValueAtTime(0.001, clickT);
+          cg.gain.linearRampToValueAtTime(0.16, clickT + 0.004);
+          cg.gain.exponentialRampToValueAtTime(0.001, clickT + 0.09);
+          cOsc.connect(cg); cg.connect(dest);
+          cOsc.start(clickT); cOsc.stop(clickT + 0.11);
+        }
+        const cn = ctx.createBufferSource();
+        cn.buffer = noiseBuf;
+        const chp = ctx.createBiquadFilter(); chp.type = 'highpass'; chp.frequency.value = 2100;
+        const cng = ctx.createGain();
+        cng.gain.setValueAtTime(0.38, clickT);
+        cng.gain.exponentialRampToValueAtTime(0.001, clickT + 0.032);
+        cn.connect(chp); chp.connect(cng); cng.connect(dest);
+        cn.start(clickT); cn.stop(clickT + 0.045);
+
+        const body = ctx.createOscillator();
+        const bg = ctx.createGain();
+        body.type = 'sine';
+        body.frequency.setValueAtTime(150, clickT);
+        body.frequency.exponentialRampToValueAtTime(58, clickT + 0.06);
+        bg.gain.setValueAtTime(0.28, clickT);
+        bg.gain.exponentialRampToValueAtTime(0.001, clickT + 0.08);
+        body.connect(bg); bg.connect(dest);
+        body.start(clickT); body.stop(clickT + 0.09);
+        break;
+      }
+
+      case 'door_bash_chain': {
+        // Climax barrage: heavy escalating door slams + straining metallic security chain rattle + wood splinter
+        const totalSpan = Math.max(0.9, Math.min(5.5, beatDur || 3.2));
+        const stepSec = 0.50;
+        const hits = Math.max(2, Math.floor(totalSpan / stepSec));
+        for (let i = 0; i < hits; i++) {
+          const ht = t + i * stepSec;
+          const intensity = Math.min(1.0, 0.76 + (i / Math.max(1, hits - 1)) * 0.24);
+
+          // Heavy door impact sub-thud
+          const sub = ctx.createOscillator();
+          const sg = ctx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(132 - (i % 2) * 10, ht);
+          sub.frequency.exponentialRampToValueAtTime(32, ht + 0.22);
+          sg.gain.setValueAtTime(0.85 * intensity, ht);
+          sg.gain.exponentialRampToValueAtTime(0.001, ht + 0.34);
+          sub.connect(sg); sg.connect(dest);
+          sub.start(ht); sub.stop(ht + 0.36);
+
+          // Door panel noise slam
+          const n = ctx.createBufferSource();
+          n.buffer = noiseBuf;
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 980;
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.56 * intensity, ht);
+          ng.gain.exponentialRampToValueAtTime(0.001, ht + 0.20);
+          n.connect(lp); lp.connect(ng); ng.connect(dest);
+          n.start(ht); n.stop(ht + 0.22);
+
+          // Straining metallic chain links rattling right after slam
+          const chainBase = ht + 0.035;
+          for (let c = 0; c < 4; c++) {
+            const ct = chainBase + c * 0.048;
+            const freq = 2680 + ((i * 5 + c * 3) % 7) * 390;
+            const co = ctx.createOscillator();
+            const cg = ctx.createGain();
+            co.type = 'triangle';
+            co.frequency.value = freq;
+            cg.gain.setValueAtTime(0.001, ct);
+            cg.gain.linearRampToValueAtTime(0.14 * intensity * (1 - c * 0.16), ct + 0.004);
+            cg.gain.exponentialRampToValueAtTime(0.001, ct + 0.11);
+            co.connect(cg); cg.connect(dest);
+            co.start(ct); co.stop(ct + 0.12);
+          }
+          const cn = ctx.createBufferSource();
+          cn.buffer = noiseBuf;
+          const cbp = ctx.createBiquadFilter(); cbp.type = 'bandpass'; cbp.frequency.value = 3450; cbp.Q.value = 3.2;
+          const cng = ctx.createGain();
+          cng.gain.setValueAtTime(0.24 * intensity, chainBase);
+          cng.gain.exponentialRampToValueAtTime(0.001, chainBase + 0.22);
+          cn.connect(cbp); cbp.connect(cng); cng.connect(dest);
+          cn.start(chainBase); cn.stop(chainBase + 0.24);
+
+          // Wood-frame splinter crack on alternate heavy impacts
+          if (i % 2 === 1) {
+            const sp = ctx.createBufferSource();
+            sp.buffer = noiseBuf;
+            const spf = ctx.createBiquadFilter(); spf.type = 'bandpass'; spf.frequency.value = 1850; spf.Q.value = 4.0;
+            const spg = ctx.createGain();
+            spg.gain.setValueAtTime(0.22 * intensity, ht + 0.02);
+            spg.gain.exponentialRampToValueAtTime(0.001, ht + 0.09);
+            sp.connect(spf); spf.connect(spg); spg.connect(dest);
+            sp.start(ht + 0.02); sp.stop(ht + 0.11);
+          }
+        }
+        break;
+      }
+
+      case 'ui_tick_cascade': {
+        // Rapid crisp infographic counter blips (e.g. 4 -> 20 -> 32 DOORS lighting up)
+        const span = Math.min(1.6, Math.max(0.55, (beatDur || 1.6) * 0.68));
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const frac = i / Math.max(1, count - 1);
+          const tt = t + Math.pow(frac, 0.88) * span;
+          const isFinal = i === count - 1;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = isFinal ? 'sine' : 'triangle';
+          osc.frequency.value = isFinal ? 1760 : (780 + frac * 780);
+          g.gain.setValueAtTime(0.001, tt);
+          g.gain.linearRampToValueAtTime(isFinal ? 0.22 : 0.12, tt + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.001, tt + (isFinal ? 0.18 : 0.036));
+          osc.connect(g); g.connect(dest);
+          osc.start(tt); osc.stop(tt + (isFinal ? 0.20 : 0.045));
+        }
+        break;
+      }
     }
   }
 
@@ -11117,10 +12508,22 @@
 
     // ---- 1. CONTINUOUS SUB-BASS HORROR DRONE + 3 A.M. ROOM-TONE BED (uninterrupted across seams!) ----
     const proMix = opts?.proMix !== false;
+    const totalDur = Math.max(1, timeline.totalDuration);
+    const lastBeatObj = timeline.beats.length ? timeline.beats[timeline.beats.length - 1].beat : null;
+    const lastClipObj = timeline.clips.length ? timeline.clips[timeline.clips.length - 1] : null;
+    const isHardCutEnd = windowEndSec >= totalDur - 0.05 && (
+      (lastBeatObj && lastBeatObj.audioMode === 'hard_cut_end') ||
+      (lastClipObj && lastClipObj.seamOut === 'black_snap')
+    );
+
+    const fadeInDur = Math.min(0.18, duration * 0.25);
+    const tailFadeDur = isHardCutEnd ? Math.min(0.006, duration * 0.1) : Math.min(0.12, duration * 0.25);
+    const holdEndTime = Math.max(ctxStart + fadeInDur, ctxStart + duration - tailFadeDur);
+
     const droneBus = ctx.createGain();
     droneBus.gain.setValueAtTime(0.001, ctxStart);
-    droneBus.gain.linearRampToValueAtTime(droneVolume, ctxStart + 0.18);
-    droneBus.gain.setValueAtTime(droneVolume, Math.max(ctxStart + 0.2, ctxStart + duration - 0.12));
+    droneBus.gain.linearRampToValueAtTime(droneVolume, ctxStart + fadeInDur);
+    droneBus.gain.setValueAtTime(droneVolume, holdEndTime);
     droneBus.gain.linearRampToValueAtTime(0.001, ctxStart + duration);
 
     // Pro Mix dynamic ducking + pre-scare vacuum silence-drop bus!
@@ -11143,7 +12546,6 @@
 
     const baseFreq = timeline.clips[0]?.droneFreqHz || 42;
     const endFreq = timeline.clips[timeline.clips.length - 1]?.droneFreqHz || 36;
-    const totalDur = Math.max(1, timeline.totalDuration);
 
     for (const [type, detuneHz, gainLvl] of [['sine', 0, 0.65], ['sawtooth', 0.65, 0.22], ['triangle', -0.45, 0.25]]) {
       const osc = ctx.createOscillator();
@@ -11210,6 +12612,96 @@
     droneBus.connect(duckGain);
     duckGain.connect(comp);
 
+    // ---- 1c. BEAT/TENSION-DRIVEN ~110 BPM DARK THRILLER SYNTH-BASS OSTINATO BED (Pro Mix) ----
+    if (proMix && droneVolume > 0.01) {
+      const ostFadeIn = Math.min(0.22, duration * 0.25);
+      const ostHoldEnd = Math.max(ctxStart + ostFadeIn, ctxStart + duration - tailFadeDur);
+      const ostinatoBus = ctx.createGain();
+      ostinatoBus.gain.setValueAtTime(0.001, ctxStart);
+      ostinatoBus.gain.linearRampToValueAtTime(droneVolume * 0.9, ctxStart + ostFadeIn);
+      ostinatoBus.gain.setValueAtTime(droneVolume * 0.9, ostHoldEnd);
+      ostinatoBus.gain.linearRampToValueAtTime(0.001, ctxStart + duration);
+
+      // Warm dark LPF keeps ostinato safely underneath narrator vocal presence (never fights 800Hz-4kHz)
+      const ostLp = ctx.createBiquadFilter();
+      ostLp.type = 'lowpass';
+      const lpStart = 240 + 150 * Math.max(0, Math.min(1, windowStartSec / totalDur));
+      const lpEnd = 240 + 150 * Math.max(0, Math.min(1, windowEndSec / totalDur));
+      ostLp.frequency.setValueAtTime(lpStart, ctxStart);
+      ostLp.frequency.linearRampToValueAtTime(lpEnd, ctxStart + duration);
+      ostLp.Q.value = 2.1;
+
+      ostinatoBus.connect(ostLp);
+      ostLp.connect(duckGain);
+
+      const bpm = 110;
+      const stepSec = 60 / bpm / 2; // eighth-note pulse (~0.2727s)
+      const rootHz = Math.max(44, Math.min(62, (baseFreq || 42) * 1.25)); // dark ~52-55Hz thriller root
+      // Minor-key phrygian/thriller 8-step ostinato contour (root, root, b3, root, 4th, root, b2, root)
+      const ratios = [1.0, 1.0, 1.1892, 1.0, 1.3348, 1.0, 1.0595, 1.0];
+      const firstIdx = Math.ceil(windowStartSec / stepSec);
+      const lastIdx = Math.floor((windowEndSec - 0.04) / stepSec);
+
+      for (let si = firstIdx; si <= lastIdx; si++) {
+        const gTime = si * stepSec;
+        const localT = gTime - windowStartSec;
+        if (localT < 0 || localT >= duration - 0.03) continue;
+
+        // Locate governing beat for tension / silence_vacuum gating
+        let activeBeat = null;
+        for (let bi = 0; bi < timeline.beats.length; bi++) {
+          const it = timeline.beats[bi];
+          if (gTime >= it.globalStart && gTime < it.globalEnd) {
+            activeBeat = it.beat;
+            break;
+          }
+        }
+        if (activeBeat && activeBeat.audioMode === 'silence_vacuum') continue;
+
+        const pulseVal = activeBeat
+          ? (typeof activeBeat.pulse === 'number' ? activeBeat.pulse : (activeBeat.pulse ? 0.85 : 0.25))
+          : 0.25;
+        const shakeBoost = activeBeat && activeBeat.shake ? Math.min(0.25, activeBeat.shake * 0.015) : 0;
+        const arcProgress = Math.max(0, Math.min(1, gTime / totalDur));
+        const tension = Math.max(0.15, Math.min(1.0, 0.28 + pulseVal * 0.42 + arcProgress * 0.22 + shakeBoost));
+
+        const stepInBar = ((si % 8) + 8) % 8;
+        const accent = stepInBar === 0 ? 1.0 : (stepInBar === 4 ? 0.82 : 0.62);
+        const noteFreq = rootHz * ratios[stepInBar];
+        const noteDur = stepSec * 0.78;
+        const t0 = ctxStart + localT;
+
+        // Muted dark synth-bass pulse (triangle body + gentle saw edge)
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = stepInBar % 2 === 0 ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(noteFreq, t0);
+        const peak = (0.14 + tension * 0.14) * accent;
+        og.gain.setValueAtTime(0.001, t0);
+        og.gain.linearRampToValueAtTime(peak, t0 + 0.012);
+        og.gain.exponentialRampToValueAtTime(0.001, t0 + noteDur);
+        osc.connect(og);
+        og.connect(ostinatoBus);
+        osc.start(t0);
+        osc.stop(t0 + noteDur + 0.02);
+
+        // Subtle muted thriller clock-tick on quarter-note beats when tension builds
+        if (stepInBar % 2 === 0 && tension >= 0.42) {
+          const tk = ctx.createBufferSource();
+          tk.buffer = noiseBuf;
+          const tkf = ctx.createBiquadFilter();
+          tkf.type = 'bandpass';
+          tkf.frequency.value = stepInBar === 0 ? 1950 : 1450;
+          tkf.Q.value = 5.0;
+          const tkg = ctx.createGain();
+          tkg.gain.setValueAtTime(0.045 * tension * accent, t0);
+          tkg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.022);
+          tk.connect(tkf); tkf.connect(tkg); tkg.connect(ostinatoBus);
+          tk.start(t0); tk.stop(t0 + 0.03);
+        }
+      }
+    }
+
     // ---- 2. PER-BEAT SFX, MAPPED ELEVENLABS VOICEOVERS & DUCKING / SILENCE-DROP WINDOWS ----
     const sfxBus = ctx.createGain();
     sfxBus.gain.value = sfxVolume;
@@ -11217,11 +12709,55 @@
 
     const voiceWindows = [];    // [localStart, localEnd]
     const silenceDrops = [];    // [localStart, localEnd]
+    const silenceVacuums = [];  // [localStart, localEnd]
+    const hushDrops = [];       // [localStart, localEnd]
 
     for (const item of timeline.beats) {
       const bStart = item.globalStart;
       const bEnd = item.globalEnd;
       if (bEnd <= windowStartSec || bStart >= windowEndSec) continue;
+
+      const localBeatStart = Math.max(0, bStart - windowStartSec);
+      const localBeatEnd = Math.min(duration, bEnd - windowStartSec);
+
+      // Beat-level audioMode: silence_vacuum (dead air + 1Hz timer/heartbeat pulse) & hush_drop (-16 dB)
+      if (proMix && item.beat.audioMode === 'silence_vacuum' && localBeatEnd > localBeatStart + 0.05) {
+        silenceVacuums.push([localBeatStart, localBeatEnd]);
+
+        // Faint crisp 1Hz timer / heartbeat monitor pulse inside the silence vacuum
+        const vacStartGlobal = Math.max(bStart, windowStartSec);
+        const vacEndGlobal = Math.min(bEnd, windowEndSec);
+        const firstTickOffset = Math.ceil(Math.max(0, vacStartGlobal - bStart));
+        for (let sec = firstTickOffset; bStart + sec < vacEndGlobal - 0.05; sec += 1.0) {
+          const hitLocal = (bStart + sec) - windowStartSec;
+          const ht = ctxStart + hitLocal;
+
+          // Subtle muted sub-heartbeat thump
+          const hb = ctx.createOscillator();
+          const hbg = ctx.createGain();
+          hb.type = 'sine';
+          hb.frequency.setValueAtTime(64, ht);
+          hb.frequency.exponentialRampToValueAtTime(34, ht + 0.09);
+          hbg.gain.setValueAtTime(0.001, ht);
+          hbg.gain.linearRampToValueAtTime(0.16, ht + 0.01);
+          hbg.gain.exponentialRampToValueAtTime(0.001, ht + 0.12);
+          hb.connect(hbg); hbg.connect(sfxBus);
+          hb.start(ht); hb.stop(ht + 0.14);
+
+          // Crisp faint 1Hz ECG/stopwatch micro-blip
+          const pip = ctx.createOscillator();
+          const pipg = ctx.createGain();
+          pip.type = 'sine';
+          pip.frequency.value = 1420;
+          pipg.gain.setValueAtTime(0.001, ht);
+          pipg.gain.linearRampToValueAtTime(0.055, ht + 0.004);
+          pipg.gain.exponentialRampToValueAtTime(0.001, ht + 0.032);
+          pip.connect(pipg); pipg.connect(sfxBus);
+          pip.start(ht); pip.stop(ht + 0.04);
+        }
+      } else if (proMix && item.beat.audioMode === 'hush_drop' && localBeatEnd > localBeatStart + 0.05) {
+        hushDrops.push([localBeatStart, localBeatEnd]);
+      }
 
       const sfxTimeGlobal = bStart + (item.beat.sfxOffsetSec || 0);
       if (sfxTimeGlobal >= windowStartSec - 0.02 && sfxTimeGlobal < windowEndSec) {
@@ -11230,6 +12766,7 @@
 
         // Schedule 0.24s vacuum silence-drop right before major scare stingers!
         const isMajorScare = item.beat.sfx === 'sting' || item.beat.sfx === 'glass_slam'
+          || item.beat.sfx === 'door_bash_chain'
           || (item.beat.sfx === 'bang' && (item.beat.shake || 0) >= 10);
         if (proMix && isMajorScare && localHit > 0.28) {
           silenceDrops.push([Math.max(0, localHit - 0.24), Math.max(0.02, localHit - 0.01)]);
@@ -11243,7 +12780,7 @@
           if (atGlobal >= windowStartSec - 0.02 && atGlobal < windowEndSec) {
             const localHit = Math.max(0, atGlobal - windowStartSec);
             triggerSfx(ctx, sfxBus, noiseBuf, asfx.sfx, ctxStart + localHit, Math.max(0.4, item.dur - (Number(asfx.offsetSec) || 0)));
-            if (proMix && (asfx.sfx === 'sting' || asfx.sfx === 'glass_slam') && localHit > 0.26) {
+            if (proMix && (asfx.sfx === 'sting' || asfx.sfx === 'glass_slam' || asfx.sfx === 'door_bash_chain') && localHit > 0.26) {
               silenceDrops.push([Math.max(0, localHit - 0.22), Math.max(0.02, localHit - 0.01)]);
             }
           }
@@ -11259,8 +12796,8 @@
         src.playbackRate.value = rate;
 
         const charObj = item.clipCharMap[item.beat.speakerCharacterId];
-        const filterType = charObj ? charObj.voiceFilter : 'clean';
-        connectWithVoiceFilter(ctx, src, comp, filterType, voiceVolume);
+        const filterType = item.beat.voiceFilter || (charObj ? charObj.voiceFilter : 'clean');
+        connectWithVoiceFilter(ctx, src, comp, filterType, voiceVolume, proMix);
 
         if (bStart >= windowStartSec) {
           const maxPlay = Math.min(audioBuf.duration / rate, windowEndSec - bStart);
@@ -11281,8 +12818,8 @@
       }
     }
 
-    // Apply smooth zero-glitch Pro Mix auto-ducking & vacuum silence-drop gain curve!
-    if (proMix && (voiceWindows.length || silenceDrops.length) && duration > 0.15) {
+    // Apply smooth zero-glitch Pro Mix auto-ducking, hush-drops & vacuum silence-drop gain curve!
+    if (proMix && (voiceWindows.length || silenceDrops.length || silenceVacuums.length || hushDrops.length) && duration > 0.15) {
       const steps = Math.max(8, Math.min(3600, Math.ceil(duration * 40)));
       const curve = new Float32Array(steps);
       for (let i = 0; i < steps; i++) {
@@ -11300,7 +12837,27 @@
           }
         }
 
-        // Sharp vacuum silence-drop right before sting / glass_slam impact!
+        // Deep hush_drop (-16 dB, ~0.16 linear) for hushed intimate maniac reveals
+        for (let hi = 0; hi < hushDrops.length; hi++) {
+          const [hs, he] = hushDrops[hi];
+          if (lt >= hs - 0.08 && lt <= he + 0.14) {
+            let amt = 1.0;
+            if (lt < hs) amt = (lt - (hs - 0.08)) / 0.08;
+            else if (lt > he) amt = 1.0 - (lt - he) / 0.14;
+            g = Math.min(g, 1.0 - 0.84 * Math.max(0, Math.min(1, amt)));
+          }
+        }
+
+        // Sustained silence_vacuum: strip drone + ostinato + room tone down to near-zero (~-46 dB)
+        for (let svi = 0; svi < silenceVacuums.length; svi++) {
+          const [svs, sve] = silenceVacuums[svi];
+          if (lt >= svs && lt <= sve) {
+            const edge = Math.min(1, (lt - svs) / 0.045, (sve - lt) / 0.045);
+            g = Math.min(g, 1.0 - 0.995 * Math.max(0, edge));
+          }
+        }
+
+        // Sharp pre-scare vacuum silence-drop right before sting / glass_slam / door_bash_chain impact!
         for (let si = 0; si < silenceDrops.length; si++) {
           const [ss, se] = silenceDrops[si];
           if (lt >= ss && lt <= se) {
@@ -11308,7 +12865,7 @@
             g = Math.min(g, 1.0 - 0.94 * Math.max(0, edge));
           }
         }
-        curve[i] = Math.max(0.04, Math.min(1.0, g));
+        curve[i] = Math.max(0.004, Math.min(1.0, g));
       }
       duckGain.gain.setValueCurveAtTime(curve, ctxStart, duration);
     }
@@ -11937,13 +13494,13 @@
   const ROLE_PRESETS = {
     narrator: {
       label: 'NARRATOR',
-      hint: 'Calm, low, deadpan close-mic 3 a.m. narrator',
-      stability: 0.58, similarity_boost: 0.80, style: 0.15, use_speaker_boost: true, speed: 0.94
+      hint: 'Calm, crisp, close-mic 3 a.m. narrator (brisk viral cadence)',
+      stability: 0.58, similarity_boost: 0.80, style: 0.15, use_speaker_boost: true, speed: 1.03
     },
     stalker: {
       label: 'STALKER / MANIAC',
-      hint: 'Overly polite, eerily calm, hushed menace',
-      stability: 0.42, similarity_boost: 0.78, style: 0.32, use_speaker_boost: true, speed: 0.90
+      hint: 'Calm, overly polite, hushed quiet menace (zero cartoon growl)',
+      stability: 0.55, similarity_boost: 0.78, style: 0.18, use_speaker_boost: true, speed: 0.88
     },
     operator: {
       label: 'OPERATOR / INTERCOM',
@@ -12217,8 +13774,10 @@
       style: Number(lineS.style ?? preset.style),
       use_speaker_boost: preset.use_speaker_boost
     };
-    if (typeof preset.speed === 'number' && modelId !== 'eleven_v3') {
-      voiceSettings.speed = preset.speed;
+    const rawSpeed = lineS.speed !== undefined && lineS.speed !== null ? Number(lineS.speed) : preset.speed;
+    const resolvedSpeed = Number.isFinite(rawSpeed) ? Math.max(0.7, Math.min(1.2, rawSpeed)) : preset.speed;
+    if (typeof resolvedSpeed === 'number' && modelId !== 'eleven_v3') {
+      voiceSettings.speed = resolvedSpeed;
     }
 
     const body = {
@@ -12716,6 +14275,13 @@
   const W = 1080;
   const H = 1920;
 
+  const CUTAWAY_2D_SCENES = new Set([
+    'building_grid_counter',
+    'wall_split_blueprint',
+    'vertical_floor_distance',
+    'under_door_shadows'
+  ]);
+
   const state = {
     activeStoryId: 'nightbus',
     rawJson: null,
@@ -12736,6 +14302,7 @@
     renderMode: 'dither8', // 'dither8' (8-Bit Ditherpunk Uncanny 3D), '3d' (PSX/VHS), or '2d' (Flat-Vector)
     vhsScanlines: true,
     proMix: true,
+    minimalHud: false,
     droneVolume: 0.28,
     sfxVolume: 0.85,
     voiceVolume: 1.0,
@@ -12882,29 +14449,64 @@
       return;
     }
 
-    // Camera Zoom, Pan & Deterministic Spring-Damped Shake
-    const z0 = (beat.zoom && beat.zoom[0]) || 1.0;
-    const z1 = (beat.zoom && beat.zoom[1]) || 1.08;
-    const zoom = z0 + (z1 - z0) * global.HorrorScenes.easeOutCubic(beatProgress);
-    const panX = ((beat.pan && beat.pan[0]) || 0) * beatProgress;
-    const panY = ((beat.pan && beat.pan[1]) || 0) * beatProgress;
+    // Optional climax rapidCuts sub-beat cycling (default 0.48s per sub-cut)
+    let activeBeat = beat;
+    let renderBeatProgress = beatProgress;
+    if (Array.isArray(beat.rapidCuts) && beat.rapidCuts.length > 0) {
+      const segDurs = beat.rapidCuts.map(rc => Math.max(0.08, Number(rc && rc.durSec) || 0.48));
+      const cycleDur = segDurs.reduce((a, b) => a + b, 0);
+      let rem = beatLocalT % cycleDur;
+      let subIdx = 0;
+      for (let i = 0; i < segDurs.length; i++) {
+        if (rem < segDurs[i] || i === segDurs.length - 1) {
+          subIdx = i;
+          break;
+        }
+        rem -= segDurs[i];
+      }
+      const sub = beat.rapidCuts[subIdx] || {};
+      const segDur = segDurs[subIdx];
+      renderBeatProgress = Math.max(0, Math.min(1, rem / segDur));
+      activeBeat = Object.assign({}, beat, {
+        scene: sub.scene || beat.scene,
+        cutaway2d: sub.cutaway2d !== undefined ? sub.cutaway2d : beat.cutaway2d,
+        zoom: sub.zoom !== undefined ? sub.zoom : beat.zoom,
+        shake: sub.shake !== undefined ? sub.shake : beat.shake,
+        flash: sub.flash !== undefined ? sub.flash : beat.flash,
+        rgbSplit: sub.rgbSplit !== undefined ? sub.rgbSplit : beat.rgbSplit,
+        sceneProps: sub.sceneProps ? Object.assign({}, beat.sceneProps || {}, sub.sceneProps) : beat.sceneProps
+      });
+    }
 
-    const rawShake = Number(beat.shake) || 0;
-    const shakeDecay = Math.exp(-beatProgress * 2.4) * 0.7 + 0.3;
+    // Camera Zoom, Pan & Deterministic Spring-Damped Shake
+    const z0 = (activeBeat.zoom && activeBeat.zoom[0]) || 1.0;
+    const z1 = (activeBeat.zoom && activeBeat.zoom[1]) || 1.08;
+    const zoom = z0 + (z1 - z0) * global.HorrorScenes.easeOutCubic(renderBeatProgress);
+    const panX = ((activeBeat.pan && activeBeat.pan[0]) || 0) * renderBeatProgress;
+    const panY = ((activeBeat.pan && activeBeat.pan[1]) || 0) * renderBeatProgress;
+
+    const rawShake = Number(activeBeat.shake) || 0;
+    const shakeDecay = Math.exp(-renderBeatProgress * 2.4) * 0.7 + 0.3;
     const shakeAmt = rawShake * shakeDecay;
     const frameBucket = Math.floor(t * 30);
     const sx = global.HorrorPostHUD.deterministicNoise(frameBucket * 1.37 + 11) * shakeAmt;
     const sy = global.HorrorPostHUD.deterministicNoise(frameBucket * 2.91 + 47) * shakeAmt;
 
-    // 1. Draw Scene (Hybrid Three.js 3D PSX/VHS default, or 2D Flat-Vector toggle!)
+    // 1. Draw Scene (Hybrid Three.js 3D PSX/VHS default, 2D Flat-Vector toggle, or forced 2D cutaway!)
     const cRange = Array.isArray(clip.ceilingOffsetPx) ? clip.ceilingOffsetPx : [0, 0];
     const ceilPx = cRange[0] + (cRange[1] - cRange[0]) * clipProgress;
+
+    const cutaway2dScene = (typeof activeBeat.cutaway2d === 'string' && activeBeat.cutaway2d.trim())
+      ? activeBeat.cutaway2d.trim()
+      : (CUTAWAY_2D_SCENES.has(activeBeat.scene) ? activeBeat.scene : null);
+    const force2DCutaway = !!cutaway2dScene;
 
     ctx.save();
     ctx.fillStyle = clip.look?.bgHex || '#090d18';
     ctx.fillRect(0, 0, W, H);
     ctx.translate(W / 2 + sx + panX, H / 2 + sy + panY);
-    const use3D = (state.renderMode === 'dither8' || state.renderMode === '3d')
+    const use3D = !force2DCutaway
+      && (state.renderMode === 'dither8' || state.renderMode === '3d')
       && global.HorrorThreeEngine && global.HorrorThreeEngine.isAvailable();
     const effectiveZoom = use3D ? (1 + (zoom - 1) * 0.35) : zoom;
     ctx.scale(effectiveZoom, effectiveZoom);
@@ -12912,21 +14514,24 @@
 
     let drew3D = false;
     if (use3D) {
-      drew3D = global.HorrorThreeEngine.render3DFrame(ctx, beat, clip, beatProgress, t, ceilPx, {
+      drew3D = global.HorrorThreeEngine.render3DFrame(ctx, activeBeat, clip, renderBeatProgress, t, ceilPx, {
         disableScanlines: !state.vhsScanlines,
         dither8: state.renderMode === 'dither8'
       });
     }
     if (!drew3D) {
-      global.HorrorScenes.drawScene(ctx, beat, clip, beatProgress, t);
+      const sceneBeat = (cutaway2dScene && activeBeat.scene !== cutaway2dScene)
+        ? Object.assign({}, activeBeat, { scene: cutaway2dScene })
+        : activeBeat;
+      global.HorrorScenes.drawScene(ctx, sceneBeat, clip, renderBeatProgress, t);
     }
     ctx.restore();
 
     // 2. Physical claustrophobia ceiling compression interpolated smoothly across clip
     global.HorrorPostHUD.drawClaustrophobiaFrame(ctx, drew3D ? ceilPx * 0.55 : ceilPx);
 
-    // 3. Post-FX (vignette, chromatic edge split on heavy shake, procedural grain, flash decay)
-    global.HorrorPostHUD.drawPostFx(ctx, beat, clip, beatProgress, t, rawShake);
+    // 3. Post-FX (vignette, chromatic edge/RGB split on heavy shake, crimson wash, procedural grain, flash decay)
+    global.HorrorPostHUD.drawPostFx(ctx, activeBeat, clip, renderBeatProgress, t, rawShake);
 
     // 4. Seam flash transition at clip boundary if seamIn === 'flash_cut'
     if (clip.seamIn === 'flash_cut' && clipLocalT < 0.14) {
@@ -12946,7 +14551,7 @@
       ? Math.max(0, Math.min(1, beatLocalT / Math.max(0.25, item.voiceDurSec)))
       : beatProgress;
     global.HorrorPostHUD.drawSafeZoneHudAndCaptions(ctx, {
-      beat,
+      beat: activeBeat,
       clip,
       beatProgress,
       captionProgress,
@@ -12954,6 +14559,8 @@
       globalTime: t,
       totalDuration: tl.totalDuration,
       liveBpm,
+      minimalHud: state.minimalHud || clip.hudStyle === 'minimal',
+      wordless: !!activeBeat.wordless,
       showSafeZoneGuide: !(opts && opts.exportMode) && state.showSafeZoneGuide
     });
   }
@@ -13031,9 +14638,12 @@
       timeReadout.textContent = `${state.currentTime.toFixed(2)}s / ${state.timeline.totalDuration.toFixed(1)}s`;
     }
     if (beatReadout) {
-      const envTag = item.beat.environment ? item.beat.environment.type : item.beat.scene;
+      const envTag = item.beat.cutaway2d
+        ? `2D:${item.beat.cutaway2d}`
+        : (item.beat.environment ? item.beat.environment.type : item.beat.scene);
       const actN = Array.isArray(item.beat.actions) ? item.beat.actions.length : 0;
-      beatReadout.textContent = `Clip ${item.clipIndex + 1}/${state.timeline.clips.length} · ${item.beat.id} (${envTag}${actN ? ` · ⚡${actN}` : ''})`;
+      const cutN = Array.isArray(item.beat.rapidCuts) ? item.beat.rapidCuts.length : 0;
+      beatReadout.textContent = `Clip ${item.clipIndex + 1}/${state.timeline.clips.length} · ${item.beat.id} (${envTag}${actN ? ` · ⚡${actN}` : ''}${cutN ? ` · 🎞${cutN}` : ''})`;
     }
     highlightActiveClipTab();
   }
@@ -13184,7 +14794,13 @@
 
       const sceneLbl = item.beat.environment ? `${item.beat.environment.type}/${item.beat.cameraMove || 'cam'}` : item.beat.scene;
       const actCount = Array.isArray(item.beat.actions) ? item.beat.actions.length : 0;
-      const cutBadge = item.beat.cutaway ? ` · ✂ ${item.beat.cutaway.type}` : '';
+      const cutBadge = item.beat.cutaway
+        ? ` · ✂ ${item.beat.cutaway.type}`
+        : (item.beat.cutaway2d ? ` · 📐 2D:${item.beat.cutaway2d}` : '');
+      const rapidBadge = (Array.isArray(item.beat.rapidCuts) && item.beat.rapidCuts.length)
+        ? ` · 🎞 ${item.beat.rapidCuts.length} cuts`
+        : '';
+      const wordlessBadge = item.beat.wordless ? ' · 🔇 wordless' : '';
       const kineticBadge = actCount ? ` · ⚡${actCount} act` : '';
 
       const hearBtn = mappedName
@@ -13194,9 +14810,9 @@
       row.innerHTML = `
         <div class="beat-top">
           <button class="beat-jump" data-t="${item.globalStart}">${item.beat.id}</button>
-          <span class="beat-meta">${item.dur.toFixed(1)}s · ${sceneLbl}${kineticBadge}${cutBadge} · ${item.beat.sfx}</span>
+          <span class="beat-meta">${item.dur.toFixed(1)}s · ${sceneLbl}${kineticBadge}${cutBadge}${rapidBadge}${wordlessBadge} · ${item.beat.sfx}</span>
         </div>
-        <div class="beat-text">${item.beat.text}</div>
+        <div class="beat-text">${item.beat.text || (item.beat.wordless ? '[WORDLESS CLIMAX]' : '')}</div>
         <div class="beat-actions">
           ${badge}
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
@@ -13281,7 +14897,7 @@
         speaker: ch.name || 'NARRATOR',
         voiceFilter: ch.voiceFilter || 'clean',
         elevenLabsPersona: ch.elevenLabsPersona || '',
-        text: item.beat.text
+        text: item.beat.text || ''
       };
     });
     const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
@@ -13497,6 +15113,16 @@
       };
     }
 
+    const chkMinimalHud = document.getElementById('chkMinimalHud');
+    if (chkMinimalHud) {
+      chkMinimalHud.checked = state.minimalHud;
+      chkMinimalHud.onchange = (e) => {
+        state.minimalHud = e.target.checked;
+        renderPreview();
+        setStatus(`Minimal HUD ${state.minimalHud ? 'enabled' : 'disabled'}.`, 0);
+      };
+    }
+
     document.getElementById('btnApplyJson').onclick = () => {
       try {
         const parsed = JSON.parse(document.getElementById('jsonEditor').value);
@@ -13598,6 +15224,13 @@
       if (chk) chk.checked = state.showSafeZoneGuide;
       renderPreview();
     },
+    setMinimalHud: (flag) => {
+      state.minimalHud = !!flag;
+      const chk = document.getElementById('chkMinimalHud');
+      if (chk) chk.checked = state.minimalHud;
+      renderPreview();
+      return state.minimalHud;
+    },
     setRenderMode: (mode) => {
       state.renderMode = ['dither8', '3d', '2d'].includes(mode) ? mode : 'dither8';
       const sel = document.getElementById('selRenderMode');
@@ -13624,7 +15257,8 @@
       clips: state.timeline?.clips.length,
       beats: state.timeline?.beats.length,
       totalDuration: state.timeline?.totalDuration,
-      currentTime: state.currentTime
+      currentTime: state.currentTime,
+      minimalHud: state.minimalHud
     })
   };
 

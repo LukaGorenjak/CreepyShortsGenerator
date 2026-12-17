@@ -51,9 +51,16 @@ ALLOWED_SFX = {
     "static_beep", "bolt_latch",
     "bus_brakes", "bus_bell", "glass_slam", "bulb_pop", "pneumatic_door",
     "heavy_footsteps", "whisper_burst", "rain_thunder",
+    # v4.6 grounded everyday survival foley
+    "phone_vibrate", "dtmf_dial", "handle_turn", "door_bash_chain", "ui_tick_cascade",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
-ALLOWED_FILTERS = {"clean", "door_muffle", "telephone", "pipe_echo", "bluetooth_tinny"}
+ALLOWED_HUD_STYLES = {"classic", "minimal"}
+ALLOWED_FILTERS = {
+    "clean", "door_muffle", "telephone", "pipe_echo", "bluetooth_tinny",
+    "narrator_intimate", "letterbox_hush",
+}
+ALLOWED_AUDIO_MODES = {"normal", "silence_vacuum", "hush_drop", "hard_cut_end"}
 ALLOWED_SEAMS = {"hard_cut", "flash_cut", "match_zoom", "black_snap", "loop_seamless"}
 
 BUS_SEAT_ROWS_Z = [-1.4, -3.2, -5.0, -6.8, -8.6, -10.4]
@@ -218,10 +225,14 @@ def compile_directors(story_dir: pathlib.Path):
             dur = float(sb.get("dur", 0))
             clip_dur += dur
 
-            # Validate text & speakerTag
+            # Validate text & speakerTag (wordless kinetic climax beats may omit spoken text)
+            wordless = bool(sb.get("wordless", False))
             txt = sb.get("text", "").strip()
-            wc = len(txt.split())
-            if wc == 0 or wc > 14:
+            wc = len(txt.split()) if txt else 0
+            if wordless:
+                if wc > 14:
+                    errors.append(f"{bid}: text word count {wc} exceeds 14 on wordless beat: {txt!r}")
+            elif wc == 0 or wc > 14:
                 errors.append(f"{bid}: text word count {wc} out of range (1..14): {txt!r}")
             tag = sb.get("speakerTag", "")
             if len(tag) > 14:
@@ -235,6 +246,18 @@ def compile_directors(story_dir: pathlib.Path):
             ab = dict(audio_beats.get(bid, {}))
             vb = dict(voice_beats.get(bid, {}))
 
+            # Optional v4.6 viral horror beat fields
+            audio_mode = ab.get("audioMode") or sb.get("audioMode")
+            if audio_mode is not None and audio_mode not in ALLOWED_AUDIO_MODES:
+                errors.append(f"{bid}: invalid audioMode {audio_mode!r}")
+            color_wash = lb.get("colorWash") or cb.get("colorWash")
+            rgb_split = lb.get("rgbSplit") if "rgbSplit" in lb else cb.get("rgbSplit")
+            dof_blur = lb.get("dofBlur") if "dofBlur" in lb else cb.get("dofBlur")
+            overlay = cb.get("overlay") or lb.get("overlay") or sb.get("overlay")
+            cutaway2d = cb.get("cutaway2d") or sb.get("cutaway2d")
+            rapid_cuts = cb.get("rapidCuts")
+            dread_hold = bool(cb.get("dreadHold", False) or sb.get("dreadHold", False) or ab.get("dreadHold", False))
+
             # Resolve optional location reference from 03_set_bible.json
             env = cb.get("environment")
             if isinstance(env, str) and env in set_locs:
@@ -245,6 +268,8 @@ def compile_directors(story_dir: pathlib.Path):
                     if k != "ref":
                         base_env[k] = v
                 env = base_env
+            if env is None and cutaway2d:
+                env = {"type": "corridor"}
             if not isinstance(env, dict) or env.get("type") not in ALLOWED_ENVS:
                 errors.append(f"{bid}: invalid or missing environment.type {env!r}")
 
@@ -266,15 +291,27 @@ def compile_directors(story_dir: pathlib.Path):
                     errors.append(f"{bid}: invalid cutaway.type {cutaway.get('type')!r}")
                 else:
                     cutaway_count += 1
+            elif cutaway2d is not None:
+                cutaway_count += 1
 
-            # HARD ANTI-REPETITION & KINETIC ACTION AUDIT (v1.7)
-            if len(actions) == 0 and cutaway is None:
-                errors.append(f"{bid}: STATIC BEAT VIOLATION (v1.7) — must have >=1 kinetic action or a mid-beat cutaway")
+            # ANTI-REPETITION & KINETIC ACTION AUDIT (v1.7 reconciled with v1.13 dread holds)
+            is_dread_hold = (
+                audio_mode in ("silence_vacuum", "hush_drop")
+                or dread_hold
+                or overlay is not None
+                or cutaway2d is not None
+                or bool(rapid_cuts)
+            )
+            if len(actions) == 0 and cutaway is None and not is_dread_hold:
+                errors.append(
+                    f"{bid}: STATIC BEAT VIOLATION (v1.7) — must have >=1 kinetic action, mid-beat cutaway, "
+                    "or explicit dreadHold / silence_vacuum / hush_drop / overlay"
+                )
             else:
                 kinetic_count += 1
 
             shot_sig = (env.get("type") if isinstance(env, dict) else None, cam_move)
-            if prev_shot_sig == shot_sig and cutaway is None:
+            if prev_shot_sig == shot_sig and cutaway is None and cutaway2d is None and not rapid_cuts and not is_dread_hold:
                 errors.append(f"{bid}: REPETITIVE ANGLE VIOLATION (v1.7) — consecutive beats share {shot_sig} without cutaway")
             prev_shot_sig = shot_sig
 
@@ -300,10 +337,17 @@ def compile_directors(story_dir: pathlib.Path):
                     errors.append(f"{bid}: entity charId {ecid!r} not in 02_cast_bible.json")
             audit_vehicle_spatial(bid, env, entities, actions, errors)
 
+            # Merge character-level and beat-level ElevenLabs overrides so studio UI receives them directly
+            ch = char_map.get(sp_id, {})
+            merged_el_settings = dict(ch.get("elevenLabsSettings", {}))
+            if isinstance(vb.get("elevenLabsSettings"), dict):
+                merged_el_settings.update(vb["elevenLabsSettings"])
+            el_prompt_text = vb.get("elevenLabsPromptText", txt)
+
             beat_out = {
                 "id": bid,
                 "dur": dur,
-                "scene": "hallway_dark",  # 2D fallback compatibility enum
+                "scene": cb.get("scene") or sb.get("scene") or "hallway_dark",  # 2D fallback / cutaway enum
                 "schemaVersion": "3.0",
                 "visualNote": sb.get("visualNote", ""),
                 "cast": [e.get("charId") or e.get("id") for e in entities if (e.get("charId") or e.get("id"))],
@@ -312,6 +356,8 @@ def compile_directors(story_dir: pathlib.Path):
                 "rule": sb.get("rule", ""),
                 "highlightColor": sb.get("highlightColor", d1.get("look", {}).get("highlightHex", "#FACC15")),
                 "text": txt,
+                "elevenLabsSettings": merged_el_settings,
+                "elevenLabsPromptText": el_prompt_text,
                 "environment": env,
                 "cameraMove": cam_move,
                 "cameraPos": cb.get("cameraPos", [0, 1.38, 0.35]),
@@ -327,14 +373,31 @@ def compile_directors(story_dir: pathlib.Path):
                 "sfxOffsetSec": ab.get("sfxOffsetSec", 0.0),
                 "actionSfx": action_sfx,
                 "pulse": ab.get("pulse", arc.get("hudStart", 105)),
-                "sceneProps": {}
+                "sceneProps": cb.get("sceneProps", {}),
             }
             if cutaway is not None:
                 beat_out["cutaway"] = cutaway
+            if audio_mode is not None:
+                beat_out["audioMode"] = audio_mode
+            if color_wash is not None:
+                beat_out["colorWash"] = color_wash
+            if rgb_split is not None:
+                beat_out["rgbSplit"] = rgb_split
+            if dof_blur is not None:
+                beat_out["dofBlur"] = dof_blur
+            if overlay is not None:
+                beat_out["overlay"] = overlay
+            if cutaway2d is not None:
+                beat_out["cutaway2d"] = cutaway2d
+            if rapid_cuts is not None:
+                beat_out["rapidCuts"] = rapid_cuts
+            if wordless:
+                beat_out["wordless"] = True
+            if dread_hold:
+                beat_out["dreadHold"] = True
 
             merged_beats.append(beat_out)
 
-            ch = char_map.get(sp_id, {})
             voice_sheet.append({
                 "storyId": d1.get("storyId", "story"),
                 "episodeNumber": int(d1.get("episodeNumber", 1)),
@@ -346,9 +409,9 @@ def compile_directors(story_dir: pathlib.Path):
                 "voiceSlot": ch.get("voiceSlot", "narrator"),
                 "voiceFilter": ch.get("voiceFilter", "clean"),
                 "elevenLabsPersona": ch.get("elevenLabsPersona", ""),
-                "elevenLabsSettings": ch.get("elevenLabsSettings", {}),
+                "elevenLabsSettings": merged_el_settings,
                 "deliveryNote": vb.get("deliveryNote", ""),
-                "elevenLabsPromptText": vb.get("elevenLabsPromptText", txt),
+                "elevenLabsPromptText": el_prompt_text,
                 "text": txt,
             })
 
@@ -359,6 +422,10 @@ def compile_directors(story_dir: pathlib.Path):
         hud_mode = arc.get("hudMode", "pulse")
         if hud_mode not in ALLOWED_HUD:
             errors.append(f"Clip {c_idx}: invalid hudMode {hud_mode!r}")
+
+        hud_style = s_clip.get("hudStyle") or arc.get("hudStyle") or d1.get("hudStyle")
+        if hud_style is not None and hud_style not in ALLOWED_HUD_STYLES:
+            errors.append(f"Clip {c_idx}: invalid hudStyle {hud_style!r}")
 
         seam_in = s_clip.get("seamIn", "hard_cut")
         seam_out = s_clip.get("seamOut", "black_snap" if c_idx == total_clips and d1.get("mode") == "cliffhanger" else "hard_cut")
@@ -390,6 +457,8 @@ def compile_directors(story_dir: pathlib.Path):
             "characters": characters,
             "beats": merged_beats,
         }
+        if hud_style is not None:
+            clip_obj["hudStyle"] = hud_style
         episode_bundle.append(clip_obj)
 
     title = d1.get("title", "")

@@ -78,7 +78,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HORROR SHORTS STUDIO v4.5 — Multi-Story Horror & ElevenLabs Voice Studio</title>
+  <title>HORROR SHORTS STUDIO v4.6 — Viral Horror & ElevenLabs Voice Studio</title>
   <style>
     :root {{
       --bg: #080b13;
@@ -382,6 +382,7 @@ HTML = f"""<!DOCTYPE html>
           </label>
           <label><input id="chkScanlines" type="checkbox" checked /> VHS Scanlines</label>
           <label><input id="chkProMix" type="checkbox" checked /> Pro Audio Mix</label>
+          <label><input id="chkMinimalHud" type="checkbox" /> Minimal HUD</label>
           <label><input id="chkSafeZone" type="checkbox" /> Safe-Zone Guide</label>
           <label><input id="chkStrictLock" type="checkbox" checked /> Strict 10s Lock</label>
         </div>

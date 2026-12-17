@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.15", "totalLearnings": 19, "lastUpdated": "2026-12-17"} -->
+<!-- SKILL_META: {"version": "1.16", "totalLearnings": 20, "lastUpdated": "2026-12-17"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -21,6 +21,7 @@
 ### Story & Pacing (`story`)
 - **[2026-12-06 | v1.0 | PROMOTED] Suffocating Absurdity + Survival Rules (*Creepy Dilemmas* DNA)**: Pair hyper-specific mundane time/flat anchors (`3:07 a.m.`, Flat 4B) with escalating physical claustrophobia, 2–3 numbered survival rules per episode that invert, surreal bureaucratic absurdity, and a full-series seamless loop finale. *(Context: User selected Creepy Dilemmas reference and approved 7-part FLAT 4B series arc.)*
 - **[2026-12-17 | v1.13] 3-Part (~3-Minute) Serialized Cliffhanger Arc + Breathing Tension (Not Nonstop Chaos)**: Default new horror series to tight 3-part (~3-minute total: 3 x 60s episodes) serialized arcs where every 60s part ends on a sharp cliffhanger (Part 3 delivers the recontextualization twist or loop). Let suspense breathe across parts instead of forcing nonstop action every 10s; use Verbalized Sampling anti-cliché ideation, adrenaline escalation with False Relief Dips, information asymmetry, and a Script Doctor twist pass. *(Context: User clarified stories are 60s parts of a ~3-minute series where every part ends on a cliffhanger, tension can breathe instead of nonstop 10s action, and approved the 4 horror-story-director pillars.)*
+- **[2026-12-17 | v1.16] Viral Tower-Block Horror Blueprint (Spatial Math, Silence Vacuum & Wordless Climax)**: Use shrinking spatial countdown math, 2-3 false relief dips, mundane tech betrayal, silent visual breadcrumbs, rhythmic ~110 BPM thriller pulse with 2-5s silence vacuums, a single hushed polite antagonist line, and a 4-5s wordless rapid-cut hard-cut climax. *(Context: User approved all 3 tiers from the viral TikTok horror teardown.)*
 
 ### Audio (`audio`)
 - **[2026-12-06 | v1.0] Continuous Cross-Seam Horror Drone + Diegetic Voice Filters**: Run a continuous detuned sub-bass drone seamlessly across all 6 × 10s clip boundaries with zero pops, paired with character-specific DSP filters (`door_muffle`, `telephone`, `pipe_echo`, `bluetooth_tinny`) and bulk ElevenLabs MP3 auto-mapping by beat ID. *(Context: Approved in Episode 1–7 production pipeline.)*
@@ -52,3 +53,4 @@
 - `v1.13` (2026-12-17): [LIKE/story] 3-Part (~3-Minute) Serialized Cliffhanger Arc + Breathing Tension (Not Nonstop Chaos).
 - `v1.14` (2026-12-17): [LIKE/visual] 2D Flat-Vector Graphic Horror Face Approved (FLAT 4B Peephole Standard).
 - `v1.15` (2026-12-17): [LIKE/pipeline] Zero-PowerShell 1-Click Browser UI Controls.
+- `v1.16` (2026-12-17): [LIKE/story] Viral Tower-Block Horror Blueprint (Spatial Math, Silence Vacuum & Wordless Climax).

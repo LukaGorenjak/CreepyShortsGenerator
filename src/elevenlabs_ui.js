@@ -17,13 +17,13 @@
   const ROLE_PRESETS = {
     narrator: {
       label: 'NARRATOR',
-      hint: 'Calm, low, deadpan close-mic 3 a.m. narrator',
-      stability: 0.58, similarity_boost: 0.80, style: 0.15, use_speaker_boost: true, speed: 0.94
+      hint: 'Calm, crisp, close-mic 3 a.m. narrator (brisk viral cadence)',
+      stability: 0.58, similarity_boost: 0.80, style: 0.15, use_speaker_boost: true, speed: 1.03
     },
     stalker: {
       label: 'STALKER / MANIAC',
-      hint: 'Overly polite, eerily calm, hushed menace',
-      stability: 0.42, similarity_boost: 0.78, style: 0.32, use_speaker_boost: true, speed: 0.90
+      hint: 'Calm, overly polite, hushed quiet menace (zero cartoon growl)',
+      stability: 0.55, similarity_boost: 0.78, style: 0.18, use_speaker_boost: true, speed: 0.88
     },
     operator: {
       label: 'OPERATOR / INTERCOM',
@@ -297,8 +297,10 @@
       style: Number(lineS.style ?? preset.style),
       use_speaker_boost: preset.use_speaker_boost
     };
-    if (typeof preset.speed === 'number' && modelId !== 'eleven_v3') {
-      voiceSettings.speed = preset.speed;
+    const rawSpeed = lineS.speed !== undefined && lineS.speed !== null ? Number(lineS.speed) : preset.speed;
+    const resolvedSpeed = Number.isFinite(rawSpeed) ? Math.max(0.7, Math.min(1.2, rawSpeed)) : preset.speed;
+    if (typeof resolvedSpeed === 'number' && modelId !== 'eleven_v3') {
+      voiceSettings.speed = resolvedSpeed;
     }
 
     const body = {

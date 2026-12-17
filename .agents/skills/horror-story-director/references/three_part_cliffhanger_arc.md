@@ -4,8 +4,15 @@ Designed for **3 × 60-second vertical Shorts** (total ~3 minutes) that work bot
 
 ## Pacing Philosophy: Breathing Tension > Nonstop Noise
 - **Do NOT force frantic action every 10 seconds.** Constant chaos numbs the viewer and kills genuine creepiness.
-- Instead, alternate **slow, suffocating suspense-by-delay** (holding on a dreaded object, waiting for a door chain to pull taut, watching a tiny anomaly unfold) with **sharp adrenaline spikes** when a trap snaps or a rule breaks.
-- Every 60-second part MUST deliver at least **2 distinct value turns** and end on an **irresistible cliffhanger** (Parts 1 & 2) or **recontextualization twist/loop** (Part 3).
+- Instead, alternate **slow, suffocating suspense-by-delay** (holding on a dreaded object, a `2–5s` `silence_vacuum` countdown, waiting for a door chain to pull taut) with **sharp adrenaline spikes** when a trap snaps or a rule breaks.
+- Every 60-second part MUST deliver at least **2 distinct value turns**, **2–3 stacked False Relief Dips** across the arc, and end on an **irresistible cliffhanger** (Parts 1 & 2) or **wordless kinetic hard-cut / recontextualization twist** (Part 3).
+
+## Five Viral Horror Multipliers (Proven Retention Mechanics)
+1. **Spatial Countdown Math:** Quantify the shrinking margin with concrete numbers (`32 doors → Floor 5 / 2.7 m → under-door light strip → peephole → straining chain`). Spatial math beats vague "something is in the dark" dread.
+2. **1 Sharp In-Media-Res Inverted Rule:** You don't need 3 rules per 60s episode. A single razor-sharp rule dropped mid-crisis (`Rule 4: Not a sound`) implies deeper lore (driving binge clicks) and hits twice as hard when inverted (normal neighbors snore/watch TV, so unnatural silence is what exposes you).
+3. **Mundane Tech / Everyday Friction Betrayal:** Never rely on a stupid protagonist mistake. Let relatable modern tech betray them—a dead phone booting to `3%` right as they dial `999`, hijacked by an automated gig-app call that buzzes *once* on hardwood like a drill.
+4. **Silent Visual Breadcrumbs (10–30s Pre-Payoff):** Plant 2–3 un-narrated clues early (wet snow footprints, ripped jacket sleeve, delivery order banner, antagonist holding the victim's named bag 13s before saying their name) to drive rewatches and comment theories.
+5. **1-Line Polite Antagonist + 4–5s Wordless Kinetic Hard-Cut Climax:** Save the antagonist's voice for a single ≤6-word hushed, mundane personal line (*"Reece. You forgot your bag."*), then drop narration completely for 4–5s of rapid-cut physical impact/foley chaos cutting dead (`audioMode: "hard_cut_end"`) right before the chain snaps.
 
 ---
 
