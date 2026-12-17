@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.16", "totalLearnings": 20, "lastUpdated": "2026-12-17"} -->
+<!-- SKILL_META: {"version": "1.17", "totalLearnings": 21, "lastUpdated": "2026-12-17"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -35,6 +35,7 @@
 ## Explicit Corrections & Anti-Patterns (Never Repeat)
 - **[2026-12-06 | v1.1 | PROMOTED] Reject Primitive Box/Circle Placeholders & Label Crutches**: Never represent props (trainers, lamps, mugs, beds, phones, coats, drains) as plain rectangles/ellipses with text labels pasted on top, and never allow `RULE X` banners to overlap tall focal UIs (`hasRule` dynamic clearance below `y = 515`). *(Context: Visual QA + user feedback on object recognizability.)*
 - **[2026-12-10 | v1.7] No Repetitive Static 3.5s Clips — Require Kinetic Action Every Beat**: Never hold a beat on a single slow zoom or reuse the same static room angles back-to-back. Every 3s beat must include kinetic horror action (e.g., entity lunge, peek-and-duck, head-snap, lights cascading off toward camera, door slam/rattle, whip-pan behind, sprint bob, or mid-beat cutaway) using story-agnostic composable 3D environments and timed actions[] rather than hardcoded single-story scene enums. *(Context: User flagged that current reels feel repetitive with too little action happening and wants the system built for many unique stories)*
+- **[2026-12-17 | v1.17] Never Pitch-Shift Voices or Overlap Beats**: Always play ElevenLabs voiceovers at native playbackRate 1.0 (never Web Audio speed-up pitch-shift), auto-fit beat duration to voice length + 0.24s breathing gap by default, and strictly clamp voice playback to beat end so consecutive lines never overlap. *(Context: User reported narrator overspeaking Rule 1 and both narrator & stalker sounding unnaturally high-pitched from 1.22x playbackRate.)*
 
 ## Versioned Evolution Log
 - `v1.0` (2026-12-06): Initial 9:16 modular 6×10s-clip horror Shorts skill (`SKILL.md`, Schema v2.0, validator script).
@@ -54,3 +55,4 @@
 - `v1.14` (2026-12-17): [LIKE/visual] 2D Flat-Vector Graphic Horror Face Approved (FLAT 4B Peephole Standard).
 - `v1.15` (2026-12-17): [LIKE/pipeline] Zero-PowerShell 1-Click Browser UI Controls.
 - `v1.16` (2026-12-17): [LIKE/story] Viral Tower-Block Horror Blueprint (Spatial Math, Silence Vacuum & Wordless Climax).
+- `v1.17` (2026-12-17): [AVOID/audio] Never Pitch-Shift Voices or Overlap Beats.

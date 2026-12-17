@@ -29,7 +29,7 @@
     voiceNames: new Map(),   // beatId -> filename
     voiceRawBytes: new Map(), // beatId -> ArrayBuffer (for ZIP export & cache)
     singleAuditionCtx: null,
-    strictClipLock: true,
+    strictClipLock: false,
     showSafeZoneGuide: false,
     renderMode: 'dither8', // 'dither8' (8-Bit Ditherpunk Uncanny 3D), '3d' (PSX/VHS), or '2d' (Flat-Vector)
     vhsScanlines: true,
@@ -97,18 +97,13 @@
       const clipBeats = [];
       (clip.beats || []).forEach((beat, bi) => {
         let dur = Number(beat.dur) || 3.0;
-        let audioPlaybackRate = 1.0;
+        // Never pitch-shift voices: always play at native 1.0x rate in both modes
+        const audioPlaybackRate = 1.0;
 
         const vBuf = state.voiceBuffers.get(beat.id);
-        if (vBuf) {
-          if (state.strictClipLock) {
-            // Keep 10.0s clip locked; gently speed up only if voice slightly exceeds beat dur
-            if (vBuf.duration > dur) {
-              audioPlaybackRate = Math.min(1.22, (vBuf.duration + 0.08) / dur);
-            }
-          } else {
-            dur = Math.max(1.2, Number((vBuf.duration + 0.16).toFixed(2)));
-          }
+        if (vBuf && !state.strictClipLock) {
+          // Auto-fit beat duration to actual voice length + crisp 0.24s breathing gap
+          dur = Math.max(Number(beat.dur) || 3.0, Number((vBuf.duration + 0.24).toFixed(2)));
         }
 
         const item = {
@@ -119,7 +114,7 @@
           clipCharMap: charMap,
           dur,
           audioPlaybackRate,
-          voiceDurSec: vBuf ? Math.min(dur, vBuf.duration / audioPlaybackRate) : null,
+          voiceDurSec: vBuf ? Math.min(dur, vBuf.duration) : null,
           globalStart: cursor,
           globalEnd: cursor + dur
         };
@@ -805,13 +800,17 @@
       renderPreview();
     };
 
-    document.getElementById('chkStrictLock').onchange = (e) => {
-      state.strictClipLock = e.target.checked;
-      state.timeline = buildTimeline(state.rawJson);
-      rebuildClipTabsUI();
-      rebuildBeatListUI();
-      renderPreview();
-    };
+    const chkStrictLock = document.getElementById('chkStrictLock');
+    if (chkStrictLock) {
+      chkStrictLock.checked = state.strictClipLock;
+      chkStrictLock.onchange = (e) => {
+        state.strictClipLock = e.target.checked;
+        state.timeline = buildTimeline(state.rawJson);
+        rebuildClipTabsUI();
+        rebuildBeatListUI();
+        renderPreview();
+      };
+    }
 
     const modeSelect = document.getElementById('selRenderMode');
     if (modeSelect) {

@@ -309,7 +309,7 @@
           <label><input id="chkProMix" type="checkbox" checked /> Pro Audio Mix</label>
           <label><input id="chkMinimalHud" type="checkbox" /> Minimal HUD</label>
           <label><input id="chkSafeZone" type="checkbox" /> Safe-Zone Guide</label>
-          <label><input id="chkStrictLock" type="checkbox" checked /> Strict 10s Lock</label>
+          <label title="Keep clips locked to exact 10.0s (may trim long voice lines without pitch-shifting)"><input id="chkStrictLock" type="checkbox" /> Strict 10s Lock</label>
         </div>
       </header>
 
@@ -11640,23 +11640,23 @@
       : (filterType || 'clean');
 
     if (resolvedFilter === 'narrator_intimate') {
-      // Broadcast close-mic chain: 80Hz HPF clears sub-drone clash, +2.5dB 180Hz chest warmth, +3dB 3.2kHz phone clarity
+      // Warm deep broadcast close-mic chain: 65Hz HPF preserves baritone chest lows, +3.0dB 160Hz warmth, gentle +1.2dB 3kHz clarity
       const hp = ctx.createBiquadFilter();
       hp.type = 'highpass';
-      hp.frequency.value = 80;
+      hp.frequency.value = 65;
       hp.Q.value = 0.7;
 
       const warmth = ctx.createBiquadFilter();
       warmth.type = 'peaking';
-      warmth.frequency.value = 180;
+      warmth.frequency.value = 160;
       warmth.Q.value = 0.9;
-      warmth.gain.value = 2.5;
+      warmth.gain.value = 3.0;
 
       const presence = ctx.createBiquadFilter();
       presence.type = 'peaking';
-      presence.frequency.value = 3200;
+      presence.frequency.value = 3000;
       presence.Q.value = 1.1;
-      presence.gain.value = 3.0;
+      presence.gain.value = 1.2;
 
       source.connect(hp);
       hp.connect(warmth);
@@ -12790,28 +12790,57 @@
       // ElevenLabs voice clip if uploaded for this beat ID
       const audioBuf = voiceMap && voiceMap.get(item.beat.id);
       if (audioBuf) {
-        const src = ctx.createBufferSource();
-        src.buffer = audioBuf;
-        const rate = item.audioPlaybackRate || 1.0;
-        src.playbackRate.value = rate;
-
+        // NEVER pitch-shift voices: hard-lock native playbackRate = 1.0
+        const rate = 1.0;
         const charObj = item.clipCharMap[item.beat.speakerCharacterId];
         const filterType = item.beat.voiceFilter || (charObj ? charObj.voiceFilter : 'clean');
-        connectWithVoiceFilter(ctx, src, comp, filterType, voiceVolume, proMix);
 
         if (bStart >= windowStartSec) {
-          const maxPlay = Math.min(audioBuf.duration / rate, windowEndSec - bStart);
+          const beatCap = Math.max(0, (bEnd - bStart) - 0.03);
+          const maxPlay = Math.min(audioBuf.duration, beatCap, windowEndSec - bStart);
           if (maxPlay > 0.02) {
+            const src = ctx.createBufferSource();
+            src.buffer = audioBuf;
+            src.playbackRate.value = rate;
+
+            const clipEnv = ctx.createGain();
+            clipEnv.gain.value = 1.0;
+            src.connect(clipEnv);
+            connectWithVoiceFilter(ctx, clipEnv, comp, filterType, voiceVolume, proMix);
+
             const localStart = bStart - windowStartSec;
-            src.start(ctxStart + localStart, 0, maxPlay * rate);
+            const tStart = ctxStart + localStart;
+            if (maxPlay < audioBuf.duration - 0.005) {
+              const fadeDur = Math.min(0.025, maxPlay * 0.4);
+              clipEnv.gain.setValueAtTime(1.0, tStart);
+              clipEnv.gain.setValueAtTime(1.0, Math.max(tStart, tStart + maxPlay - fadeDur));
+              clipEnv.gain.linearRampToValueAtTime(0.001, tStart + maxPlay);
+            }
+            src.start(tStart, 0, maxPlay);
             voiceWindows.push([localStart, localStart + maxPlay]);
           }
         } else {
-          const skipSec = (windowStartSec - bStart) * rate;
+          const skipSec = windowStartSec - bStart;
           const remain = audioBuf.duration - skipSec;
-          if (remain > 0.02) {
-            const playDur = Math.min(remain / rate, windowEndSec - windowStartSec);
-            src.start(ctxStart, skipSec, playDur * rate);
+          const beatRemainCap = Math.max(0, (bEnd - windowStartSec) - 0.03);
+          const playDur = Math.min(remain, beatRemainCap, windowEndSec - windowStartSec);
+          if (remain > 0.02 && playDur > 0.02) {
+            const src = ctx.createBufferSource();
+            src.buffer = audioBuf;
+            src.playbackRate.value = rate;
+
+            const clipEnv = ctx.createGain();
+            clipEnv.gain.value = 1.0;
+            src.connect(clipEnv);
+            connectWithVoiceFilter(ctx, clipEnv, comp, filterType, voiceVolume, proMix);
+
+            if (playDur < remain - 0.005) {
+              const fadeDur = Math.min(0.025, playDur * 0.4);
+              clipEnv.gain.setValueAtTime(1.0, ctxStart);
+              clipEnv.gain.setValueAtTime(1.0, Math.max(ctxStart, ctxStart + playDur - fadeDur));
+              clipEnv.gain.linearRampToValueAtTime(0.001, ctxStart + playDur);
+            }
+            src.start(ctxStart, skipSec, playDur);
             voiceWindows.push([0, playDur]);
           }
         }
@@ -13494,8 +13523,8 @@
   const ROLE_PRESETS = {
     narrator: {
       label: 'NARRATOR',
-      hint: 'Calm, crisp, close-mic 3 a.m. narrator (brisk viral cadence)',
-      stability: 0.58, similarity_boost: 0.80, style: 0.15, use_speaker_boost: true, speed: 1.03
+      hint: 'Calm, deep, close-mic 3 a.m. narrator',
+      stability: 0.58, similarity_boost: 0.80, style: 0.15, use_speaker_boost: true, speed: 0.98
     },
     stalker: {
       label: 'STALKER / MANIAC',
@@ -14297,7 +14326,7 @@
     voiceNames: new Map(),   // beatId -> filename
     voiceRawBytes: new Map(), // beatId -> ArrayBuffer (for ZIP export & cache)
     singleAuditionCtx: null,
-    strictClipLock: true,
+    strictClipLock: false,
     showSafeZoneGuide: false,
     renderMode: 'dither8', // 'dither8' (8-Bit Ditherpunk Uncanny 3D), '3d' (PSX/VHS), or '2d' (Flat-Vector)
     vhsScanlines: true,
@@ -14365,18 +14394,13 @@
       const clipBeats = [];
       (clip.beats || []).forEach((beat, bi) => {
         let dur = Number(beat.dur) || 3.0;
-        let audioPlaybackRate = 1.0;
+        // Never pitch-shift voices: always play at native 1.0x rate in both modes
+        const audioPlaybackRate = 1.0;
 
         const vBuf = state.voiceBuffers.get(beat.id);
-        if (vBuf) {
-          if (state.strictClipLock) {
-            // Keep 10.0s clip locked; gently speed up only if voice slightly exceeds beat dur
-            if (vBuf.duration > dur) {
-              audioPlaybackRate = Math.min(1.22, (vBuf.duration + 0.08) / dur);
-            }
-          } else {
-            dur = Math.max(1.2, Number((vBuf.duration + 0.16).toFixed(2)));
-          }
+        if (vBuf && !state.strictClipLock) {
+          // Auto-fit beat duration to actual voice length + crisp 0.24s breathing gap
+          dur = Math.max(Number(beat.dur) || 3.0, Number((vBuf.duration + 0.24).toFixed(2)));
         }
 
         const item = {
@@ -14387,7 +14411,7 @@
           clipCharMap: charMap,
           dur,
           audioPlaybackRate,
-          voiceDurSec: vBuf ? Math.min(dur, vBuf.duration / audioPlaybackRate) : null,
+          voiceDurSec: vBuf ? Math.min(dur, vBuf.duration) : null,
           globalStart: cursor,
           globalEnd: cursor + dur
         };
@@ -15073,13 +15097,17 @@
       renderPreview();
     };
 
-    document.getElementById('chkStrictLock').onchange = (e) => {
-      state.strictClipLock = e.target.checked;
-      state.timeline = buildTimeline(state.rawJson);
-      rebuildClipTabsUI();
-      rebuildBeatListUI();
-      renderPreview();
-    };
+    const chkStrictLock = document.getElementById('chkStrictLock');
+    if (chkStrictLock) {
+      chkStrictLock.checked = state.strictClipLock;
+      chkStrictLock.onchange = (e) => {
+        state.strictClipLock = e.target.checked;
+        state.timeline = buildTimeline(state.rawJson);
+        rebuildClipTabsUI();
+        rebuildBeatListUI();
+        renderPreview();
+      };
+    }
 
     const modeSelect = document.getElementById('selRenderMode');
     if (modeSelect) {

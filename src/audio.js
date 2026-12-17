@@ -28,23 +28,23 @@
       : (filterType || 'clean');
 
     if (resolvedFilter === 'narrator_intimate') {
-      // Broadcast close-mic chain: 80Hz HPF clears sub-drone clash, +2.5dB 180Hz chest warmth, +3dB 3.2kHz phone clarity
+      // Warm deep broadcast close-mic chain: 65Hz HPF preserves baritone chest lows, +3.0dB 160Hz warmth, gentle +1.2dB 3kHz clarity
       const hp = ctx.createBiquadFilter();
       hp.type = 'highpass';
-      hp.frequency.value = 80;
+      hp.frequency.value = 65;
       hp.Q.value = 0.7;
 
       const warmth = ctx.createBiquadFilter();
       warmth.type = 'peaking';
-      warmth.frequency.value = 180;
+      warmth.frequency.value = 160;
       warmth.Q.value = 0.9;
-      warmth.gain.value = 2.5;
+      warmth.gain.value = 3.0;
 
       const presence = ctx.createBiquadFilter();
       presence.type = 'peaking';
-      presence.frequency.value = 3200;
+      presence.frequency.value = 3000;
       presence.Q.value = 1.1;
-      presence.gain.value = 3.0;
+      presence.gain.value = 1.2;
 
       source.connect(hp);
       hp.connect(warmth);
@@ -1178,28 +1178,57 @@
       // ElevenLabs voice clip if uploaded for this beat ID
       const audioBuf = voiceMap && voiceMap.get(item.beat.id);
       if (audioBuf) {
-        const src = ctx.createBufferSource();
-        src.buffer = audioBuf;
-        const rate = item.audioPlaybackRate || 1.0;
-        src.playbackRate.value = rate;
-
+        // NEVER pitch-shift voices: hard-lock native playbackRate = 1.0
+        const rate = 1.0;
         const charObj = item.clipCharMap[item.beat.speakerCharacterId];
         const filterType = item.beat.voiceFilter || (charObj ? charObj.voiceFilter : 'clean');
-        connectWithVoiceFilter(ctx, src, comp, filterType, voiceVolume, proMix);
 
         if (bStart >= windowStartSec) {
-          const maxPlay = Math.min(audioBuf.duration / rate, windowEndSec - bStart);
+          const beatCap = Math.max(0, (bEnd - bStart) - 0.03);
+          const maxPlay = Math.min(audioBuf.duration, beatCap, windowEndSec - bStart);
           if (maxPlay > 0.02) {
+            const src = ctx.createBufferSource();
+            src.buffer = audioBuf;
+            src.playbackRate.value = rate;
+
+            const clipEnv = ctx.createGain();
+            clipEnv.gain.value = 1.0;
+            src.connect(clipEnv);
+            connectWithVoiceFilter(ctx, clipEnv, comp, filterType, voiceVolume, proMix);
+
             const localStart = bStart - windowStartSec;
-            src.start(ctxStart + localStart, 0, maxPlay * rate);
+            const tStart = ctxStart + localStart;
+            if (maxPlay < audioBuf.duration - 0.005) {
+              const fadeDur = Math.min(0.025, maxPlay * 0.4);
+              clipEnv.gain.setValueAtTime(1.0, tStart);
+              clipEnv.gain.setValueAtTime(1.0, Math.max(tStart, tStart + maxPlay - fadeDur));
+              clipEnv.gain.linearRampToValueAtTime(0.001, tStart + maxPlay);
+            }
+            src.start(tStart, 0, maxPlay);
             voiceWindows.push([localStart, localStart + maxPlay]);
           }
         } else {
-          const skipSec = (windowStartSec - bStart) * rate;
+          const skipSec = windowStartSec - bStart;
           const remain = audioBuf.duration - skipSec;
-          if (remain > 0.02) {
-            const playDur = Math.min(remain / rate, windowEndSec - windowStartSec);
-            src.start(ctxStart, skipSec, playDur * rate);
+          const beatRemainCap = Math.max(0, (bEnd - windowStartSec) - 0.03);
+          const playDur = Math.min(remain, beatRemainCap, windowEndSec - windowStartSec);
+          if (remain > 0.02 && playDur > 0.02) {
+            const src = ctx.createBufferSource();
+            src.buffer = audioBuf;
+            src.playbackRate.value = rate;
+
+            const clipEnv = ctx.createGain();
+            clipEnv.gain.value = 1.0;
+            src.connect(clipEnv);
+            connectWithVoiceFilter(ctx, clipEnv, comp, filterType, voiceVolume, proMix);
+
+            if (playDur < remain - 0.005) {
+              const fadeDur = Math.min(0.025, playDur * 0.4);
+              clipEnv.gain.setValueAtTime(1.0, ctxStart);
+              clipEnv.gain.setValueAtTime(1.0, Math.max(ctxStart, ctxStart + playDur - fadeDur));
+              clipEnv.gain.linearRampToValueAtTime(0.001, ctxStart + playDur);
+            }
+            src.start(ctxStart, skipSec, playDur);
             voiceWindows.push([0, playDur]);
           }
         }

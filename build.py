@@ -384,7 +384,7 @@ HTML = f"""<!DOCTYPE html>
           <label><input id="chkProMix" type="checkbox" checked /> Pro Audio Mix</label>
           <label><input id="chkMinimalHud" type="checkbox" /> Minimal HUD</label>
           <label><input id="chkSafeZone" type="checkbox" /> Safe-Zone Guide</label>
-          <label><input id="chkStrictLock" type="checkbox" checked /> Strict 10s Lock</label>
+          <label title="Keep clips locked to exact 10.0s (may trim long voice lines without pitch-shifting)"><input id="chkStrictLock" type="checkbox" /> Strict 10s Lock</label>
         </div>
       </header>
 
