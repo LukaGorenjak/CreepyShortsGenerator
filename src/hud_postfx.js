@@ -723,13 +723,20 @@
         ctx.save();
         const label = beat.speakerTag.toUpperCase().slice(0, 18);
         if (isMinimal) {
-          ctx.font = '800 24px "Montserrat", "Poppins", "Arial Black", sans-serif';
+          ctx.font = '900 28px "Montserrat", "Poppins", "Arial Black", sans-serif';
+          const tagTxt = `— ${label} —`;
+          const tw = ctx.measureText(tagTxt).width + 40;
+          ctx.fillStyle = 'rgba(6,10,18,0.86)';
+          ctx.strokeStyle = 'rgba(239,68,68,0.55)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(CAPTION_CX - tw / 2, speakerY - 22, tw, 44, 22);
+          ctx.fill();
+          ctx.stroke();
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.shadowColor = 'rgba(0,0,0,0.9)';
-          ctx.shadowBlur = 8;
-          ctx.fillStyle = beat.highlightColor || '#f87171';
-          ctx.fillText(`— ${label} —`, CAPTION_CX, speakerY);
+          ctx.fillStyle = '#fca5a5';
+          ctx.fillText(tagTxt, CAPTION_CX, speakerY + 1);
         } else {
           ctx.font = '900 26px monospace';
           const tw = Math.max(150, ctx.measureText(label.slice(0, 14)).width + 44);

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "carwashbay3",
+  "storyLabel": "BAY 3 CAR WASH",
+  "storySubtitle": "Behind The Latch \u00b7 2D Rollover Car Wash 3-Part Series",
+  "hudUnitLabel": "BAY 3",
+  "preferredRenderMode": "2d",
+  "hudStyle": "minimal",
+  "episodeNumber": 2,
+  "episodeTitle": "BAY 3 CAR WASH \u2014 PART 2: SPARE FOB",
+  "title": "3:15 AM: He Has My Spare Car Key Inside Bay 3 \ud83d\udd12 (Part 2)",
+  "description": "3:15 a.m. Your hazards blink on by themselves inside Bay 3\u2014then your spare key fob chirps from outside the glass. Part 2 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [
+    3,
+    15,
+    0
+  ],
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#060a12",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "rules": [
+    "RULE 2: STAY INSIDE. DO NOT OPEN THE DOORS."
+  ],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "HAZARDS ON",
+      "hudMode": "pulse",
+      "hudStart": 122,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "FALSE RELIEF",
+      "hudMode": "pulse",
+      "hudStart": 112,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "NO SIGNAL",
+      "hudMode": "pulse",
+      "hudStart": 124,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "EXIT GREEN",
+      "hudMode": "pulse",
+      "hudStart": 132,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "UNLOCKED",
+      "hudMode": "pulse",
+      "hudStart": 148,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "THE BOOT",
+      "hudMode": "pulse",
+      "hudStart": 164,
+      "hudStyle": "minimal",
+      "seamOut": "black_snap"
+    }
+  ]
+}

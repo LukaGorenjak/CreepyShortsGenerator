@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "carwashbay3",
+  "storyLabel": "BAY 3 CAR WASH",
+  "storySubtitle": "Behind The Latch \u00b7 2D Rollover Car Wash 3-Part Series",
+  "hudUnitLabel": "BAY 3",
+  "preferredRenderMode": "2d",
+  "hudStyle": "minimal",
+  "episodeNumber": 3,
+  "episodeTitle": "BAY 3 CAR WASH \u2014 PART 3: STAGE SIX",
+  "title": "3:16 AM: 'Owen. Your Boot Is Open.' \ud83d\udd12 (Part 3 Finale)",
+  "description": "3:16 a.m. Your boot is open behind you. 18 seconds left on Stage 6\u2014and a rubber blade starts wiping the foam off your window. Part 3 Finale. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [
+    3,
+    16,
+    0
+  ],
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#060a12",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "rules": [
+    "RULE 2: STAY INSIDE. DO NOT OPEN THE DOORS."
+  ],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "STAGE FIVE",
+      "hudMode": "pulse",
+      "hudStart": 136,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "EIGHTEEN SECONDS",
+      "hudMode": "pulse",
+      "hudStart": 146,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "DEAD BLOWERS",
+      "hudMode": "pulse",
+      "hudStart": 152,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "WIPE ONE & TWO",
+      "hudMode": "pulse",
+      "hudStart": 162,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "THE VOICE",
+      "hudMode": "pulse",
+      "hudStart": 174,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "OPEN BOOT",
+      "hudMode": "pulse",
+      "hudStart": 184,
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "black_snap"
+    }
+  ]
+}

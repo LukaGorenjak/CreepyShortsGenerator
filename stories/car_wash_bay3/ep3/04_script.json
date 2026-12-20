@@ -1,0 +1,227 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "STAGE FIVE",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep3_c1_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "3:16 a.m. Your rear boot stands three inches open behind you.",
+          "visualNote": "2D carwash_rearview_mirror"
+        },
+        {
+          "id": "cw3_ep3_c1_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Stage five wax coats every window in blinding white mist.",
+          "visualNote": "2D carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep3_c1_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You slide silently into the passenger footwell, covering your mouth.",
+          "visualNote": "2D carwash_interior_crouch"
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "EIGHTEEN SECONDS",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep3_c2_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Heavy wet boots step past your front wing. Zero point eight metres.",
+          "visualNote": "2D carwash_bay_blueprint"
+        },
+        {
+          "id": "cw3_ep3_c2_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "The overhead screen flips: STAGE SIX DRY \u2014 EIGHTEEN SECONDS.",
+          "visualNote": "2D carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep3_c2_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Survive eighteen seconds, and the exit shutter opens automatically.",
+          "visualNote": "2D carwash_interior_crouch"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "DEAD BLOWERS",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep3_c3_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The roof dryers roar\u2014then cut dead at nine seconds left.",
+          "visualNote": "2D carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep3_c3_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "No fans. No pumps. Only rain ticking on the roof.",
+          "visualNote": "2D carwash_interior_crouch"
+        },
+        {
+          "id": "cw3_ep3_c3_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Slowly, a rubber blade drags across the driver's glass.",
+          "visualNote": "2D carwash_side_window_reveal"
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "WIPE ONE & TWO",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep3_c4_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "First stroke. Only two sunken bloodshot eyes fill the slit.",
+          "visualNote": "2D carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep3_c4_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Staring straight down into the footwell. Not blinking once.",
+          "visualNote": "2D carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep3_c4_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Second stroke. Pale gaunt cheeks emerge through dripping foam.",
+          "visualNote": "2D carwash_side_window_reveal"
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "THE VOICE",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep3_c5_b1",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Third stroke clears the glass. He smiles against the window.",
+          "visualNote": "2D carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep3_c5_b2",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your car Bluetooth crackles quietly inside the dark cabin:",
+          "visualNote": "2D carwash_dashboard_bt"
+        },
+        {
+          "id": "cw3_ep3_c5_b3",
+          "dur": 3.6,
+          "speakerCharacterId": "attendant",
+          "speakerTag": "ATTENDANT",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Owen. Your boot is open.",
+          "visualNote": "2D carwash_side_window_reveal"
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "OPEN BOOT",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep3_c6_b1",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Behind your seat, the rear parcel shelf drops with a thud.",
+          "visualNote": "2D carwash_rearview_mirror"
+        },
+        {
+          "id": "cw3_ep3_c6_b2",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "A wet gloved hand grips the headrest inches behind your ear.",
+          "visualNote": "2D carwash_rearview_mirror"
+        },
+        {
+          "id": "cw3_ep3_c6_b3",
+          "dur": 4.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "",
+          "visualNote": "2D carwash_side_window_reveal",
+          "wordless": true
+        }
+      ]
+    }
+  ]
+}

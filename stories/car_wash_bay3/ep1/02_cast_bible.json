@@ -1,0 +1,45 @@
+{
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "appearance": null
+    },
+    {
+      "id": "attendant",
+      "name": "ATTENDANT",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.16,
+        "speed": 0.88
+      },
+      "appearance": {
+        "skinTone": "#b4afa4",
+        "hairStyle": "short",
+        "hairColor": "#141820",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#eab308",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8EB4B2"
+      }
+    }
+  ]
+}

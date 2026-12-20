@@ -1,0 +1,106 @@
+{
+  "lines": [
+    {
+      "beatId": "cw3_ep3_c1_b1",
+      "speakerCharacterId": "narrator",
+      "text": "3:16 a.m. Your rear boot stands three inches open behind you.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep3_c1_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Stage five wax coats every window in blinding white mist.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "cw3_ep3_c1_b3",
+      "speakerCharacterId": "narrator",
+      "text": "You slide silently into the passenger footwell, covering your mouth.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep3_c2_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Heavy wet boots step past your front wing. Zero point eight metres.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep3_c2_b2",
+      "speakerCharacterId": "narrator",
+      "text": "The overhead screen flips: STAGE SIX DRY \u2014 EIGHTEEN SECONDS.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "cw3_ep3_c2_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Survive eighteen seconds, and the exit shutter opens automatically.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep3_c3_b1",
+      "speakerCharacterId": "narrator",
+      "text": "The roof dryers roar\u2014then cut dead at nine seconds left.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "cw3_ep3_c3_b2",
+      "speakerCharacterId": "narrator",
+      "text": "No fans. No pumps. Only rain ticking on the roof.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep3_c3_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Slowly, a rubber blade drags across the driver's glass.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep3_c4_b1",
+      "speakerCharacterId": "narrator",
+      "text": "First stroke. Only two sunken bloodshot eyes fill the slit.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep3_c4_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Staring straight down into the footwell. Not blinking once.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep3_c4_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Second stroke. Pale gaunt cheeks emerge through dripping foam.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "cw3_ep3_c5_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Third stroke clears the glass. He smiles against the window.",
+      "targetDurSec": 3.2
+    },
+    {
+      "beatId": "cw3_ep3_c5_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Your car Bluetooth crackles quietly inside the dark cabin:",
+      "targetDurSec": 3.2
+    },
+    {
+      "beatId": "cw3_ep3_c5_b3",
+      "speakerCharacterId": "attendant",
+      "text": "Owen. Your boot is open.",
+      "targetDurSec": 3.6
+    },
+    {
+      "beatId": "cw3_ep3_c6_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Behind your seat, the rear parcel shelf drops with a thud.",
+      "targetDurSec": 3.0
+    },
+    {
+      "beatId": "cw3_ep3_c6_b2",
+      "speakerCharacterId": "narrator",
+      "text": "A wet gloved hand grips the headrest inches behind your ear.",
+      "targetDurSec": 3.0
+    }
+  ]
+}

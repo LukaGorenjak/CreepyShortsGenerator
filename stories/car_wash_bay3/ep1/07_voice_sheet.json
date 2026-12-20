@@ -1,0 +1,112 @@
+{
+  "lines": [
+    {
+      "beatId": "cw3_ep1_c1_b1",
+      "speakerCharacterId": "narrator",
+      "text": "3:14 a.m. Thick foam blankets your windscreen inside Bay Three.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c1_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Both heavy steel shutters slam shut, sealing you inside.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "cw3_ep1_c1_b3",
+      "speakerCharacterId": "narrator",
+      "text": "The gantry board flashes red: SECOND VEHICLE DETECTED.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c2_b1",
+      "speakerCharacterId": "narrator",
+      "text": "You check behind you. You are the only car in Bay Three.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c2_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Four point two metres of empty wet concrete behind your bumper.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "cw3_ep1_c2_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Then something in bright yellow hi-vis crosses the laser beam.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c3_b1",
+      "speakerCharacterId": "narrator",
+      "text": "The bay sign blinks above your bonnet. Rule two: stay inside.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "cw3_ep1_c3_b2",
+      "speakerCharacterId": "narrator",
+      "text": "You slap central locking. Every door pin snaps safely down.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c3_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Heavy spinning brushes thunder across your roof and side glass.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c4_b1",
+      "speakerCharacterId": "narrator",
+      "text": "One brush clears a thin vertical streak off your passenger glass.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c4_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Two point four metres away. A soaked yellow raincoat stands motionless.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "cw3_ep1_c4_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Suddenly the foam jets cut out. Only water dripping off steel.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c5_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Your dashboard chimes. You never turned Bluetooth pairing on.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c5_b2",
+      "speakerCharacterId": "narrator",
+      "text": "NEW DEVICE CONNECTED: BAY THREE ATTENDANT. Distance: one metre.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "cw3_ep1_c5_b3",
+      "speakerCharacterId": "narrator",
+      "text": "You freeze low behind the wheel, holding your breath completely.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c6_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Rubber squeaks slowly across the outside of your driver window.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c6_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Two black rubber-gloved palms press flat onto the cleared glass.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "cw3_ep1_c6_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Then your hazard lights blink on\u2014all by themselves.",
+      "targetDurSec": 3.4
+    }
+  ]
+}

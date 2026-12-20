@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "carwashbay3",
+  "storyLabel": "BAY 3 CAR WASH",
+  "storySubtitle": "Behind The Latch \u00b7 2D Rollover Car Wash 3-Part Series",
+  "hudUnitLabel": "BAY 3",
+  "preferredRenderMode": "2d",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "BAY 3 CAR WASH \u2014 PART 1: SECOND VEHICLE",
+  "title": "3:14 AM: The Car Wash Detected a Second Vehicle Inside Bay 3 \ud83d\udd12",
+  "description": "3:14 a.m. Foam blinds your windscreen in Bay 3\u2014and the keypad flashes SECOND VEHICLE DETECTED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [
+    3,
+    14,
+    0
+  ],
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#060a12",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "rules": [
+    "RULE 2: STAY INSIDE. DO NOT OPEN THE DOORS."
+  ],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "3:14 A.M.",
+      "hudMode": "pulse",
+      "hudStart": 96,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "4.2 METRES",
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "RULE TWO",
+      "hudMode": "pulse",
+      "hudStart": 122,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE STREAK",
+      "hudMode": "pulse",
+      "hudStart": 128,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "BLUETOOTH",
+      "hudMode": "pulse",
+      "hudStart": 138,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "THE SQUEEGEE",
+      "hudMode": "pulse",
+      "hudStart": 156,
+      "hudStyle": "minimal",
+      "seamOut": "black_snap"
+    }
+  ]
+}

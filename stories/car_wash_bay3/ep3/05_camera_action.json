@@ -1,0 +1,400 @@
+{
+  "beats": {
+    "cw3_ep3_c1_b1": {
+      "environment": "rear_mirror",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_rearview_mirror",
+      "cutaway2d": "carwash_rearview_mirror",
+      "sceneProps": {
+        "bootOpen": 0.85,
+        "showRearHand": false,
+        "yellowSpill": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c1_b2": {
+      "environment": "wash_bay_front",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_windscreen_foam",
+      "cutaway2d": "carwash_windscreen_foam",
+      "sceneProps": {
+        "stageNum": 5,
+        "stageLabel": "5/6 WAX",
+        "shutterDrop": 1.0,
+        "foamLevel": 0.92,
+        "ledAlert": "STAGE 5/6 \u00b7 WAX"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c1_b3": {
+      "environment": "car_cabin",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_interior_crouch",
+      "cutaway2d": "carwash_interior_crouch",
+      "sceneProps": {
+        "carView": "footwell_crouch",
+        "handOverMouth": true,
+        "redStrobe": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c2_b1": {
+      "environment": "car_cabin",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_bay_blueprint",
+      "cutaway2d": "carwash_bay_blueprint",
+      "sceneProps": {
+        "stage": "at_door",
+        "distLabel": "0.8 m",
+        "attendantPos": 0.88,
+        "gantryPos": 0.8,
+        "activeStage": 5,
+        "sonarPing": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c2_b2": {
+      "environment": "wash_bay_front",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_windscreen_foam",
+      "cutaway2d": "carwash_windscreen_foam",
+      "sceneProps": {
+        "stageNum": 6,
+        "stageLabel": "6/6 DRY \u00b7 00:18",
+        "shutterDrop": 1.0,
+        "foamLevel": 0.72,
+        "ledAlert": "STAGE 6/6 \u00b7 00:18",
+        "redLed": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c2_b3": {
+      "environment": "car_cabin",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_interior_crouch",
+      "cutaway2d": "carwash_interior_crouch",
+      "sceneProps": {
+        "carView": "seat_duck",
+        "foamOutside": true,
+        "redStrobe": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c3_b1": {
+      "environment": "wash_bay_front",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_windscreen_foam",
+      "cutaway2d": "carwash_windscreen_foam",
+      "sceneProps": {
+        "stageNum": 6,
+        "stageLabel": "PAUSED \u00b7 00:09",
+        "shutterDrop": 1.0,
+        "foamLevel": 0.76,
+        "ledAlert": "CYCLE PAUSED \u00b7 00:09",
+        "redLed": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c3_b2": {
+      "environment": "car_cabin",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_interior_crouch",
+      "cutaway2d": "carwash_interior_crouch",
+      "sceneProps": {
+        "carView": "footwell_crouch",
+        "handOverMouth": true,
+        "redStrobe": false
+      },
+      "entities": [],
+      "actions": [],
+      "dreadHold": true,
+      "overlay": {
+        "type": "silence_stopwatch_ecg",
+        "seconds": 3
+      }
+    },
+    "cw3_ep3_c3_b3": {
+      "environment": "side_glass",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_side_window_reveal",
+      "cutaway2d": "carwash_side_window_reveal",
+      "sceneProps": {
+        "wipeStage": 1,
+        "squeegeeAnim": true,
+        "faceReveal": "none",
+        "showHands": false,
+        "foamThick": 0.88
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c4_b1": {
+      "environment": "side_glass",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_side_window_reveal",
+      "cutaway2d": "carwash_side_window_reveal",
+      "sceneProps": {
+        "wipeStage": 1,
+        "faceReveal": "eyes_only",
+        "showHands": false,
+        "foamThick": 0.86
+      },
+      "entities": [
+        {
+          "id": "attendant",
+          "charId": "attendant",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "dreadHold": true
+    },
+    "cw3_ep3_c4_b2": {
+      "environment": "side_glass",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_side_window_reveal",
+      "cutaway2d": "carwash_side_window_reveal",
+      "sceneProps": {
+        "wipeStage": 1,
+        "faceReveal": "eyes_only",
+        "showHands": true,
+        "foamThick": 0.84
+      },
+      "entities": [
+        {
+          "id": "attendant",
+          "charId": "attendant",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "dreadHold": true
+    },
+    "cw3_ep3_c4_b3": {
+      "environment": "side_glass",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_side_window_reveal",
+      "cutaway2d": "carwash_side_window_reveal",
+      "sceneProps": {
+        "wipeStage": 2,
+        "squeegeeAnim": true,
+        "faceReveal": "half_shadow",
+        "showHands": true,
+        "foamThick": 0.8
+      },
+      "entities": [
+        {
+          "id": "attendant",
+          "charId": "attendant",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "dreadHold": true
+    },
+    "cw3_ep3_c5_b1": {
+      "environment": "side_glass",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_side_window_reveal",
+      "cutaway2d": "carwash_side_window_reveal",
+      "sceneProps": {
+        "wipeStage": 3,
+        "faceReveal": "full_grin",
+        "showHands": true,
+        "foamThick": 0.74
+      },
+      "entities": [
+        {
+          "id": "attendant",
+          "charId": "attendant",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "cw3_ep3_c5_b2": {
+      "environment": "car_cabin",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_dashboard_bt",
+      "cutaway2d": "carwash_dashboard_bt",
+      "sceneProps": {
+        "screenMode": "bt_speaking",
+        "deviceName": "BAY 3 ATTENDANT",
+        "hazards": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c5_b3": {
+      "environment": "side_glass",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_side_window_reveal",
+      "cutaway2d": "carwash_side_window_reveal",
+      "sceneProps": {
+        "wipeStage": 3,
+        "faceReveal": "full_grin",
+        "showHands": true,
+        "foamThick": 0.68,
+        "redRim": true
+      },
+      "entities": [
+        {
+          "id": "attendant",
+          "charId": "attendant",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "cw3_ep3_c6_b1": {
+      "environment": "rear_mirror",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_rearview_mirror",
+      "cutaway2d": "carwash_rearview_mirror",
+      "sceneProps": {
+        "bootOpen": 1.0,
+        "shelfDrop": true,
+        "showRearHand": false,
+        "yellowSpill": true,
+        "redWash": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c6_b2": {
+      "environment": "rear_mirror",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_rearview_mirror",
+      "cutaway2d": "carwash_rearview_mirror",
+      "sceneProps": {
+        "bootOpen": 1.0,
+        "showRearHand": true,
+        "handClose": true,
+        "yellowSpill": true,
+        "redWash": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "cw3_ep3_c6_b3": {
+      "environment": "side_glass",
+      "cameraMove": "slow_creep_push",
+      "scene": "carwash_side_window_reveal",
+      "cutaway2d": "carwash_side_window_reveal",
+      "sceneProps": {
+        "wipeStage": 3,
+        "faceReveal": "full_grin",
+        "showHands": true,
+        "foamThick": 0.65,
+        "redRim": true
+      },
+      "entities": [
+        {
+          "id": "attendant",
+          "charId": "attendant",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "rapidCuts": [
+        {
+          "scene": "carwash_rearview_mirror",
+          "zoom": [
+            1.08,
+            1.24
+          ],
+          "shake": 14,
+          "flash": true,
+          "durSec": 0.52,
+          "sceneProps": {
+            "bootOpen": 1.0,
+            "showRearHand": true,
+            "handClose": true,
+            "yellowSpill": true,
+            "redWash": true
+          }
+        },
+        {
+          "scene": "carwash_dashboard_bt",
+          "zoom": [
+            1.04,
+            1.18
+          ],
+          "shake": 10,
+          "durSec": 0.44,
+          "sceneProps": {
+            "screenMode": "locks_unlocked",
+            "hazards": true,
+            "bootAjarHint": true
+          }
+        },
+        {
+          "scene": "carwash_side_window_reveal",
+          "zoom": [
+            1.1,
+            1.28
+          ],
+          "shake": 16,
+          "flash": true,
+          "rgbSplit": 10,
+          "durSec": 0.56,
+          "sceneProps": {
+            "wipeStage": 3,
+            "faceReveal": "full_grin",
+            "showHands": true,
+            "foamThick": 0.62,
+            "redRim": true
+          }
+        },
+        {
+          "scene": "carwash_rearview_mirror",
+          "zoom": [
+            1.18,
+            1.36
+          ],
+          "shake": 18,
+          "flash": true,
+          "durSec": 0.5,
+          "sceneProps": {
+            "bootOpen": 1.0,
+            "showRearHand": true,
+            "handClose": true,
+            "yellowSpill": true,
+            "redWash": true
+          }
+        }
+      ]
+    }
+  }
+}

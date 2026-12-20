@@ -1,0 +1,1631 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "carwashbay3",
+  "storyLabel": "BAY 3 CAR WASH",
+  "storySubtitle": "Behind The Latch \u00b7 2D Rollover Car Wash 3-Part Series",
+  "hudUnitLabel": "BAY 3",
+  "episodeNumber": 1,
+  "episodeTitle": "BAY 3 CAR WASH \u2014 PART 1: SECOND VEHICLE",
+  "title": "3:14 AM: The Car Wash Detected a Second Vehicle Inside Bay 3 \ud83d\udd12",
+  "description": "3:14 a.m. Foam blinds your windscreen in Bay 3\u2014and the keypad flashes SECOND VEHICLE DETECTED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "episodeBundle": [
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 1,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 1: SECOND VEHICLE",
+      "clipIndex": 1,
+      "totalClips": 6,
+      "clipTitle": "3:14 A.M.",
+      "title": "3:14 AM: The Car Wash Detected a Second Vehicle Inside Bay 3 \ud83d\udd12",
+      "description": "3:14 a.m. Foam blinds your windscreen in Bay 3\u2014and the keypad flashes SECOND VEHICLE DETECTED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 46,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        14,
+        0
+      ],
+      "hudMode": "pulse",
+      "hudStart": 96,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep1_c1_b1",
+          "dur": 3.3,
+          "scene": "carwash_windscreen_foam",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_windscreen_foam",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "3:14 a.m. Thick foam blankets your windscreen inside Bay Three.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "3:14 a.m. Thick foam blankets your windscreen inside Bay Three.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Bay 3 Rollover Tunnel \u2014 Front"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "foam_jet_hiss",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "brush_thump",
+              "offsetSec": 1.6
+            }
+          ],
+          "pulse": 96,
+          "sceneProps": {
+            "stageNum": 2,
+            "stageLabel": "2/6 FOAM",
+            "shutterDrop": 0.35,
+            "foamLevel": 0.65,
+            "ledAlert": "STAGE 2/6 \u00b7 FOAM"
+          },
+          "cutaway2d": "carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep1_c1_b2",
+          "dur": 3.4,
+          "scene": "carwash_windscreen_foam",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_windscreen_foam",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Both heavy steel shutters slam shut, sealing you inside.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Both heavy steel shutters slam shut, sealing you inside.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Bay 3 Rollover Tunnel \u2014 Front"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 8,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "shutter_rattle",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "bang",
+              "offsetSec": 0.35
+            }
+          ],
+          "pulse": 106,
+          "sceneProps": {
+            "stageNum": 2,
+            "stageLabel": "2/6 FOAM",
+            "shutterDrop": 1.0,
+            "foamLevel": 0.82,
+            "ledAlert": "SHUTTER LOCKED",
+            "redLed": true
+          },
+          "cutaway2d": "carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep1_c1_b3",
+          "dur": 3.3,
+          "scene": "carwash_dashboard_bt",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_dashboard_bt",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The gantry board flashes red: SECOND VEHICLE DETECTED.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "The gantry board flashes red: SECOND VEHICLE DETECTED.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 3,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "static_beep",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "ui_tick_cascade",
+              "offsetSec": 0.5
+            }
+          ],
+          "pulse": 114,
+          "sceneProps": {
+            "screenMode": "second_vehicle",
+            "bootAjarHint": true,
+            "hazards": false
+          },
+          "cutaway2d": "carwash_dashboard_bt"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 1,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 1: SECOND VEHICLE",
+      "clipIndex": 2,
+      "totalClips": 6,
+      "clipTitle": "4.2 METRES",
+      "title": "3:14 AM: The Car Wash Detected a Second Vehicle Inside Bay 3 \ud83d\udd12",
+      "description": "3:14 a.m. Foam blinds your windscreen in Bay 3\u2014and the keypad flashes SECOND VEHICLE DETECTED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 44,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        14,
+        10
+      ],
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep1_c2_b1",
+          "dur": 3.3,
+          "scene": "carwash_interior_crouch",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_interior_crouch",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You check behind you. You are the only car in Bay Three.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "You check behind you. You are the only car in Bay Three.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 116,
+          "sceneProps": {
+            "carView": "mirror_glimpse",
+            "foamOutside": true,
+            "redStrobe": false
+          },
+          "cutaway2d": "carwash_interior_crouch"
+        },
+        {
+          "id": "cw3_ep1_c2_b2",
+          "dur": 3.4,
+          "scene": "carwash_bay_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_bay_blueprint",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Four point two metres of empty wet concrete behind your bumper.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Four point two metres of empty wet concrete behind your bumper.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "fluorescent_flicker"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "ui_tick_cascade",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 118,
+          "sceneProps": {
+            "stage": "far",
+            "distLabel": "4.2 m",
+            "attendantPos": 0.14,
+            "gantryPos": 0.35,
+            "activeStage": 2
+          },
+          "cutaway2d": "carwash_bay_blueprint"
+        },
+        {
+          "id": "cw3_ep1_c2_b3",
+          "dur": 3.3,
+          "scene": "carwash_bay_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_bay_blueprint",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Then something in bright yellow hi-vis crosses the laser beam.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Then something in bright yellow hi-vis crosses the laser beam.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "sting",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "heavy_footsteps",
+              "offsetSec": 0.8
+            }
+          ],
+          "pulse": 124,
+          "sceneProps": {
+            "stage": "stepping",
+            "distLabel": "3.4 m",
+            "attendantPos": 0.34,
+            "gantryPos": 0.45,
+            "activeStage": 2,
+            "showBeamBreak": true
+          },
+          "cutaway2d": "carwash_bay_blueprint"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 1,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 1: SECOND VEHICLE",
+      "clipIndex": 3,
+      "totalClips": 6,
+      "clipTitle": "RULE TWO",
+      "title": "3:14 AM: The Car Wash Detected a Second Vehicle Inside Bay 3 \ud83d\udd12",
+      "description": "3:14 a.m. Foam blinds your windscreen in Bay 3\u2014and the keypad flashes SECOND VEHICLE DETECTED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 42,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        14,
+        20
+      ],
+      "hudMode": "pulse",
+      "hudStart": 122,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep1_c3_b1",
+          "dur": 3.4,
+          "scene": "carwash_windscreen_foam",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_windscreen_foam",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 2: STAY INSIDE",
+          "highlightColor": "#FF4D2E",
+          "text": "The bay sign blinks above your bonnet. Rule two: stay inside.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "The bay sign blinks above your bonnet. Rule two: stay inside.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Bay 3 Rollover Tunnel \u2014 Front"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "brush_thump",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 122,
+          "sceneProps": {
+            "stageNum": 3,
+            "stageLabel": "3/6 BRUSHES",
+            "shutterDrop": 1.0,
+            "foamLevel": 0.78,
+            "ledAlert": "DO NOT EXIT VEHICLE",
+            "brushesActive": true,
+            "redLed": true
+          },
+          "cutaway2d": "carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep1_c3_b2",
+          "dur": 3.3,
+          "scene": "carwash_interior_crouch",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_interior_crouch",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You slap central locking. Every door pin snaps safely down.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "You slap central locking. Every door pin snaps safely down.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 3,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "car_door_lock",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 118,
+          "sceneProps": {
+            "carView": "handle_reach",
+            "lockDown": true,
+            "redStrobe": false
+          },
+          "cutaway2d": "carwash_interior_crouch"
+        },
+        {
+          "id": "cw3_ep1_c3_b3",
+          "dur": 3.3,
+          "scene": "carwash_windscreen_foam",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_windscreen_foam",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Heavy spinning brushes thunder across your roof and side glass.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Heavy spinning brushes thunder across your roof and side glass.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Bay 3 Rollover Tunnel \u2014 Front"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "brush_thump",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "foam_jet_hiss",
+              "offsetSec": 0.9
+            }
+          ],
+          "pulse": 126,
+          "sceneProps": {
+            "stageNum": 3,
+            "stageLabel": "3/6 BRUSHES",
+            "shutterDrop": 1.0,
+            "foamLevel": 0.9,
+            "brushesActive": true,
+            "brushSweep": true,
+            "ledAlert": "STAGE 3/6 \u00b7 BRUSHES"
+          },
+          "cutaway2d": "carwash_windscreen_foam"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 1,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 1: SECOND VEHICLE",
+      "clipIndex": 4,
+      "totalClips": 6,
+      "clipTitle": "THE STREAK",
+      "title": "3:14 AM: The Car Wash Detected a Second Vehicle Inside Bay 3 \ud83d\udd12",
+      "description": "3:14 a.m. Foam blinds your windscreen in Bay 3\u2014and the keypad flashes SECOND VEHICLE DETECTED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 40,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        14,
+        30
+      ],
+      "hudMode": "pulse",
+      "hudStart": 128,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep1_c4_b1",
+          "dur": 3.3,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "One brush clears a thin vertical streak off your passenger glass.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "One brush clears a thin vertical streak off your passenger glass.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "wiper_squeak",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 130,
+          "sceneProps": {
+            "wipeStage": 0,
+            "showHiVisSleeve": true,
+            "faceReveal": "none",
+            "showHands": false,
+            "foamThick": 0.88
+          },
+          "cutaway2d": "carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep1_c4_b2",
+          "dur": 3.4,
+          "scene": "carwash_bay_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_bay_blueprint",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Two point four metres away. A soaked yellow raincoat stands motionless.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Two point four metres away. A soaked yellow raincoat stands motionless.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 134,
+          "sceneProps": {
+            "stage": "mid",
+            "distLabel": "2.4 m",
+            "attendantPos": 0.56,
+            "gantryPos": 0.55,
+            "activeStage": 3
+          },
+          "cutaway2d": "carwash_bay_blueprint"
+        },
+        {
+          "id": "cw3_ep1_c4_b3",
+          "dur": 3.3,
+          "scene": "carwash_interior_crouch",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_interior_crouch",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Suddenly the foam jets cut out. Only water dripping off steel.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Suddenly the foam jets cut out. Only water dripping off steel.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 128,
+          "sceneProps": {
+            "carView": "footwell_crouch",
+            "handOverMouth": false,
+            "redStrobe": true
+          },
+          "audioMode": "silence_vacuum",
+          "overlay": {
+            "type": "silence_stopwatch_ecg",
+            "seconds": 3,
+            "y": 325,
+            "radius": 84
+          },
+          "cutaway2d": "carwash_interior_crouch",
+          "dreadHold": true
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 1,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 1: SECOND VEHICLE",
+      "clipIndex": 5,
+      "totalClips": 6,
+      "clipTitle": "BLUETOOTH",
+      "title": "3:14 AM: The Car Wash Detected a Second Vehicle Inside Bay 3 \ud83d\udd12",
+      "description": "3:14 a.m. Foam blinds your windscreen in Bay 3\u2014and the keypad flashes SECOND VEHICLE DETECTED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 38,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        14,
+        40
+      ],
+      "hudMode": "pulse",
+      "hudStart": 138,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep1_c5_b1",
+          "dur": 3.3,
+          "scene": "carwash_dashboard_bt",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_dashboard_bt",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your dashboard chimes. You never turned Bluetooth pairing on.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Your dashboard chimes. You never turned Bluetooth pairing on.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 3,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "static_beep",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "phone_vibrate",
+              "offsetSec": 0.5
+            }
+          ],
+          "pulse": 138,
+          "sceneProps": {
+            "screenMode": "bt_paired",
+            "deviceName": "BAY 3 ATTENDANT",
+            "bootAjarHint": true
+          },
+          "cutaway2d": "carwash_dashboard_bt"
+        },
+        {
+          "id": "cw3_ep1_c5_b2",
+          "dur": 3.4,
+          "scene": "carwash_bay_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_bay_blueprint",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "NEW DEVICE CONNECTED: BAY THREE ATTENDANT. Distance: one metre.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "NEW DEVICE CONNECTED: BAY THREE ATTENDANT. Distance: one metre.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "ui_tick_cascade",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "heavy_footsteps",
+              "offsetSec": 1.1
+            }
+          ],
+          "pulse": 144,
+          "sceneProps": {
+            "stage": "close",
+            "distLabel": "1.0 m",
+            "attendantPos": 0.78,
+            "gantryPos": 0.65,
+            "activeStage": 3,
+            "sonarPing": true
+          },
+          "cutaway2d": "carwash_bay_blueprint"
+        },
+        {
+          "id": "cw3_ep1_c5_b3",
+          "dur": 3.3,
+          "scene": "carwash_interior_crouch",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_interior_crouch",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You freeze low behind the wheel, holding your breath completely.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "You freeze low behind the wheel, holding your breath completely.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 148,
+          "sceneProps": {
+            "carView": "footwell_crouch",
+            "handOverMouth": true,
+            "redStrobe": true
+          },
+          "cutaway2d": "carwash_interior_crouch",
+          "dreadHold": true
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 1,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 1: SECOND VEHICLE",
+      "clipIndex": 6,
+      "totalClips": 6,
+      "clipTitle": "THE SQUEEGEE",
+      "title": "3:14 AM: The Car Wash Detected a Second Vehicle Inside Bay 3 \ud83d\udd12",
+      "description": "3:14 a.m. Foam blinds your windscreen in Bay 3\u2014and the keypad flashes SECOND VEHICLE DETECTED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 36,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        14,
+        50
+      ],
+      "hudMode": "pulse",
+      "hudStart": 156,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep1_c6_b1",
+          "dur": 3.3,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Rubber squeaks slowly across the outside of your driver window.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Rubber squeaks slowly across the outside of your driver window.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "wiper_squeak",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 154,
+          "sceneProps": {
+            "wipeStage": 1,
+            "squeegeeAnim": true,
+            "faceReveal": "none",
+            "showHands": false,
+            "foamThick": 0.85
+          },
+          "cutaway2d": "carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep1_c6_b2",
+          "dur": 3.3,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Two black rubber-gloved palms press flat onto the cleared glass.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Two black rubber-gloved palms press flat onto the cleared glass.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 9,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "bang",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "shutter_rattle",
+              "offsetSec": 0.6
+            }
+          ],
+          "pulse": 162,
+          "sceneProps": {
+            "wipeStage": 1,
+            "faceReveal": "none",
+            "showHands": true,
+            "showHiVisSleeve": true,
+            "foamThick": 0.82
+          },
+          "colorWash": "crimson",
+          "cutaway2d": "carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep1_c6_b3",
+          "dur": 3.4,
+          "scene": "carwash_dashboard_bt",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_dashboard_bt",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Then your hazard lights blink on\u2014all by themselves.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Then your hazard lights blink on\u2014all by themselves.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 10,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "sting",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "car_door_lock",
+              "offsetSec": 1.4
+            }
+          ],
+          "pulse": 168,
+          "sceneProps": {
+            "screenMode": "hazards_hijack",
+            "hazards": true,
+            "bootAjarHint": true
+          },
+          "audioMode": "hard_cut_end",
+          "colorWash": "crimson",
+          "cutaway2d": "carwash_dashboard_bt"
+        }
+      ],
+      "hudStyle": "minimal"
+    }
+  ],
+  "preferredRenderMode": "2d"
+}

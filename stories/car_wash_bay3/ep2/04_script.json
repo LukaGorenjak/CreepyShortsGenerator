@@ -1,0 +1,226 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "HAZARDS ON",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep2_c1_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "3:15 a.m. Your hazards flash amber through thick white foam.",
+          "visualNote": "2D carwash_dashboard_bt"
+        },
+        {
+          "id": "cw3_ep2_c1_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You kill the ignition and crouch deep in the dark footwell.",
+          "visualNote": "2D carwash_interior_crouch"
+        },
+        {
+          "id": "cw3_ep2_c1_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Two gloved hands vanish from the glass as the gantry groans.",
+          "visualNote": "2D carwash_side_window_reveal"
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "FALSE RELIEF",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep2_c2_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Stage four rinse kicks in. Water roars down the windscreen.",
+          "visualNote": "2D carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep2_c2_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "On the bay floor, the yellow coat retreats toward the exit.",
+          "visualNote": "2D carwash_bay_blueprint"
+        },
+        {
+          "id": "cw3_ep2_c2_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Three point eight metres back. Maybe he was only clearing sensors.",
+          "visualNote": "2D carwash_interior_crouch"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "NO SIGNAL",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep2_c3_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You dial nine-nine-nine. Zero bars inside the steel tunnel.",
+          "visualNote": "2D carwash_dashboard_bt"
+        },
+        {
+          "id": "cw3_ep2_c3_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Instead, your car screen lights up: INCOMING CALL \u2014 ATTENDANT.",
+          "visualNote": "2D carwash_dashboard_bt"
+        },
+        {
+          "id": "cw3_ep2_c3_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You slam decline. The cabin drops into heavy wet silence.",
+          "visualNote": "2D carwash_interior_crouch"
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "EXIT GREEN",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep2_c4_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Above the bonnet, the EXIT sign flips bright green.",
+          "visualNote": "2D carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep2_c4_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The front steel shutter grinds six inches up\u2014then stops dead.",
+          "visualNote": "2D carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep2_c4_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Outside the window, a yellow sleeve lifts a blue gym-tag key fob.",
+          "visualNote": "2D carwash_side_window_reveal"
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "UNLOCKED",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep2_c5_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your spare key. The one you left inside your unlocked glovebox.",
+          "visualNote": "2D carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep2_c5_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "One quiet chirp. Every single door lock pops open at once.",
+          "visualNote": "2D carwash_dashboard_bt"
+        },
+        {
+          "id": "cw3_ep2_c5_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You lunged forward and slammed the driver lock pin back down.",
+          "visualNote": "2D carwash_interior_crouch"
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "THE BOOT",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep2_c6_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "All four doors locked. You let out one shaky breath.",
+          "visualNote": "2D carwash_interior_crouch"
+        },
+        {
+          "id": "cw3_ep2_c6_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Then you glance up into your rear-view mirror.",
+          "visualNote": "2D carwash_rearview_mirror"
+        },
+        {
+          "id": "cw3_ep2_c6_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your rear boot lid rises slowly\u2014spilling yellow light inside.",
+          "visualNote": "2D carwash_rearview_mirror"
+        }
+      ]
+    }
+  ]
+}

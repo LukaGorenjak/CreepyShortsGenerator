@@ -55,6 +55,8 @@ ALLOWED_SFX = {
     "phone_vibrate", "dtmf_dial", "handle_turn", "door_bash_chain", "ui_tick_cascade",
     # v4.7 self-storage survival foley (LOCKER BAY 14)
     "airtag_chime", "shutter_rattle", "bolt_cutter_snap",
+    # v5.1 rollover car-wash survival foley (BAY 3 CAR WASH)
+    "car_door_lock", "foam_jet_hiss", "brush_thump", "wiper_squeak",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}

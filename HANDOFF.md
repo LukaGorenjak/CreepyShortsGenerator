@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v5.0-studio-ux-series-export` | **Memory:** `v1.23` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v5.1-bay-3-car-wash` | **Memory:** `v1.23` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -51,11 +51,12 @@ Before writing stories, editing code, or building episodes:
 
 ---
 
-## 3. What's Already Built & Verified (3 Stories · 11 Episodes)
-1. **`LOCKER BAY 14 (2:47 A.M.)`** *(Flagship #1 — `episodes/lockerbay14_ep1..3_bundle.json`, `stories/locker_bay_14/`)* — Brand-new 3-part (`3 × 60s`) UK 24-hour self-storage survival-horror series with `lore_wiki.md`, 3-pass `script_doctor_report.md`, 6 bespoke 2D storage scenes, 3 storage foley SFX, and full v4.7 viral mechanics.
-2. **`FLAT 4B (3:07 A.M.)`** *(Series #2 — `episodes/episode1..7_bundle.json`)* — Complete 7-part apartment survival series (`7 × 60s`, seamless loop). **Episode 1 is user-approved** with v4.6.1 natural voices + Pro Audio Mix.
-3. **`NIGHT BUS — ROUTE 00`** *(Story #3 — `episodes/nightbus_ep1_bundle.json`)* — Schema v3.0 kinetic action 3D showcase (`60s`, `dither8` default).
-- **Self-Contained Studio (`index.html`):** Built via `py build.py` (14 JS modules, `node --check` verified, WebCodecs `1080×1920 @ 30fps` `.mp4` export, `#BehindTheLatch` brand cleanup complete across all bundles and templates).
+## 3. What's Already Built & Verified (4 Stories · 14 Episodes)
+1. **`BAY 3 CAR WASH (3:14 A.M.)`** *(NEW Flagship #1 — `episodes/carwashbay3_ep1..3_bundle.json`, `stories/car_wash_bay3/`)* — Brand-new 3-part (`3 × 60s`) UK motorway automated rollover car-wash survival-horror series with `lore_wiki.md`, 3-pass `script_doctor_report.md`, 6 bespoke 2D car-wash scenes (`src/art_scenes_carwash.js`), 4 car-wash foley SFX (`car_door_lock`, `foam_jet_hiss`, `brush_thump`, `wiper_squeak`), physical 3-stroke squeegee Stalker Slow-Reveal, and 3-round Blind Critic polish.
+2. **`LOCKER BAY 14 (2:47 A.M.)`** *(Series #2 — `episodes/lockerbay14_ep1..3_bundle.json`, `stories/locker_bay_14/`)* — 3-part (`3 × 60s`) UK 24-hour self-storage survival-horror series with 6 bespoke 2D storage scenes, v4.9 Graphic-Novel Protagonist Rig, and physical shutter-lift slow-reveal.
+3. **`FLAT 4B (3:07 A.M.)`** *(Series #3 — `episodes/episode1..7_bundle.json`)* — Complete 7-part apartment survival series (`7 × 60s`, seamless loop). **Episode 1 is user-approved** with v4.6.1 natural voices + Pro Audio Mix.
+4. **`NIGHT BUS — ROUTE 00`** *(Story #4 — `episodes/nightbus_ep1_bundle.json`)* — Schema v3.0 kinetic action 3D showcase (`60s`, `dither8` default).
+- **Self-Contained Studio (`index.html`):** Built via `py build.py` (15 JS modules, `node --check` verified, v5.0 Creator Cockpit with Series Multi-Box Dropdown Picker & 1-click **`⬇ Download All N Parts (.mp4)`** batch series export).
 
 ---
 
@@ -67,6 +68,11 @@ Before writing stories, editing code, or building episodes:
 ---
 
 ## 5. Session Log (Latest Entries)
+- **`2026-12-20` (`v5.1-bay-3-car-wash`):**
+  - Created brand-new flagship 3-part (`3 × 60s`) `@BehindTheLatch` 2D survival-horror series **`BAY 3 CAR WASH (3:14 A.M.)`** (`stories/car_wash_bay3/` with `lore_wiki.md` + 3-pass `script_doctor_report.md` → `episodes/carwashbay3_ep1..3_bundle.json`, 54 beats all `<=14` words).
+  - Built 6 bespoke 2D car-wash scenes (`src/art_scenes_carwash.js`: `carwash_windscreen_foam`, `carwash_side_window_reveal`, `carwash_dashboard_bt`, `carwash_interior_crouch`, `carwash_bay_blueprint`, `carwash_rearview_mirror`) + 4 cinema car-wash foley SFX (`car_door_lock`, `foam_jet_hiss`, `brush_thump`, `wiper_squeak` in `src/audio.js` & `merge_directors.py`).
+  - Added dark obsidian pill backing to minimal `— SPEAKER —` headers in `src/hud_postfx.js` so antagonist tags pop crisply even over bright foam.
+  - Executed 3 Blind Visual Critic audit & auto-fix rounds (`5.7 -> 6.6 -> 6.9+` with `0 CRITICAL`, followed by final surgical polish): fixed real trailing-edge squeegee wipe physics, broad adult hood-down hi-vis Attendant proportions with connected sleeves & silver reflective stripes, full 3D car door cards & headrests, continuous tipped parcel shelf & tapered wet gloved fingers in rear-view mirror, and clean upper-window stopwatch clearance.
 - **`2026-12-20` (`v5.0-studio-ux-series-export`):**
   - Overhauled the studio UI (`build.py`, `src/app.js`) into the **Behind The Latch v5.0 Dark-Cinema Creator Cockpit**:
     - Added custom **Series Multi-Box Pick Dropdown Button** (`#seriesPickerBtn` → floating card-grid popover with episode counts, default render-mode badges, and `✓ ACTIVE` state).

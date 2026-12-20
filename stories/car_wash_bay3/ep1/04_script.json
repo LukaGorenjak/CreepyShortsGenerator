@@ -1,0 +1,226 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "3:14 A.M.",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep1_c1_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "3:14 a.m. Thick foam blankets your windscreen inside Bay Three.",
+          "visualNote": "2D carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep1_c1_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Both heavy steel shutters slam shut, sealing you inside.",
+          "visualNote": "2D carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep1_c1_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The gantry board flashes red: SECOND VEHICLE DETECTED.",
+          "visualNote": "2D carwash_dashboard_bt"
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "4.2 METRES",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep1_c2_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You check behind you. You are the only car in Bay Three.",
+          "visualNote": "2D carwash_interior_crouch"
+        },
+        {
+          "id": "cw3_ep1_c2_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Four point two metres of empty wet concrete behind your bumper.",
+          "visualNote": "2D carwash_bay_blueprint"
+        },
+        {
+          "id": "cw3_ep1_c2_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Then something in bright yellow hi-vis crosses the laser beam.",
+          "visualNote": "2D carwash_bay_blueprint"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "RULE TWO",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep1_c3_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 2: STAY INSIDE",
+          "highlightColor": "#FF4D2E",
+          "text": "The bay sign blinks above your bonnet. Rule two: stay inside.",
+          "visualNote": "2D carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep1_c3_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You slap central locking. Every door pin snaps safely down.",
+          "visualNote": "2D carwash_interior_crouch"
+        },
+        {
+          "id": "cw3_ep1_c3_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Heavy spinning brushes thunder across your roof and side glass.",
+          "visualNote": "2D carwash_windscreen_foam"
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE STREAK",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep1_c4_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "One brush clears a thin vertical streak off your passenger glass.",
+          "visualNote": "2D carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep1_c4_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Two point four metres away. A soaked yellow raincoat stands motionless.",
+          "visualNote": "2D carwash_bay_blueprint"
+        },
+        {
+          "id": "cw3_ep1_c4_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Suddenly the foam jets cut out. Only water dripping off steel.",
+          "visualNote": "2D carwash_interior_crouch"
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "BLUETOOTH",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep1_c5_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your dashboard chimes. You never turned Bluetooth pairing on.",
+          "visualNote": "2D carwash_dashboard_bt"
+        },
+        {
+          "id": "cw3_ep1_c5_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "NEW DEVICE CONNECTED: BAY THREE ATTENDANT. Distance: one metre.",
+          "visualNote": "2D carwash_bay_blueprint"
+        },
+        {
+          "id": "cw3_ep1_c5_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You freeze low behind the wheel, holding your breath completely.",
+          "visualNote": "2D carwash_interior_crouch"
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "THE SQUEEGEE",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "cw3_ep1_c6_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Rubber squeaks slowly across the outside of your driver window.",
+          "visualNote": "2D carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep1_c6_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Two black rubber-gloved palms press flat onto the cleared glass.",
+          "visualNote": "2D carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep1_c6_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Then your hazard lights blink on\u2014all by themselves.",
+          "visualNote": "2D carwash_dashboard_bt"
+        }
+      ]
+    }
+  ]
+}

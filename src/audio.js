@@ -1283,6 +1283,116 @@
         }
         break;
       }
+
+      case 'car_door_lock': {
+        // Crisp automotive central-locking solenoid CLACK-CLACK (double mechanical latch pulse)
+        for (const [off, f0, f1, amp] of [[0.0, 290, 88, 0.52], [0.068, 360, 108, 0.44]]) {
+          const st = t + off;
+          const th = ctx.createOscillator();
+          const thg = ctx.createGain();
+          th.type = 'triangle';
+          th.frequency.setValueAtTime(f0, st);
+          th.frequency.exponentialRampToValueAtTime(f1, st + 0.048);
+          thg.gain.setValueAtTime(0.001, st);
+          thg.gain.linearRampToValueAtTime(amp, st + 0.003);
+          thg.gain.exponentialRampToValueAtTime(0.001, st + 0.058);
+          th.connect(thg); thg.connect(dest);
+          th.start(st); th.stop(st + 0.07);
+
+          const clk = ctx.createBufferSource();
+          clk.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = 1850; bp.Q.value = 3.2;
+          const cg = ctx.createGain();
+          cg.gain.setValueAtTime(amp * 0.72, st);
+          cg.gain.exponentialRampToValueAtTime(0.001, st + 0.032);
+          clk.connect(bp); bp.connect(cg); cg.connect(dest);
+          clk.start(st); clk.stop(st + 0.04);
+        }
+        break;
+      }
+
+      case 'foam_jet_hiss': {
+        // Muffled high-pressure car-wash water/foam jet spraying across steel roof & glass
+        const dur = Math.min(2.2, Math.max(0.8, beatDur * 0.72));
+        const ns = ctx.createBufferSource();
+        ns.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(720, t);
+        bp.frequency.linearRampToValueAtTime(1240, t + dur * 0.45);
+        bp.frequency.linearRampToValueAtTime(640, t + dur);
+        bp.Q.value = 1.1;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.32, t + 0.14);
+        g.gain.setValueAtTime(0.28, t + dur * 0.78);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        ns.connect(bp); bp.connect(g); g.connect(dest);
+        ns.start(t); ns.stop(t + dur + 0.05);
+        break;
+      }
+
+      case 'brush_thump': {
+        // Heavy wet rotating bristle drums thumping rhythmically against car roof (4 muffled impacts)
+        for (let k = 0; k < 4; k++) {
+          const st = t + k * 0.34;
+          const sub = ctx.createOscillator();
+          const sg = ctx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(98 + (k % 2) * 10, st);
+          sub.frequency.exponentialRampToValueAtTime(42, st + 0.16);
+          sg.gain.setValueAtTime(0.001, st);
+          sg.gain.linearRampToValueAtTime(0.46, st + 0.012);
+          sg.gain.exponentialRampToValueAtTime(0.001, st + 0.21);
+          sub.connect(sg); sg.connect(dest);
+          sub.start(st); sub.stop(st + 0.24);
+
+          const slap = ctx.createBufferSource();
+          slap.buffer = noiseBuf;
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 540;
+          const slg = ctx.createGain();
+          slg.gain.setValueAtTime(0.24, st);
+          slg.gain.exponentialRampToValueAtTime(0.001, st + 0.14);
+          slap.connect(lp); lp.connect(slg); slg.connect(dest);
+          slap.start(st); slap.stop(st + 0.16);
+        }
+        break;
+      }
+
+      case 'wiper_squeak': {
+        // Tense slow wet rubber squeegee dragging across damp window glass (dark resonant friction, NOT cartoonish!)
+        const dur = 0.78;
+        const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(520, t);
+        osc.frequency.linearRampToValueAtTime(640, t + 0.28);
+        osc.frequency.linearRampToValueAtTime(470, t + dur);
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(780, t);
+        filt.Q.value = 7.5;
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.14, t + 0.08);
+        g.gain.setValueAtTime(0.11, t + dur * 0.75);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(filt); filt.connect(g); g.connect(dest);
+        osc.start(t); osc.stop(t + dur + 0.04);
+
+        const rub = ctx.createBufferSource();
+        rub.buffer = noiseBuf;
+        const rbp = ctx.createBiquadFilter();
+        rbp.type = 'bandpass'; rbp.frequency.value = 920; rbp.Q.value = 2.5;
+        const rg = ctx.createGain();
+        rg.gain.setValueAtTime(0.001, t);
+        rg.gain.linearRampToValueAtTime(0.10, t + 0.10);
+        rg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        rub.connect(rbp); rbp.connect(rg); rg.connect(dest);
+        rub.start(t); rub.stop(t + dur + 0.04);
+        break;
+      }
     }
   }
 

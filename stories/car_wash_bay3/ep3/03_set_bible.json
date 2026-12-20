@@ -1,0 +1,20 @@
+{
+  "locations": {
+    "wash_bay_front": {
+      "type": "enclosed_box",
+      "label": "Bay 3 Rollover Tunnel \u2014 Front"
+    },
+    "car_cabin": {
+      "type": "vehicle_cabin",
+      "label": "Silver Hatchback Cabin"
+    },
+    "side_glass": {
+      "type": "threshold_peephole",
+      "label": "Driver Side Window"
+    },
+    "rear_mirror": {
+      "type": "vehicle_cabin",
+      "label": "Rear-View Mirror & Boot"
+    }
+  }
+}

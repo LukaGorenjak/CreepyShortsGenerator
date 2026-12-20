@@ -1,0 +1,204 @@
+{
+  "beats": {
+    "cw3_ep1_c1_b1": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c1_b2": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 8,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c1_b3": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c2_b1": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c2_b2": {
+      "lighting": {
+        "preset": "fluorescent_flicker"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c2_b3": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c3_b1": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c3_b2": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c3_b3": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c4_b1": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c4_b2": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c4_b3": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c5_b1": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c5_b2": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c5_b3": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c6_b1": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "cw3_ep1_c6_b2": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 9,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "colorWash": "crimson"
+    },
+    "cw3_ep1_c6_b3": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 10,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "colorWash": "crimson"
+    }
+  }
+}

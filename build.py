@@ -12,6 +12,7 @@ JS_ORDER = [
     'art_characters.js',
     'art_scenes_series.js',
     'art_scenes_storage.js',
+    'art_scenes_carwash.js',
     'art_scenes.js',
     'three_textures_rig.js',
     'three_action_engine.js',
@@ -66,7 +67,7 @@ if series_eps:
         'episodes': series_eps,
     })
 
-STORY_PRIORITY = {'lockerbay14': 0, 'flat4b': 1, 'nightbus': 2}
+STORY_PRIORITY = {'carwashbay3': 0, 'lockerbay14': 1, 'flat4b': 2, 'nightbus': 3}
 stories_catalog.sort(key=lambda s: (STORY_PRIORITY.get(s['id'], 99), s['id']))
 
 stories_embedded = json.dumps(stories_catalog).replace('</', '<\\/')

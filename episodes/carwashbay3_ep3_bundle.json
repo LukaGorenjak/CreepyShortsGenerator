@@ -1,0 +1,1747 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "carwashbay3",
+  "storyLabel": "BAY 3 CAR WASH",
+  "storySubtitle": "Behind The Latch \u00b7 2D Rollover Car Wash 3-Part Series",
+  "hudUnitLabel": "BAY 3",
+  "episodeNumber": 3,
+  "episodeTitle": "BAY 3 CAR WASH \u2014 PART 3: STAGE SIX",
+  "title": "3:16 AM: 'Owen. Your Boot Is Open.' \ud83d\udd12 (Part 3 Finale)",
+  "description": "3:16 a.m. Your boot is open behind you. 18 seconds left on Stage 6\u2014and a rubber blade starts wiping the foam off your window. Part 3 Finale. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "episodeBundle": [
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 3,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 3: STAGE SIX",
+      "clipIndex": 1,
+      "totalClips": 6,
+      "clipTitle": "STAGE FIVE",
+      "title": "3:16 AM: 'Owen. Your Boot Is Open.' \ud83d\udd12 (Part 3 Finale)",
+      "description": "3:16 a.m. Your boot is open behind you. 18 seconds left on Stage 6\u2014and a rubber blade starts wiping the foam off your window. Part 3 Finale. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 46,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        16,
+        0
+      ],
+      "hudMode": "pulse",
+      "hudStart": 136,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep3_c1_b1",
+          "dur": 3.3,
+          "scene": "carwash_rearview_mirror",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_rearview_mirror",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "3:16 a.m. Your rear boot stands three inches open behind you.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "3:16 a.m. Your rear boot stands three inches open behind you.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Rear-View Mirror & Boot"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 136,
+          "sceneProps": {
+            "bootOpen": 0.85,
+            "showRearHand": false,
+            "yellowSpill": true
+          },
+          "cutaway2d": "carwash_rearview_mirror"
+        },
+        {
+          "id": "cw3_ep3_c1_b2",
+          "dur": 3.4,
+          "scene": "carwash_windscreen_foam",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_windscreen_foam",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Stage five wax coats every window in blinding white mist.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Stage five wax coats every window in blinding white mist.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Bay 3 Rollover Tunnel \u2014 Front"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "foam_jet_hiss",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 140,
+          "sceneProps": {
+            "stageNum": 5,
+            "stageLabel": "5/6 WAX",
+            "shutterDrop": 1.0,
+            "foamLevel": 0.92,
+            "ledAlert": "STAGE 5/6 \u00b7 WAX"
+          },
+          "cutaway2d": "carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep3_c1_b3",
+          "dur": 3.3,
+          "scene": "carwash_interior_crouch",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_interior_crouch",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You slide silently into the passenger footwell, covering your mouth.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "You slide silently into the passenger footwell, covering your mouth.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 144,
+          "sceneProps": {
+            "carView": "footwell_crouch",
+            "handOverMouth": true,
+            "redStrobe": false
+          },
+          "cutaway2d": "carwash_interior_crouch"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 3,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 3: STAGE SIX",
+      "clipIndex": 2,
+      "totalClips": 6,
+      "clipTitle": "EIGHTEEN SECONDS",
+      "title": "3:16 AM: 'Owen. Your Boot Is Open.' \ud83d\udd12 (Part 3 Finale)",
+      "description": "3:16 a.m. Your boot is open behind you. 18 seconds left on Stage 6\u2014and a rubber blade starts wiping the foam off your window. Part 3 Finale. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 44,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        16,
+        10
+      ],
+      "hudMode": "pulse",
+      "hudStart": 146,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep3_c2_b1",
+          "dur": 3.3,
+          "scene": "carwash_bay_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_bay_blueprint",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Heavy wet boots step past your front wing. Zero point eight metres.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Heavy wet boots step past your front wing. Zero point eight metres.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heavy_footsteps",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 148,
+          "sceneProps": {
+            "stage": "at_door",
+            "distLabel": "0.8 m",
+            "attendantPos": 0.88,
+            "gantryPos": 0.8,
+            "activeStage": 5,
+            "sonarPing": true
+          },
+          "cutaway2d": "carwash_bay_blueprint"
+        },
+        {
+          "id": "cw3_ep3_c2_b2",
+          "dur": 3.4,
+          "scene": "carwash_windscreen_foam",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_windscreen_foam",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "The overhead screen flips: STAGE SIX DRY \u2014 EIGHTEEN SECONDS.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "The overhead screen flips: STAGE SIX DRY \u2014 EIGHTEEN SECONDS.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Bay 3 Rollover Tunnel \u2014 Front"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "ui_tick_cascade",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 142,
+          "sceneProps": {
+            "stageNum": 6,
+            "stageLabel": "6/6 DRY \u00b7 00:18",
+            "shutterDrop": 1.0,
+            "foamLevel": 0.72,
+            "ledAlert": "STAGE 6/6 \u00b7 00:18",
+            "redLed": true
+          },
+          "cutaway2d": "carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep3_c2_b3",
+          "dur": 3.3,
+          "scene": "carwash_interior_crouch",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_interior_crouch",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Survive eighteen seconds, and the exit shutter opens automatically.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Survive eighteen seconds, and the exit shutter opens automatically.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 146,
+          "sceneProps": {
+            "carView": "seat_duck",
+            "foamOutside": true,
+            "redStrobe": true
+          },
+          "cutaway2d": "carwash_interior_crouch"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 3,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 3: STAGE SIX",
+      "clipIndex": 3,
+      "totalClips": 6,
+      "clipTitle": "DEAD BLOWERS",
+      "title": "3:16 AM: 'Owen. Your Boot Is Open.' \ud83d\udd12 (Part 3 Finale)",
+      "description": "3:16 a.m. Your boot is open behind you. 18 seconds left on Stage 6\u2014and a rubber blade starts wiping the foam off your window. Part 3 Finale. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 42,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        16,
+        20
+      ],
+      "hudMode": "pulse",
+      "hudStart": 152,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep3_c3_b1",
+          "dur": 3.4,
+          "scene": "carwash_windscreen_foam",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_windscreen_foam",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The roof dryers roar\u2014then cut dead at nine seconds left.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "The roof dryers roar\u2014then cut dead at nine seconds left.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Bay 3 Rollover Tunnel \u2014 Front"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "bulb_pop",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 154,
+          "sceneProps": {
+            "stageNum": 6,
+            "stageLabel": "PAUSED \u00b7 00:09",
+            "shutterDrop": 1.0,
+            "foamLevel": 0.76,
+            "ledAlert": "CYCLE PAUSED \u00b7 00:09",
+            "redLed": true
+          },
+          "cutaway2d": "carwash_windscreen_foam"
+        },
+        {
+          "id": "cw3_ep3_c3_b2",
+          "dur": 3.3,
+          "scene": "carwash_interior_crouch",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_interior_crouch",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "No fans. No pumps. Only rain ticking on the roof.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "No fans. No pumps. Only rain ticking on the roof.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 150,
+          "sceneProps": {
+            "carView": "footwell_crouch",
+            "handOverMouth": true,
+            "redStrobe": false
+          },
+          "audioMode": "silence_vacuum",
+          "overlay": {
+            "type": "silence_stopwatch_ecg",
+            "seconds": 3
+          },
+          "cutaway2d": "carwash_interior_crouch",
+          "dreadHold": true
+        },
+        {
+          "id": "cw3_ep3_c3_b3",
+          "dur": 3.3,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Slowly, a rubber blade drags across the driver's glass.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Slowly, a rubber blade drags across the driver's glass.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "wiper_squeak",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 156,
+          "sceneProps": {
+            "wipeStage": 1,
+            "squeegeeAnim": true,
+            "faceReveal": "none",
+            "showHands": false,
+            "foamThick": 0.88
+          },
+          "cutaway2d": "carwash_side_window_reveal"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 3,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 3: STAGE SIX",
+      "clipIndex": 4,
+      "totalClips": 6,
+      "clipTitle": "WIPE ONE & TWO",
+      "title": "3:16 AM: 'Owen. Your Boot Is Open.' \ud83d\udd12 (Part 3 Finale)",
+      "description": "3:16 a.m. Your boot is open behind you. 18 seconds left on Stage 6\u2014and a rubber blade starts wiping the foam off your window. Part 3 Finale. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 40,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        16,
+        30
+      ],
+      "hudMode": "pulse",
+      "hudStart": 162,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep3_c4_b1",
+          "dur": 3.3,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [
+            "attendant"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "First stroke. Only two sunken bloodshot eyes fill the slit.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "First stroke. Only two sunken bloodshot eyes fill the slit.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "attendant",
+              "charId": "attendant",
+              "pos": [
+                0,
+                0,
+                -2.6
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "riser",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 160,
+          "sceneProps": {
+            "wipeStage": 1,
+            "faceReveal": "eyes_only",
+            "showHands": false,
+            "foamThick": 0.86
+          },
+          "cutaway2d": "carwash_side_window_reveal",
+          "dreadHold": true
+        },
+        {
+          "id": "cw3_ep3_c4_b2",
+          "dur": 3.3,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [
+            "attendant"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Staring straight down into the footwell. Not blinking once.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Staring straight down into the footwell. Not blinking once.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "attendant",
+              "charId": "attendant",
+              "pos": [
+                0,
+                0,
+                -2.6
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 164,
+          "sceneProps": {
+            "wipeStage": 1,
+            "faceReveal": "eyes_only",
+            "showHands": true,
+            "foamThick": 0.84
+          },
+          "cutaway2d": "carwash_side_window_reveal",
+          "dreadHold": true
+        },
+        {
+          "id": "cw3_ep3_c4_b3",
+          "dur": 3.4,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [
+            "attendant"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Second stroke. Pale gaunt cheeks emerge through dripping foam.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Second stroke. Pale gaunt cheeks emerge through dripping foam.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "attendant",
+              "charId": "attendant",
+              "pos": [
+                0,
+                0,
+                -2.6
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.02,
+            1.09
+          ],
+          "sfx": "wiper_squeak",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "riser",
+              "offsetSec": 1.2
+            }
+          ],
+          "pulse": 168,
+          "sceneProps": {
+            "wipeStage": 2,
+            "squeegeeAnim": true,
+            "faceReveal": "half_shadow",
+            "showHands": true,
+            "foamThick": 0.8
+          },
+          "cutaway2d": "carwash_side_window_reveal",
+          "dreadHold": true
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 3,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 3: STAGE SIX",
+      "clipIndex": 5,
+      "totalClips": 6,
+      "clipTitle": "THE VOICE",
+      "title": "3:16 AM: 'Owen. Your Boot Is Open.' \ud83d\udd12 (Part 3 Finale)",
+      "description": "3:16 a.m. Your boot is open behind you. 18 seconds left on Stage 6\u2014and a rubber blade starts wiping the foam off your window. Part 3 Finale. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 38,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        16,
+        40
+      ],
+      "hudMode": "pulse",
+      "hudStart": 174,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep3_c5_b1",
+          "dur": 3.2,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [
+            "attendant"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Third stroke clears the glass. He smiles against the window.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Third stroke clears the glass. He smiles against the window.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "attendant",
+              "charId": "attendant",
+              "pos": [
+                0,
+                0,
+                -2.6
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.04,
+            1.12
+          ],
+          "sfx": "sting",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 172,
+          "sceneProps": {
+            "wipeStage": 3,
+            "faceReveal": "full_grin",
+            "showHands": true,
+            "foamThick": 0.74
+          },
+          "cutaway2d": "carwash_side_window_reveal"
+        },
+        {
+          "id": "cw3_ep3_c5_b2",
+          "dur": 3.2,
+          "scene": "carwash_dashboard_bt",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_dashboard_bt",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your car Bluetooth crackles quietly inside the dark cabin:",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Your car Bluetooth crackles quietly inside the dark cabin:",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Silver Hatchback Cabin"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "static_beep",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 174,
+          "sceneProps": {
+            "screenMode": "bt_speaking",
+            "deviceName": "BAY 3 ATTENDANT",
+            "hazards": true
+          },
+          "audioMode": "hush_drop",
+          "cutaway2d": "carwash_dashboard_bt"
+        },
+        {
+          "id": "cw3_ep3_c5_b3",
+          "dur": 3.6,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [
+            "attendant"
+          ],
+          "speakerCharacterId": "attendant",
+          "speakerTag": "ATTENDANT",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Owen. Your boot is open.",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "elevenLabsPromptText": "Owen. Your boot is open.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "attendant",
+              "charId": "attendant",
+              "pos": [
+                0,
+                0,
+                -2.6
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.14,
+            1.25
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 178,
+          "sceneProps": {
+            "wipeStage": 3,
+            "faceReveal": "full_grin",
+            "showHands": true,
+            "foamThick": 0.68,
+            "redRim": true
+          },
+          "audioMode": "hush_drop",
+          "cutaway2d": "carwash_side_window_reveal"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "carwashbay3",
+      "hudUnitLabel": "BAY 3",
+      "episodeNumber": 3,
+      "episodeTitle": "BAY 3 CAR WASH \u2014 PART 3: STAGE SIX",
+      "clipIndex": 6,
+      "totalClips": 6,
+      "clipTitle": "OPEN BOOT",
+      "title": "3:16 AM: 'Owen. Your Boot Is Open.' \ud83d\udd12 (Part 3 Finale)",
+      "description": "3:16 a.m. Your boot is open behind you. 18 seconds left on Stage 6\u2014and a rubber blade starts wiping the foam off your window. Part 3 Finale. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 36,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#060a12",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        3,
+        16,
+        50
+      ],
+      "hudMode": "pulse",
+      "hudStart": 184,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "attendant",
+          "name": "ATTENDANT",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British motorway night-shift attendant speaking quietly over car Bluetooth",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#eab308",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "cw3_ep3_c6_b1",
+          "dur": 3.0,
+          "scene": "carwash_rearview_mirror",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_rearview_mirror",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Behind your seat, the rear parcel shelf drops with a thud.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Behind your seat, the rear parcel shelf drops with a thud.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Rear-View Mirror & Boot"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 11,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "bang",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "handle_turn",
+              "offsetSec": 0.4
+            }
+          ],
+          "pulse": 182,
+          "sceneProps": {
+            "bootOpen": 1.0,
+            "shelfDrop": true,
+            "showRearHand": false,
+            "yellowSpill": true,
+            "redWash": true
+          },
+          "colorWash": "crimson",
+          "cutaway2d": "carwash_rearview_mirror"
+        },
+        {
+          "id": "cw3_ep3_c6_b2",
+          "dur": 3.0,
+          "scene": "carwash_rearview_mirror",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_rearview_mirror",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "A wet gloved hand grips the headrest inches behind your ear.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "A wet gloved hand grips the headrest inches behind your ear.",
+          "environment": {
+            "type": "vehicle_cabin",
+            "label": "Rear-View Mirror & Boot"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 13,
+          "flash": false,
+          "zoom": [
+            1.08,
+            1.22
+          ],
+          "sfx": "sting",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "car_door_lock",
+              "offsetSec": 0.8
+            }
+          ],
+          "pulse": 186,
+          "sceneProps": {
+            "bootOpen": 1.0,
+            "showRearHand": true,
+            "handClose": true,
+            "yellowSpill": true,
+            "redWash": true
+          },
+          "colorWash": "crimson",
+          "cutaway2d": "carwash_rearview_mirror"
+        },
+        {
+          "id": "cw3_ep3_c6_b3",
+          "dur": 4.0,
+          "scene": "carwash_side_window_reveal",
+          "schemaVersion": "3.0",
+          "visualNote": "2D carwash_side_window_reveal",
+          "cast": [
+            "attendant"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Driver Side Window"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "attendant",
+              "charId": "attendant",
+              "pos": [
+                0,
+                0,
+                -2.6
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 16,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "door_bash_chain",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "sting",
+              "offsetSec": 1.6
+            }
+          ],
+          "pulse": 190,
+          "sceneProps": {
+            "wipeStage": 3,
+            "faceReveal": "full_grin",
+            "showHands": true,
+            "foamThick": 0.65,
+            "redRim": true
+          },
+          "audioMode": "hard_cut_end",
+          "colorWash": "crimson",
+          "cutaway2d": "carwash_side_window_reveal",
+          "rapidCuts": [
+            {
+              "scene": "carwash_rearview_mirror",
+              "zoom": [
+                1.08,
+                1.24
+              ],
+              "shake": 14,
+              "flash": true,
+              "durSec": 0.52,
+              "sceneProps": {
+                "bootOpen": 1.0,
+                "showRearHand": true,
+                "handClose": true,
+                "yellowSpill": true,
+                "redWash": true
+              }
+            },
+            {
+              "scene": "carwash_dashboard_bt",
+              "zoom": [
+                1.04,
+                1.18
+              ],
+              "shake": 10,
+              "durSec": 0.44,
+              "sceneProps": {
+                "screenMode": "locks_unlocked",
+                "hazards": true,
+                "bootAjarHint": true
+              }
+            },
+            {
+              "scene": "carwash_side_window_reveal",
+              "zoom": [
+                1.1,
+                1.28
+              ],
+              "shake": 16,
+              "flash": true,
+              "rgbSplit": 10,
+              "durSec": 0.56,
+              "sceneProps": {
+                "wipeStage": 3,
+                "faceReveal": "full_grin",
+                "showHands": true,
+                "foamThick": 0.62,
+                "redRim": true
+              }
+            },
+            {
+              "scene": "carwash_rearview_mirror",
+              "zoom": [
+                1.18,
+                1.36
+              ],
+              "shake": 18,
+              "flash": true,
+              "durSec": 0.5,
+              "sceneProps": {
+                "bootOpen": 1.0,
+                "showRearHand": true,
+                "handClose": true,
+                "yellowSpill": true,
+                "redWash": true
+              }
+            }
+          ],
+          "wordless": true
+        }
+      ],
+      "hudStyle": "minimal"
+    }
+  ],
+  "preferredRenderMode": "2d"
+}

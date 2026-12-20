@@ -17,18 +17,25 @@
     'storage_inside_unit',
     'storage_airtag_box',
     'storage_roller_gap',
-    'storage_padlock_breach'
+    'storage_padlock_breach',
+    'carwash_windscreen_foam',
+    'carwash_side_window_reveal',
+    'carwash_dashboard_bt',
+    'carwash_interior_crouch',
+    'carwash_bay_blueprint',
+    'carwash_rearview_mirror'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
   const STORY_DEFAULT_RENDER_MODE = {
+    carwashbay3: '2d',
     lockerbay14: '2d',
     flat4b: '2d',
     nightbus: 'dither8'
   };
 
   const state = {
-    activeStoryId: 'lockerbay14',
+    activeStoryId: 'carwashbay3',
     lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,
