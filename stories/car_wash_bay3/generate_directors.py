@@ -43,7 +43,8 @@ CAST_BIBLE = {
                 "accessory": "none",
                 "eyeBags": True,
                 "bloodshot": True,
-                "irisHex": "#8EB4B2"
+                "irisHex": "#8EB4B2",
+                "stalkerLook": "uncanny"
             }
         }
     ]

@@ -33,6 +33,12 @@
     flat4b: '2d',
     nightbus: 'dither8'
   };
+  const STORY_DEFAULT_STALKER_LOOK = {
+    carwashbay3: 'uncanny',
+    lockerbay14: 'classic',
+    flat4b: 'classic',
+    nightbus: 'classic'
+  };
 
   const state = {
     activeStoryId: 'carwashbay3',
@@ -87,11 +93,16 @@
     return look === 'uncanny' ? '👁 UNCANNY' : '😈 CLASSIC';
   }
 
-  function applyStalkerLook(look, announce) {
+  function applyStalkerLook(look, announce, persistForStory) {
     const valid = look === 'uncanny' ? 'uncanny' : 'classic';
     state.stalkerLook = valid;
     global.__HORROR_STALKER_LOOK__ = valid;
-    try { localStorage.setItem('behindTheLatch_stalkerLook', valid); } catch (_) {}
+    if (persistForStory !== false) {
+      try {
+        const sid = state.activeStoryId || 'carwashbay3';
+        localStorage.setItem(`behindTheLatch_stalkerLook_${sid}`, valid);
+      } catch (_) {}
+    }
     const sel = document.getElementById('selStalkerLook');
     if (sel && sel.value !== valid) sel.value = valid;
     if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
@@ -912,6 +923,25 @@
         const sel = document.getElementById('selRenderMode');
         if (sel) sel.value = state.renderMode;
       }
+      // Smart per-story Stalker Look default (honors saved per-story user pick, else story/character default)
+      let savedStoryLook = null;
+      try {
+        const stored = localStorage.getItem(`behindTheLatch_stalkerLook_${nextStoryId}`);
+        if (stored === 'uncanny' || stored === 'classic') savedStoryLook = stored;
+      } catch (_) {}
+      const jsonCharLook = (() => {
+        if (obj && (obj.preferredStalkerLook === 'uncanny' || obj.preferredStalkerLook === 'classic')) return obj.preferredStalkerLook;
+        const firstClip = (obj && Array.isArray(obj.episodeBundle) && obj.episodeBundle[0]) || obj;
+        const antag = firstClip && Array.isArray(firstClip.characters)
+          ? firstClip.characters.find(c => c && c.role === 'antagonist' && c.appearance && c.appearance.stalkerLook)
+          : null;
+        return antag ? antag.appearance.stalkerLook : null;
+      })();
+      const resolvedLook = savedStoryLook || jsonCharLook || STORY_DEFAULT_STALKER_LOOK[nextStoryId] || 'classic';
+      state.stalkerLook = resolvedLook === 'uncanny' ? 'uncanny' : 'classic';
+      global.__HORROR_STALKER_LOOK__ = state.stalkerLook;
+      const selLook = document.getElementById('selStalkerLook');
+      if (selLook) selLook.value = state.stalkerLook;
     }
     state.lastLoadedStoryId = nextStoryId;
     if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
@@ -1183,17 +1213,10 @@
       };
     }
 
-    let savedStalkerLook = 'classic';
-    try {
-      const stored = localStorage.getItem('behindTheLatch_stalkerLook');
-      if (stored === 'uncanny' || stored === 'classic') savedStalkerLook = stored;
-    } catch (_) {}
-    state.stalkerLook = savedStalkerLook;
-    global.__HORROR_STALKER_LOOK__ = savedStalkerLook;
     const stalkerSelect = document.getElementById('selStalkerLook');
     if (stalkerSelect) {
       stalkerSelect.value = state.stalkerLook;
-      stalkerSelect.onchange = (e) => applyStalkerLook(e.target.value, true);
+      stalkerSelect.onchange = (e) => applyStalkerLook(e.target.value, true, true);
     }
 
     const chkScan = document.getElementById('chkScanlines');
@@ -1338,7 +1361,7 @@
       renderPreview();
       return state.renderMode;
     },
-    setStalkerLook: (look) => applyStalkerLook(look, false),
+    setStalkerLook: (look) => applyStalkerLook(look, false, false),
     setBeatAudio: async (beatId, arrayBuffer) => {
       await attachBeatAudioBytes(beatId, `${beatId}.mp3`, arrayBuffer, true);
     },

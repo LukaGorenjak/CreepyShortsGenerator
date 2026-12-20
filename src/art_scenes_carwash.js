@@ -36,7 +36,8 @@
         accessory: 'none',
         eyeBags: true,
         bloodshot: true,
-        irisHex: '#8EB4B2'
+        irisHex: '#8EB4B2',
+        stalkerLook: 'uncanny'
       }
     };
   }
