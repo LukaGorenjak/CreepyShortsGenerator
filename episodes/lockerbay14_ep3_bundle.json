@@ -1028,7 +1028,7 @@
           "sceneProps": {
             "showClipboard": false,
             "showEyes": false,
-            "gapPx": 148,
+            "gapPx": 132,
             "yellowLanyard": true
           },
           "audioMode": "hush_drop",
@@ -1100,7 +1100,9 @@
           "sceneProps": {
             "showClipboard": false,
             "showEyes": true,
-            "gapPx": 170,
+            "showFingers": false,
+            "faceReveal": "eyes_only",
+            "gapPx": 146,
             "yellowLanyard": true
           },
           "audioMode": "hush_drop",
@@ -1257,7 +1259,9 @@
           "sceneProps": {
             "showClipboard": false,
             "showEyes": true,
-            "gapPx": 180,
+            "showFingers": true,
+            "faceReveal": "eyes_only",
+            "gapPx": 176,
             "yellowLanyard": true
           },
           "audioMode": "silence_vacuum",
@@ -1330,7 +1334,9 @@
           "sceneProps": {
             "showClipboard": false,
             "showEyes": true,
-            "gapPx": 186,
+            "showFingers": true,
+            "faceReveal": "half_shadow",
+            "gapPx": 212,
             "yellowLanyard": true
           },
           "audioMode": "hush_drop",
@@ -1403,7 +1409,9 @@
           "sceneProps": {
             "showClipboard": false,
             "showEyes": true,
-            "gapPx": 190,
+            "showFingers": true,
+            "faceReveal": "full_grin",
+            "gapPx": 252,
             "yellowLanyard": true
           },
           "audioMode": "hush_drop",
@@ -1561,7 +1569,7 @@
         {
           "id": "lb14_ep3_c6_b2",
           "dur": 2.6,
-          "scene": "storage_roller_gap",
+          "scene": "storage_padlock_breach",
           "schemaVersion": "3.0",
           "visualNote": "2D storage_roller_gap",
           "cast": [
@@ -1626,14 +1634,13 @@
           ],
           "pulse": 194,
           "sceneProps": {
-            "showClipboard": false,
-            "showEyes": true,
-            "gapPx": 190,
-            "yellowLanyard": true
+            "bayLabel": "BAY 14",
+            "cuttersClamped": true,
+            "snapTension": 0.98
           },
           "colorWash": "crimson",
           "rgbSplit": true,
-          "cutaway2d": "storage_roller_gap"
+          "cutaway2d": "storage_padlock_breach"
         },
         {
           "id": "lb14_ep3_c6_b3",

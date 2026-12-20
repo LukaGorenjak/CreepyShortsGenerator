@@ -839,8 +839,1174 @@
     ctx.restore();
   }
 
+  // ============================================================================
+  // REUSABLE GRAPHIC-NOVEL PROTAGONIST RIG (v4.9)
+  // Matches v1.14 graphic-novel ink contour, chiaroscuro & crosshatch detail
+  // while keeping realistic, relatable human proportions & grounded poses.
+  // ============================================================================
+
+  function drawInkHatch(ctx, x0, y0, dx, dy, count, stepX, stepY, alpha, lw) {
+    ctx.save();
+    ctx.strokeStyle = `rgba(5,7,14,${alpha ?? 0.42})`;
+    ctx.lineWidth = lw || 1.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let i = 0; i < count; i++) {
+      const sx = x0 + i * stepX;
+      const sy = y0 + i * stepY;
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + dx, sy + dy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawRibbedBeanie(ctx, opts) {
+    const o = opts || {};
+    const view = o.view || 'three_quarter'; // 'front' | 'three_quarter' | 'profile' | 'look_up'
+    const baseCol = o.color || '#141b28';
+    const cuffCol = o.cuffColor || '#1e283a';
+    const rimCol = o.rimColor || 'rgba(251,146,60,0.45)';
+    const hairCol = o.hairColor || '#141112';
+
+    ctx.save();
+    if (view === 'front') {
+      // Stray messy dark hair wisps peeking out at temples & forehead under beanie rim
+      ctx.fillStyle = hairCol;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-116, -98); ctx.quadraticCurveTo(-124, -68, -108, -48);
+      ctx.quadraticCurveTo(-98, -72, -92, -92);
+      ctx.moveTo(116, -98); ctx.quadraticCurveTo(124, -68, 108, -48);
+      ctx.quadraticCurveTo(98, -72, 92, -92);
+      ctx.moveTo(-48, -102); ctx.quadraticCurveTo(-38, -76, -24, -84); ctx.lineTo(-14, -104);
+      ctx.moveTo(18, -102); ctx.quadraticCurveTo(32, -74, 48, -86); ctx.lineTo(54, -102);
+      ctx.closePath();
+      ctx.fill();
+
+      // Knit beanie crown with directional shading
+      const crownG = ctx.createLinearGradient(-125, -230, 125, -105);
+      crownG.addColorStop(0, '#0a0e17');
+      crownG.addColorStop(0.55, baseCol);
+      crownG.addColorStop(1, shadeHex(baseCol, 14));
+      ctx.fillStyle = crownG;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(-128, -108);
+      ctx.bezierCurveTo(-136, -198, -78, -242, 0, -244);
+      ctx.bezierCurveTo(78, -242, 136, -198, 128, -108);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Crown knit darts / seam panels
+      ctx.strokeStyle = 'rgba(5,7,14,0.52)';
+      ctx.lineWidth = 2.6;
+      for (const sx of [-58, 0, 58]) {
+        ctx.beginPath();
+        ctx.moveTo(sx * 0.25, -242);
+        ctx.quadraticCurveTo(sx * 1.15, -188, sx * 1.35, -124);
+        ctx.stroke();
+      }
+
+      // Folded ribbed cuff
+      const cuffG = ctx.createLinearGradient(-136, -138, 136, -92);
+      cuffG.addColorStop(0, '#0d131f');
+      cuffG.addColorStop(0.58, cuffCol);
+      cuffG.addColorStop(1, shadeHex(cuffCol, 16));
+      ctx.fillStyle = cuffG;
+      ctx.beginPath();
+      ctx.roundRect(-136, -142, 272, 46, 15);
+      ctx.fill();
+      ctx.stroke();
+
+      // Individual vertical knit-rib stitch lines across cuff
+      ctx.strokeStyle = 'rgba(4,6,12,0.55)';
+      ctx.lineWidth = 2.4;
+      for (let rx = -118; rx <= 118; rx += 16) {
+        ctx.beginPath();
+        ctx.moveTo(rx, -138);
+        ctx.quadraticCurveTo(rx + (rx > 0 ? 2 : -2), -119, rx, -98);
+        ctx.stroke();
+      }
+      // Subtle rim highlight along right crown & cuff edge
+      ctx.strokeStyle = rimCol;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(74, -228);
+      ctx.bezierCurveTo(116, -204, 134, -162, 134, -104);
+      ctx.stroke();
+    } else if (view === 'profile' || view === 'look_up') {
+      // Hair wisps peeking at temple & nape of neck
+      ctx.fillStyle = hairCol;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-98, -110);
+      ctx.quadraticCurveTo(-118, -74, -96, -34);
+      ctx.quadraticCurveTo(-82, -52, -74, -84);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(42, -122);
+      ctx.quadraticCurveTo(58, -102, 54, -84);
+      ctx.quadraticCurveTo(38, -96, 30, -118);
+      ctx.closePath();
+      ctx.fill();
+
+      // Slouched knit crown tilted slightly back
+      const crownG = ctx.createLinearGradient(-118, -212, 82, -105);
+      crownG.addColorStop(0, '#090d16');
+      crownG.addColorStop(0.62, baseCol);
+      crownG.addColorStop(1, shadeHex(baseCol, 15));
+      ctx.fillStyle = crownG;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(-112, -104);
+      ctx.bezierCurveTo(-132, -172, -88, -224, -12, -224);
+      ctx.bezierCurveTo(46, -224, 86, -184, 78, -126);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Crown knit seam lines
+      ctx.strokeStyle = 'rgba(4,6,12,0.52)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-26, -222); ctx.quadraticCurveTo(-76, -184, -86, -128);
+      ctx.moveTo(-4, -222); ctx.quadraticCurveTo(18, -184, 24, -132);
+      ctx.stroke();
+
+      // Angled folded ribbed cuff
+      ctx.save();
+      ctx.rotate(-0.14);
+      const cuffG = ctx.createLinearGradient(-110, -138, 102, -110);
+      cuffG.addColorStop(0, '#0c121e');
+      cuffG.addColorStop(0.62, cuffCol);
+      cuffG.addColorStop(1, shadeHex(cuffCol, 16));
+      ctx.fillStyle = cuffG;
+      ctx.beginPath();
+      ctx.roundRect(-108, -148, 204, 38, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // Knit rib lines on cuff
+      ctx.strokeStyle = 'rgba(4,6,12,0.58)';
+      ctx.lineWidth = 2.3;
+      for (let rx = -92; rx <= 82; rx += 15) {
+        ctx.beginPath();
+        ctx.moveTo(rx, -145);
+        ctx.lineTo(rx - 2, -112);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Rim highlight tracing front brow edge of beanie
+      ctx.strokeStyle = rimCol;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(18, -218);
+      ctx.bezierCurveTo(64, -204, 84, -168, 82, -128);
+      ctx.stroke();
+    } else {
+      // 'three_quarter' facing right (mirror canvas scale(-1,1) to face left!)
+      // Messy dark hair wisps at nape & temple
+      ctx.fillStyle = hairCol;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(-78, -62); ctx.quadraticCurveTo(-92, -26, -74, 8);
+      ctx.lineTo(-56, -12); ctx.lineTo(-58, -56);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(14, -76); ctx.quadraticCurveTo(28, -54, 42, -62);
+      ctx.lineTo(44, -78);
+      ctx.closePath();
+      ctx.fill();
+
+      // Knit crown
+      const crownG = ctx.createLinearGradient(-90, -155, 76, -64);
+      crownG.addColorStop(0, '#090d16');
+      crownG.addColorStop(0.58, baseCol);
+      crownG.addColorStop(1, shadeHex(baseCol, 14));
+      ctx.fillStyle = crownG;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-88, -64);
+      ctx.bezierCurveTo(-102, -126, -64, -164, -6, -164);
+      ctx.bezierCurveTo(46, -164, 80, -126, 74, -74);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Knit darts
+      ctx.strokeStyle = 'rgba(4,6,12,0.52)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-14, -162); ctx.quadraticCurveTo(-54, -132, -62, -84);
+      ctx.moveTo(4, -162); ctx.quadraticCurveTo(26, -130, 32, -84);
+      ctx.stroke();
+
+      // Folded ribbed cuff
+      ctx.save();
+      ctx.rotate(-0.10);
+      const cuffG = ctx.createLinearGradient(-90, -96, 82, -68);
+      cuffG.addColorStop(0, '#0c121e');
+      cuffG.addColorStop(0.60, cuffCol);
+      cuffG.addColorStop(1, shadeHex(cuffCol, 16));
+      ctx.fillStyle = cuffG;
+      ctx.beginPath();
+      ctx.roundRect(-88, -104, 168, 34, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(4,6,12,0.58)';
+      ctx.lineWidth = 2.2;
+      for (let rx = -74; rx <= 68; rx += 14) {
+        ctx.beginPath();
+        ctx.moveTo(rx, -102);
+        ctx.lineTo(rx - 1.5, -72);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Warm rim catchlight
+      ctx.strokeStyle = rimCol;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(14, -160);
+      ctx.bezierCurveTo(56, -148, 76, -118, 76, -78);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawProtagonistHead(ctx, opts) {
+    const o = opts || {};
+    const view = o.view || 'three_quarter'; // 'front' | 'three_quarter' | 'profile' | 'look_up'
+    const t = o.t || 0;
+    const rimHex = o.rimColor || 'rgba(251,146,60,0.75)';
+    const rimLightSkin = o.rimLightSkin || '#d59d78';
+    const midSkin = o.midSkin || '#9b7662';
+    const darkSkin = o.darkSkin || '#2a2226';
+    const catchlight = o.catchlight || '#fed7aa';
+    const lookX = o.lookX || 0;
+    const lookY = o.lookY || 0;
+    const blinkCycle = (t * 0.28 + 0.35) % 1.0;
+    const blinkAmt = blinkCycle > 0.95 ? Math.sin(((blinkCycle - 0.95) / 0.05) * Math.PI) : 0;
+
+    ctx.save();
+
+    if (view === 'front') {
+      // ---- FRONT CLOSE-UP HEAD (for behind_boxes_dark) ----
+      // Ears
+      for (const side of [-1, 1]) {
+        ctx.fillStyle = side > 0 ? midSkin : '#161b26';
+        ctx.strokeStyle = '#05070e';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.ellipse(side * 116, -24, 18, 38, side * 0.1, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(5,7,14,0.65)';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(side * 114, -24, 9, side < 0 ? -0.9 : Math.PI - 0.9, side < 0 ? 0.9 : Math.PI + 0.9);
+        ctx.stroke();
+      }
+
+      // Sculpted angular adult skull & jaw (chiaroscuro split: cool shadow left, warm sodium rim right)
+      const headG = ctx.createLinearGradient(-122, -135, 134, 85);
+      headG.addColorStop(0, '#0a0e17');
+      headG.addColorStop(0.38, darkSkin);
+      headG.addColorStop(0.74, midSkin);
+      headG.addColorStop(1, rimLightSkin);
+      ctx.fillStyle = headG;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(0, -196);
+      ctx.bezierCurveTo(106, -196, 122, -122, 114, -46);
+      ctx.bezierCurveTo(116, -16, 108, 12, 96, 36);   // angular cheekbone
+      ctx.bezierCurveTo(84, 82, 54, 118, 0, 134);     // structured adult jaw & chin
+      ctx.bezierCurveTo(-54, 118, -84, 82, -96, 36);
+      ctx.bezierCurveTo(-108, 12, -116, -16, -114, -46);
+      ctx.bezierCurveTo(-122, -122, -106, -196, 0, -196);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Cheekbone plane highlight & gaunt shadow hollow + graphic crosshatching
+      ctx.fillStyle = 'rgba(254,215,170,0.22)';
+      ctx.beginPath();
+      ctx.ellipse(72, 2, 26, 16, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+      drawInkHatch(ctx, -96, -10, 16, 14, 6, 4, 8, 0.48, 2.0);
+      drawInkHatch(ctx, -84, 48, 14, 14, 4, 5, 7, 0.42, 1.8);
+
+      // Subtle forehead tension creases + glabella frown lines
+      ctx.strokeStyle = 'rgba(6,8,16,0.52)';
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-54, -84); ctx.quadraticCurveTo(0, -92, 54, -84);
+      ctx.moveTo(-42, -72); ctx.quadraticCurveTo(0, -78, 42, -72);
+      ctx.moveTo(-10, -64); ctx.lineTo(-8, -42);
+      ctx.moveTo(10, -64); ctx.lineTo(8, -42);
+      ctx.stroke();
+
+      // Detailed Sleepless Terrified Eyes
+      for (const [side, ex, lit] of [[-1, -48, false], [1, 48, true]]) {
+        const ey = -34;
+        const ew = 31;
+        const eh = Math.max(2.5, 16.5 * (1 - blinkAmt * 0.9));
+
+        // Tired 2:47 a.m. orbital shadow & soft under-eye crease (realistic, NOT monstrous)
+        const orbG = ctx.createRadialGradient(ex, ey + 4, 6, ex, ey + 6, 44);
+        orbG.addColorStop(0, 'rgba(6,8,16,0.72)');
+        orbG.addColorStop(0.65, 'rgba(20,16,28,0.42)');
+        orbG.addColorStop(1, 'rgba(20,16,28,0)');
+        ctx.fillStyle = orbG;
+        ctx.beginPath(); ctx.ellipse(ex, ey + 6, 42, 28, side * -0.06, 0, Math.PI * 2); ctx.fill();
+
+        // Lower tired lid fold crease
+        ctx.strokeStyle = 'rgba(8,10,18,0.62)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(ex, ey + 2, 26, 0.28, Math.PI - 0.28);
+        ctx.stroke();
+
+        // Eyeball clipped
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(ex, ey, ew, eh, side * 0.03, 0, Math.PI * 2);
+        ctx.fillStyle = lit ? '#ebe6dc' : '#808896';
+        ctx.fill();
+        ctx.clip();
+
+        // Hazel-slate iris + dark limbal ring + contracted fearful pupil
+        const px = ex + 6 + lookX;
+        const py = ey + lookY;
+        ctx.fillStyle = lit ? '#4f5d66' : '#2a3340';
+        ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(8,12,20,0.85)'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#05070c';
+        ctx.beginPath(); ctx.arc(px, py, 6.2, 0, Math.PI * 2); ctx.fill();
+        // Crisp warm catchlight
+        ctx.fillStyle = lit ? catchlight : 'rgba(226,232,240,0.58)';
+        ctx.beginPath(); ctx.arc(px - 3.5, py - 3.5, 3.2, 0, Math.PI * 2); ctx.fill();
+
+        // Upper eyelid cast shadow over top of sclera
+        const lidG = ctx.createLinearGradient(0, ey - eh, 0, ey + 2);
+        lidG.addColorStop(0, 'rgba(4,6,12,0.72)');
+        lidG.addColorStop(1, 'rgba(4,6,12,0)');
+        ctx.fillStyle = lidG;
+        ctx.fillRect(ex - ew - 4, ey - eh - 4, (ew + 4) * 2, eh + 6);
+        ctx.restore();
+
+        // Crisp upper & lower eyelid ink contour
+        ctx.strokeStyle = '#05070e';
+        ctx.lineWidth = 4.2;
+        ctx.beginPath(); ctx.ellipse(ex, ey, ew, eh, side * 0.03, 0, Math.PI * 2); ctx.stroke();
+        // Upper eyelid crease line
+        ctx.strokeStyle = 'rgba(5,7,14,0.68)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(ex, ey + 4, ew * 0.94, Math.PI * 1.14, Math.PI * 1.86); ctx.stroke();
+
+        // Anxious knitted human eyebrows (raised inner corners!)
+        ctx.strokeStyle = '#0a0d14';
+        ctx.lineWidth = 7.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(ex - side * 28, ey - 28);
+        ctx.quadraticCurveTo(ex + side * 2, ey - 33, ex + side * 32, ey - 18);
+        ctx.stroke();
+      }
+
+      // Sculpted realistic nose bridge + side cast shadow + nostrils
+      ctx.fillStyle = 'rgba(6,8,16,0.44)';
+      ctx.beginPath();
+      ctx.moveTo(-4, -36); ctx.lineTo(-18, 22); ctx.lineTo(-4, 28); ctx.lineTo(2, -32);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(6, -34); ctx.lineTo(10, 18);
+      ctx.quadraticCurveTo(18, 28, 24, 22);
+      ctx.moveTo(-18, 24); ctx.quadraticCurveTo(0, 32, 18, 24);
+      ctx.stroke();
+      // Subtle nose bridge rim highlight
+      ctx.strokeStyle = 'rgba(254,215,170,0.42)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(8, -26); ctx.lineTo(12, 12); ctx.stroke();
+
+      // Warm rim edge along right cheek & temple
+      ctx.strokeStyle = rimHex;
+      ctx.lineWidth = 3.8;
+      ctx.beginPath();
+      ctx.moveTo(112, -88);
+      ctx.bezierCurveTo(118, -32, 112, 18, 92, 54);
+      ctx.stroke();
+
+      // Ribbed Knit Beanie + Hair Wisps
+      drawRibbedBeanie(ctx, { view: 'front', rimColor: rimHex });
+
+    } else if (view === 'profile' || view === 'look_up') {
+      // ---- PROFILE / LOOK-UP HEAD (for box_shadow_tense & sensor_look_up) ----
+      // Longer anatomical neck descending cleanly INSIDE the parka hood collar (ZERO gap!)
+      const neckG = ctx.createLinearGradient(-72, -10, 38, 125);
+      neckG.addColorStop(0, '#1f191e');
+      neckG.addColorStop(0.62, darkSkin);
+      neckG.addColorStop(1, midSkin);
+      ctx.fillStyle = neckG;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(-66, 138); ctx.lineTo(-76, -18); ctx.lineTo(24, -10); ctx.lineTo(36, 142);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Tendon highlight & neck shadow hatch
+      ctx.strokeStyle = 'rgba(255,215,195,0.22)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-22, -2); ctx.lineTo(10, 96); ctx.stroke();
+      drawInkHatch(ctx, -64, 24, 16, 10, 4, 2, 12, 0.50, 2.2);
+
+      // Sculpted realistic adult side-profile head facing right (rich warm chiaroscuro!)
+      const faceG = ctx.createLinearGradient(-102, -172, 116, 44);
+      faceG.addColorStop(0, '#231d24');
+      faceG.addColorStop(0.36, darkSkin);
+      faceG.addColorStop(0.70, midSkin);
+      faceG.addColorStop(1, rimLightSkin);
+      ctx.fillStyle = faceG;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4.8;
+      ctx.beginPath();
+      ctx.moveTo(-58, 48);
+      ctx.bezierCurveTo(-96, 18, -108, -46, -102, -106);
+      ctx.bezierCurveTo(-98, -182, -16, -214, 58, -164); // forehead
+      ctx.bezierCurveTo(72, -142, 78, -118, 76, -102);   // brow ridge
+      ctx.lineTo(72, -92);                                // bridge dip
+      ctx.bezierCurveTo(92, -74, 106, -54, 104, -44);    // natural curved nose tip
+      ctx.quadraticCurveTo(96, -34, 80, -34);             // under nose
+      ctx.lineTo(88, -20);                                // upper lip
+      ctx.lineTo(76, -12);                                // parted mouth
+      ctx.lineTo(84, -2);                                 // lower lip
+      ctx.quadraticCurveTo(78, 8, 82, 22);                // chin curve
+      ctx.bezierCurveTo(74, 42, 46, 52, 14, 52);          // crisp angular jawline
+      ctx.lineTo(-58, 48);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Detailed side ear tucked naturally below temple + sideburn hair lock
+      ctx.fillStyle = '#141112';
+      ctx.beginPath();
+      ctx.moveTo(-58, -106); ctx.lineTo(-32, -104); ctx.lineTo(-38, -56); ctx.lineTo(-58, -64);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = midSkin;
+      ctx.beginPath();
+      ctx.ellipse(-46, -42, 16, 26, -0.14, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(5,7,14,0.72)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(-45, -42, 9, -1.2, 1.3);
+      ctx.stroke();
+
+      // Cheekbone contour, jaw shadow & crosshatch + subtle stubble along jaw
+      ctx.fillStyle = 'rgba(8,10,18,0.34)';
+      ctx.beginPath();
+      ctx.moveTo(-26, -16); ctx.quadraticCurveTo(22, 6, 46, 44);
+      ctx.lineTo(-18, 48); ctx.closePath(); ctx.fill();
+      drawInkHatch(ctx, -30, 8, 12, 14, 5, 9, 4, 0.42, 1.8);
+
+      // Subtle jaw stubble dots
+      ctx.fillStyle = 'rgba(8,10,18,0.42)';
+      for (let s = 0; s < 14; s++) {
+        const sx = 8 + deterministicHash(s * 13 + 3) * 66;
+        const sy = 4 + deterministicHash(s * 17 + 9) * 34;
+        ctx.fillRect(sx, sy, 2.2, 2.2);
+      }
+
+      // Nostril wing & subtle lip crease
+      ctx.strokeStyle = '#080b12';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(82, -40, 5.5, 0.2, Math.PI * 0.95);
+      ctx.moveTo(64, -12); ctx.lineTo(78, -12);
+      ctx.stroke();
+
+      // Tense wide-awake side-profile eye with tired lower lid & expressive brow
+      const ex = 56, ey = -80;
+      ctx.fillStyle = 'rgba(8,10,18,0.52)';
+      ctx.beginPath(); ctx.ellipse(ex - 4, ey + 4, 24, 16, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(ex - 16, ey);
+      ctx.quadraticCurveTo(ex + 2, ey - 12 * (1 - blinkAmt * 0.85), ex + 16, ey - 2);
+      ctx.quadraticCurveTo(ex + 2, ey + 10 * (1 - blinkAmt * 0.85), ex - 16, ey);
+      ctx.closePath();
+      ctx.fillStyle = '#e8e4da';
+      ctx.fill();
+      ctx.clip();
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.arc(ex + 8 + lookX * 0.5, ey - 1 + lookY * 0.5, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#04060a';
+      ctx.beginPath(); ctx.arc(ex + 10 + lookX * 0.5, ey - 1 + lookY * 0.5, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = catchlight;
+      ctx.beginPath(); ctx.arc(ex + 11 + lookX * 0.5, ey - 3 + lookY * 0.5, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = '#05070e'; ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.moveTo(ex - 16, ey);
+      ctx.quadraticCurveTo(ex + 2, ey - 12 * (1 - blinkAmt * 0.85), ex + 16, ey - 2);
+      ctx.stroke();
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(ex, ey + 3, 17, 0.25, Math.PI - 0.35); ctx.stroke();
+
+      // Furrowed anxious brow
+      ctx.strokeStyle = '#070a12'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(ex - 20, ey - 16);
+      ctx.quadraticCurveTo(ex + 2, ey - 22, ex + 20, ey - 13);
+      ctx.stroke();
+
+      // Sharp directional rim light tracing forehead, brow, nose & chin
+      ctx.strokeStyle = rimHex;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(58, -162); ctx.lineTo(76, -102);
+      ctx.bezierCurveTo(92, -74, 106, -54, 104, -44);
+      ctx.moveTo(88, -20); ctx.lineTo(84, -2); ctx.lineTo(82, 22);
+      ctx.stroke();
+
+      // Ribbed Knit Beanie + Hair Wisps
+      drawRibbedBeanie(ctx, { view: 'profile', rimColor: rimHex });
+
+    } else {
+      // ---- THREE-QUARTER HEAD (for wide_crouch & wall_split_blueprint, facing right) ----
+      // Neck
+      ctx.fillStyle = '#251f22';
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-36, 52); ctx.lineTo(-34, 14); ctx.lineTo(24, 18); ctx.lineTo(20, 56);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Back Ear with inner fold
+      ctx.fillStyle = darkSkin;
+      ctx.beginPath();
+      ctx.ellipse(-66, -18, 14, 24, -0.14, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(5,7,14,0.7)'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(-65, -18, 7, -1.1, 1.2); ctx.stroke();
+
+      // Angular adult 3/4 skull & jaw
+      const faceG = ctx.createLinearGradient(-74, -84, 72, 46);
+      faceG.addColorStop(0, '#101521');
+      faceG.addColorStop(0.42, darkSkin);
+      faceG.addColorStop(0.74, midSkin);
+      faceG.addColorStop(1, rimLightSkin);
+      ctx.fillStyle = faceG;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4.4;
+      ctx.beginPath();
+      ctx.moveTo(-66, -68);
+      ctx.bezierCurveTo(-56, -124, 34, -128, 62, -74);
+      ctx.bezierCurveTo(72, -46, 70, -14, 62, 16);
+      ctx.lineTo(48, 48);    // angular jaw corner
+      ctx.lineTo(14, 60);    // structured chin
+      ctx.lineTo(-36, 44);   // shadowed left jaw
+      ctx.lineTo(-64, 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Cheek shadow hollow + ink crosshatch
+      ctx.fillStyle = 'rgba(6,8,16,0.34)';
+      ctx.beginPath();
+      ctx.ellipse(-28, 12, 22, 28, -0.24, 0, Math.PI * 2);
+      ctx.fill();
+      drawInkHatch(ctx, -46, -4, 11, 12, 4, 6, 6, 0.45, 1.8);
+
+      // Subtle jaw stubble
+      ctx.fillStyle = 'rgba(8,10,18,0.38)';
+      for (let s = 0; s < 10; s++) {
+        const sx = -14 + deterministicHash(s * 11 + 5) * 58;
+        const sy = 22 + deterministicHash(s * 19 + 2) * 26;
+        ctx.fillRect(sx, sy, 2.2, 2.2);
+      }
+
+      // Detailed 3/4 Fearful Eyes (left nearer-center eye + right edge eye)
+      for (const [ex, ew, eh] of [[8, 15, 8.2], [46, 12.5, 7.6]]) {
+        const ey = -22;
+        const ch = Math.max(2, eh * (1 - blinkAmt * 0.9));
+        // Tired orbital shadow
+        ctx.fillStyle = 'rgba(6,8,16,0.50)';
+        ctx.beginPath(); ctx.ellipse(ex, ey + 3, ew + 7, eh + 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.save();
+        ctx.beginPath(); ctx.ellipse(ex, ey, ew, ch, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#e8e4da'; ctx.fill(); ctx.clip();
+        ctx.fillStyle = '#475569';
+        ctx.beginPath(); ctx.arc(ex + 4 + lookX, ey + lookY, 5.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#04060a';
+        ctx.beginPath(); ctx.arc(ex + 5 + lookX, ey + lookY, 3.0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = catchlight;
+        ctx.beginPath(); ctx.arc(ex + 3.5 + lookX, ey - 1.5 + lookY, 1.7, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = '#05070e'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(ex, ey, ew, ch, 0, 0, Math.PI * 2); ctx.stroke();
+        // Lower lid bag crease
+        ctx.strokeStyle = 'rgba(6,8,16,0.58)'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(ex, ey + 2, ew * 0.92, 0.25, Math.PI - 0.25); ctx.stroke();
+      }
+      // Worried knitted eyebrows
+      ctx.strokeStyle = '#070a12'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-9, -36); ctx.quadraticCurveTo(8, -42, 24, -34);
+      ctx.moveTo(32, -34); ctx.quadraticCurveTo(46, -40, 60, -34);
+      ctx.stroke();
+
+      // Sculpted 3/4 Nose Bridge + shadow + nostril
+      ctx.fillStyle = 'rgba(6,8,16,0.38)';
+      ctx.beginPath();
+      ctx.moveTo(26, -24); ctx.lineTo(18, 10); ctx.lineTo(34, 14); ctx.lineTo(36, -18);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#05070e'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(32, -24); ctx.lineTo(42, 8); ctx.quadraticCurveTo(36, 15, 24, 12);
+      ctx.stroke();
+
+      // Tense slightly parted human mouth
+      ctx.strokeStyle = '#120c0c'; ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(14, 30); ctx.quadraticCurveTo(30, 27, 44, 31);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(235,190,165,0.28)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(18, 35); ctx.quadraticCurveTo(29, 38, 39, 35); ctx.stroke();
+
+      // Warm rim edge along right brow & cheek
+      ctx.strokeStyle = rimHex; ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(60, -72); ctx.bezierCurveTo(72, -40, 70, -10, 60, 22);
+      ctx.stroke();
+
+      // Ribbed Knit Beanie + Hair Wisps
+      drawRibbedBeanie(ctx, { view: 'three_quarter', rimColor: rimHex });
+    }
+
+    ctx.restore();
+  }
+
+  function drawArticulatedHand(ctx, opts) {
+    const o = opts || {};
+    const pose = o.pose || 'over_mouth'; // 'over_mouth' | 'pull_pocket' | 'grip_knee'
+    const rimCol = o.rimColor || 'rgba(251,146,60,0.65)';
+
+    ctx.save();
+    if (pose === 'over_mouth') {
+      // Organically curved 5-fingered hand angled diagonally across mouth & cheek (ZERO stacked rectangular bars!)
+      const palmG = ctx.createLinearGradient(-115, 45, 78, 125);
+      palmG.addColorStop(0, '#3a2922');
+      palmG.addColorStop(0.55, '#8c6652');
+      palmG.addColorStop(1, '#d79a70');
+
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4.2;
+      ctx.lineJoin = 'round';
+
+      // Sculpted wrist & outer heel of palm rising cleanly from sleeve
+      ctx.fillStyle = palmG;
+      ctx.beginPath();
+      ctx.moveTo(-116, 122);
+      ctx.bezierCurveTo(-98, 72, -56, 46, -16, 42);
+      ctx.lineTo(14, 124);
+      ctx.bezierCurveTo(-32, 144, -76, 152, -104, 148);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Clearly articulated thumb wrapping naturally beneath chin/jawline
+      const thumbG = ctx.createLinearGradient(-72, 110, 32, 146);
+      thumbG.addColorStop(0, '#4d362c');
+      thumbG.addColorStop(0.65, '#8f6753');
+      thumbG.addColorStop(1, '#c88c64');
+      ctx.fillStyle = thumbG;
+      ctx.beginPath();
+      ctx.moveTo(-74, 126);
+      ctx.bezierCurveTo(-40, 152, 6, 158, 36, 142);
+      ctx.quadraticCurveTo(46, 130, 26, 120);
+      ctx.bezierCurveTo(-4, 118, -36, 116, -62, 110);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // 4 organically curved, diagonally angled tapered fingers wrapping around right cheek!
+      const fingers = [
+        { x0: -26, y0: 46, x1: 68, y1: 30, w: 19, tilt: -0.14, lit: 1.0 },
+        { x0: -24, y0: 66, x1: 80, y1: 52, w: 20, tilt: -0.11, lit: 0.96 },
+        { x0: -20, y0: 87, x1: 72, y1: 76, w: 19, tilt: -0.08, lit: 0.88 },
+        { x0: -16, y0: 106, x1: 54, y1: 100, w: 17, tilt: -0.05, lit: 0.78 }
+      ];
+      for (const f of fingers) {
+        const mx = (f.x0 + f.x1) * 0.52;
+        const my = (f.y0 + f.y1) * 0.5 - 7;
+        const fg = ctx.createLinearGradient(f.x0, f.y0, f.x1, f.y1);
+        fg.addColorStop(0, '#5a4034');
+        fg.addColorStop(0.58, f.lit > 0.9 ? '#a67a62' : '#8d6753');
+        fg.addColorStop(1, f.lit > 0.9 ? '#e0a276' : '#c28760');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.moveTo(f.x0, f.y0);
+        ctx.quadraticCurveTo(mx, my, f.x1, f.y1);
+        ctx.quadraticCurveTo(f.x1 + 12, f.y1 + f.w * 0.45, f.x1 - 2, f.y1 + f.w);
+        ctx.quadraticCurveTo(mx, my + f.w + 2, f.x0 - 2, f.y0 + f.w);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Knuckle fold creases & subtle fingernail rim highlight
+        ctx.strokeStyle = 'rgba(12,8,6,0.42)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(mx - 6, my + 4); ctx.lineTo(mx - 8, my + f.w - 3);
+        ctx.moveTo(mx + 22, my + 2); ctx.lineTo(mx + 20, my + f.w - 4);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(254,215,170,0.34)';
+        ctx.beginPath();
+        ctx.ellipse(f.x1 - 7, f.y1 + f.w * 0.48, 7, 4.5, f.tilt, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#05070e'; ctx.lineWidth = 4.2;
+      }
+
+      // Warm rim edge across outer finger tips
+      ctx.strokeStyle = rimCol;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(72, 34); ctx.quadraticCurveTo(88, 62, 72, 96);
+      ctx.stroke();
+    } else if (pose === 'pull_pocket') {
+      // Natural angled 3/4 hand with sculpted palm, articulated thumb & tapered curled fingers hooking pocket lip
+      const handG = ctx.createLinearGradient(615, 575, 845, 780);
+      handG.addColorStop(0, '#d8a07c');
+      handG.addColorStop(0.55, '#9b715a');
+      handG.addColorStop(1, '#4c362c');
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4.4;
+      ctx.lineJoin = 'round';
+
+      // Sculpted wrist & back of hand tapering naturally from sleeve cuff
+      ctx.fillStyle = handG;
+      ctx.beginPath();
+      ctx.moveTo(824, 672);
+      ctx.bezierCurveTo(792, 628, 756, 616, 718, 622);
+      ctx.lineTo(706, 744);
+      ctx.bezierCurveTo(748, 774, 784, 782, 808, 764);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Subtle dorsal tendons & knuckle highlights
+      ctx.strokeStyle = 'rgba(254,215,170,0.24)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(796, 688); ctx.lineTo(732, 650);
+      ctx.moveTo(796, 708); ctx.lineTo(726, 686);
+      ctx.moveTo(792, 728); ctx.lineTo(726, 720);
+      ctx.stroke();
+
+      // Articulated opposing thumb hooking over the upper pocket welt!
+      ctx.fillStyle = handG;
+      ctx.strokeStyle = '#05070e'; ctx.lineWidth = 4.4;
+      ctx.beginPath();
+      ctx.moveTo(754, 634);
+      ctx.bezierCurveTo(722, 580, 678, 566, 646, 580);
+      ctx.quadraticCurveTo(630, 598, 654, 624);
+      ctx.bezierCurveTo(682, 644, 712, 648, 738, 654);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(254,226,200,0.44)';
+      ctx.beginPath(); ctx.ellipse(654, 592, 9, 5.5, -0.45, 0, Math.PI * 2); ctx.fill();
+
+      // 4 organically staggered curled fingers hooking around the outer pocket flap!
+      const fSpecs = [
+        { y: 632, xTip: 622, h: 25, arc: -6 },
+        { y: 660, xTip: 614, h: 26, arc: -4 },
+        { y: 689, xTip: 626, h: 25, arc: -2 },
+        { y: 718, xTip: 648, h: 23, arc: 0 }
+      ];
+      for (const fs of fSpecs) {
+        ctx.fillStyle = handG;
+        ctx.strokeStyle = '#05070e'; ctx.lineWidth = 4.3;
+        ctx.beginPath();
+        ctx.moveTo(724, fs.y);
+        ctx.quadraticCurveTo(674, fs.y + fs.arc, fs.xTip + 8, fs.y + 4);
+        ctx.quadraticCurveTo(fs.xTip - 8, fs.y + fs.h * 0.5, fs.xTip + 12, fs.y + fs.h);
+        ctx.quadraticCurveTo(676, fs.y + fs.h + 2, 722, fs.y + fs.h - 2);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Middle phalange crease & fingertip highlight
+        ctx.strokeStyle = 'rgba(10,7,5,0.48)'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(678, fs.y + 4); ctx.lineTo(676, fs.y + fs.h - 4);
+        ctx.stroke();
+      }
+    } else {
+      // 'grip_knee' (for wide_crouch)
+      ctx.fillStyle = '#b4876e';
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.roundRect(-4, -14, 24, 28, 7);
+      ctx.fill(); ctx.stroke();
+      // 3 visible gripping fingers wrapping knee
+      for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = i === 0 ? '#c4967b' : '#a87d65';
+        ctx.beginPath();
+        ctx.roundRect(12, -12 + i * 9, 18, 8.5, 4);
+        ctx.fill(); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawProtagonistTorsoBust(ctx, opts) {
+    // Clean, Anatomically Proportioned Medium Close-Up Parka Bust (natural adult shoulders, arm descending cleanly off-frame — ZERO cape or bloated belly!)
+    const o = opts || {};
+    const rimCol = o.rimColor || 'rgba(248,113,113,0.72)';
+    const jacketDark = o.jacketDark || '#0b101b';
+    const jacketMid = o.jacketMid || '#1b2638';
+    const jacketLit = o.jacketLit || '#33303a';
+    const bottomY = o.bottomY || 1150;
+
+    ctx.save();
+    // 1. Clean Tapered Adult Parka Chest & Upper Back (realistic human proportions, NO bulging dome or bell cape!)
+    const coatG = ctx.createLinearGradient(-220, 68, 175, 480);
+    coatG.addColorStop(0, jacketDark);
+    coatG.addColorStop(0.56, jacketMid);
+    coatG.addColorStop(1, jacketLit);
+    ctx.fillStyle = coatG;
+    ctx.strokeStyle = '#04060b';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(-210, bottomY);
+    ctx.bezierCurveTo(-228, 360, -220, 172, -124, 78);   // realistic hunched back shoulder line
+    ctx.quadraticCurveTo(-22, 56, 74, 86);               // collar top
+    ctx.bezierCurveTo(138, 132, 162, 232, 146, 370);     // natural chest taper (NO belly bulge!)
+    ctx.lineTo(134, bottomY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Contoured front storm-flap zipper track & zipped chest pocket
+    ctx.strokeStyle = 'rgba(4,6,12,0.72)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(86, 102); ctx.quadraticCurveTo(132, 224, 118, bottomY);
+    ctx.moveTo(22, 212); ctx.lineTo(94, 218); // slanted chest pocket welt
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(148,163,184,0.34)';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(92, 112); ctx.quadraticCurveTo(138, 224, 124, Math.min(bottomY, 640)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 2. Natural Full-Scale Adult Upper Arm & Forearm Sleeve descending cleanly off lower-left edge!
+    const armG = ctx.createLinearGradient(-235, 130, -10, 560);
+    armG.addColorStop(0, '#0a0f1a');
+    armG.addColorStop(0.58, shadeHex(jacketMid, 6));
+    armG.addColorStop(1, shadeHex(jacketMid, -4));
+    ctx.fillStyle = armG;
+    ctx.strokeStyle = '#04060b';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(-114, 124);
+    ctx.bezierCurveTo(-188, 142, -224, 265, -214, 440);
+    ctx.lineTo(-195, bottomY);
+    ctx.lineTo(-18, bottomY);
+    ctx.bezierCurveTo(-30, 410, -28, 278, -46, 152);
+    ctx.quadraticCurveTo(-72, 126, -114, 124);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Sleeve fabric tension creases & subtle graphic ink crosshatching
+    ctx.strokeStyle = 'rgba(4,6,12,0.72)';
+    ctx.lineWidth = 3.8;
+    ctx.beginPath();
+    ctx.moveTo(-186, 280); ctx.quadraticCurveTo(-124, 304, -52, 286);
+    ctx.moveTo(-182, 365); ctx.quadraticCurveTo(-118, 390, -44, 372);
+    ctx.moveTo(-168, 468); ctx.quadraticCurveTo(-108, 488, -38, 472);
+    ctx.stroke();
+    drawInkHatch(ctx, -192, 200, 18, 14, 5, 4, 18, 0.42, 2.2);
+
+    // 3. Bunched heavy hood collar wrapping snugly OVER the lower neck (ZERO floating neck seam!)
+    const hoodG = ctx.createLinearGradient(-136, 26, 114, 128);
+    hoodG.addColorStop(0, '#0e1420');
+    hoodG.addColorStop(0.62, '#223047');
+    hoodG.addColorStop(1, jacketLit);
+    ctx.fillStyle = hoodG;
+    ctx.strokeStyle = '#04060b';
+    ctx.lineWidth = 5.5;
+    ctx.beginPath();
+    ctx.moveTo(-132, 86);
+    ctx.bezierCurveTo(-148, 30, -72, 18, 18, 34);
+    ctx.bezierCurveTo(90, 46, 118, 76, 98, 114);
+    ctx.bezierCurveTo(54, 136, -72, 138, -132, 86);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(4,6,12,0.68)';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(-92, 84); ctx.quadraticCurveTo(-18, 108, 68, 92);
+    ctx.stroke();
+
+    // Hanging hoodie drawstrings + metallic aglets
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 3.8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(58, 112); ctx.quadraticCurveTo(72, 168, 66, 224);
+    ctx.moveTo(86, 106); ctx.quadraticCurveTo(104, 158, 98, 206);
+    ctx.stroke();
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(62, 222, 8, 14);
+    ctx.fillRect(94, 204, 8, 14);
+
+    // 4. Crisp practical rim highlight tracing hood & front chest contour
+    ctx.strokeStyle = rimCol;
+    ctx.lineWidth = 4.2;
+    ctx.beginPath();
+    ctx.moveTo(32, 36);
+    ctx.bezierCurveTo(96, 52, 118, 84, 102, 114);
+    ctx.moveTo(96, 104);
+    ctx.bezierCurveTo(148, 156, 162, 245, 146, 370);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawProtagonistCrouch(ctx, opts) {
+    // High-detail 3/4 squatting/crouched adult protagonist (preserves the exact grounded squatting pose!)
+    // Origin (0, 0) is center of floor contact point under trainers. Faces RIGHT by default (pass facing:-1 to face LEFT).
+    const o = opts || {};
+    const scale = o.scale ?? 1.0;
+    const facing = o.facing === -1 ? -1 : 1;
+    const t = o.t || 0;
+    const rimCol = o.rimColor || 'rgba(251,146,60,0.68)';
+    const jacketHex = o.jacketColor || '#1f2b3d';
+    const handToMouth = !!o.handToMouth;
+    const breath = Math.sin(t * 4.0) * 2.2;
+
+    ctx.save();
+    ctx.scale(facing * scale, scale);
+
+    // 1. Tight Grounded Concrete AO Contact Shadow
+    ctx.fillStyle = 'rgba(2,4,8,0.90)';
+    ctx.beginPath();
+    ctx.ellipse(8, 5, 116, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Detailed Lace-Up Trainers (stitched toe cap, heel counter, 3 lace bars, rubber midsole)
+    for (const [fx, fw, back] of [[-54, 64, true], [32, 70, false]]) {
+      ctx.save();
+      const upperCol = back ? '#141c28' : '#1e293b';
+      ctx.fillStyle = upperCol;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(fx - 22, 0);
+      ctx.lineTo(fx - 18, -24);
+      ctx.quadraticCurveTo(fx + 4, -30, fx + fw - 20, -14);
+      ctx.quadraticCurveTo(fx + fw - 8, -10, fx + fw - 10, 0);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Heel counter panel + stitched toe box
+      ctx.fillStyle = '#0e141f';
+      ctx.beginPath(); ctx.roundRect(fx - 20, -20, 18, 18, 4); ctx.fill();
+      ctx.strokeStyle = 'rgba(203,213,225,0.65)';
+      ctx.lineWidth = 2.2;
+      // 3 crisp trainer laces
+      for (let li = 0; li < 3; li++) {
+        const lx = fx + 2 + li * 8;
+        const ly = -21 + li * 3;
+        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + 7, ly + 4); ctx.stroke();
+      }
+      // Textured slate-white rubber midsole + dark tread base
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(fx - 22, -6, fw + 12, 7);
+      ctx.strokeStyle = '#05070e'; ctx.lineWidth = 2.5;
+      ctx.strokeRect(fx - 22, -6, fw + 12, 7);
+      ctx.fillStyle = '#090d14';
+      ctx.fillRect(fx - 22, 0, fw + 12, 3);
+      ctx.restore();
+    }
+
+    // 3. Articulated Crouched Dark Denim Jeans (back leg + tucked front leg with knee creases & ankle cuff)
+    ctx.save();
+    ctx.translate(0, breath * 0.45);
+    ctx.strokeStyle = '#05070e';
+    ctx.lineWidth = 4;
+
+    // Back leg crouched low
+    ctx.fillStyle = '#121926';
+    ctx.beginPath();
+    ctx.moveTo(-66, -14);
+    ctx.lineTo(-28, -132);
+    ctx.lineTo(28, -108);
+    ctx.lineTo(-22, -8);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Front leg tucked tightly up with distinct thigh & shin volume
+    const jeanG = ctx.createLinearGradient(-44, -142, 74, -10);
+    jeanG.addColorStop(0, '#162030');
+    jeanG.addColorStop(0.62, '#223047');
+    jeanG.addColorStop(1, '#121a28');
+    ctx.fillStyle = jeanG;
+    ctx.beginPath();
+    ctx.moveTo(-46, -54);
+    ctx.bezierCurveTo(10, -148, 68, -146, 78, -104); // bent knee cap
+    ctx.lineTo(66, -12);                              // front shin
+    ctx.lineTo(22, -12);                              // ankle cuff
+    ctx.lineTo(28, -76);                              // back of calf
+    ctx.lineTo(-32, -32);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Denim stretch crease lines at knee & ankle cuff seam
+    ctx.strokeStyle = 'rgba(5,7,14,0.68)';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(28, -76); ctx.lineTo(48, -94);
+    ctx.moveTo(24, -64); ctx.lineTo(44, -76);
+    ctx.moveTo(22, -22); ctx.lineTo(66, -22); // rolled cuff
+    ctx.stroke();
+    drawInkHatch(ctx, -18, -56, 12, 10, 4, 4, 8, 0.45, 1.8);
+
+    // 4. Layered Heavy Charcoal Parka / Zip-Hoodie Torso (keeping exact hunched silhouette + real detail!)
+    ctx.translate(0, breath * 0.55);
+    const coatG = ctx.createLinearGradient(-102, -234, 78, -56);
+    coatG.addColorStop(0, shadeHex(jacketHex, -18));
+    coatG.addColorStop(0.56, jacketHex);
+    coatG.addColorStop(1, shadeHex(jacketHex, 14));
+    ctx.fillStyle = coatG;
+    ctx.strokeStyle = '#05070e';
+    ctx.lineWidth = 4.2;
+    ctx.beginPath();
+    ctx.moveTo(-88, -32);
+    ctx.bezierCurveTo(-116, -112, -88, -186, -48, -214);
+    ctx.quadraticCurveTo(-8, -232, 42, -206);
+    ctx.bezierCurveTo(68, -168, 62, -104, 46, -68);
+    ctx.lineTo(-44, -34);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Parka back creases, shoulder seam, side pocket welt & ink crosshatch
+    ctx.strokeStyle = 'rgba(4,6,12,0.65)';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-64, -184); ctx.quadraticCurveTo(-32, -158, -16, -112);
+    ctx.moveTo(-88, -118); ctx.quadraticCurveTo(-56, -108, -34, -92);
+    ctx.moveTo(-68, -78); ctx.quadraticCurveTo(-36, -68, -8, -60);
+    ctx.stroke();
+    drawInkHatch(ctx, -96, -142, 14, 12, 5, 3, 12, 0.42, 1.8);
+
+    // Bunched heavy hood resting behind neck + hanging drawstring
+    ctx.fillStyle = shadeHex(jacketHex, 6);
+    ctx.strokeStyle = '#05070e';
+    ctx.lineWidth = 3.8;
+    ctx.beginPath();
+    ctx.moveTo(-76, -196);
+    ctx.bezierCurveTo(-92, -228, -46, -242, -2, -222);
+    ctx.quadraticCurveTo(18, -208, 6, -192);
+    ctx.quadraticCurveTo(-36, -184, -76, -196);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    // Drawstring cord hanging down chest
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(32, -194); ctx.quadraticCurveTo(44, -168, 40, -142); ctx.stroke();
+
+    // Warm sodium-orange rim highlight tracing hood, hunched back & knee cap
+    ctx.strokeStyle = rimCol;
+    ctx.lineWidth = 3.4;
+    ctx.beginPath();
+    ctx.moveTo(-74, -208); ctx.quadraticCurveTo(-24, -234, 42, -202);
+    ctx.moveTo(54, -124); ctx.quadraticCurveTo(78, -122, 76, -98);
+    ctx.stroke();
+
+    // 5. Articulated Arm (either hugging/bracing front knee OR raising cuff to mouth!)
+    if (handToMouth) {
+      ctx.fillStyle = shadeHex(jacketHex, 8);
+      ctx.strokeStyle = '#05070e'; ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-44, -178);
+      ctx.quadraticCurveTo(-18, -146, 38, -214);
+      ctx.lineTo(54, -196);
+      ctx.quadraticCurveTo(-8, -110, -68, -152);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Ribbed sleeve cuff & hand over mouth
+      ctx.fillStyle = '#0f1624';
+      ctx.fillRect(28, -214, 18, 12);
+      ctx.fillStyle = '#b98b72';
+      ctx.beginPath(); ctx.roundRect(38, -224, 20, 18, 6); ctx.fill(); ctx.stroke();
+    } else {
+      ctx.fillStyle = shadeHex(jacketHex, 6);
+      ctx.strokeStyle = '#05070e'; ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-46, -176);
+      ctx.quadraticCurveTo(-50, -112, 48, -104);
+      ctx.lineTo(52, -74);
+      ctx.quadraticCurveTo(-72, -74, -78, -146);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Elbow fold crease & ribbed cuff
+      ctx.strokeStyle = 'rgba(4,6,12,0.62)'; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-58, -122); ctx.lineTo(-34, -112);
+      ctx.moveTo(-52, -104); ctx.lineTo(-28, -98);
+      ctx.stroke();
+      ctx.fillStyle = '#0e1522';
+      ctx.fillRect(36, -104, 14, 30);
+      ctx.strokeRect(36, -104, 14, 30);
+      // Articulated hand gripping knee!
+      ctx.save();
+      ctx.translate(48, -90);
+      drawArticulatedHand(ctx, { pose: 'grip_knee', rimColor: rimCol });
+      ctx.restore();
+    }
+
+    // 6. High-Detail Adult 3/4 Head (scaled cleanly to realistic adult head-to-body ratio!)
+    ctx.save();
+    ctx.translate(16, -252);
+    ctx.rotate(0.05);
+    ctx.scale(0.56, 0.56);
+    drawProtagonistHead(ctx, {
+      view: 'three_quarter',
+      t,
+      rimColor: rimCol,
+      rimLightSkin: o.rimLightSkin || '#d59d78',
+      midSkin: o.midSkin || '#9b7662',
+      darkSkin: o.darkSkin || '#2a2226',
+      catchlight: o.catchlight || '#fed7aa'
+    });
+    ctx.restore();
+
+    ctx.restore(); // end breath
+    ctx.restore(); // end facing/scale
+  }
+
   global.HorrorCharacters = {
     drawCharacterRig,
+    drawRibbedBeanie,
+    drawProtagonistHead,
+    drawArticulatedHand,
+    drawProtagonistTorsoBust,
+    drawProtagonistCrouch,
+    drawInkHatch,
     shadeHex,
     deterministicHash
   };

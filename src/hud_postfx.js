@@ -401,8 +401,8 @@
     if (type === 'red_marker_annotation') {
       const cx = cfg.x ?? 540;
       const cy = cfg.y ?? 695;
-      const rx = cfg.rx ?? (cfg.radius ? cfg.radius * 1.4 : 265);
-      const ry = cfg.ry ?? (cfg.radius ? cfg.radius * 0.78 : 88);
+      const rx = cfg.rx ?? (cfg.radius ? cfg.radius * 1.55 : 318);
+      const ry = cfg.ry ?? (cfg.radius ? cfg.radius * 0.84 : 98);
       const label = cfg.label || '?';
       const drawP = Math.min(1, Math.max(0, (beatProgress - 0.06) / 0.38));
       if (drawP <= 0) return;

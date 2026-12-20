@@ -231,8 +231,9 @@
       "overlay": {
         "type": "red_marker_annotation",
         "x": 540,
-        "y": 695,
-        "radius": 130,
+        "y": 698,
+        "rx": 318,
+        "ry": 92,
         "label": "MISSING KEYS"
       }
     },
@@ -281,7 +282,7 @@
       "cutaway2d": "under_door_shadows",
       "sceneProps": {
         "flickerLight": true,
-        "bootApproach": 0.15
+        "bootApproach": 0.0
       },
       "entities": [],
       "actions": []

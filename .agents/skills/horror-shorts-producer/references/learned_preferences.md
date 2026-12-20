@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.22", "totalLearnings": 26, "lastUpdated": "2026-12-20"} -->
+<!-- SKILL_META: {"version": "1.23", "totalLearnings": 27, "lastUpdated": "2026-12-20"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -17,6 +17,7 @@
 - **[2026-12-10 | v1.11 | PROMOTED] Maniac Face Signature: Deeply Sunken Bloodshot Eyes, Heavy Eye Bags & Wide Jagged Smile**: Sculpt horror antagonists with deeply recessed sunken orbital cavities (3D eyeballs pushed deep behind prominent brow ridges), unmistakably bloodshot crimson-veined sclera textures that survive 8-bit Bayer dithering, heavy sagging bruised 3D + painted eye bags, and an uncomfortably wide cheek-to-cheek creepy grin lined with uneven jagged 3D + painted yellowed teeth. *(Context: User specifically requested very sunken-in bloodshot eyes, heavy eye bags, and a very wide creepy smile with jagged teeth.)*
 - **[2026-12-10 | v1.12 | PROMOTED] 2D Flat-Vector Engine (FLAT 4B Style) + Higher-Detail Horror Faces**: Keep the crisp 2D Flat-Vector horror engine (FLAT 4B apartment aesthetic) as a first-class production style alongside 3D, and upgrade its 2D character faces with higher anatomical horror detail (very sunken bloodshot eyes, heavy bruised eye bags, wide creepy smile with jagged teeth, gaunt shading) rather than simple flat shapes. *(Context: User stated they really like the FLAT 4B 2D vector engine and want a more detailed horror face added to it next session.)*
 - **[2026-12-17 | v1.14 | PROMOTED] 2D Flat-Vector Graphic Horror Face Approved (FLAT 4B Peephole Standard)**: Keep the upgraded art_characters.js 2D Flat-Vector horror face standard: deep dark plum-black orbital cavities, branching crimson bloodshot veins, asymmetrical contracted pinpoint pupils, heavy 3-crease bruised eye bags + crow's feet, hollow crosshatched cheekbones, crooked shadowed nose, and a cheek-to-cheek wide jagged-toothed grin lifted clear above the speaker tag. *(Context: User reviewed the upgraded FLAT 4B 2D Flat-Vector horror face and said: 'Great the face is creeepy i like it.')*
+- **[2026-12-20 | v1.23] Graphic-Novel 2D Protagonist Rig (Keeping Squatting Pose) + Stalker Slow-Reveal Escalation Ladder**: Use reusable HorrorCharacters protagonist rig (drawProtagonistHead, drawProtagonistCrouch, drawProtagonistTorsoBust, drawArticulatedHand, drawRibbedBeanie) with graphic-novel ink contours, chiaroscuro, crosshatching, ribbed knit beanie + hair wisps, layered parka folds/drawstrings, denim creases, laced trainers, and articulated 5-fingered hands while preserving grounded squatting/hiding poses. Keep full v1.14 high-detail horror antagonist face anatomy, but NEVER reveal the stalker face immediately: shroud face in shadow/upturned collar in Ep 1-2, then stage a physical shutter-lifting slow-reveal ladder (eyes_only -> gloved fingers prying shutter -> half_shadow -> full_grin climax) in Ep 3. *(Context: User feedback)*
 
 ### Story & Pacing (`story`)
 - **[2026-12-06 | v1.0 | PROMOTED] Suffocating Absurdity + Survival Rules (*Creepy Dilemmas* DNA)**: Pair hyper-specific mundane time/flat anchors (`3:07 a.m.`, Flat 4B) with escalating physical claustrophobia, 2–3 numbered survival rules per episode that invert, surreal bureaucratic absurdity, and a full-series seamless loop finale. *(Context: User selected Creepy Dilemmas reference and approved 7-part FLAT 4B series arc.)*
@@ -66,3 +67,4 @@
 - `v1.20` (2026-12-17): [LIKE/pipeline] Official Channel Brand: Behind The Latch (@BehindTheLatch).
 - `v1.21` (2026-12-20): [AVOID/visual] No Floating Props or Blocky Phone UI in 2D Scenes.
 - `v1.22` (2026-12-20): [PATTERN/pipeline] Mandatory Dual Blind Critic Pre-Delivery Gate.
+- `v1.23` (2026-12-20): [LIKE/visual] Graphic-Novel 2D Protagonist Rig (Keeping Squatting Pose) + Stalker Slow-Reveal Escalation Ladder.

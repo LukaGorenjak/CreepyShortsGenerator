@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v4.8-blind-critic-gate` | **Memory:** `v1.22` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v4.9-character-detail-slow-reveal` | **Memory:** `v1.23` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -8,7 +8,7 @@
 Before writing stories, editing code, or building episodes:
 1. Read **`AGENTS.md`** (repo rules, workflow, and build verification).
 2. Read **`.agents/skills/horror-story-director/SKILL.md`** (original 3-part serialized cliffhanger story craft).
-3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including promoted **Section 6**), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.22`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
+3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including promoted **Section 6**), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.23`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
 4. **Brand Lock:** Always use **`@BehindTheLatch`** / **`#BehindTheLatch`** — **NEVER** `#creepydilemmas`.
 5. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
 
@@ -18,6 +18,9 @@ Before writing stories, editing code, or building episodes:
 
 ### Visuals, Safe Zone & HUD (`src/art_characters.js`, `src/art_scenes*.js`, `src/hud_postfx.js`, `src/app.js`)
 - **Primary Flagship Style:** `🎨 2D Flat-Vector` (`lockerbay14` and `flat4b` auto-select `'2d'` on load/story switch; `nightbus` auto-selects `'dither8'`; manual engine toggles stick within the same story).
+- **Reusable Graphic-Novel 2D Protagonist Rig & Stalker Slow-Reveal Ladder (`v1.23` / `v4.9`, `src/art_characters.js`, `src/art_scenes_storage.js`, `src/art_scenes.js`):**
+  - Protagonists across all 2D scenes use the reusable graphic-novel rig (`drawProtagonistCrouch`, `drawProtagonistHead`, `drawProtagonistTorsoBust`, `drawArticulatedHand`, `drawRibbedBeanie`) matching v1.14 ink contour, chiaroscuro, and crosshatching while preserving grounded squatting/hiding poses.
+  - Antagonists keep 100% of the approved v1.14 horror face detail, but **NEVER show the stalker's face immediately**: Ep 1–2 shroud the Auditor in upturned storm collar & backlit trenchcoat shadow (`showEyeGlint` off by default), and Ep 3 stages a physical shutter-lifting **Slow-Reveal Ladder** (`faceReveal: 'eyes_only'` → gloved fingers prying shutter upward → `'half_shadow'` → `'full_grin'` climax + padlock snap cut).
 - **Approved Face (`v1.14` + `v4.6`):** Preserve the user-approved v1.14 2D horror face anatomy — deeply sunken bloodshot eyes with pale icy-cyan **`#8EB4B2`** iris pop & pinpoint pupils, heavy eye bags, and wide jagged smile.
 - **Grounded 2.5D Interiors, Editorial Characters & Sleek OLED Smartphone Standard (`v1.21` — Promoted permanently into `object_craft_standard.md` Section 6):**
   - Every floor prop and stacked box MUST use true 2.5D perspective (front + receding inner side + top lid) seated strictly below visible wall-floor baseboards with dark ambient-occlusion contact shadows (**ZERO floating props**).
@@ -57,17 +60,17 @@ Before writing stories, editing code, or building episodes:
 ---
 
 ## 4. Next Up (Where We Left Off)
-1. **Optional Targeted Polish Pass on `LOCKER BAY 14` Ep 1 (4 remaining Round 3 Blind-Critic items):**
-   - `sensor_look_up` (`c3_b1`) & `box_shadow_tense` (`c5_b3`): extend lower torso/boxes cleanly to bottom edge (eliminate bottom dark void).
-   - `pocket_check_cu` (`c4_b3`) & `behind_boxes_dark` (`c3_b2`): sharpen jacket contrast & finger articulation on hands.
-   - `c1_b1`/`c1_b2` (`00:00–00:06`): drop back-corridor warm glow more visibly in motion as fluorescent tubes snap off.
-   - `c6_b1` (`00:50–00:52`): verify zero faint boot/shadow bleed before `00:53`.
-2. **Voice & Export `LOCKER BAY 14` Parts 1–3 (and run Blind-Critic Gate on Parts 2–3 before delivery):** Open `index.html` (opens straight to `LOCKER BAY 14` Ep 1 in `2D Flat-Vector` + `Minimal HUD` + `Pro Audio Mix` + Auto-Fit timing), generate British Narrator & polite Auditor voices in the built-in ElevenLabs Voice Studio, and export all 3 `.mp4` episodes.
-3. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish **FLAT 4B** (finish voicing Eps 2–7 as needed) and **`LOCKER BAY 14` Parts 1–3** with the new universal YouTube/TikTok safe-zone captions (`y = 1070..1234`, `maxLineW = 720` centered at `444` with `>=22%` right-rail clearance) and `#BehindTheLatch` metadata.
+1. **Preview & Approve Upgraded Characters in `index.html`:** Open `index.html` (defaults straight to `LOCKER BAY 14` Ep 1 in `2D Flat-Vector` + `Minimal HUD` + `Pro Audio Mix` + Auto-Fit timing) to check the new graphic-novel squatting Callum, shrouded Ep 1–2 Auditor, and Ep 3 physical shutter-lift slow reveal.
+2. **Voice & Export `LOCKER BAY 14` Parts 1–3:** Generate British Narrator & polite Auditor voices in the built-in ElevenLabs Voice Studio and export all 3 `.mp4` episodes.
+3. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish **FLAT 4B** (finish voicing Eps 2–7 as needed) and **`LOCKER BAY 14` Parts 1–3** with universal YouTube/TikTok safe-zone captions (`y = 1070..1234`, `>=22%` right-rail clearance) and `#BehindTheLatch` metadata.
 
 ---
 
 ## 5. Session Log (Latest Entries)
+- **`2026-12-20` (`v4.9-character-detail-slow-reveal`):**
+  - Built a reusable **Graphic-Novel 2D Protagonist Rig** in `src/art_characters.js` (`drawProtagonistCrouch`, `drawProtagonistHead`, `drawProtagonistTorsoBust`, `drawArticulatedHand`, `drawRibbedBeanie`) matching v1.14 ink/chiaroscuro/crosshatch detail while keeping Callum's exact grounded squatting pose across `wide_crouch`, `sensor_look_up`, `behind_boxes_dark`, `pocket_check_cu` (turned-out empty pocket lining), `box_shadow_tense`, and `wall_split_blueprint`.
+  - Built the **Stalker Slow-Reveal Escalation Ladder** (`faceReveal: 'eyes_only' -> 'half_shadow' -> 'full_grin'` + gated `showFingers` + physically lifting shutter `gapPx: 132 -> 252`): Ep 1–2 now shroud the Auditor's face in an upturned trenchcoat collar & backlit corridor shadow (no premature face/eye reveal), while Ep 3 builds from dangling yellow lanyard → sunken bloodshot eyes only → gloved fingers prying shutter higher → cheekbones emerging → full v1.14 horror grin → hard cut to sparking `BAY 14` padlock snap.
+  - Also resolved all remaining Round 3–4 Blind Critic items: `c6_b1` `bootApproach: 0.0` unbroken golden floor strip, `storage_padlock_breach` bolt-cutters tapping directly on the brass shackle, widened `red_marker_annotation` circle around `CALLUM — SPARE KEYS`, continuous concrete floor & cast shadow under shutter gap, foreground crate framing on `sensor_look_up`/`box_shadow_tense`, and recorded **`v1.23`** recursive learning.
 - **`2026-12-20` (`v4.8-blind-critic-gate`):**
   - Built the **Unbiased Dual Blind Critic -> Creator Auto-Fix Gate** (`horror-blind-critic` skill synced to `.agents/skills/horror-blind-critic/`, mandatory pre-delivery gate in `AGENTS.md` + `horror-shorts-producer/SKILL.md`, and **`v1.22`** recursive learning entry).
   - Added 18-beat high-res PNG contact-sheet exporter (`exportCriticContactSheets()` in `src/auto_qa_inspector.js`, `#btnExportCriticSheets` button, `HorrorStudioAPI.exportCriticSheets()`).

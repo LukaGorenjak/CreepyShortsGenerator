@@ -145,7 +145,7 @@
       "sceneProps": {
         "showClipboard": false,
         "showEyes": false,
-        "gapPx": 148,
+        "gapPx": 132,
         "yellowLanyard": true
       },
       "entities": [
@@ -170,7 +170,9 @@
       "sceneProps": {
         "showClipboard": false,
         "showEyes": true,
-        "gapPx": 170,
+        "showFingers": false,
+        "faceReveal": "eyes_only",
+        "gapPx": 146,
         "yellowLanyard": true
       },
       "entities": [
@@ -195,7 +197,9 @@
       "sceneProps": {
         "showClipboard": false,
         "showEyes": true,
-        "gapPx": 180,
+        "showFingers": true,
+        "faceReveal": "eyes_only",
+        "gapPx": 176,
         "yellowLanyard": true
       },
       "entities": [
@@ -220,7 +224,9 @@
       "sceneProps": {
         "showClipboard": false,
         "showEyes": true,
-        "gapPx": 186,
+        "showFingers": true,
+        "faceReveal": "half_shadow",
+        "gapPx": 212,
         "yellowLanyard": true
       },
       "entities": [
@@ -245,7 +251,9 @@
       "sceneProps": {
         "showClipboard": false,
         "showEyes": true,
-        "gapPx": 190,
+        "showFingers": true,
+        "faceReveal": "full_grin",
+        "gapPx": 252,
         "yellowLanyard": true
       },
       "entities": [
@@ -277,13 +285,12 @@
     "lb14_ep3_c6_b2": {
       "environment": "shutter_threshold",
       "cameraMove": "snap_zoom_scare",
-      "scene": "storage_roller_gap",
-      "cutaway2d": "storage_roller_gap",
+      "scene": "storage_padlock_breach",
+      "cutaway2d": "storage_padlock_breach",
       "sceneProps": {
-        "showClipboard": false,
-        "showEyes": true,
-        "gapPx": 190,
-        "yellowLanyard": true
+        "bayLabel": "BAY 14",
+        "cuttersClamped": true,
+        "snapTension": 0.98
       },
       "entities": [
         {

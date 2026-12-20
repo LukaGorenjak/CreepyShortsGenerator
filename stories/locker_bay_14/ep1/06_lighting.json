@@ -161,7 +161,7 @@
     },
     "lb14_ep1_c4_b3": {
       "lighting": {
-        "preset": "emergency_red"
+        "preset": "sodium_hall"
       },
       "shake": 2,
       "flash": false,
@@ -169,7 +169,7 @@
         1.0,
         1.06
       ],
-      "colorWash": "crimson"
+      "colorWash": "cold_blue"
     },
     "lb14_ep1_c5_b1": {
       "lighting": {

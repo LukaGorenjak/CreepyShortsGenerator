@@ -1076,7 +1076,7 @@
           "speakerCharacterId": "narrator",
           "speakerTag": "",
           "rule": "",
-          "highlightColor": "#FF4D2E",
+          "highlightColor": "#FACC15",
           "text": "You check your coat pocket for your keys. It's empty.",
           "elevenLabsSettings": {
             "stability": 0.44,
@@ -1104,7 +1104,7 @@
           "entities": [],
           "actions": [],
           "lighting": {
-            "preset": "emergency_red"
+            "preset": "sodium_hall"
           },
           "shake": 2,
           "flash": false,
@@ -1121,7 +1121,7 @@
             "sensorBlink": false,
             "lightsOut": true
           },
-          "colorWash": "crimson",
+          "colorWash": "cold_blue",
           "cutaway2d": "storage_inside_unit"
         }
       ],
@@ -1266,8 +1266,9 @@
           "overlay": {
             "type": "red_marker_annotation",
             "x": 540,
-            "y": 695,
-            "radius": 130,
+            "y": 698,
+            "rx": 318,
+            "ry": 92,
             "label": "MISSING KEYS"
           },
           "cutaway2d": "storage_airtag_box"
@@ -1547,7 +1548,7 @@
           "pulse": 156,
           "sceneProps": {
             "flickerLight": true,
-            "bootApproach": 0.15
+            "bootApproach": 0.0
           },
           "audioMode": "hush_drop",
           "cutaway2d": "under_door_shadows"
