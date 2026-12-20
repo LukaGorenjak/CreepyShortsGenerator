@@ -52,7 +52,8 @@
     singleAuditionCtx: null,
     strictClipLock: false,
     showSafeZoneGuide: false,
-    renderMode: '2d', // '2d' (Flat-Vector), 'dither8' (8-Bit Ditherpunk Uncanny 3D), or '3d' (PSX/VHS)
+    renderMode: '2d', // '2d' (Flat-Vector), 'dither8' (8-Bit Ditherpunk 3D), or '3d' (PSX/VHS)
+    stalkerLook: 'classic', // 'classic' (v1.14 Sunken Jagged Maniac) or 'uncanny' (v1.24 Ugly/Unhuman Visitor)
     vhsScanlines: true,
     proMix: true,
     minimalHud: true,
@@ -82,6 +83,30 @@
     return '💀 DITHERPUNK 3D';
   }
 
+  function getStalkerLookLabel(look) {
+    return look === 'uncanny' ? '👁 UNCANNY' : '😈 CLASSIC';
+  }
+
+  function applyStalkerLook(look, announce) {
+    const valid = look === 'uncanny' ? 'uncanny' : 'classic';
+    state.stalkerLook = valid;
+    global.__HORROR_STALKER_LOOK__ = valid;
+    try { localStorage.setItem('behindTheLatch_stalkerLook', valid); } catch (_) {}
+    const sel = document.getElementById('selStalkerLook');
+    if (sel && sel.value !== valid) sel.value = valid;
+    if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
+    renderPreview();
+    updateStageBadges();
+    if (announce) {
+      const desc = valid === 'uncanny'
+        ? 'Uncanny Unhuman (ugly, asymmetric, dead-doll eyes & square teeth)'
+        : 'Classic Maniac (sunken bloodshot eyes & wide jagged grin)';
+      setStatus(`Stalker look switched to ${desc}.`, 0);
+      showToast(`Stalker Look: ${valid === 'uncanny' ? 'Uncanny Unhuman' : 'Classic Maniac'}`);
+    }
+    return valid;
+  }
+
   function updateStageBadges() {
     const story = getActiveStory();
     const totalEps = story && story.episodes ? story.episodes.length : 1;
@@ -92,7 +117,7 @@
       partEl.innerHTML = `<span class="live-dot"></span>${sLabel} · PART ${epNum}/${totalEps}`;
     }
     const engEl = document.getElementById('stageEngineBadge');
-    if (engEl) engEl.textContent = getRenderModeShortLabel(state.renderMode);
+    if (engEl) engEl.textContent = `${getRenderModeShortLabel(state.renderMode)} · ${getStalkerLookLabel(state.stalkerLook)}`;
     const voiceEl = document.getElementById('stageVoiceBadge');
     if (voiceEl && state.timeline) {
       const totalB = state.timeline.beats.length;
@@ -1158,6 +1183,19 @@
       };
     }
 
+    let savedStalkerLook = 'classic';
+    try {
+      const stored = localStorage.getItem('behindTheLatch_stalkerLook');
+      if (stored === 'uncanny' || stored === 'classic') savedStalkerLook = stored;
+    } catch (_) {}
+    state.stalkerLook = savedStalkerLook;
+    global.__HORROR_STALKER_LOOK__ = savedStalkerLook;
+    const stalkerSelect = document.getElementById('selStalkerLook');
+    if (stalkerSelect) {
+      stalkerSelect.value = state.stalkerLook;
+      stalkerSelect.onchange = (e) => applyStalkerLook(e.target.value, true);
+    }
+
     const chkScan = document.getElementById('chkScanlines');
     if (chkScan) {
       chkScan.onchange = (e) => {
@@ -1300,6 +1338,7 @@
       renderPreview();
       return state.renderMode;
     },
+    setStalkerLook: (look) => applyStalkerLook(look, false),
     setBeatAudio: async (beatId, arrayBuffer) => {
       await attachBeatAudioBytes(beatId, `${beatId}.mp3`, arrayBuffer, true);
     },
@@ -1331,7 +1370,8 @@
       beats: state.timeline?.beats.length,
       totalDuration: state.timeline?.totalDuration,
       currentTime: state.currentTime,
-      minimalHud: state.minimalHud
+      minimalHud: state.minimalHud,
+      stalkerLook: state.stalkerLook
     })
   };
 

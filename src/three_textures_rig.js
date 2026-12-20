@@ -361,8 +361,128 @@
       }, 1, 1);
     }
 
+    // ---- STALKER LOOK #2 (3D TEXTURE): UNCANNY / UNHUMAN ("THE VISITOR") ----
+    // Waxy mottled lard-grey skin, greasy plastered hair wisps, wide-set strabismic milky dead-doll eyes,
+    // sparse patchy brows, bulbous flat-nostril nose, sagging marionette folds, overcrowded square teeth!
+    function makeUncannyUnhumanHeadTex(key, isScowl) {
+      return makeCanvasTex(key, 512, 256, (ctx, w, h) => {
+        ctx.fillStyle = isScowl ? '#918e7e' : '#a3a08d';
+        ctx.fillRect(0, 0, w, h);
+
+        const rad = ctx.createRadialGradient(246, 110, 18, 256, 128, 134);
+        rad.addColorStop(0, 'rgba(240,238,220,0.42)');
+        rad.addColorStop(0.55, 'rgba(92,84,78,0.22)');
+        rad.addColorStop(1, 'rgba(10,10,14,0.88)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = 256;
+        // Mottled blotchy skin & puffy sagging jowl shading
+        ctx.fillStyle = 'rgba(96,68,78,0.26)';
+        ctx.beginPath();
+        ctx.ellipse(cx - 56, 152, 28, 24, 0.2, 0, Math.PI * 2);
+        ctx.ellipse(cx + 58, 148, 24, 26, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stringy greasy damp hair strands plastered over shiny forehead
+        ctx.strokeStyle = '#141418';
+        ctx.lineCap = 'round';
+        for (const [x0, y0, x1, y1, lw] of [
+          [cx - 46, 46, cx - 26, 86, 3.2],
+          [cx - 12, 42, cx + 2, 78, 2.4],
+          [cx + 34, 48, cx + 54, 92, 3.0],
+          [cx + 52, 54, cx + 68, 102, 2.2]
+        ]) {
+          ctx.lineWidth = lw;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        }
+
+        // Wide-set, asymmetrical, heavy-lidded strabismic dead-doll eyes
+        const eyes = [
+          { x: cx - 44, y: 116, rx: 22, ry: 13, offX: 0, offY: 0, droop: 0.36 },
+          { x: cx + 46, y: 109, rx: 25, ry: 18, offX: 4, offY: -2, droop: 0.14 }
+        ];
+        for (const eye of eyes) {
+          // Swollen waxy lower pouch
+          ctx.fillStyle = 'rgba(72,56,64,0.52)';
+          ctx.beginPath(); ctx.ellipse(eye.x, eye.y + 8, eye.rx + 10, eye.ry + 10, 0, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = '#dddcd0';
+          ctx.beginPath(); ctx.ellipse(eye.x, eye.y, eye.rx, eye.ry, 0, 0, Math.PI * 2); ctx.fill();
+
+          // Cloudy pale-grey iris + tiny pinprick off-axis pupil
+          ctx.fillStyle = '#9aa39b';
+          ctx.beginPath(); ctx.arc(eye.x + eye.offX, eye.y + eye.offY, 9.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#030508';
+          ctx.beginPath(); ctx.arc(eye.x + eye.offX, eye.y + eye.offY, 3.0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(eye.x + eye.offX - 2.2, eye.y + eye.offY - 2.2, 2.0, 0, Math.PI * 2); ctx.fill();
+
+          // Heavy drooping ptosis upper lid
+          ctx.fillStyle = '#6f6c5e';
+          ctx.fillRect(eye.x - eye.rx - 2, eye.y - eye.ry - 2, (eye.rx + 2) * 2, eye.ry * 2 * eye.droop);
+          ctx.strokeStyle = '#07090f';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath(); ctx.ellipse(eye.x, eye.y, eye.rx, eye.ry, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+
+        // Bulbous flat-nostril nose
+        ctx.fillStyle = 'rgba(20,18,24,0.36)';
+        ctx.beginPath(); ctx.ellipse(cx - 1, 146, 17, 13, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#04060a';
+        ctx.beginPath();
+        ctx.ellipse(cx - 9, 148, 6.5, 4.4, 0.28, 0, Math.PI * 2);
+        ctx.ellipse(cx + 9, 146, 6.0, 4.0, -0.22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Drooping marionette folds
+        ctx.strokeStyle = 'rgba(10,12,18,0.66)';
+        ctx.lineWidth = 3.0;
+        ctx.beginPath();
+        ctx.moveTo(cx - 20, 152); ctx.quadraticCurveTo(cx - 56, 174, cx - 54, 214);
+        ctx.moveTo(cx + 20, 150); ctx.quadraticCurveTo(cx + 58, 170, cx + 52, 212);
+        ctx.stroke();
+
+        // Flat overly-wide imitation smile with overcrowded square human teeth (or slack parted breathing mouth)
+        if (isScowl) {
+          ctx.fillStyle = '#040509';
+          ctx.beginPath(); ctx.ellipse(cx, 186, 36, 12, -0.02, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#d2cfb6';
+          for (let tx = cx - 28; tx <= cx + 24; tx += 7.5) ctx.fillRect(tx, 176, 6.2, 8);
+        } else {
+          ctx.fillStyle = '#040509';
+          ctx.beginPath();
+          ctx.moveTo(cx - 60, 180);
+          ctx.bezierCurveTo(cx - 24, 172, cx + 26, 170, cx + 62, 172);
+          ctx.bezierCurveTo(cx + 28, 200, cx - 26, 202, cx - 60, 180);
+          ctx.closePath(); ctx.fill();
+          ctx.save(); ctx.clip();
+          ctx.fillStyle = '#8b5e64';
+          ctx.fillRect(cx - 62, 166, 126, 12);
+          for (let i = 0; i < 14; i++) {
+            if (i === 9) continue;
+            const tx = cx - 56 + i * 8.2;
+            ctx.fillStyle = i % 3 === 0 ? '#b7b28e' : '#d8d5be';
+            ctx.fillRect(tx, 174, 7.2, 12);
+            ctx.strokeStyle = '#141318'; ctx.lineWidth = 1.4;
+            ctx.strokeRect(tx, 174, 7.2, 12);
+          }
+          ctx.restore();
+          ctx.strokeStyle = '#755c62'; ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - 60, 180);
+          ctx.bezierCurveTo(cx - 24, 172, cx + 26, 170, cx + 62, 172);
+          ctx.bezierCurveTo(cx + 28, 200, cx - 26, 202, cx - 60, 180);
+          ctx.stroke();
+        }
+        addGrimeNoise(ctx, w, h, 0.30, isScowl ? 8821 : 8819);
+      }, 1, 1);
+    }
+
     const faceGrin = makeUncannyHeadTex('faceGrinUncanny', false);
     const faceScowl = makeUncannyHeadTex('faceScowlUncanny', true);
+    const faceUnhumanGrin = makeUncannyUnhumanHeadTex('faceUnhumanGrin', false);
+    const faceUnhumanScowl = makeUncannyUnhumanHeadTex('faceUnhumanScowl', true);
     const faceCardboard = makeCanvasTex('faceCardboard', 256, 256, (ctx, w, h) => {
       ctx.fillStyle = '#7b847c';
       ctx.fillRect(0, 0, w, h);
@@ -850,7 +970,7 @@
     const bundle = {
       plasterWall, stripedWallpaper, floorboards, corridorTile, woodDoor,
       concreteWall, plywood, cardboard, coirMat, tapeRibbon, brassMetal,
-      faceGrin, faceScowl, faceCardboard, badgeNewYou, badgePolis,
+      faceGrin, faceScowl, faceUnhumanGrin, faceUnhumanScowl, faceCardboard, badgeNewYou, badgePolis,
       busSeatFabric, busFloorRubber, metalPanel, wetAsphalt, shelfGrocery, rainGlass,
       coatWeave, eyeballBloodshot, faceHollow, faceStitched, faceCommuter
     };
@@ -881,7 +1001,10 @@
     });
     const darkMat = new THREE.MeshStandardMaterial({ color: 0x090c12, roughness: 0.9 });
     const skinMat = new THREE.MeshStandardMaterial({ color: 0x767f78, roughness: 0.82 });
-    const faceTex = o.scowl ? tex.faceScowl : tex.faceGrin;
+    const useUnhuman3D = global.__HORROR_STALKER_LOOK__ === 'uncanny';
+    const faceTex = useUnhuman3D
+      ? (o.scowl ? tex.faceUnhumanScowl : tex.faceUnhumanGrin)
+      : (o.scowl ? tex.faceScowl : tex.faceGrin);
 
     // Tapered tall trenchcoat torso + tailored sloped shoulder cap + dark shirt V-neck & coat buttons!
     const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 1.02, 10), trenchMat);
@@ -1165,11 +1288,16 @@
     const cavityMat = new THREE.MeshBasicMaterial({ color: 0x020305 });
 
     const expr = o.expression || app.expression || 'grin';
-    let faceTex = tex.faceCommuter;
-    if (expr === 'scowl') faceTex = tex.faceScowl;
-    else if (expr === 'hollow' || expr === 'wide_eyed') faceTex = tex.faceHollow;
-    else if (expr === 'stitched_grin') faceTex = tex.faceStitched;
-    else if (expr === 'grin') faceTex = tex.faceCommuter;
+    const useUnhuman3D = global.__HORROR_STALKER_LOOK__ === 'uncanny';
+    let faceTex = useUnhuman3D ? tex.faceUnhumanGrin : tex.faceCommuter;
+    if (useUnhuman3D) {
+      faceTex = (expr === 'scowl' || expr === 'hollow' || expr === 'wide_eyed') ? tex.faceUnhumanScowl : tex.faceUnhumanGrin;
+    } else {
+      if (expr === 'scowl') faceTex = tex.faceScowl;
+      else if (expr === 'hollow' || expr === 'wide_eyed') faceTex = tex.faceHollow;
+      else if (expr === 'stitched_grin') faceTex = tex.faceStitched;
+      else if (expr === 'grin') faceTex = tex.faceCommuter;
+    }
 
     // ---- 1. DETAILED ANATOMICAL TORSO + TRENCHCOAT LAPELS & BELT ----
     const torsoGroup = new THREE.Group();

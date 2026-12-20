@@ -20,6 +20,562 @@
     return x - Math.floor(x);
   }
 
+  // ---- STALKER LOOK #2: UNCANNY / UNHUMAN ("THE VISITOR") ----
+  // Deeply unsettling, ugly, asymmetric, slightly unhuman analog-horror face:
+  // subtly elongated wrong-proportion skull (narrow pinched temples, too-tall dome,
+  // weak lopsided receding chin), clammy mottled waxy chiaroscuro skin, damp organic
+  // receding hair wisps, wide-set strabismic glass-doll eyes with asynchronous blink &
+  // heavy ptosis droop, fleshy asymmetric drooping nose, almost-absent wispy brows,
+  // and a lip-less stretched deadpan imitation smile packed with overcrowded uneven
+  // square human teeth (zero cartoon fangs, zero ventriloquist seams).
+  function drawUncannyUnhumanHead(ctx, charObj, opts, state) {
+    const app = charObj.appearance || {};
+    const t = state.t;
+    const isCardboard = state.isCardboard;
+    const macroFace = state.macroFace;
+    const expressionOverride = state.expressionOverride;
+    const coatDark = state.coatDark;
+
+    // Clammy dead-putty / sickly lard-grey skin palette with deep chiaroscuro shadow
+    const waxyBase = '#989584';
+    const waxyDark = '#5c594e';
+    const waxyShadow = '#292724';
+
+    // Asynchronous unhuman blink (left eye lags right eye by ~0.12s!)
+    const blinkCycleR = (t * 0.29 + 0.14) % 1.0;
+    const blinkCycleL = (t * 0.29 + 0.105) % 1.0;
+    const blinkR = isCardboard ? 0 : (blinkCycleR > 0.95 ? Math.sin(((blinkCycleR - 0.95) / 0.05) * Math.PI) : 0);
+    const blinkL = isCardboard ? 0 : (blinkCycleL > 0.95 ? Math.sin(((blinkCycleL - 0.95) / 0.05) * Math.PI) : 0);
+
+    // Subtle stiff unhuman micro-twitch in gaze
+    const dartBucket = Math.floor(t * 0.9);
+    const dartX = isCardboard ? 0 : (deterministicHash(dartBucket + 19) - 0.5) * 3.0;
+    const dartY = isCardboard ? 0 : (deterministicHash(dartBucket + 83) - 0.5) * 1.8;
+
+    // 1. Uncomfortably thin, slightly too-long sinewy neck with protruding larynx
+    if (!macroFace) {
+      ctx.fillStyle = waxyDark;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-34, 24);
+      ctx.lineTo(-40, 120);
+      ctx.lineTo(42, 120);
+      ctx.lineTo(32, 24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Deep under-chin cast shadow on neck + gaunt tendons & sharp Adam's apple
+      const neckSh = ctx.createLinearGradient(0, 42, 0, 118);
+      neckSh.addColorStop(0, 'rgba(4,6,12,0.82)');
+      neckSh.addColorStop(0.55, 'rgba(4,6,12,0.22)');
+      neckSh.addColorStop(1, 'rgba(4,6,12,0.48)');
+      ctx.fillStyle = neckSh;
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(218,216,196,0.20)';
+      ctx.beginPath(); ctx.ellipse(-1, 78, 10, 13, 0.06, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(6,8,14,0.58)';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(-20, 48); ctx.lineTo(-28, 116);
+      ctx.moveTo(19, 50); ctx.lineTo(26, 116);
+      ctx.stroke();
+    }
+
+    // 2. Subtly mismatched ears (both clearly readable at close-up scale; right slightly lower & wider)
+    const earSpecs = [
+      { x: -99, y: -62, rx: 14.5, ry: 33, rot: -0.09, side: -1 },
+      { x: 102, y: -48, rx: 16.5, ry: 36, rot: 0.18, side: 1 }
+    ];
+    for (const er of earSpecs) {
+      ctx.fillStyle = waxyDark;
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.ellipse(er.x, er.y, er.rx, er.ry, er.rot, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(5,7,14,0.72)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(er.x - er.side * 2, er.y, er.rx * 0.54, er.side < 0 ? -0.95 : Math.PI - 0.95, er.side < 0 ? 0.95 : Math.PI + 0.95);
+      ctx.stroke();
+    }
+
+    // 3. Eerily elongated, subtly asymmetric skull (tight vertical envelope [-222..+67] so chin NEVER clips!)
+    ctx.fillStyle = waxyBase;
+    ctx.beginPath();
+    ctx.moveTo(-3, -222); // subtly off-center high clammy dome
+    ctx.bezierCurveTo(76, -224, 102, -162, 93, -94);    // gaunt pinched right temple
+    ctx.bezierCurveTo(103, -58, 101, -20, 88, 8);       // protruding lumpy right cheek
+    ctx.bezierCurveTo(72, 40, 42, 61, 4, 67);           // weak narrow asymmetric chin (clears shutter/floor cleanly!)
+    ctx.bezierCurveTo(-38, 69, -74, 49, -87, 16);       // heavier sagging ugly left jowl
+    ctx.bezierCurveTo(-99, -18, -98, -56, -94, -96);
+    ctx.bezierCurveTo(-103, -162, -82, -218, -3, -222);
+    ctx.closePath();
+    ctx.fill();
+
+    // Dramatic dark chiaroscuro horror lighting (clammy wet overhead shine + deep shadowed cheeks/edges!)
+    const faceG = ctx.createRadialGradient(-10, -146, 16, 0, -48, 212);
+    faceG.addColorStop(0, 'rgba(242,240,222,0.34)');
+    faceG.addColorStop(0.36, 'rgba(155,152,130,0.02)');
+    faceG.addColorStop(0.72, 'rgba(20,20,28,0.52)');
+    faceG.addColorStop(1, 'rgba(4,6,12,0.86)');
+    ctx.fillStyle = faceG;
+    ctx.fill();
+
+    // Crisp dark ink skull contour
+    ctx.strokeStyle = '#05070e';
+    ctx.lineWidth = 4.6;
+    ctx.stroke();
+
+    // 4. Soft radial mottled skin discoloration, sunken temples, waxy brow ridge & pitted texture
+    for (const [tx, ty, trx, tryR, trot] of [[-80, -122, 17, 40, -0.16], [80, -120, 17, 40, 0.16]]) {
+      const tG = ctx.createRadialGradient(tx, ty, 3, tx, ty, tryR);
+      tG.addColorStop(0, 'rgba(8,10,18,0.62)');
+      tG.addColorStop(1, 'rgba(8,10,18,0)');
+      ctx.fillStyle = tG;
+      ctx.beginPath(); ctx.ellipse(tx, ty, trx, tryR, trot, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Soft organic radial skin mottling (subtle clammy bruised flush — ZERO flat sticker circles!)
+    const blotches = [
+      [-55, -20, 36, 'rgba(92,58,68,0.28)'],
+      [60, -16, 32, 'rgba(76,66,56,0.30)'],
+      [-48, 34, 34, 'rgba(34,30,42,0.40)'],
+      [46, 30, 30, 'rgba(38,32,44,0.34)'],
+      [26, -152, 30, 'rgba(84,72,58,0.22)'],
+      [-36, -140, 26, 'rgba(62,56,72,0.22)']
+    ];
+    for (const [bx, by, br, bcol] of blotches) {
+      const mG = ctx.createRadialGradient(bx, by, 2, bx, by, br);
+      mG.addColorStop(0, bcol);
+      mG.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = mG;
+      ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Damp waxy sheen on high shiny forehead & overhanging lumpy brow ridge
+    const shineG = ctx.createRadialGradient(-16, -168, 4, -16, -168, 52);
+    shineG.addColorStop(0, 'rgba(246,244,228,0.28)');
+    shineG.addColorStop(1, 'rgba(246,244,228,0)');
+    ctx.fillStyle = shineG;
+    ctx.beginPath(); ctx.ellipse(-16, -168, 50, 26, -0.14, 0, Math.PI * 2); ctx.fill();
+
+    // Heavy overhanging shadow beneath lumpy brow bone
+    const browG = ctx.createLinearGradient(0, -134, 0, -96);
+    browG.addColorStop(0, 'rgba(232,228,205,0.20)');
+    browG.addColorStop(0.42, 'rgba(18,16,24,0.0)');
+    browG.addColorStop(1, 'rgba(8,8,16,0.68)');
+    ctx.fillStyle = browG;
+    ctx.beginPath(); ctx.ellipse(2, -114, 80, 20, -0.04, 0, Math.PI * 2); ctx.fill();
+
+    // Subtle uneven forehead creases
+    ctx.strokeStyle = 'rgba(10,12,18,0.40)';
+    ctx.lineCap = 'round';
+    for (let fi = 0; fi < 3; fi++) {
+      const fy = -166 + fi * 13;
+      ctx.lineWidth = fi === 2 ? 2.2 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-52 + fi * 5, fy + (fi === 0 ? 3 : -1));
+      ctx.quadraticCurveTo(-6, fy - 7 + fi * 2, 48 - fi * 6, fy + 4);
+      ctx.stroke();
+    }
+
+    // Fine pitted pore texture on outer cheeks (kept cleanly clear of mouth corners!)
+    ctx.fillStyle = 'rgba(12,12,18,0.28)';
+    for (let pi = 0; pi < 40; pi++) {
+      const px = (deterministicHash(pi * 17 + 5) - 0.5) * 144;
+      const py = -42 + deterministicHash(pi * 29 + 11) * 76;
+      if (Math.hypot(px / 76, (py - 2) / 52) < 0.92 && Math.abs(px) > 26) {
+        ctx.fillRect(px, py, 1.9, 1.9);
+      }
+    }
+
+    // 5. Clean receding greasy hairline or soft mottled scalp (ZERO harsh black stray wedges!)
+    if (app.hairStyle === 'hood_up') {
+      ctx.strokeStyle = coatDark;
+      ctx.lineWidth = 34;
+      ctx.beginPath();
+      ctx.arc(0, -86, 120, Math.PI * 0.85, Math.PI * 2.15);
+      ctx.stroke();
+    } else {
+      const hairCol = app.hairColor || '#15161a';
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(-3, -226);
+      ctx.bezierCurveTo(80, -228, 106, -164, 96, -94);
+      ctx.lineTo(100, -40);
+      ctx.lineTo(-100, -40);
+      ctx.lineTo(-98, -96);
+      ctx.bezierCurveTo(-108, -164, -84, -222, -3, -226);
+      ctx.closePath();
+      ctx.clip();
+
+      if (app.hairStyle === 'short' || app.hairStyle === 'bob') {
+        // High receding greasy wet hairline hugging the dome & temples cleanly
+        ctx.fillStyle = hairCol;
+        ctx.beginPath();
+        ctx.moveTo(-100, -90);
+        ctx.bezierCurveTo(-108, -176, -76, -226, -3, -226);
+        ctx.bezierCurveTo(76, -226, 106, -174, 98, -90);
+        ctx.bezierCurveTo(90, -140, 72, -178, 40, -190);
+        ctx.bezierCurveTo(8, -182, -16, -196, -50, -186);
+        ctx.bezierCurveTo(-78, -172, -90, -138, -100, -90);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Bald/thinning: soft shaded side-temple hair fringe ONLY at very outer edges (never random wedges on dome!)
+        const fringeG = ctx.createRadialGradient(-94, -124, 6, -94, -124, 34);
+        fringeG.addColorStop(0, 'rgba(20,22,26,0.55)');
+        fringeG.addColorStop(1, 'rgba(20,22,26,0)');
+        ctx.fillStyle = fringeG;
+        ctx.beginPath(); ctx.ellipse(-92, -122, 18, 42, 0.08, 0, Math.PI * 2); ctx.fill();
+
+        const fringeG2 = ctx.createRadialGradient(93, -122, 6, 93, -122, 34);
+        fringeG2.addColorStop(0, 'rgba(20,22,26,0.55)');
+        fringeG2.addColorStop(1, 'rgba(20,22,26,0)');
+        ctx.fillStyle = fringeG2;
+        ctx.beginPath(); ctx.ellipse(91, -120, 18, 42, -0.08, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 6. UNCANNY WIDE-SET, SUBTLY MISMATCHED DEAD-DOLL EYES (restrained right-eye scale + subtle bloodshot irritation!)
+    const eyes = [
+      {
+        side: -1, ex: -47, ey: -84,
+        ew: expressionOverride === 'wide_eyed' ? 28 : 25.5,
+        eh: (expressionOverride === 'wide_eyed' ? 20.5 : 16.5) * (1 - blinkL * 0.92),
+        rot: -0.08, lidDroop: 0.34, // sluggish ptosis droop on left eye
+        offX: 0.5, offY: 0.0, ir: 10.6, pr: 2.9
+      },
+      {
+        side: 1, ex: 48, ey: -89, // subtly higher & slightly wider (restrained so NEVER derpy!)
+        ew: expressionOverride === 'wide_eyed' ? 29.5 : 27,
+        eh: (expressionOverride === 'wide_eyed' ? 22.5 : 19.2) * (1 - blinkR * 0.92),
+        rot: 0.06, lidDroop: 0.14, // unblinking staring right eye
+        offX: 3.8, offY: -1.2, ir: 11.4, pr: 3.3 // subtle eerie outward strabismic drift
+      }
+    ];
+
+    for (const es of eyes) {
+      const { side, ex, ey, ew, eh, rot, lidDroop, offX, offY, ir, pr } = es;
+
+      // Deep sleepless plum-grey orbital shadow + swollen waxy fatty lower pouch
+      const sockG = ctx.createRadialGradient(ex, ey + 5, 6, ex, ey + 8, ew + 24);
+      sockG.addColorStop(0, 'rgba(12,10,18,0.88)');
+      sockG.addColorStop(0.55, 'rgba(42,32,44,0.56)');
+      sockG.addColorStop(1, 'rgba(42,32,44,0)');
+      ctx.fillStyle = sockG;
+      ctx.beginPath();
+      ctx.ellipse(ex, ey + 8, ew + 21, eh + 22, rot, 0, Math.PI * 2);
+      ctx.fill();
+
+      const pouchG = ctx.createRadialGradient(ex, ey + eh + 9, 2, ex, ey + eh + 9, ew * 1.05);
+      pouchG.addColorStop(0, 'rgba(176,168,152,0.42)');
+      pouchG.addColorStop(1, 'rgba(176,168,152,0)');
+      ctx.fillStyle = pouchG;
+      ctx.beginPath(); ctx.ellipse(ex, ey + eh + 9, ew, 11, rot, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = 'rgba(14,12,18,0.68)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(ex, ey + 5, ew * 0.96, 0.22, Math.PI - 0.22); ctx.stroke();
+      ctx.strokeStyle = 'rgba(14,12,18,0.40)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(ex, ey + 11, ew * 1.15, 0.28, Math.PI - 0.28); ctx.stroke();
+
+      // Recessed bulging eyeball with watery milky sclera & restrained realistic bloodshot corners
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(ex, ey, ew, Math.max(2, eh), rot, 0, Math.PI * 2);
+      ctx.fillStyle = '#d7d5c6';
+      ctx.fill();
+      ctx.clip();
+
+      // Restrained dull-crimson outer sclera irritation (realistic sleepless bloodshot, NOT comic spiderwebs!)
+      const rimG = ctx.createRadialGradient(ex, ey, ew * 0.36, ex, ey, ew * 1.04);
+      rimG.addColorStop(0, 'rgba(220,218,206,0)');
+      rimG.addColorStop(0.60, 'rgba(166,104,104,0.28)');
+      rimG.addColorStop(1, 'rgba(154,48,54,0.82)');
+      ctx.fillStyle = rimG;
+      ctx.fillRect(ex - ew - 4, ey - eh - 4, (ew + 4) * 2, (eh + 4) * 2);
+
+      // Fine broken realistic crimson capillaries at eye corners (matches "BLOODSHOT EYES" narrations cleanly!)
+      ctx.strokeStyle = 'rgba(176,46,52,0.74)';
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(ex - ew, ey - 2); ctx.lineTo(ex - ew * 0.56, ey + 1); ctx.lineTo(ex - ew * 0.38, ey - 2);
+      ctx.moveTo(ex - ew, ey + 4); ctx.lineTo(ex - ew * 0.52, ey + 5);
+      ctx.moveTo(ex + ew, ey - 3); ctx.lineTo(ex + ew * 0.54, ey + 1); ctx.lineTo(ex + ew * 0.36, ey - 1);
+      ctx.moveTo(ex + ew, ey + 3); ctx.lineTo(ex + ew * 0.52, ey + 4);
+      ctx.stroke();
+
+      // Oversized cloudy pale-grey dead-fish iris + tiny off-axis pinprick pupil
+      const px = ex + offX + dartX;
+      const py = ey + offY + dartY;
+      const irisG = ctx.createRadialGradient(px, py, 2, px, py, ir);
+      irisG.addColorStop(0, '#727e78');
+      irisG.addColorStop(0.68, '#aab4ac');
+      irisG.addColorStop(1, '#4f5753');
+      ctx.fillStyle = irisG;
+      ctx.beginPath(); ctx.arc(px, py, ir, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(26,32,30,0.62)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#020408';
+      ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+
+      // Wet glassy double specular catchlight
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.beginPath(); ctx.arc(px - 3.0, py - 3.0, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.52)';
+      ctx.beginPath(); ctx.arc(px + 3.8, py + 2.6, 1.2, 0, Math.PI * 2); ctx.fill();
+
+      // Heavy waxy drooping fleshy upper eyelid (ptosis) + shadow cast onto eyeball
+      const lidBotY = ey - eh + eh * 2 * lidDroop;
+      ctx.fillStyle = waxyDark;
+      ctx.fillRect(ex - ew - 6, ey - eh - 6, (ew + 6) * 2, Math.max(0, lidBotY - (ey - eh - 6)));
+      const lidSh = ctx.createLinearGradient(0, lidBotY, 0, lidBotY + 12);
+      lidSh.addColorStop(0, 'rgba(3,5,10,0.72)');
+      lidSh.addColorStop(1, 'rgba(3,5,10,0)');
+      ctx.fillStyle = lidSh;
+      ctx.fillRect(ex - ew - 6, lidBotY, (ew + 6) * 2, 12);
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(ex - ew - 4, lidBotY);
+      ctx.quadraticCurveTo(ex, lidBotY + (side < 0 ? 3.5 : -1.5), ex + ew + 4, lidBotY + 1);
+      ctx.stroke();
+      ctx.restore();
+
+      // Raw wet pinkish-red lower waterline + crisp dark ink outline
+      ctx.strokeStyle = 'rgba(176,72,80,0.86)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(ex, ey + 1.5, ew, Math.max(2, eh), rot, 0.14, Math.PI - 0.14);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#05070e';
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.ellipse(ex, ey, ew, Math.max(2, eh), rot, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(10,12,18,0.64)';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      ctx.ellipse(ex, ey - 5, ew * 1.05, Math.max(4, eh * 0.90), rot, Math.PI + 0.25, Math.PI * 2 - 0.25);
+      ctx.stroke();
+
+      // Almost-absent, wispy faded uneven eyebrows
+      const browY = ey - (side < 0 ? 26 : 31);
+      const bG = ctx.createRadialGradient(ex, browY, 4, ex, browY, 30);
+      bG.addColorStop(0, 'rgba(34,30,28,0.44)');
+      bG.addColorStop(0.65, 'rgba(34,30,28,0.18)');
+      bG.addColorStop(1, 'rgba(34,30,28,0)');
+      ctx.fillStyle = bG;
+      ctx.beginPath();
+      ctx.ellipse(ex + side * 2, browY, 28, 6, side < 0 ? 0.06 : -0.12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(22,20,20,0.44)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(ex - 20, browY + 2);
+      ctx.quadraticCurveTo(ex, browY - (side < 0 ? 2 : 5), ex + 17, browY + (side < 0 ? 3 : -1));
+      ctx.stroke();
+    }
+
+    // 7. CROOKED, LONG, SLIGHTLY DROOPING FLESHY NOSE (uncanny stretched-human)
+    ctx.fillStyle = 'rgba(8,10,16,0.48)';
+    ctx.beginPath();
+    ctx.moveTo(-2, -90);
+    ctx.quadraticCurveTo(-15, -54, -17, -25);
+    ctx.quadraticCurveTo(-2, -12, 15, -25);
+    ctx.quadraticCurveTo(9, -50, 5, -88);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(236,232,216,0.34)';
+    ctx.lineWidth = 3.0;
+    ctx.beginPath();
+    ctx.moveTo(2, -84);
+    ctx.quadraticCurveTo(4, -54, -1, -27);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#070910';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-15, -31); ctx.quadraticCurveTo(-21, -23, -11, -19);
+    ctx.moveTo(14, -32); ctx.quadraticCurveTo(20, -24, 11, -20);
+    ctx.moveTo(-9, -19); ctx.quadraticCurveTo(-1, -14, 9, -20);
+    ctx.stroke();
+
+    ctx.fillStyle = '#05070c';
+    ctx.beginPath();
+    ctx.ellipse(-8.5, -21, 5.4, 2.8, 0.20, 0, Math.PI * 2);
+    ctx.ellipse(8.0, -22, 5.0, 2.6, -0.20, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 8. SEPARATE ASYMMETRIC NASOLABIAL FOLDS (NO MUZZLE ARCH!) + UNCANNY OVERCROWDED-SQUARE-TEETH MOUTH
+    const mouthY = 13;
+    const twitch = isCardboard ? 0 : Math.sin(t * 4.0) * 0.7;
+    ctx.save();
+
+    // Two cleanly separated, faded outer nasolabial creases leaving philtrum completely open!
+    ctx.strokeStyle = 'rgba(8,10,16,0.46)';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-26, -16); ctx.quadraticCurveTo(-56, -2, -62, 22);
+    ctx.moveTo(26, -18); ctx.quadraticCurveTo(56, -6, 61, 16);
+    ctx.stroke();
+
+    // Subtle soft philtrum indentation
+    ctx.strokeStyle = 'rgba(10,12,18,0.28)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(-4, -12); ctx.lineTo(-4.5, mouthY - 9);
+    ctx.moveTo(4, -12); ctx.lineTo(4.5, mouthY - 9);
+    ctx.stroke();
+
+    if (expressionOverride === 'grin' || expressionOverride === 'stitched_grin') {
+      // Uncomfortably wide, taut, flat/lopsided "imitation smile" that NEVER reaches the dead eyes!
+      const lx = -64, ly = mouthY + 1 + twitch;
+      const rx = 68, ry = mouthY - 9 - twitch;
+      const topMidY = mouthY - 7;
+      const botMidY = mouthY + 23;
+
+      ctx.fillStyle = '#040509';
+      ctx.beginPath();
+      ctx.moveTo(lx, ly);
+      ctx.bezierCurveTo(-34, topMidY - 2, 36, topMidY - 5, rx, ry);
+      ctx.bezierCurveTo(38, botMidY + 2, -34, botMidY + 5, lx, ly);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.save();
+      ctx.clip();
+
+      // Pale damp grey-pink upper gum shelf peeking uncomfortably above crowded teeth
+      ctx.fillStyle = '#7c5058';
+      ctx.fillRect(lx - 4, topMidY - 14, (rx - lx) + 8, 16);
+
+      // 14 OVERCROWDED, SLIGHTLY TOO-SMALL, UNEVEN FLAT SQUARE HUMAN TEETH!
+      const uCount = 14;
+      for (let i = 0; i < uCount; i++) {
+        if (i === 9) continue; // unsettling dark tooth gap!
+        const u = i / uCount;
+        const tx = lx + 4 + (rx - lx - 8) * u;
+        const tw = ((rx - lx - 8) / uCount) * (0.94 + (i % 3) * 0.04);
+        const th = 11 + ((i * 5 + 2) % 3.5);
+        const ty = topMidY + 1 - u * 4 + (i % 2 ? 0.6 : -0.4);
+        const edgeDark = Math.abs(u - 0.5) > 0.36;
+        ctx.fillStyle = edgeDark ? '#8a866d' : (i % 4 === 0 ? '#b4af8c' : (i % 2 === 0 ? '#d6d3bc' : '#c6c2a3'));
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, tw - 0.7, th, 1.6);
+        ctx.fill();
+        ctx.strokeStyle = '#121116';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+
+      // Slightly misaligned dull lower square teeth peeking from bottom
+      const lCount = 12;
+      for (let i = 0; i < lCount; i++) {
+        const u = i / lCount;
+        const tx = lx + 11 + (rx - lx - 22) * u;
+        const tw = ((rx - lx - 22) / lCount);
+        const th = 9 + (i % 3) * 1.2;
+        const ty = botMidY - th + 4;
+        ctx.fillStyle = Math.abs(u - 0.5) > 0.36 ? '#7b775e' : (i % 3 === 0 ? '#a8a380' : '#c4c0a2');
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, tw - 0.7, th, 1.6);
+        ctx.fill();
+        ctx.strokeStyle = '#121116';
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Very thin, chapped, almost lip-less pale-mauve/putty skin rim stretched taut
+      ctx.strokeStyle = '#6c555a';
+      ctx.lineWidth = 3.4;
+      ctx.beginPath();
+      ctx.moveTo(lx, ly);
+      ctx.bezierCurveTo(-34, topMidY - 2, 36, topMidY - 5, rx, ry);
+      ctx.bezierCurveTo(38, botMidY + 2, -34, botMidY + 5, lx, ly);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#06080e';
+      ctx.lineWidth = 2.3;
+      ctx.stroke();
+
+      // Clean subtle curved mouth-corner dimple shadows (zero scratchy lines!)
+      ctx.strokeStyle = 'rgba(8,10,16,0.48)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(lx - 2, ly + 1, 7, Math.PI * 0.72, Math.PI * 1.28);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(rx + 2, ry + 1, 7, -Math.PI * 0.28, Math.PI * 0.28);
+      ctx.stroke();
+    } else {
+      // Slack, slightly parted mouth-breathing vacant expression
+      const lx = -42, rx = 44;
+      ctx.fillStyle = '#040509';
+      ctx.beginPath();
+      ctx.moveTo(lx, mouthY + 4);
+      ctx.quadraticCurveTo(0, mouthY - 8, rx, mouthY + 1);
+      ctx.quadraticCurveTo(2, mouthY + 24, lx, mouthY + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.save();
+      ctx.clip();
+      for (let i = 0; i < 9; i++) {
+        const tx = -34 + i * 7.8;
+        ctx.fillStyle = i % 3 === 0 ? '#b2ad8a' : '#d2cfba';
+        ctx.fillRect(tx, mouthY - 3, 6.8, 9.5 + (i % 2) * 1.8);
+        ctx.strokeStyle = '#121116';
+        ctx.lineWidth = 1.15;
+        ctx.strokeRect(tx, mouthY - 3, 6.8, 9.5 + (i % 2) * 1.8);
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#6c555a';
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.moveTo(lx, mouthY + 4);
+      ctx.quadraticCurveTo(0, mouthY - 8, rx, mouthY + 1);
+      ctx.quadraticCurveTo(2, mouthY + 24, lx, mouthY + 4);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#06080e';
+      ctx.lineWidth = 2.3;
+      ctx.stroke();
+    }
+
+    // Soft under-lip cleft shadow & weak chin contour (cleanly clearing floor/gap seam!)
+    const chinSh = ctx.createRadialGradient(0, mouthY + 31, 4, 0, mouthY + 33, 28);
+    chinSh.addColorStop(0, 'rgba(8,10,16,0.44)');
+    chinSh.addColorStop(1, 'rgba(8,10,16,0)');
+    ctx.fillStyle = chinSh;
+    ctx.beginPath(); ctx.ellipse(0, mouthY + 32, 26, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.strokeStyle = 'rgba(10,12,18,0.46)';
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(-20, mouthY + 35);
+    ctx.quadraticCurveTo(0, mouthY + 40, 20, mouthY + 34);
+    ctx.stroke();
+
+    ctx.restore(); // end mouth
+  }
+
   function drawCharacterRig(ctx, charObj, opts) {
     if (!charObj || !charObj.appearance) return;
     const app = charObj.appearance;
@@ -228,9 +784,20 @@
     }
 
     // ---- NECK & HEAD ----
+    const activeStalkerLook = opts.stalkerLook || global.__HORROR_STALKER_LOOK__ || app.stalkerLook || 'classic';
+    const useUncannyLook = activeStalkerLook === 'uncanny' && charObj.role !== 'protagonist';
     ctx.save();
-    ctx.rotate(headTilt);
+    ctx.rotate(useUncannyLook ? (headTilt + (isCardboard ? 0.03 : 0.042)) : headTilt);
 
+    if (useUncannyLook) {
+      drawUncannyUnhumanHead(ctx, charObj, opts, {
+        t,
+        isCardboard,
+        macroFace,
+        expressionOverride,
+        coatDark
+      });
+    } else {
     // Neck + tendons
     if (!macroFace) {
       ctx.fillStyle = skinDark;
@@ -695,6 +1262,7 @@
       ctx.stroke();
     }
     ctx.restore();
+    } // end classic vs uncanny head
     ctx.restore(); // end head
 
     // ---- ACCESSORIES (held in foreground) ----
@@ -1999,8 +2567,14 @@
     ctx.restore(); // end facing/scale
   }
 
+  function getStalkerLook() {
+    return global.__HORROR_STALKER_LOOK__ === 'uncanny' ? 'uncanny' : 'classic';
+  }
+
   global.HorrorCharacters = {
     drawCharacterRig,
+    drawUncannyUnhumanHead,
+    getStalkerLook,
     drawRibbedBeanie,
     drawProtagonistHead,
     drawArticulatedHand,

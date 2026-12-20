@@ -792,7 +792,7 @@
           // Sculpted upside-down horror skull hanging forward staring straight at camera!
           const skull = new THREE.Mesh(
             new THREE.SphereGeometry(0.18, 12, 10),
-            new THREE.MeshStandardMaterial({ map: T.faceGrin, roughness: 0.6 })
+            new THREE.MeshStandardMaterial({ map: global.__HORROR_STALKER_LOOK__ === 'uncanny' ? T.faceUnhumanGrin : T.faceGrin, roughness: 0.6 })
           );
           skull.scale.set(0.88, 1.15, 0.94);
           skull.rotation.y = -Math.PI / 2;

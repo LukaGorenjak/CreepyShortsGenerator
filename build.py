@@ -83,7 +83,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEHIND THE LATCH — Horror Shorts Studio v5.0</title>
+  <title>BEHIND THE LATCH — Horror Shorts Studio v5.2</title>
   <style>
     :root {{
       --bg: #060911;
@@ -683,7 +683,7 @@ HTML = f"""<!DOCTYPE html>
         <div class="brand">
           <div class="brand-icon">🔒</div>
           <div>
-            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v5.0</span></h1>
+            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v5.2</span></h1>
             <div id="projectTitle" class="sub">Loading story bundle...</div>
           </div>
         </div>
@@ -692,6 +692,10 @@ HTML = f"""<!DOCTYPE html>
             <option value="2d" selected>🎨 2D Flat-Vector</option>
             <option value="dither8">💀 8-Bit Ditherpunk 3D</option>
             <option value="3d">🎮 3D PSX/VHS</option>
+          </select>
+          <select id="selStalkerLook" class="engine-select" title="Choose Stalker Face Archetype (applies live across preview &amp; MP4 exports)">
+            <option value="classic" selected>😈 Stalker: Classic Maniac</option>
+            <option value="uncanny">👁 Stalker: Uncanny Unhuman</option>
           </select>
           <label class="toggle-pill"><input id="chkMinimalHud" type="checkbox" checked /> Minimal HUD</label>
           <label class="toggle-pill"><input id="chkProMix" type="checkbox" checked /> Pro Audio</label>

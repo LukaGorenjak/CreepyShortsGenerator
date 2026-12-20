@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v5.1-bay-3-car-wash` | **Memory:** `v1.23` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v5.2-dual-stalker-looks` | **Memory:** `v1.24` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -8,7 +8,7 @@
 Before writing stories, editing code, or building episodes:
 1. Read **`AGENTS.md`** (repo rules, workflow, and build verification).
 2. Read **`.agents/skills/horror-story-director/SKILL.md`** (original 3-part serialized cliffhanger story craft).
-3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including promoted **Section 6**), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.23`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
+3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including **Section 6** Grounded 2.5D/Phone craft & **Section 7** Dual Selectable Stalker Looks), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.24`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
 4. **Brand Lock:** Always use **`@BehindTheLatch`** / **`#BehindTheLatch`** — **NEVER** `#creepydilemmas`.
 5. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
 
@@ -21,7 +21,10 @@ Before writing stories, editing code, or building episodes:
 - **Reusable Graphic-Novel 2D Protagonist Rig & Stalker Slow-Reveal Ladder (`v1.23` / `v4.9`, `src/art_characters.js`, `src/art_scenes_storage.js`, `src/art_scenes.js`):**
   - Protagonists across all 2D scenes use the reusable graphic-novel rig (`drawProtagonistCrouch`, `drawProtagonistHead`, `drawProtagonistTorsoBust`, `drawArticulatedHand`, `drawRibbedBeanie`) matching v1.14 ink contour, chiaroscuro, and crosshatching while preserving grounded squatting/hiding poses.
   - Antagonists keep 100% of the approved v1.14 horror face detail, but **NEVER show the stalker's face immediately**: Ep 1–2 shroud the Auditor in upturned storm collar & backlit trenchcoat shadow (`showEyeGlint` off by default), and Ep 3 stages a physical shutter-lifting **Slow-Reveal Ladder** (`faceReveal: 'eyes_only'` → gloved fingers prying shutter upward → `'half_shadow'` → `'full_grin'` climax + padlock snap cut).
-- **Approved Face (`v1.14` + `v4.6`):** Preserve the user-approved v1.14 2D horror face anatomy — deeply sunken bloodshot eyes with pale icy-cyan **`#8EB4B2`** iris pop & pinpoint pupils, heavy eye bags, and wide jagged smile.
+- **Dual Selectable Stalker Face Archetypes (`v1.24` / `v5.2` — Both Preserved & Switchable Live in UI):**
+  - Switchable anytime via `#selStalkerLook` in `index.html` (persisted in `localStorage`), `HorrorStudioAPI.setStalkerLook('classic' | 'uncanny')`, or JSON `appearance.stalkerLook` across **ALL 4 series** and **ALL 3 engines** (2D `src/art_characters.js` + 3D `src/three_textures_rig.js`):
+  - **Look 1 — `classic` (`😈 Stalker: Classic Maniac`, `v1.14`):** Deeply sunken dark-plum bloodshot eyes with pale icy-cyan `#8EB4B2` iris pop, heavy bruised eye bags, and wide jagged-tooth smile.
+  - **Look 2 — `uncanny` (`👁 Stalker: Uncanny Unhuman`, `v5.2`, `9.0/10` Blind Critic PASS):** Ugly, clammy corpse-olive asymmetric skull (`[-222..+67]`), offset ears, heavy ptotic drooping left eye + wider staring strabismic right eye with asynchronous blink & restrained outer bloodshot capillaries, almost-absent wispy brows, crooked drooping fleshy nose, separated nasolabial creases, and a flat lip-less deadpan imitation smile packed with 14 overcrowded uneven square human teeth + missing gap.
 - **Grounded 2.5D Interiors, Editorial Characters & Sleek OLED Smartphone Standard (`v1.21` — Promoted permanently into `object_craft_standard.md` Section 6):**
   - Every floor prop and stacked box MUST use true 2.5D perspective (front + receding inner side + top lid) seated strictly below visible wall-floor baseboards with dark ambient-occlusion contact shadows (**ZERO floating props**).
   - Crouched/standing protagonists in 2D scenes MUST use full editorial flat-vector anatomy anchored with floor contact shadows & practical rim light (never flat rounded blobs).
@@ -61,13 +64,18 @@ Before writing stories, editing code, or building episodes:
 ---
 
 ## 4. Next Up (Where We Left Off)
-1. **Preview & Approve Upgraded Characters in `index.html`:** Open `index.html` (defaults straight to `LOCKER BAY 14` Ep 1 in `2D Flat-Vector` + `Minimal HUD` + `Pro Audio Mix` + Auto-Fit timing) to check the new graphic-novel squatting Callum, shrouded Ep 1–2 Auditor, and Ep 3 physical shutter-lift slow reveal.
-2. **Voice & Export `LOCKER BAY 14` Parts 1–3:** Generate British Narrator & polite Auditor voices in the built-in ElevenLabs Voice Studio and export all 3 `.mp4` episodes.
-3. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish **FLAT 4B** (finish voicing Eps 2–7 as needed) and **`LOCKER BAY 14` Parts 1–3** with universal YouTube/TikTok safe-zone captions (`y = 1070..1234`, `>=22%` right-rail clearance) and `#BehindTheLatch` metadata.
+1. **Test Both Stalker Looks Live in `index.html`:** Open `index.html` (defaults to `BAY 3 CAR WASH` Part 1 in `2D Flat-Vector`) and toggle **`😈 Stalker: Classic Maniac`** vs **`👁 Stalker: Uncanny Unhuman`** in the top bar across `BAY 3 CAR WASH` Part 3, `LOCKER BAY 14` Part 3, and `FLAT 4B` Part 1.
+2. **Voice & Export Series:** Generate British Narrator & Stalker voices in the built-in ElevenLabs Voice Studio and use 1-click **`⬇ Download All N Parts (.mp4)`** with your chosen Stalker Look active.
+3. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish `BAY 3 CAR WASH`, `LOCKER BAY 14`, and `FLAT 4B` with universal YouTube/TikTok safe-zone captions (`y = 1070..1234`, `>=22%` right-rail clearance) and `#BehindTheLatch` metadata.
 
 ---
 
 ## 5. Session Log (Latest Entries)
+- **`2026-12-20` (`v5.2-dual-stalker-looks`):**
+  - Added selectable **Stalker Look #2: `👁 Uncanny Unhuman`** (`drawUncannyUnhumanHead` in `src/art_characters.js` + 3D `makeUncannyUnhumanHeadTex` in `src/three_textures_rig.js` & `src/three_engine.js`) while preserving **Stalker Look #1: `😈 Classic Maniac`** (`v1.14`) 100% intact.
+  - Added live **`#selStalkerLook`** dropdown selector in the v5.2 Studio Cockpit (`build.py`, `src/app.js`, `localStorage` persisted, live stage badge readout, `HorrorStudioAPI.setStalkerLook('classic' | 'uncanny')`) working seamlessly across all 4 series, 14 episodes, 2D/3D engines, live preview, single `.mp4`, and 1-click **`⬇ Download All N Parts (.mp4)`** batch exports.
+  - Audited across `BAY 3 CAR WASH` Ep 3, `FLAT 4B` Ep 1, and `LOCKER BAY 14` Ep 3 via 2 fresh isolated Blind Visual Art Director rounds (**Round 1 `7.6/10` → Round 2 `PASS 9.0/10`, `0 CRITICAL`, `0 MAJOR`**, `uncanny_unhuman_success: 9.3`).
+  - Documented both Stalker Look archetypes permanently in `object_craft_standard.md` Section 7 (global + workspace synced), `learned_preferences.md` (`v1.24`), `HANDOFF.md`, and `README.md`.
 - **`2026-12-20` (`v5.1-bay-3-car-wash`):**
   - Created brand-new flagship 3-part (`3 × 60s`) `@BehindTheLatch` 2D survival-horror series **`BAY 3 CAR WASH (3:14 A.M.)`** (`stories/car_wash_bay3/` with `lore_wiki.md` + 3-pass `script_doctor_report.md` → `episodes/carwashbay3_ep1..3_bundle.json`, 54 beats all `<=14` words).
   - Built 6 bespoke 2D car-wash scenes (`src/art_scenes_carwash.js`: `carwash_windscreen_foam`, `carwash_side_window_reveal`, `carwash_dashboard_bt`, `carwash_interior_crouch`, `carwash_bay_blueprint`, `carwash_rearview_mirror`) + 4 cinema car-wash foley SFX (`car_door_lock`, `foam_jet_hiss`, `brush_thump`, `wiper_squeak` in `src/audio.js` & `merge_directors.py`).
