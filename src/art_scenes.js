@@ -2641,7 +2641,8 @@
     const scene = beat.cutaway2d || beat.scene || beat.fallbackScene || 'hallway_dark';
     const handledStorage = !!(global.HorrorStorageScenes && global.HorrorStorageScenes.drawStorageScene(ctx, scene, beat, clip, beatProgress, globalTime));
     const handledCarWash = !handledStorage && !!(global.HorrorCarWashScenes && global.HorrorCarWashScenes.drawCarWashScene(ctx, scene, beat, clip, beatProgress, globalTime));
-    if (!handledStorage && !handledCarWash) {
+    const handledFitting = !handledStorage && !handledCarWash && !!(global.HorrorFittingScenes && global.HorrorFittingScenes.drawFittingScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    if (!handledStorage && !handledCarWash && !handledFitting) {
       switch (scene) {
         case 'building_grid_counter':
           drawBuildingGridCounter(ctx, beat, clip, beatProgress, globalTime);

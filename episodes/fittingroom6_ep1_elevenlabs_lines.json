@@ -1,0 +1,380 @@
+[
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c1_b1",
+    "filename": "fr6_ep1_c1_b1.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "10:44 p.m. Store shutters slam shut while you're in Fitting Room Six.",
+    "text": "10:44 p.m. Store shutters slam shut while you're in Fitting Room Six."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c1_b2",
+    "filename": "fr6_ep1_c1_b2.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Emergency strips flicker amber. Your coat hangs on hook six.",
+    "text": "Emergency strips flicker amber. Your coat hangs on hook six."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c1_b3",
+    "filename": "fr6_ep1_c1_b3.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "The ceiling sensor blinks red. Rule three: never move when armed.",
+    "text": "The ceiling sensor blinks red. Rule three: never move when armed."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c2_b1",
+    "filename": "fr6_ep1_c2_b1.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Down the corridor, metal rail wheels squeak across oak floorboards.",
+    "text": "Down the corridor, metal rail wheels squeak across oak floorboards."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c2_b2",
+    "filename": "fr6_ep1_c2_b2.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Six booths in the row. A polite knock hits booth two.",
+    "text": "Six booths in the row. A polite knock hits booth two."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c2_b3",
+    "filename": "fr6_ep1_c2_b3.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Then booth three. Then four. Chrome hangers chime with every step.",
+    "text": "Then booth three. Then four. Chrome hangers chime with every step."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c3_b1",
+    "filename": "fr6_ep1_c3_b1.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "The squeaking wheels stop dead right outside booth five.",
+    "text": "The squeaking wheels stop dead right outside booth five."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c3_b2",
+    "filename": "fr6_ep1_c3_b2.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "You hold your breath. Five seconds pass. Nothing moves.",
+    "text": "You hold your breath. Five seconds pass. Nothing moves."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c3_b3",
+    "filename": "fr6_ep1_c3_b3.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Slowly, the heavy coat rail rolls back down the aisle.",
+    "text": "Slowly, the heavy coat rail rolls back down the aisle."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c4_b1",
+    "filename": "fr6_ep1_c4_b1.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "You exhale\u2014and freeze. Look at the mirror behind you.",
+    "text": "You exhale\u2014and freeze. Look at the mirror behind you."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c4_b2",
+    "filename": "fr6_ep1_c4_b2.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Your burgundy coat is gone. Your plastic tag reads ITEMS: FOUR.",
+    "text": "Your burgundy coat is gone. Your plastic tag reads ITEMS: FOUR."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c4_b3",
+    "filename": "fr6_ep1_c4_b3.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Your phone catches store Wi-Fi. Calling 999 triggers the booth chime.",
+    "text": "Your phone catches store Wi-Fi. Calling 999 triggers the booth chime."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c5_b1",
+    "filename": "fr6_ep1_c5_b1.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "A red call-lamp lights straight above Fitting Room Six.",
+    "text": "A red call-lamp lights straight above Fitting Room Six."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c5_b2",
+    "filename": "fr6_ep1_c5_b2.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Two black brogues stop flush against your bottom door gap.",
+    "text": "Two black brogues stop flush against your bottom door gap."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c5_b3",
+    "filename": "fr6_ep1_c5_b3.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "White gloves reach over the door\u2014hanging your coat back on hook six.",
+    "text": "White gloves reach over the door\u2014hanging your coat back on hook six."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c6_b1",
+    "filename": "fr6_ep1_c6_b1.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 2.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "A pale face drops flat to the floorboards under the gap.",
+    "text": "A pale face drops flat to the floorboards under the gap."
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c6_b2",
+    "filename": "fr6_ep1_c6_b2.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 3.2,
+    "speaker": "FLOORWALKER",
+    "voiceSlot": "stalker",
+    "voiceFilter": "letterbox_hush",
+    "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+    "elevenLabsSettings": {
+      "stability": 0.56,
+      "similarity_boost": 0.78,
+      "style": 0.16,
+      "speed": 0.88
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "Did that coat fit, Hannah?",
+    "text": "Did that coat fit, Hannah?"
+  },
+  {
+    "storyId": "fittingroom6",
+    "episodeNumber": 1,
+    "beatId": "fr6_ep1_c6_b3",
+    "filename": "fr6_ep1_c6_b3.mp3",
+    "clipIndex": 6,
+    "targetDurSec": 4.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.22,
+      "speed": 1.02
+    },
+    "deliveryNote": "",
+    "elevenLabsPromptText": "",
+    "text": ""
+  }
+]

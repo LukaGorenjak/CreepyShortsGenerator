@@ -1393,6 +1393,106 @@
         rub.start(t); rub.stop(t + dur + 0.04);
         break;
       }
+
+      case 'rail_wheel_squeak': {
+        // Heavy steel clothes-rail caster rolling on oak floor + restrained metallic axle squeak
+        const dur = 0.92;
+        const roll = ctx.createBufferSource();
+        roll.buffer = noiseBuf;
+        const rlp = ctx.createBiquadFilter();
+        rlp.type = 'bandpass'; rlp.frequency.value = 185; rlp.Q.value = 1.8;
+        const rg = ctx.createGain();
+        rg.gain.setValueAtTime(0.001, t);
+        rg.gain.linearRampToValueAtTime(0.24, t + 0.14);
+        rg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        roll.connect(rlp); rlp.connect(rg); rg.connect(dest);
+        roll.start(t); roll.stop(t + dur + 0.05);
+
+        // Subtle rhythmic metallic caster squeak pulses (never goofy cartoon bird!)
+        for (let k = 0; k < 2; k++) {
+          const st = t + 0.16 + k * 0.36;
+          const sq = ctx.createOscillator();
+          const sbp = ctx.createBiquadFilter();
+          const sg = ctx.createGain();
+          sq.type = 'triangle';
+          sq.frequency.setValueAtTime(1180 + k * 45, st);
+          sq.frequency.linearRampToValueAtTime(1320, st + 0.08);
+          sq.frequency.linearRampToValueAtTime(1080, st + 0.18);
+          sbp.type = 'bandpass'; sbp.frequency.value = 1240; sbp.Q.value = 6.5;
+          sg.gain.setValueAtTime(0.001, st);
+          sg.gain.linearRampToValueAtTime(0.065, st + 0.04);
+          sg.gain.exponentialRampToValueAtTime(0.001, st + 0.19);
+          sq.connect(sbp); sbp.connect(sg); sg.connect(dest);
+          sq.start(st); sq.stop(st + 0.22);
+        }
+        break;
+      }
+
+      case 'hanger_clink': {
+        // Delicate metallic chrome coat-hangers chiming softly along a steel garment bar
+        const freqs = [2280, 3140, 2690];
+        freqs.forEach((f, idx) => {
+          const ct = t + idx * 0.085;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, ct);
+          g.gain.setValueAtTime(0.001, ct);
+          g.gain.linearRampToValueAtTime(0.11 - idx * 0.02, ct + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0008, ct + 0.24);
+          osc.connect(g); g.connect(dest);
+          osc.start(ct); osc.stop(ct + 0.26);
+        });
+        break;
+      }
+
+      case 'store_chime': {
+        // Uncanny polite 2-tone UK department-store assistance bell (G5 -> E5 hollow PA reverb)
+        const notes = [[784, 0.0, 0.42], [659.25, 0.28, 0.68]];
+        notes.forEach(([freq, off, dur]) => {
+          const nt = t + off;
+          const osc = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const lp = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = freq;
+          osc2.type = 'triangle'; osc2.frequency.value = freq * 2.003;
+          lp.type = 'lowpass'; lp.frequency.value = 2100;
+          g.gain.setValueAtTime(0.001, nt);
+          g.gain.linearRampToValueAtTime(0.22, nt + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, nt + dur);
+          osc.connect(lp); osc2.connect(lp); lp.connect(g); g.connect(dest);
+          osc.start(nt); osc.stop(nt + dur + 0.05);
+          osc2.start(nt); osc2.stop(nt + dur + 0.05);
+        });
+        break;
+      }
+
+      case 'latch_unlock': {
+        // Sharp brass coin-slot rotation scrape + heavy privacy deadbolt click (OCCUPIED -> VACANT)
+        const sc = ctx.createBufferSource();
+        sc.buffer = noiseBuf;
+        const sbp = ctx.createBiquadFilter();
+        sbp.type = 'bandpass'; sbp.frequency.value = 2400; sbp.Q.value = 4.2;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.16, t + 0.04);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        sc.connect(sbp); sbp.connect(sg); sg.connect(dest);
+        sc.start(t); sc.stop(t + 0.18);
+
+        const ct = t + 0.17;
+        const cl = ctx.createOscillator();
+        const cg = ctx.createGain();
+        cl.type = 'square';
+        cl.frequency.setValueAtTime(420, ct);
+        cl.frequency.exponentialRampToValueAtTime(110, ct + 0.045);
+        cg.gain.setValueAtTime(0.32, ct);
+        cg.gain.exponentialRampToValueAtTime(0.001, ct + 0.075);
+        cl.connect(cg); cg.connect(dest);
+        cl.start(ct); cl.stop(ct + 0.09);
+        break;
+      }
     }
   }
 

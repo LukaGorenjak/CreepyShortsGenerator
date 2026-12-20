@@ -1,0 +1,227 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "10:44 P.M.",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep1_c1_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "10:44 p.m. Store shutters slam shut while you're in Fitting Room Six.",
+          "visualNote": "2D fitting_booth_interior"
+        },
+        {
+          "id": "fr6_ep1_c1_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Emergency strips flicker amber. Your coat hangs on hook six.",
+          "visualNote": "2D fitting_threeway_mirror"
+        },
+        {
+          "id": "fr6_ep1_c1_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 3: STAY STILL WHEN SENSORS ARM",
+          "highlightColor": "#FF4D2E",
+          "text": "The ceiling sensor blinks red. Rule three: never move when armed.",
+          "visualNote": "2D fitting_booth_interior"
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "BOOTH 1 TO 6",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep1_c2_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Down the corridor, metal rail wheels squeak across oak floorboards.",
+          "visualNote": "2D fitting_corridor_blueprint"
+        },
+        {
+          "id": "fr6_ep1_c2_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Six booths in the row. A polite knock hits booth two.",
+          "visualNote": "2D fitting_booth_interior"
+        },
+        {
+          "id": "fr6_ep1_c2_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Then booth three. Then four. Chrome hangers chime with every step.",
+          "visualNote": "2D fitting_door_gap"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "BOOTH FIVE",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep1_c3_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The squeaking wheels stop dead right outside booth five.",
+          "visualNote": "2D fitting_door_gap"
+        },
+        {
+          "id": "fr6_ep1_c3_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You hold your breath. Five seconds pass. Nothing moves.",
+          "visualNote": "2D fitting_booth_interior"
+        },
+        {
+          "id": "fr6_ep1_c3_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Slowly, the heavy coat rail rolls back down the aisle.",
+          "visualNote": "2D fitting_corridor_blueprint"
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "ITEMS: FOUR",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep1_c4_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You exhale\u2014and freeze. Look at the mirror behind you.",
+          "visualNote": "2D fitting_threeway_mirror"
+        },
+        {
+          "id": "fr6_ep1_c4_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your burgundy coat is gone. Your plastic tag reads ITEMS: FOUR.",
+          "visualNote": "2D fitting_booth_interior"
+        },
+        {
+          "id": "fr6_ep1_c4_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your phone catches store Wi-Fi. Calling 999 triggers the booth chime.",
+          "visualNote": "2D fitting_phone_alarm"
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "OVER THE DOOR",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep1_c5_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "A red call-lamp lights straight above Fitting Room Six.",
+          "visualNote": "2D fitting_corridor_blueprint"
+        },
+        {
+          "id": "fr6_ep1_c5_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Two black brogues stop flush against your bottom door gap.",
+          "visualNote": "2D fitting_door_gap"
+        },
+        {
+          "id": "fr6_ep1_c5_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "White gloves reach over the door\u2014hanging your coat back on hook six.",
+          "visualNote": "2D fitting_latch_hook_macro"
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "OCCUPIED -> VACANT",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep1_c6_b1",
+          "dur": 2.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "A pale face drops flat to the floorboards under the gap.",
+          "visualNote": "2D fitting_door_gap"
+        },
+        {
+          "id": "fr6_ep1_c6_b2",
+          "dur": 3.2,
+          "speakerCharacterId": "floorwalker",
+          "speakerTag": "FLOORWALKER",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Did that coat fit, Hannah?",
+          "visualNote": "2D fitting_door_gap"
+        },
+        {
+          "id": "fr6_ep1_c6_b3",
+          "dur": 4.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "",
+          "visualNote": "2D fitting_latch_hook_macro",
+          "wordless": true
+        }
+      ]
+    }
+  ]
+}

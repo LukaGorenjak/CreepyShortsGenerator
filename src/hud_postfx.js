@@ -483,14 +483,14 @@
       ctx.save();
       const clockStr = formatClockMinimal(clip.clockStart, clipLocalTime);
       const unitLbl = (clip.hudUnitLabel || '').toUpperCase().slice(0, 10);
-      const pillH = unitLbl ? 76 : 58;
-      const pillW = 216;
+      const pillH = unitLbl ? 86 : 58;
+      const pillW = 232;
       const pillX = 52;
-      const pillY = 176;
+      const pillY = 174;
 
-      ctx.fillStyle = 'rgba(5,7,14,0.74)';
-      ctx.strokeStyle = 'rgba(239,68,68,0.28)';
-      ctx.lineWidth = 2;
+      ctx.fillStyle = 'rgba(5,7,14,0.80)';
+      ctx.strokeStyle = 'rgba(239,68,68,0.34)';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.roundRect(pillX, pillY, pillW, pillH, 14);
       ctx.fill();
@@ -502,21 +502,21 @@
       ctx.shadowColor = 'rgba(239,68,68,0.85)';
       ctx.shadowBlur = 10;
       ctx.beginPath();
-      ctx.arc(pillX + 26, 206, 7.5, 0, Math.PI * 2);
+      ctx.arc(pillX + 26, 204, 7.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Glowing red digital time centered cleanly at y=212
+      // Glowing red digital time centered cleanly at y=206
       ctx.fillStyle = '#ef4444';
       ctx.font = '900 42px "Courier New", monospace';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(clockStr, pillX + 46, 208);
+      ctx.fillText(clockStr, pillX + 46, 206);
       ctx.shadowBlur = 0;
 
       if (unitLbl) {
-        ctx.fillStyle = 'rgba(226,232,240,0.72)';
-        ctx.font = '800 16px "Montserrat", monospace';
-        ctx.fillText(unitLbl, pillX + 48, 236);
+        ctx.fillStyle = 'rgba(241,245,249,0.92)';
+        ctx.font = '900 22px Consolas, "Courier New", monospace';
+        ctx.fillText(unitLbl, pillX + 46, 239);
       }
       ctx.restore();
     } else {

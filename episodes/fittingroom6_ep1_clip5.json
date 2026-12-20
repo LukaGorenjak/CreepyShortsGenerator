@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "fittingroom6",
+  "hudUnitLabel": "BOOTH 6",
+  "episodeNumber": 1,
+  "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+  "clipIndex": 5,
+  "totalClips": 6,
+  "clipTitle": "OVER THE DOOR",
+  "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+  "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    0,
+    0
+  ],
+  "droneFreqHz": 38,
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "clockStart": [
+    22,
+    44,
+    40
+  ],
+  "hudMode": "pulse",
+  "hudStart": 136,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "appearance": null
+    },
+    {
+      "id": "floorwalker",
+      "name": "FLOORWALKER",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.16,
+        "speed": 0.88
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#1e293b",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "classic"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "fr6_ep1_c5_b1",
+      "dur": 3.3,
+      "scene": "fitting_corridor_blueprint",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_corridor_blueprint",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "A red call-lamp lights straight above Fitting Room Six.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "A red call-lamp lights straight above Fitting Room Six.",
+      "environment": {
+        "type": "corridor",
+        "label": "Alder & Finch \u2014 Booths 1 to 6 Corridor"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "store_chime",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "rail_wheel_squeak",
+          "offsetSec": 0.7
+        }
+      ],
+      "pulse": 140,
+      "sceneProps": {
+        "activeBooth": 6,
+        "sensorSweep": true,
+        "callLight6": true,
+        "railDir": 1,
+        "sprintBack": true
+      },
+      "colorWash": "crimson",
+      "cutaway2d": "fitting_corridor_blueprint"
+    },
+    {
+      "id": "fr6_ep1_c5_b2",
+      "dur": 3.3,
+      "scene": "fitting_door_gap",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_door_gap",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "Two black brogues stop flush against your bottom door gap.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "Two black brogues stop flush against your bottom door gap.",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "Fitting Room 6 \u2014 11-Inch Bottom Gap"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "bang",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "hanger_clink",
+          "offsetSec": 1.2
+        }
+      ],
+      "pulse": 144,
+      "sceneProps": {
+        "railProgress": 1.0,
+        "showShoes": true,
+        "shoesFacing": true,
+        "faceReveal": "none",
+        "glovedFingers": false,
+        "redLamp": true
+      },
+      "cutaway2d": "fitting_door_gap"
+    },
+    {
+      "id": "fr6_ep1_c5_b3",
+      "dur": 3.4,
+      "scene": "fitting_latch_hook_macro",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_latch_hook_macro",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "White gloves reach over the door\u2014hanging your coat back on hook six.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "White gloves reach over the door\u2014hanging your coat back on hook six.",
+      "environment": {
+        "type": "small_room",
+        "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "hanger_clink",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "creak",
+          "offsetSec": 1.2
+        }
+      ],
+      "pulse": 148,
+      "sceneProps": {
+        "mode": "coat_return",
+        "coatHanging": true,
+        "glovedHand": true,
+        "latchVacant": false
+      },
+      "cutaway2d": "fitting_latch_hook_macro"
+    }
+  ],
+  "hudStyle": "minimal"
+}

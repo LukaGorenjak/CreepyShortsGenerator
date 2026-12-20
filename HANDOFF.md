@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v5.2-dual-stalker-looks` | **Memory:** `v1.24` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v5.3-fitting-room-6` | **Memory:** `v1.24` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -55,12 +55,13 @@ Before writing stories, editing code, or building episodes:
 
 ---
 
-## 3. What's Already Built & Verified (4 Stories · 14 Episodes)
-1. **`BAY 3 CAR WASH (3:14 A.M.)`** *(NEW Flagship #1 — `episodes/carwashbay3_ep1..3_bundle.json`, `stories/car_wash_bay3/`)* — Brand-new 3-part (`3 × 60s`) UK motorway automated rollover car-wash survival-horror series with `lore_wiki.md`, 3-pass `script_doctor_report.md`, 6 bespoke 2D car-wash scenes (`src/art_scenes_carwash.js`), 4 car-wash foley SFX (`car_door_lock`, `foam_jet_hiss`, `brush_thump`, `wiper_squeak`), physical 3-stroke squeegee Stalker Slow-Reveal, and 3-round Blind Critic polish.
-2. **`LOCKER BAY 14 (2:47 A.M.)`** *(Series #2 — `episodes/lockerbay14_ep1..3_bundle.json`, `stories/locker_bay_14/`)* — 3-part (`3 × 60s`) UK 24-hour self-storage survival-horror series with 6 bespoke 2D storage scenes, v4.9 Graphic-Novel Protagonist Rig, and physical shutter-lift slow-reveal.
-3. **`FLAT 4B (3:07 A.M.)`** *(Series #3 — `episodes/episode1..7_bundle.json`)* — Complete 7-part apartment survival series (`7 × 60s`, seamless loop). **Episode 1 is user-approved** with v4.6.1 natural voices + Pro Audio Mix.
-4. **`NIGHT BUS — ROUTE 00`** *(Story #4 — `episodes/nightbus_ep1_bundle.json`)* — Schema v3.0 kinetic action 3D showcase (`60s`, `dither8` default).
-- **Self-Contained Studio (`index.html`):** Built via `py build.py` (15 JS modules, `node --check` verified, v5.0 Creator Cockpit with Series Multi-Box Dropdown Picker & 1-click **`⬇ Download All N Parts (.mp4)`** batch series export).
+## 3. What's Already Built & Verified (5 Stories · 15 Episodes)
+1. **`FITTING ROOM 6 (10:44 P.M.)`** *(NEW Pilot — `episodes/fittingroom6_ep1_bundle.json`, `stories/fitting_room_6/`)* — Brand-new 60s (`18` beats) `@BehindTheLatch` 2D department-store lock-in survival-horror pilot (`PART 1: GARMENT CHECK`, default `classic` Maniac look, switchable to `uncanny`): `lore_wiki.md`, 3-pass `script_doctor_report.md`, 6 bespoke 2D fitting-room scenes (`src/art_scenes_fitting.js`), 4 cinema retail foley SFX (`rail_wheel_squeak`, `hanger_clink`, `store_chime`, `latch_unlock`), 3-way mirror reflections, continuous-floor under-door slow-reveal, and 3-round Blind Visual Critic polish.
+2. **`BAY 3 CAR WASH (3:14 A.M.)`** *(Series #2 — `episodes/carwashbay3_ep1..3_bundle.json`, `stories/car_wash_bay3/`)* — 3-part (`3 × 60s`) UK motorway automated rollover car-wash survival-horror series (defaults automatically to **`uncanny`** Stalker Look #2!) with 6 bespoke 2D car-wash scenes (`src/art_scenes_carwash.js`) and 4 car-wash foley SFX.
+3. **`LOCKER BAY 14 (2:47 A.M.)`** *(Series #3 — `episodes/lockerbay14_ep1..3_bundle.json`, `stories/locker_bay_14/`)* — 3-part (`3 × 60s`) UK 24-hour self-storage survival-horror series with 6 bespoke 2D storage scenes, v4.9 Graphic-Novel Protagonist Rig, and physical shutter-lift slow-reveal.
+4. **`FLAT 4B (3:07 A.M.)`** *(Series #4 — `episodes/episode1..7_bundle.json`)* — Complete 7-part apartment survival series (`7 × 60s`, seamless loop). **Episode 1 is user-approved** with v4.6.1 natural voices + Pro Audio Mix.
+5. **`NIGHT BUS — ROUTE 00`** *(Story #5 — `episodes/nightbus_ep1_bundle.json`)* — Schema v3.0 kinetic action 3D showcase (`60s`, `dither8` default).
+- **Self-Contained Studio (`index.html`):** Built via `py build.py` (16 JS modules, `node --check` verified, v5.3 Creator Cockpit with Series Multi-Box Dropdown Picker, Dual Stalker Look Selector, & 1-click **`⬇ Download All N Parts (.mp4)`** batch series export).
 
 ---
 
@@ -72,6 +73,11 @@ Before writing stories, editing code, or building episodes:
 ---
 
 ## 5. Session Log (Latest Entries)
+- **`2026-12-20` (`v5.3-fitting-room-6`):**
+  - Created brand-new 60s (`18` beats) `@BehindTheLatch` 2D survival-horror pilot **`FITTING ROOM 6 (10:44 P.M.) — PART 1: GARMENT CHECK`** (`stories/fitting_room_6/` with `lore_wiki.md` + 3-pass `script_doctor_report.md` → `episodes/fittingroom6_ep1_bundle.json`, default `classic` Maniac look, switchable to `uncanny`).
+  - Built 6 bespoke 2D fitting-room scenes (`src/art_scenes_fitting.js`: `fitting_booth_interior`, `fitting_threeway_mirror`, `fitting_door_gap`, `fitting_corridor_blueprint`, `fitting_phone_alarm`, `fitting_latch_hook_macro`) + 4 cinema retail foley SFX (`rail_wheel_squeak`, `hanger_clink`, `store_chime`, `latch_unlock` in `src/audio.js` & `merge_directors.py`).
+  - Upgraded minimal top-left HUD unit sub-label legibility (`22px` bold monospace in `src/hud_postfx.js`) and wired `fittingroom6` first in `build.py` (`16` JS modules, `5 stories, 15 episodes`).
+  - Executed 3 Blind Visual Art Director audit & auto-fix rounds (`4.0 -> 6.1 -> 6.8` + final surgical pass verified in `fr6_ep1_final_verify.png`): fixed Hannah's grounded seated/bust proportions & apparel, full-height louvered door top/bottom perspective, continuous corridor floorboards under the door gap with floor-planted white-gloved hands, proper Z-order behind the chrome coat rail, `OCCUPIED -> VACANT` latch unlock animation, opaque broad-shouldered tailored-suit Floorwalker, and airtight coat-hook continuity.
 - **`2026-12-20` (`v5.2-dual-stalker-looks`):**
   - Added selectable **Stalker Look #2: `👁 Uncanny Unhuman`** (`drawUncannyUnhumanHead` in `src/art_characters.js` + 3D `makeUncannyUnhumanHeadTex` in `src/three_textures_rig.js` & `src/three_engine.js`) while preserving **Stalker Look #1: `😈 Classic Maniac`** (`v1.14`) 100% intact.
   - Added live **`#selStalkerLook`** dropdown selector in the v5.2 Studio Cockpit (`build.py`, `src/app.js`, `localStorage` persisted, live stage badge readout, `HorrorStudioAPI.setStalkerLook('classic' | 'uncanny')`) working seamlessly across all 4 series, 14 episodes, 2D/3D engines, live preview, single `.mp4`, and 1-click **`⬇ Download All N Parts (.mp4)`** batch exports.

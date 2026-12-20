@@ -1,0 +1,16 @@
+{
+  "locations": {
+    "booth_inside": {
+      "type": "small_room",
+      "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+    },
+    "door_gap": {
+      "type": "threshold_peephole",
+      "label": "Fitting Room 6 \u2014 11-Inch Bottom Gap"
+    },
+    "corridor_plan": {
+      "type": "corridor",
+      "label": "Alder & Finch \u2014 Booths 1 to 6 Corridor"
+    }
+  }
+}

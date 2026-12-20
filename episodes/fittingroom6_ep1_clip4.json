@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "fittingroom6",
+  "hudUnitLabel": "BOOTH 6",
+  "episodeNumber": 1,
+  "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+  "clipIndex": 4,
+  "totalClips": 6,
+  "clipTitle": "ITEMS: FOUR",
+  "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+  "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    0,
+    0
+  ],
+  "droneFreqHz": 40,
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "clockStart": [
+    22,
+    44,
+    30
+  ],
+  "hudMode": "pulse",
+  "hudStart": 112,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "appearance": null
+    },
+    {
+      "id": "floorwalker",
+      "name": "FLOORWALKER",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.16,
+        "speed": 0.88
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#1e293b",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "classic"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "fr6_ep1_c4_b1",
+      "dur": 3.3,
+      "scene": "fitting_threeway_mirror",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_threeway_mirror",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "You exhale\u2014and freeze. Look at the mirror behind you.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "You exhale\u2014and freeze. Look at the mirror behind you.",
+      "environment": {
+        "type": "small_room",
+        "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "sting",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 124,
+      "sceneProps": {
+        "coatOnHook": false,
+        "itemsCount": 4,
+        "doorCrack": 0.0,
+        "latchVacant": false,
+        "highlightHook": true
+      },
+      "cutaway2d": "fitting_threeway_mirror"
+    },
+    {
+      "id": "fr6_ep1_c4_b2",
+      "dur": 3.3,
+      "scene": "fitting_booth_interior",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_booth_interior",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "Your burgundy coat is gone. Your plastic tag reads ITEMS: FOUR.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "Your burgundy coat is gone. Your plastic tag reads ITEMS: FOUR.",
+      "environment": {
+        "type": "small_room",
+        "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "riser",
+          "offsetSec": 1.1
+        }
+      ],
+      "pulse": 130,
+      "sceneProps": {
+        "pose": "missing_hook_cu",
+        "coatOnHook": false,
+        "itemsCount": 4,
+        "pirArmed": false,
+        "highlightTag": true
+      },
+      "cutaway2d": "fitting_booth_interior"
+    },
+    {
+      "id": "fr6_ep1_c4_b3",
+      "dur": 3.4,
+      "scene": "fitting_phone_alarm",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_phone_alarm",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "Your phone catches store Wi-Fi. Calling 999 triggers the booth chime.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "Your phone catches store Wi-Fi. Calling 999 triggers the booth chime.",
+      "environment": {
+        "type": "small_room",
+        "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 7,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "store_chime",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "dtmf_dial",
+          "offsetSec": 0.25
+        },
+        {
+          "sfx": "store_chime",
+          "offsetSec": 1.6
+        }
+      ],
+      "pulse": 136,
+      "sceneProps": {
+        "screenMode": "chime_betrayal",
+        "callLight6": true
+      },
+      "cutaway2d": "fitting_phone_alarm"
+    }
+  ],
+  "hudStyle": "minimal"
+}

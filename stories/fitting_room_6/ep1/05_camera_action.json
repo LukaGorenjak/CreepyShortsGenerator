@@ -1,0 +1,378 @@
+{
+  "beats": {
+    "fr6_ep1_c1_b1": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_booth_interior",
+      "cutaway2d": "fitting_booth_interior",
+      "sceneProps": {
+        "pose": "wide_crouch",
+        "coatOnHook": true,
+        "itemsCount": 3,
+        "pirArmed": true,
+        "doorLocked": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c1_b2": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_threeway_mirror",
+      "cutaway2d": "fitting_threeway_mirror",
+      "sceneProps": {
+        "coatOnHook": true,
+        "itemsCount": 3,
+        "doorCrack": 0.0,
+        "latchVacant": false,
+        "alarmGlow": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c1_b3": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_booth_interior",
+      "cutaway2d": "fitting_booth_interior",
+      "sceneProps": {
+        "pose": "sensor_look_up",
+        "coatOnHook": true,
+        "itemsCount": 3,
+        "pirArmed": true,
+        "pirPulse": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c2_b1": {
+      "environment": "corridor_plan",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_corridor_blueprint",
+      "cutaway2d": "fitting_corridor_blueprint",
+      "sceneProps": {
+        "activeBooth": 1,
+        "sensorSweep": true,
+        "callLight6": false,
+        "railDir": 1
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c2_b2": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_booth_interior",
+      "cutaway2d": "fitting_booth_interior",
+      "sceneProps": {
+        "pose": "ear_to_door",
+        "coatOnHook": true,
+        "itemsCount": 3,
+        "pirArmed": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c2_b3": {
+      "environment": "door_gap",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_door_gap",
+      "cutaway2d": "fitting_door_gap",
+      "sceneProps": {
+        "railProgress": 0.55,
+        "showShoes": false,
+        "faceReveal": "none",
+        "glovedFingers": false,
+        "amberGlow": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c3_b1": {
+      "environment": "door_gap",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_door_gap",
+      "cutaway2d": "fitting_door_gap",
+      "sceneProps": {
+        "railProgress": 0.82,
+        "showShoes": true,
+        "shoesSide": true,
+        "faceReveal": "none",
+        "glovedFingers": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c3_b2": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_booth_interior",
+      "cutaway2d": "fitting_booth_interior",
+      "sceneProps": {
+        "pose": "hand_over_mouth",
+        "coatOnHook": true,
+        "itemsCount": 3,
+        "pirArmed": true
+      },
+      "entities": [],
+      "actions": [],
+      "dreadHold": true,
+      "overlay": "silence_stopwatch_ecg"
+    },
+    "fr6_ep1_c3_b3": {
+      "environment": "corridor_plan",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_corridor_blueprint",
+      "cutaway2d": "fitting_corridor_blueprint",
+      "sceneProps": {
+        "activeBooth": 3,
+        "sensorSweep": false,
+        "callLight6": false,
+        "railDir": -1,
+        "retreating": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c4_b1": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_threeway_mirror",
+      "cutaway2d": "fitting_threeway_mirror",
+      "sceneProps": {
+        "coatOnHook": false,
+        "itemsCount": 4,
+        "doorCrack": 0.0,
+        "latchVacant": false,
+        "highlightHook": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c4_b2": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_booth_interior",
+      "cutaway2d": "fitting_booth_interior",
+      "sceneProps": {
+        "pose": "missing_hook_cu",
+        "coatOnHook": false,
+        "itemsCount": 4,
+        "pirArmed": false,
+        "highlightTag": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c4_b3": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_phone_alarm",
+      "cutaway2d": "fitting_phone_alarm",
+      "sceneProps": {
+        "screenMode": "chime_betrayal",
+        "callLight6": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c5_b1": {
+      "environment": "corridor_plan",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_corridor_blueprint",
+      "cutaway2d": "fitting_corridor_blueprint",
+      "sceneProps": {
+        "activeBooth": 6,
+        "sensorSweep": true,
+        "callLight6": true,
+        "railDir": 1,
+        "sprintBack": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c5_b2": {
+      "environment": "door_gap",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_door_gap",
+      "cutaway2d": "fitting_door_gap",
+      "sceneProps": {
+        "railProgress": 1.0,
+        "showShoes": true,
+        "shoesFacing": true,
+        "faceReveal": "none",
+        "glovedFingers": false,
+        "redLamp": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c5_b3": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_latch_hook_macro",
+      "cutaway2d": "fitting_latch_hook_macro",
+      "sceneProps": {
+        "mode": "coat_return",
+        "coatHanging": true,
+        "glovedHand": true,
+        "latchVacant": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep1_c6_b1": {
+      "environment": "door_gap",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_door_gap",
+      "cutaway2d": "fitting_door_gap",
+      "sceneProps": {
+        "railProgress": 1.0,
+        "showShoes": false,
+        "faceReveal": "eyes_only",
+        "glovedFingers": true,
+        "redLamp": true
+      },
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "fr6_ep1_c6_b2": {
+      "environment": "door_gap",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_door_gap",
+      "cutaway2d": "fitting_door_gap",
+      "sceneProps": {
+        "railProgress": 1.0,
+        "showShoes": false,
+        "faceReveal": "full_grin",
+        "glovedFingers": true,
+        "redLamp": true
+      },
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "fr6_ep1_c6_b3": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_latch_hook_macro",
+      "cutaway2d": "fitting_latch_hook_macro",
+      "sceneProps": {
+        "mode": "latch_turn",
+        "latchVacant": true,
+        "coinTurn": true
+      },
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "rapidCuts": [
+        {
+          "durSec": 1.35,
+          "scene": "fitting_latch_hook_macro",
+          "cutaway2d": "fitting_latch_hook_macro",
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "shake": 10,
+          "flash": true,
+          "sceneProps": {
+            "mode": "latch_turn",
+            "latchVacant": true,
+            "coinTurn": true
+          }
+        },
+        {
+          "durSec": 1.1,
+          "scene": "fitting_threeway_mirror",
+          "cutaway2d": "fitting_threeway_mirror",
+          "zoom": [
+            1.04,
+            1.14
+          ],
+          "shake": 10,
+          "flash": false,
+          "rgbSplit": 3,
+          "sceneProps": {
+            "coatOnHook": false,
+            "coatOnDoor": true,
+            "itemsCount": 4,
+            "doorCrack": 0.68,
+            "latchVacant": true,
+            "alarmGlow": true,
+            "intruderSilhouette": true
+          }
+        },
+        {
+          "durSec": 1.0,
+          "scene": "fitting_door_gap",
+          "cutaway2d": "fitting_door_gap",
+          "zoom": [
+            1.08,
+            1.2
+          ],
+          "shake": 14,
+          "flash": true,
+          "rgbSplit": 5,
+          "sceneProps": {
+            "railProgress": 1.0,
+            "showShoes": false,
+            "faceReveal": "full_grin",
+            "glovedFingers": true,
+            "redLamp": true,
+            "lungeClose": true
+          }
+        },
+        {
+          "durSec": 0.95,
+          "scene": "fitting_threeway_mirror",
+          "cutaway2d": "fitting_threeway_mirror",
+          "zoom": [
+            1.12,
+            1.24
+          ],
+          "shake": 14,
+          "flash": true,
+          "rgbSplit": 3,
+          "sceneProps": {
+            "coatOnHook": false,
+            "coatOnDoor": true,
+            "itemsCount": 4,
+            "doorCrack": 1.0,
+            "latchVacant": true,
+            "alarmGlow": true,
+            "intruderClose": true
+          }
+        }
+      ]
+    }
+  }
+}

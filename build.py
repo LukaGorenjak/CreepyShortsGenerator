@@ -13,6 +13,7 @@ JS_ORDER = [
     'art_scenes_series.js',
     'art_scenes_storage.js',
     'art_scenes_carwash.js',
+    'art_scenes_fitting.js',
     'art_scenes.js',
     'three_textures_rig.js',
     'three_action_engine.js',
@@ -67,7 +68,7 @@ if series_eps:
         'episodes': series_eps,
     })
 
-STORY_PRIORITY = {'carwashbay3': 0, 'lockerbay14': 1, 'flat4b': 2, 'nightbus': 3}
+STORY_PRIORITY = {'fittingroom6': 0, 'carwashbay3': 1, 'lockerbay14': 2, 'flat4b': 3, 'nightbus': 4}
 stories_catalog.sort(key=lambda s: (STORY_PRIORITY.get(s['id'], 99), s['id']))
 
 stories_embedded = json.dumps(stories_catalog).replace('</', '<\\/')
@@ -83,7 +84,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEHIND THE LATCH — Horror Shorts Studio v5.2</title>
+  <title>BEHIND THE LATCH — Horror Shorts Studio v5.3</title>
   <style>
     :root {{
       --bg: #060911;
@@ -683,7 +684,7 @@ HTML = f"""<!DOCTYPE html>
         <div class="brand">
           <div class="brand-icon">🔒</div>
           <div>
-            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v5.2</span></h1>
+            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v5.3</span></h1>
             <div id="projectTitle" class="sub">Loading story bundle...</div>
           </div>
         </div>

@@ -23,17 +23,25 @@
     'carwash_dashboard_bt',
     'carwash_interior_crouch',
     'carwash_bay_blueprint',
-    'carwash_rearview_mirror'
+    'carwash_rearview_mirror',
+    'fitting_booth_interior',
+    'fitting_threeway_mirror',
+    'fitting_door_gap',
+    'fitting_corridor_blueprint',
+    'fitting_phone_alarm',
+    'fitting_latch_hook_macro'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
   const STORY_DEFAULT_RENDER_MODE = {
+    fittingroom6: '2d',
     carwashbay3: '2d',
     lockerbay14: '2d',
     flat4b: '2d',
     nightbus: 'dither8'
   };
   const STORY_DEFAULT_STALKER_LOOK = {
+    fittingroom6: 'classic',
     carwashbay3: 'uncanny',
     lockerbay14: 'classic',
     flat4b: 'classic',
@@ -41,7 +49,7 @@
   };
 
   const state = {
-    activeStoryId: 'carwashbay3',
+    activeStoryId: 'fittingroom6',
     lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,

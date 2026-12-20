@@ -1,0 +1,223 @@
+{
+  "clips": {
+    "1": {
+      "droneFreqHz": 46
+    },
+    "2": {
+      "droneFreqHz": 44
+    },
+    "3": {
+      "droneFreqHz": 42
+    },
+    "4": {
+      "droneFreqHz": 40
+    },
+    "5": {
+      "droneFreqHz": 38
+    },
+    "6": {
+      "droneFreqHz": 36
+    }
+  },
+  "beats": {
+    "fr6_ep1_c1_b1": {
+      "sfx": "bang",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "shutter_rattle",
+          "offsetSec": 0.45
+        }
+      ],
+      "pulse": 98
+    },
+    "fr6_ep1_c1_b2": {
+      "sfx": "buzz",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "hanger_clink",
+          "offsetSec": 1.4
+        }
+      ],
+      "pulse": 102
+    },
+    "fr6_ep1_c1_b3": {
+      "sfx": "ding",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "heartbeat",
+          "offsetSec": 1.3
+        }
+      ],
+      "pulse": 108
+    },
+    "fr6_ep1_c2_b1": {
+      "sfx": "rail_wheel_squeak",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "hanger_clink",
+          "offsetSec": 1.2
+        }
+      ],
+      "pulse": 112
+    },
+    "fr6_ep1_c2_b2": {
+      "sfx": "knock",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "rail_wheel_squeak",
+          "offsetSec": 1.5
+        }
+      ],
+      "pulse": 116
+    },
+    "fr6_ep1_c2_b3": {
+      "sfx": "hanger_clink",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "rail_wheel_squeak",
+          "offsetSec": 1.1
+        }
+      ],
+      "pulse": 120
+    },
+    "fr6_ep1_c3_b1": {
+      "sfx": "rail_wheel_squeak",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "heartbeat",
+          "offsetSec": 1.6
+        }
+      ],
+      "pulse": 126
+    },
+    "fr6_ep1_c3_b2": {
+      "sfx": "none",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 128,
+      "audioMode": "silence_vacuum"
+    },
+    "fr6_ep1_c3_b3": {
+      "sfx": "rail_wheel_squeak",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "hanger_clink",
+          "offsetSec": 1.4
+        }
+      ],
+      "pulse": 104
+    },
+    "fr6_ep1_c4_b1": {
+      "sfx": "sting",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 124
+    },
+    "fr6_ep1_c4_b2": {
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "riser",
+          "offsetSec": 1.1
+        }
+      ],
+      "pulse": 130
+    },
+    "fr6_ep1_c4_b3": {
+      "sfx": "store_chime",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "dtmf_dial",
+          "offsetSec": 0.25
+        },
+        {
+          "sfx": "store_chime",
+          "offsetSec": 1.6
+        }
+      ],
+      "pulse": 136
+    },
+    "fr6_ep1_c5_b1": {
+      "sfx": "store_chime",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "rail_wheel_squeak",
+          "offsetSec": 0.7
+        }
+      ],
+      "pulse": 140
+    },
+    "fr6_ep1_c5_b2": {
+      "sfx": "bang",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "hanger_clink",
+          "offsetSec": 1.2
+        }
+      ],
+      "pulse": 144
+    },
+    "fr6_ep1_c5_b3": {
+      "sfx": "hanger_clink",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "creak",
+          "offsetSec": 1.2
+        }
+      ],
+      "pulse": 148
+    },
+    "fr6_ep1_c6_b1": {
+      "sfx": "riser",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 154,
+      "audioMode": "hush_drop"
+    },
+    "fr6_ep1_c6_b2": {
+      "sfx": "sting",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "latch_unlock",
+          "offsetSec": 2.4
+        }
+      ],
+      "pulse": 162,
+      "audioMode": "hush_drop"
+    },
+    "fr6_ep1_c6_b3": {
+      "sfx": "latch_unlock",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "creak",
+          "offsetSec": 1.1
+        },
+        {
+          "sfx": "door_bash_chain",
+          "offsetSec": 2.5
+        },
+        {
+          "sfx": "sting",
+          "offsetSec": 3.4
+        }
+      ],
+      "pulse": 174,
+      "audioMode": "hard_cut_end"
+    }
+  }
+}

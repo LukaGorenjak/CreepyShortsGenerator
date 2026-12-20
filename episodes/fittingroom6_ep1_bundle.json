@@ -1,0 +1,1792 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "fittingroom6",
+  "storyLabel": "FITTING ROOM 6 (10:44 P.M.)",
+  "storySubtitle": "Behind The Latch \u00b7 2D Department Store Lock-In Pilot (60s)",
+  "hudUnitLabel": "BOOTH 6",
+  "episodeNumber": 1,
+  "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+  "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+  "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "episodeBundle": [
+    {
+      "schemaVersion": "3.0",
+      "storyId": "fittingroom6",
+      "hudUnitLabel": "BOOTH 6",
+      "episodeNumber": 1,
+      "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+      "clipIndex": 1,
+      "totalClips": 6,
+      "clipTitle": "10:44 P.M.",
+      "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+      "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 46,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        22,
+        44,
+        0
+      ],
+      "hudMode": "pulse",
+      "hudStart": 96,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "floorwalker",
+          "name": "FLOORWALKER",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#9ca3af",
+            "hairStyle": "short",
+            "hairColor": "#111827",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2",
+            "stalkerLook": "classic"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "fr6_ep1_c1_b1",
+          "dur": 3.3,
+          "scene": "fitting_booth_interior",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_booth_interior",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "10:44 p.m. Store shutters slam shut while you're in Fitting Room Six.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "10:44 p.m. Store shutters slam shut while you're in Fitting Room Six.",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 7,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "bang",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "shutter_rattle",
+              "offsetSec": 0.45
+            }
+          ],
+          "pulse": 98,
+          "sceneProps": {
+            "pose": "wide_crouch",
+            "coatOnHook": true,
+            "itemsCount": 3,
+            "pirArmed": true,
+            "doorLocked": true
+          },
+          "cutaway2d": "fitting_booth_interior"
+        },
+        {
+          "id": "fr6_ep1_c1_b2",
+          "dur": 3.3,
+          "scene": "fitting_threeway_mirror",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_threeway_mirror",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Emergency strips flicker amber. Your coat hangs on hook six.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Emergency strips flicker amber. Your coat hangs on hook six.",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "buzz",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "hanger_clink",
+              "offsetSec": 1.4
+            }
+          ],
+          "pulse": 102,
+          "sceneProps": {
+            "coatOnHook": true,
+            "itemsCount": 3,
+            "doorCrack": 0.0,
+            "latchVacant": false,
+            "alarmGlow": false
+          },
+          "cutaway2d": "fitting_threeway_mirror"
+        },
+        {
+          "id": "fr6_ep1_c1_b3",
+          "dur": 3.4,
+          "scene": "fitting_booth_interior",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_booth_interior",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 3: STAY STILL WHEN SENSORS ARM",
+          "highlightColor": "#FF4D2E",
+          "text": "The ceiling sensor blinks red. Rule three: never move when armed.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "The ceiling sensor blinks red. Rule three: never move when armed.",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "ding",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "heartbeat",
+              "offsetSec": 1.3
+            }
+          ],
+          "pulse": 108,
+          "sceneProps": {
+            "pose": "sensor_look_up",
+            "coatOnHook": true,
+            "itemsCount": 3,
+            "pirArmed": true,
+            "pirPulse": true
+          },
+          "cutaway2d": "fitting_booth_interior"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "fittingroom6",
+      "hudUnitLabel": "BOOTH 6",
+      "episodeNumber": 1,
+      "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+      "clipIndex": 2,
+      "totalClips": 6,
+      "clipTitle": "BOOTH 1 TO 6",
+      "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+      "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 44,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        22,
+        44,
+        10
+      ],
+      "hudMode": "pulse",
+      "hudStart": 108,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "floorwalker",
+          "name": "FLOORWALKER",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#9ca3af",
+            "hairStyle": "short",
+            "hairColor": "#111827",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2",
+            "stalkerLook": "classic"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "fr6_ep1_c2_b1",
+          "dur": 3.3,
+          "scene": "fitting_corridor_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_corridor_blueprint",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Down the corridor, metal rail wheels squeak across oak floorboards.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Down the corridor, metal rail wheels squeak across oak floorboards.",
+          "environment": {
+            "type": "corridor",
+            "label": "Alder & Finch \u2014 Booths 1 to 6 Corridor"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "rail_wheel_squeak",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "hanger_clink",
+              "offsetSec": 1.2
+            }
+          ],
+          "pulse": 112,
+          "sceneProps": {
+            "activeBooth": 1,
+            "sensorSweep": true,
+            "callLight6": false,
+            "railDir": 1
+          },
+          "cutaway2d": "fitting_corridor_blueprint"
+        },
+        {
+          "id": "fr6_ep1_c2_b2",
+          "dur": 3.3,
+          "scene": "fitting_booth_interior",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_booth_interior",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Six booths in the row. A polite knock hits booth two.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Six booths in the row. A polite knock hits booth two.",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "knock",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "rail_wheel_squeak",
+              "offsetSec": 1.5
+            }
+          ],
+          "pulse": 116,
+          "sceneProps": {
+            "pose": "ear_to_door",
+            "coatOnHook": true,
+            "itemsCount": 3,
+            "pirArmed": true
+          },
+          "cutaway2d": "fitting_booth_interior"
+        },
+        {
+          "id": "fr6_ep1_c2_b3",
+          "dur": 3.4,
+          "scene": "fitting_door_gap",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_door_gap",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Then booth three. Then four. Chrome hangers chime with every step.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Then booth three. Then four. Chrome hangers chime with every step.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Fitting Room 6 \u2014 11-Inch Bottom Gap"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "hanger_clink",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "rail_wheel_squeak",
+              "offsetSec": 1.1
+            }
+          ],
+          "pulse": 120,
+          "sceneProps": {
+            "railProgress": 0.55,
+            "showShoes": false,
+            "faceReveal": "none",
+            "glovedFingers": false,
+            "amberGlow": true
+          },
+          "cutaway2d": "fitting_door_gap"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "fittingroom6",
+      "hudUnitLabel": "BOOTH 6",
+      "episodeNumber": 1,
+      "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+      "clipIndex": 3,
+      "totalClips": 6,
+      "clipTitle": "BOOTH FIVE",
+      "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+      "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 42,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        22,
+        44,
+        20
+      ],
+      "hudMode": "pulse",
+      "hudStart": 122,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "floorwalker",
+          "name": "FLOORWALKER",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#9ca3af",
+            "hairStyle": "short",
+            "hairColor": "#111827",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2",
+            "stalkerLook": "classic"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "fr6_ep1_c3_b1",
+          "dur": 3.3,
+          "scene": "fitting_door_gap",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_door_gap",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The squeaking wheels stop dead right outside booth five.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "The squeaking wheels stop dead right outside booth five.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Fitting Room 6 \u2014 11-Inch Bottom Gap"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "rail_wheel_squeak",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "heartbeat",
+              "offsetSec": 1.6
+            }
+          ],
+          "pulse": 126,
+          "sceneProps": {
+            "railProgress": 0.82,
+            "showShoes": true,
+            "shoesSide": true,
+            "faceReveal": "none",
+            "glovedFingers": false
+          },
+          "cutaway2d": "fitting_door_gap"
+        },
+        {
+          "id": "fr6_ep1_c3_b2",
+          "dur": 3.4,
+          "scene": "fitting_booth_interior",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_booth_interior",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You hold your breath. Five seconds pass. Nothing moves.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "You hold your breath. Five seconds pass. Nothing moves.",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 128,
+          "sceneProps": {
+            "pose": "hand_over_mouth",
+            "coatOnHook": true,
+            "itemsCount": 3,
+            "pirArmed": true
+          },
+          "audioMode": "silence_vacuum",
+          "overlay": "silence_stopwatch_ecg",
+          "cutaway2d": "fitting_booth_interior",
+          "dreadHold": true
+        },
+        {
+          "id": "fr6_ep1_c3_b3",
+          "dur": 3.3,
+          "scene": "fitting_corridor_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_corridor_blueprint",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Slowly, the heavy coat rail rolls back down the aisle.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Slowly, the heavy coat rail rolls back down the aisle.",
+          "environment": {
+            "type": "corridor",
+            "label": "Alder & Finch \u2014 Booths 1 to 6 Corridor"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "rail_wheel_squeak",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "hanger_clink",
+              "offsetSec": 1.4
+            }
+          ],
+          "pulse": 104,
+          "sceneProps": {
+            "activeBooth": 3,
+            "sensorSweep": false,
+            "callLight6": false,
+            "railDir": -1,
+            "retreating": true
+          },
+          "cutaway2d": "fitting_corridor_blueprint"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "fittingroom6",
+      "hudUnitLabel": "BOOTH 6",
+      "episodeNumber": 1,
+      "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+      "clipIndex": 4,
+      "totalClips": 6,
+      "clipTitle": "ITEMS: FOUR",
+      "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+      "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 40,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        22,
+        44,
+        30
+      ],
+      "hudMode": "pulse",
+      "hudStart": 112,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "floorwalker",
+          "name": "FLOORWALKER",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#9ca3af",
+            "hairStyle": "short",
+            "hairColor": "#111827",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2",
+            "stalkerLook": "classic"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "fr6_ep1_c4_b1",
+          "dur": 3.3,
+          "scene": "fitting_threeway_mirror",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_threeway_mirror",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You exhale\u2014and freeze. Look at the mirror behind you.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "You exhale\u2014and freeze. Look at the mirror behind you.",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "sting",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 124,
+          "sceneProps": {
+            "coatOnHook": false,
+            "itemsCount": 4,
+            "doorCrack": 0.0,
+            "latchVacant": false,
+            "highlightHook": true
+          },
+          "cutaway2d": "fitting_threeway_mirror"
+        },
+        {
+          "id": "fr6_ep1_c4_b2",
+          "dur": 3.3,
+          "scene": "fitting_booth_interior",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_booth_interior",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your burgundy coat is gone. Your plastic tag reads ITEMS: FOUR.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Your burgundy coat is gone. Your plastic tag reads ITEMS: FOUR.",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "riser",
+              "offsetSec": 1.1
+            }
+          ],
+          "pulse": 130,
+          "sceneProps": {
+            "pose": "missing_hook_cu",
+            "coatOnHook": false,
+            "itemsCount": 4,
+            "pirArmed": false,
+            "highlightTag": true
+          },
+          "cutaway2d": "fitting_booth_interior"
+        },
+        {
+          "id": "fr6_ep1_c4_b3",
+          "dur": 3.4,
+          "scene": "fitting_phone_alarm",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_phone_alarm",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your phone catches store Wi-Fi. Calling 999 triggers the booth chime.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Your phone catches store Wi-Fi. Calling 999 triggers the booth chime.",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 7,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "store_chime",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "dtmf_dial",
+              "offsetSec": 0.25
+            },
+            {
+              "sfx": "store_chime",
+              "offsetSec": 1.6
+            }
+          ],
+          "pulse": 136,
+          "sceneProps": {
+            "screenMode": "chime_betrayal",
+            "callLight6": true
+          },
+          "cutaway2d": "fitting_phone_alarm"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "fittingroom6",
+      "hudUnitLabel": "BOOTH 6",
+      "episodeNumber": 1,
+      "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+      "clipIndex": 5,
+      "totalClips": 6,
+      "clipTitle": "OVER THE DOOR",
+      "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+      "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 38,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        22,
+        44,
+        40
+      ],
+      "hudMode": "pulse",
+      "hudStart": 136,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "floorwalker",
+          "name": "FLOORWALKER",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#9ca3af",
+            "hairStyle": "short",
+            "hairColor": "#111827",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2",
+            "stalkerLook": "classic"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "fr6_ep1_c5_b1",
+          "dur": 3.3,
+          "scene": "fitting_corridor_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_corridor_blueprint",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "A red call-lamp lights straight above Fitting Room Six.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "A red call-lamp lights straight above Fitting Room Six.",
+          "environment": {
+            "type": "corridor",
+            "label": "Alder & Finch \u2014 Booths 1 to 6 Corridor"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "store_chime",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "rail_wheel_squeak",
+              "offsetSec": 0.7
+            }
+          ],
+          "pulse": 140,
+          "sceneProps": {
+            "activeBooth": 6,
+            "sensorSweep": true,
+            "callLight6": true,
+            "railDir": 1,
+            "sprintBack": true
+          },
+          "colorWash": "crimson",
+          "cutaway2d": "fitting_corridor_blueprint"
+        },
+        {
+          "id": "fr6_ep1_c5_b2",
+          "dur": 3.3,
+          "scene": "fitting_door_gap",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_door_gap",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Two black brogues stop flush against your bottom door gap.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "Two black brogues stop flush against your bottom door gap.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Fitting Room 6 \u2014 11-Inch Bottom Gap"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "bang",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "hanger_clink",
+              "offsetSec": 1.2
+            }
+          ],
+          "pulse": 144,
+          "sceneProps": {
+            "railProgress": 1.0,
+            "showShoes": true,
+            "shoesFacing": true,
+            "faceReveal": "none",
+            "glovedFingers": false,
+            "redLamp": true
+          },
+          "cutaway2d": "fitting_door_gap"
+        },
+        {
+          "id": "fr6_ep1_c5_b3",
+          "dur": 3.4,
+          "scene": "fitting_latch_hook_macro",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_latch_hook_macro",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "White gloves reach over the door\u2014hanging your coat back on hook six.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "White gloves reach over the door\u2014hanging your coat back on hook six.",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "hanger_clink",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "creak",
+              "offsetSec": 1.2
+            }
+          ],
+          "pulse": 148,
+          "sceneProps": {
+            "mode": "coat_return",
+            "coatHanging": true,
+            "glovedHand": true,
+            "latchVacant": false
+          },
+          "cutaway2d": "fitting_latch_hook_macro"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "fittingroom6",
+      "hudUnitLabel": "BOOTH 6",
+      "episodeNumber": 1,
+      "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+      "clipIndex": 6,
+      "totalClips": 6,
+      "clipTitle": "OCCUPIED -> VACANT",
+      "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+      "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 36,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        22,
+        44,
+        50
+      ],
+      "hudMode": "pulse",
+      "hudStart": 152,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "appearance": null
+        },
+        {
+          "id": "floorwalker",
+          "name": "FLOORWALKER",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#9ca3af",
+            "hairStyle": "short",
+            "hairColor": "#111827",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2",
+            "stalkerLook": "classic"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "fr6_ep1_c6_b1",
+          "dur": 2.4,
+          "scene": "fitting_door_gap",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_door_gap",
+          "cast": [
+            "floorwalker"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "A pale face drops flat to the floorboards under the gap.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "A pale face drops flat to the floorboards under the gap.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Fitting Room 6 \u2014 11-Inch Bottom Gap"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "floorwalker",
+              "charId": "floorwalker",
+              "pos": [
+                0,
+                0,
+                -2.6
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "riser",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 154,
+          "sceneProps": {
+            "railProgress": 1.0,
+            "showShoes": false,
+            "faceReveal": "eyes_only",
+            "glovedFingers": true,
+            "redLamp": true
+          },
+          "audioMode": "hush_drop",
+          "cutaway2d": "fitting_door_gap"
+        },
+        {
+          "id": "fr6_ep1_c6_b2",
+          "dur": 3.2,
+          "scene": "fitting_door_gap",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_door_gap",
+          "cast": [
+            "floorwalker"
+          ],
+          "speakerCharacterId": "floorwalker",
+          "speakerTag": "FLOORWALKER",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Did that coat fit, Hannah?",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.16,
+            "speed": 0.88
+          },
+          "elevenLabsPromptText": "Did that coat fit, Hannah?",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Fitting Room 6 \u2014 11-Inch Bottom Gap"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "floorwalker",
+              "charId": "floorwalker",
+              "pos": [
+                0,
+                0,
+                -2.6
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 8,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "sting",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "latch_unlock",
+              "offsetSec": 2.4
+            }
+          ],
+          "pulse": 162,
+          "sceneProps": {
+            "railProgress": 1.0,
+            "showShoes": false,
+            "faceReveal": "full_grin",
+            "glovedFingers": true,
+            "redLamp": true
+          },
+          "audioMode": "hush_drop",
+          "colorWash": "crimson",
+          "cutaway2d": "fitting_door_gap"
+        },
+        {
+          "id": "fr6_ep1_c6_b3",
+          "dur": 4.4,
+          "scene": "fitting_latch_hook_macro",
+          "schemaVersion": "3.0",
+          "visualNote": "2D fitting_latch_hook_macro",
+          "cast": [
+            "floorwalker"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.02
+          },
+          "elevenLabsPromptText": "",
+          "environment": {
+            "type": "small_room",
+            "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "floorwalker",
+              "charId": "floorwalker",
+              "pos": [
+                0,
+                0,
+                -2.6
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 14,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "latch_unlock",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "creak",
+              "offsetSec": 1.1
+            },
+            {
+              "sfx": "door_bash_chain",
+              "offsetSec": 2.5
+            },
+            {
+              "sfx": "sting",
+              "offsetSec": 3.4
+            }
+          ],
+          "pulse": 174,
+          "sceneProps": {
+            "mode": "latch_turn",
+            "latchVacant": true,
+            "coinTurn": true
+          },
+          "audioMode": "hard_cut_end",
+          "colorWash": "crimson",
+          "cutaway2d": "fitting_latch_hook_macro",
+          "rapidCuts": [
+            {
+              "durSec": 1.35,
+              "scene": "fitting_latch_hook_macro",
+              "cutaway2d": "fitting_latch_hook_macro",
+              "zoom": [
+                1.0,
+                1.12
+              ],
+              "shake": 10,
+              "flash": true,
+              "sceneProps": {
+                "mode": "latch_turn",
+                "latchVacant": true,
+                "coinTurn": true
+              }
+            },
+            {
+              "durSec": 1.1,
+              "scene": "fitting_threeway_mirror",
+              "cutaway2d": "fitting_threeway_mirror",
+              "zoom": [
+                1.04,
+                1.14
+              ],
+              "shake": 10,
+              "flash": false,
+              "rgbSplit": 3,
+              "sceneProps": {
+                "coatOnHook": false,
+                "coatOnDoor": true,
+                "itemsCount": 4,
+                "doorCrack": 0.68,
+                "latchVacant": true,
+                "alarmGlow": true,
+                "intruderSilhouette": true
+              }
+            },
+            {
+              "durSec": 1.0,
+              "scene": "fitting_door_gap",
+              "cutaway2d": "fitting_door_gap",
+              "zoom": [
+                1.08,
+                1.2
+              ],
+              "shake": 14,
+              "flash": true,
+              "rgbSplit": 5,
+              "sceneProps": {
+                "railProgress": 1.0,
+                "showShoes": false,
+                "faceReveal": "full_grin",
+                "glovedFingers": true,
+                "redLamp": true,
+                "lungeClose": true
+              }
+            },
+            {
+              "durSec": 0.95,
+              "scene": "fitting_threeway_mirror",
+              "cutaway2d": "fitting_threeway_mirror",
+              "zoom": [
+                1.12,
+                1.24
+              ],
+              "shake": 14,
+              "flash": true,
+              "rgbSplit": 3,
+              "sceneProps": {
+                "coatOnHook": false,
+                "coatOnDoor": true,
+                "itemsCount": 4,
+                "doorCrack": 1.0,
+                "latchVacant": true,
+                "alarmGlow": true,
+                "intruderClose": true
+              }
+            }
+          ],
+          "wordless": true
+        }
+      ],
+      "hudStyle": "minimal"
+    }
+  ],
+  "preferredRenderMode": "2d"
+}

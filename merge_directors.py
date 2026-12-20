@@ -57,6 +57,8 @@ ALLOWED_SFX = {
     "airtag_chime", "shutter_rattle", "bolt_cutter_snap",
     # v5.1 rollover car-wash survival foley (BAY 3 CAR WASH)
     "car_door_lock", "foam_jet_hiss", "brush_thump", "wiper_squeak",
+    # v5.3 department-store fitting-room foley (FITTING ROOM 6)
+    "rail_wheel_squeak", "hanger_clink", "store_chime", "latch_unlock",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}

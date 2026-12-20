@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "fittingroom6",
+  "storyLabel": "FITTING ROOM 6 (10:44 P.M.)",
+  "storySubtitle": "Behind The Latch \u00b7 2D Department Store Lock-In Pilot (60s)",
+  "hudUnitLabel": "BOOTH 6",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "FITTING ROOM 6 \u2014 PART 1: GARMENT CHECK",
+  "title": "10:44 PM: Locked Inside Fitting Room 6 After Closing \ud83d\udd12",
+  "description": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6\u2014and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [
+    22,
+    44,
+    0
+  ],
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "rules": [
+    "RULE 3: STAY STILL WHEN SENSORS ARM."
+  ],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "10:44 P.M.",
+      "hudMode": "pulse",
+      "hudStart": 96,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "BOOTH 1 TO 6",
+      "hudMode": "pulse",
+      "hudStart": 108,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "BOOTH FIVE",
+      "hudMode": "pulse",
+      "hudStart": 122,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "ITEMS: FOUR",
+      "hudMode": "pulse",
+      "hudStart": 112,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "OVER THE DOOR",
+      "hudMode": "pulse",
+      "hudStart": 136,
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut"
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "OCCUPIED -> VACANT",
+      "hudMode": "pulse",
+      "hudStart": 152,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap"
+    }
+  ]
+}
