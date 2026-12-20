@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v4.7-locker-bay-14` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v4.7.1-storage-visual-polish` | **Memory:** `v1.21` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -8,7 +8,7 @@
 Before writing stories, editing code, or building episodes:
 1. Read **`AGENTS.md`** (repo rules, workflow, and build verification).
 2. Read **`.agents/skills/horror-story-director/SKILL.md`** (original 3-part serialized cliffhanger story craft).
-3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`** and **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (captures all confirmed user likes/avoids).
+3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including promoted **Section 6**), and **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.21`** — captures all confirmed user likes/avoids).
 4. **Brand Lock:** Always use **`@BehindTheLatch`** / **`#BehindTheLatch`** — **NEVER** `#creepydilemmas`.
 5. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
 
@@ -19,6 +19,11 @@ Before writing stories, editing code, or building episodes:
 ### Visuals, Safe Zone & HUD (`src/art_characters.js`, `src/art_scenes*.js`, `src/hud_postfx.js`, `src/app.js`)
 - **Primary Flagship Style:** `🎨 2D Flat-Vector` (`lockerbay14` and `flat4b` auto-select `'2d'` on load/story switch; `nightbus` auto-selects `'dither8'`; manual engine toggles stick within the same story).
 - **Approved Face (`v1.14` + `v4.6`):** Preserve the user-approved v1.14 2D horror face anatomy — deeply sunken bloodshot eyes with pale icy-cyan **`#8EB4B2`** iris pop & pinpoint pupils, heavy eye bags, and wide jagged smile.
+- **Grounded 2.5D Interiors, Editorial Characters & Sleek OLED Smartphone Standard (`v1.21` — Promoted permanently into `object_craft_standard.md` Section 6):**
+  - Every floor prop and stacked box MUST use true 2.5D perspective (front + receding inner side + top lid) seated strictly below visible wall-floor baseboards with dark ambient-occlusion contact shadows (**ZERO floating props**).
+  - Crouched/standing protagonists in 2D scenes MUST use full editorial flat-vector anatomy anchored with floor contact shadows & practical rim light (never flat rounded blobs).
+  - Smartphones MUST use tall ~`1:2` modern OLED proportions (`~416×816`) with brushed bezel, Dynamic Island, natural angled forearm/thumb/fingers grip, and word-boundary auto-wrapping (**ZERO mid-word truncation**).
+  - Permanently active for ALL future stories and scenes!
 - **Minimal HUD (Default ON in v4.7) & Universal YouTube Shorts / TikTok Safe Zone:**
   - `#chkMinimalHud` is **checked by default** (`state.minimalHud = true`, `clip.hudStyle: "minimal"`): borderless glowing red top-left clock, geometric sans captions, borderless `— SPEAKER —` headers, and `wordless: true` caption suppression for kinetic climaxes.
   - **YouTube Shorts / TikTok Safe-Zone Captions (`v4.7`):** Strictly inside `x: 48..888` (`SAFE_W = 840`, clear of YouTube's 192px right rail) and elevated to **`y = 1070..1234`** (1-line `y = 1155`; 2-line `y = 1110 / 1194`; speaker header `y = 1018..1038`) — 100% clear of YouTube Shorts' 672px bottom overlay (`y = 1248..1920`).
@@ -58,6 +63,9 @@ Before writing stories, editing code, or building episodes:
 ---
 
 ## 5. Session Log (Latest Entries)
+- **`2026-12-20` (`v4.7.1-storage-visual-polish`):**
+  - Overhauled `drawStorageKeypadPhone` (sleek `416×816` ~`1:2` OLED smartphone with Dynamic Island, brushed titanium bezel, natural forearm/hand/finger grip, and word-boundary `drawWrappedCenterText()` zero-truncation wrapping) and `drawStorageInsideUnit` (true 2.5D perspective floor/stacked boxes seated flush below baseboards with dark ambient-occlusion shadows + editorial grounded crouched Callum) in `src/art_scenes_storage.js`.
+  - User approved the overhaul (*"alright remember that from now on"*): recorded **`v1.21`** and permanently promoted the **Grounded 2.5D Interiors, Characters & Modern Smartphone Craft** standard into `object_craft_standard.md` (Section 6) across global & workspace skills so all future stories follow it automatically.
 - **`2026-12-20` (`v4.7-locker-bay-14`):**
   - Locked official channel brand **`@BehindTheLatch`** (`#BehindTheLatch`) and scrubbed every `#creepydilemmas` occurrence across `compile_episodes.py`, `directors/01_showrunner_director.md`, and all episode bundles.
   - Wrote & compiled our first original 3-part (`3 × 60s`) flagship 2D series **`LOCKER BAY 14 (2:47 A.M.)`** (`stories/locker_bay_14/` with `lore_wiki.md` + 3-pass `script_doctor_report.md` → `episodes/lockerbay14_ep1..3_bundle.json`).
