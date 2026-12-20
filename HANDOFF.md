@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v4.9-character-detail-slow-reveal` | **Memory:** `v1.23` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v5.0-studio-ux-series-export` | **Memory:** `v1.23` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -67,6 +67,11 @@ Before writing stories, editing code, or building episodes:
 ---
 
 ## 5. Session Log (Latest Entries)
+- **`2026-12-20` (`v5.0-studio-ux-series-export`):**
+  - Overhauled the studio UI (`build.py`, `src/app.js`) into the **Behind The Latch v5.0 Dark-Cinema Creator Cockpit**:
+    - Added custom **Series Multi-Box Pick Dropdown Button** (`#seriesPickerBtn` → floating card-grid popover with episode counts, default render-mode badges, and `✓ ACTIVE` state).
+    - Added 1-click **`⬇ Download All N Parts (.mp4)`** series batch exporter (`exportAllSeriesParts()` + `HorrorStudioAPI.exportAllSeriesParts()` + Cancel button) that steps through every part of the active series, auto-restores cached IndexedDB ElevenLabs voices per part, renders & downloads each full 60s `.mp4`, and returns cleanly to your open part.
+    - Upgraded overall studio UX: tabbed workspace (`🎙 Voices & Beats` | `🔍 Auto-QA & Critic` | `⚙ Storyboard JSON`), sleek toggle pills, live stage badges (`PART`, `ENGINE`, `VOICED`), scrubber clip-boundary ticks, prev/next part arrows (`‹`/`›`), click-canvas play/pause, live active-beat highlighting, toast notifications, and keyboard shortcuts (`Space`, `←`/`→`, `Shift+←/→`, `[`/`]`).
 - **`2026-12-20` (`v4.9-character-detail-slow-reveal`):**
   - Built a reusable **Graphic-Novel 2D Protagonist Rig** in `src/art_characters.js` (`drawProtagonistCrouch`, `drawProtagonistHead`, `drawProtagonistTorsoBust`, `drawArticulatedHand`, `drawRibbedBeanie`) matching v1.14 ink/chiaroscuro/crosshatch detail while keeping Callum's exact grounded squatting pose across `wide_crouch`, `sensor_look_up`, `behind_boxes_dark`, `pocket_check_cu` (turned-out empty pocket lining), `box_shadow_tense`, and `wall_split_blueprint`.
   - Built the **Stalker Slow-Reveal Escalation Ladder** (`faceReveal: 'eyes_only' -> 'half_shadow' -> 'full_grin'` + gated `showFingers` + physically lifting shutter `gapPx: 132 -> 252`): Ep 1–2 now shroud the Auditor's face in an upturned trenchcoat collar & backlit corridor shadow (no premature face/eye reveal), while Ep 3 builds from dangling yellow lanyard → sunken bloodshot eyes only → gloved fingers prying shutter higher → cheekbones emerging → full v1.14 horror grin → hard cut to sparking `BAY 14` padlock snap.

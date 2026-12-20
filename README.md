@@ -1,4 +1,4 @@
-# CreepyShortsGenerator — Behind The Latch Horror Video Studio (v4.9)
+# CreepyShortsGenerator — Behind The Latch Horror Video Studio (v5.0)
 
 Self-contained **1080×1920 @ 30fps Multi-Story Horror Shorts Studio** combining **8-Bit Ditherpunk Uncanny 3D** (*No, I'm not a Human* × 4×4 Ordered Bayer Dither), **Three.js PS1/VHS Analog 3D**, **2D Flat-Vector**, a **Schema v3.0 Story-Agnostic Kinetic Action 3D Engine**, a **9-Director Modular Prompt System**, synthesized Web Audio horror foley, ElevenLabs auto-sync, and deterministic WebCodecs `.mp4` export.
 
@@ -48,6 +48,7 @@ Self-contained **1080×1920 @ 30fps Multi-Story Horror Shorts Studio** combining
 - `v4.7.1-storage-visual-polish`: Grounded 2.5D interior perspective, editorial crouched protagonist anatomy, and sleek `416×816` OLED smartphone craft with zero mid-word truncation (`src/art_scenes_storage.js`), promoted permanently to `object_craft_standard.md` Section 6 (`v1.21`).
 - `v4.8-blind-critic-gate`: Built the **Unbiased Dual Blind Critic -> Creator Auto-Fix Gate** (`horror-blind-critic` skill + `AGENTS.md` pre-delivery gate + `🎞 Export Critic Sheets (18 Beats)` in `src/auto_qa_inspector.js` + `v1.22` recursive learning) and executed a live 3-round blind-critic auto-fix test-drive on **`LOCKER BAY 14` Ep 1** (`3.5 -> 7.6` Visual, `4.0 -> 7.9` Viewer, `0 CRITICAL`, cinema-grade industrial audio rewrite, safe-zone caption spacing, and grounded 2.5D storage visuals).
 - `v4.9-character-detail-slow-reveal`: Built reusable **Graphic-Novel 2D Protagonist Rig** (`src/art_characters.js`: ribbed knit beanie + hair wisps, sculpted 3/4/front/profile/look-up faces, crosshatching, layered parka folds/drawstrings, articulated 5-fingered hands, laced trainers, preserving grounded squatting poses) + **Stalker Slow-Reveal Escalation Ladder** (`faceReveal: 'eyes_only' -> 'half_shadow' -> 'full_grin'` with physically lifting shutter gap & shrouded Ep 1–2 trenchcoat silhouette), turned-out empty pocket macro, direct shackle bolt-cutter alignment, and recorded `v1.23` recursive learning.
+- `v5.0-studio-ux-series-export`: Redesigned studio into the **Behind The Latch v5.0 Dark-Cinema Creator Cockpit** (`build.py`, `src/app.js`) — custom **Series Multi-Box Dropdown Picker**, 1-click **`⬇ Download All N Parts (.mp4)`** batch series exporter (auto-restores IndexedDB ElevenLabs voices per part + Cancel support), tabbed workspace (`Voices & Beats` | `Auto-QA & Critic` | `Storyboard JSON`), pill toggles, live stage badges, clip ticks on scrubber, live active-beat highlighting, toast notifications, and keyboard shortcuts.
 
 ## Quick Start (100% In-Browser — No PowerShell Required)
 1. Double-click **`index.html`** to open it in Chrome or Edge.

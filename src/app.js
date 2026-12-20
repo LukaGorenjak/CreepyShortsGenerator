@@ -53,8 +53,62 @@
     sfxVolume: 0.85,
     voiceVolume: 1.0,
     isExporting: false,
-    activeClipIdx: 0
+    seriesExportCancelled: false,
+    activeClipIdx: 0,
+    activeBeatId: null,
+    activeWsTab: 'voices'
   };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('studioToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function getRenderModeShortLabel(mode) {
+    if (mode === '2d') return '🎨 2D VECTOR';
+    if (mode === '3d') return '🎮 3D PSX/VHS';
+    return '💀 DITHERPUNK 3D';
+  }
+
+  function updateStageBadges() {
+    const story = getActiveStory();
+    const totalEps = story && story.episodes ? story.episodes.length : 1;
+    const epNum = state.timeline ? state.timeline.episodeNumber : 1;
+    const partEl = document.getElementById('stagePartBadge');
+    if (partEl) {
+      const sLabel = story ? story.label : 'SERIES';
+      partEl.innerHTML = `<span class="live-dot"></span>${sLabel} · PART ${epNum}/${totalEps}`;
+    }
+    const engEl = document.getElementById('stageEngineBadge');
+    if (engEl) engEl.textContent = getRenderModeShortLabel(state.renderMode);
+    const voiceEl = document.getElementById('stageVoiceBadge');
+    if (voiceEl && state.timeline) {
+      const totalB = state.timeline.beats.length;
+      let voiced = 0;
+      state.timeline.beats.forEach(b => { if (state.voiceBuffers.has(b.beat.id)) voiced++; });
+      voiceEl.textContent = `${voiced}/${totalB} VOICED`;
+      voiceEl.className = 'stage-chip' + (voiced === totalB && totalB > 0 ? ' green' : '');
+    }
+  }
+
+  function rebuildScrubTicks() {
+    const wrap = document.getElementById('scrubTicks');
+    if (!wrap || !state.timeline) return;
+    wrap.innerHTML = '';
+    const dur = state.timeline.totalDuration || 60;
+    state.timeline.clipsMeta.forEach((cm, idx) => {
+      if (idx === 0) return;
+      const tick = document.createElement('span');
+      tick.className = 'scrub-tick';
+      tick.style.left = `${(cm.start / dur) * 100}%`;
+      wrap.appendChild(tick);
+    });
+  }
 
   function getStoriesCatalog() {
     if (Array.isArray(global.__EMBEDDED_STORIES__) && global.__EMBEDDED_STORIES__.length) {
@@ -374,6 +428,7 @@
     if (scrub) scrub.value = (state.currentTime / state.timeline.totalDuration) * 1000;
     const { item } = findBeatAtTime(state.timeline, state.currentTime);
     state.activeClipIdx = item.clipIndex;
+    state.activeBeatId = item.beat.id;
 
     if (timeReadout) {
       timeReadout.textContent = `${state.currentTime.toFixed(2)}s / ${state.timeline.totalDuration.toFixed(1)}s`;
@@ -387,6 +442,9 @@
       beatReadout.textContent = `Clip ${item.clipIndex + 1}/${state.timeline.clips.length} · ${item.beat.id} (${envTag}${actN ? ` · ⚡${actN}` : ''}${cutN ? ` · 🎞${cutN}` : ''})`;
     }
     highlightActiveClipTab();
+    document.querySelectorAll('.beat-row[data-beat-id]').forEach(el => {
+      el.classList.toggle('playing-now', el.dataset.beatId === state.activeBeatId);
+    });
   }
 
   function highlightActiveClipTab() {
@@ -398,8 +456,8 @@
   function updateTransportUI() {
     const playBtn = document.getElementById('btnPlayFull');
     const clipBtn = document.getElementById('btnPlayClip');
-    if (playBtn) playBtn.textContent = state.isPlaying ? '⏹ Stop Preview' : '▶ Play Full 60s Episode';
-    if (clipBtn) clipBtn.textContent = state.isPlaying ? '⏹ Stop Clip' : '▶ Play Active 10s Clip';
+    if (playBtn) playBtn.textContent = state.isPlaying ? '⏹ Stop Preview' : '▶ Play Full 60s';
+    if (clipBtn) clipBtn.textContent = state.isPlaying ? '⏹ Stop Clip' : '▶ Play 10s Clip';
   }
 
   function setStatus(msg, pct) {
@@ -431,6 +489,7 @@
     state.timeline = buildTimeline(state.rawJson);
     rebuildBeatListUI();
     renderPreview();
+    updateStageBadges();
     if (global.HorrorElevenLabs) global.HorrorElevenLabs.refreshUI();
     return buf;
   }
@@ -527,7 +586,8 @@
 
     state.timeline.beats.forEach(item => {
       const row = document.createElement('div');
-      row.className = 'beat-row';
+      row.className = 'beat-row' + (item.beat.id === state.activeBeatId ? ' playing-now' : '');
+      row.dataset.beatId = item.beat.id;
       const mappedName = state.voiceNames.get(item.beat.id);
       const badge = mappedName
         ? `<span class="audio-ok">🔊 ${mappedName} · 🎯 Synced (${item.voiceDurSec ? item.voiceDurSec.toFixed(2) + 's' : ''})</span>`
@@ -597,7 +657,7 @@
     });
   }
 
-  async function runExport(startSec, endSec, filename) {
+  async function runExport(startSec, endSec, filename, progressMapper) {
     if (!state.timeline || state.isExporting) return null;
     stopPlayback();
     state.isExporting = true;
@@ -615,7 +675,10 @@
           sfxVolume: state.sfxVolume,
           voiceVolume: state.voiceVolume
         },
-        onProgress: (p, txt) => setStatus(txt, p)
+        onProgress: (p, txt) => {
+          if (typeof progressMapper === 'function') progressMapper(p, txt);
+          else setStatus(txt, p);
+        }
       });
     } catch (err) {
       console.error(err);
@@ -623,6 +686,67 @@
       return null;
     } finally {
       state.isExporting = false;
+    }
+  }
+
+  async function exportAllSeriesParts() {
+    const story = getActiveStory();
+    const episodes = (story && story.episodes) || [];
+    if (!episodes.length || state.isExporting) return null;
+
+    stopPlayback();
+    state.seriesExportCancelled = false;
+
+    const savedEpNum = state.timeline ? state.timeline.episodeNumber : episodes[0].episodeNumber;
+    const allBtn = document.getElementById('btnExportAllParts');
+    const cancelBtn = document.getElementById('btnCancelSeriesExport');
+    if (allBtn) allBtn.disabled = true;
+    if (cancelBtn) cancelBtn.style.display = 'inline-flex';
+
+    const exported = [];
+    const total = episodes.length;
+    try {
+      for (let i = 0; i < total; i++) {
+        if (state.seriesExportCancelled) break;
+        const ep = episodes[i];
+        const epNum = ep.episodeNumber || (i + 1);
+        setStatus(`Series Export (${i + 1}/${total}): Loading ${story.label} Part ${epNum} & restoring cached voices...`, i / total);
+        loadProjectJSON(ep, { skipAsyncRestore: true });
+        if (global.HorrorElevenLabs && global.HorrorElevenLabs.restoreEpisodeCache) {
+          await global.HorrorElevenLabs.restoreEpisodeCache(state.activeStoryId, state.timeline);
+        }
+        updateStageBadges();
+        if (state.seriesExportCancelled) break;
+
+        const outName = `${getExportPrefix()}_ep${epNum}_full_60s`;
+        const res = await runExport(0, state.timeline.totalDuration, outName, (p, txt) => {
+          const overall = (i + p) / total;
+          setStatus(`Series Export · Part ${i + 1}/${total} (${ep.episodeTitle || 'EP ' + epNum}): ${txt}`, overall);
+        });
+        if (res) exported.push(res.filename);
+        if (i < total - 1 && !state.seriesExportCancelled) {
+          await new Promise(r => setTimeout(r, 600));
+        }
+      }
+
+      // Restore user's originally open episode cleanly
+      const origEp = episodes.find(e => e.episodeNumber === savedEpNum) || episodes[0];
+      if (origEp) loadProjectJSON(origEp);
+
+      if (state.seriesExportCancelled) {
+        const msg = `⏹ Cancelled series export after ${exported.length}/${total} part(s).`;
+        setStatus(msg, exported.length / total);
+        showToast(msg);
+      } else {
+        const msg = `✅ Downloaded all ${exported.length}/${total} part(s) of ${story.label}!`;
+        setStatus(msg, 1);
+        showToast(msg);
+      }
+      return { storyId: story.id, total, exported, cancelled: state.seriesExportCancelled };
+    } finally {
+      if (allBtn) allBtn.disabled = false;
+      if (cancelBtn) cancelBtn.style.display = 'none';
+      state.seriesExportCancelled = false;
     }
   }
 
@@ -646,18 +770,75 @@
     setStatus('Downloaded ElevenLabs batch voiceover sheet JSON.', 0);
   }
 
+  function closeSeriesDropdown() {
+    const picker = document.getElementById('seriesPicker');
+    const trigger = document.getElementById('seriesPickerBtn');
+    if (picker) picker.classList.remove('open');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  }
+
   function rebuildStoryTabsUI() {
     const wrap = document.getElementById('storyTabs');
     const stories = getStoriesCatalog();
     if (!wrap || !stories.length) return;
     wrap.innerHTML = '';
+
+    const active = getActiveStory();
+    const totalEpsAll = stories.reduce((acc, s) => acc + ((s.episodes && s.episodes.length) || 0), 0);
+    const sumEl = document.getElementById('seriesSummaryMeta');
+    if (sumEl) sumEl.textContent = `${stories.length} Series · ${totalEpsAll} Total Parts`;
+    const menuCnt = document.getElementById('seriesMenuCount');
+    if (menuCnt) menuCnt.textContent = `${stories.length} Series Available`;
+
+    // Update Series Dropdown Trigger Button & "Download All Parts" Button label dynamically!
+    if (active) {
+      const nParts = (active.episodes && active.episodes.length) || 1;
+      const prefMode = (active.episodes && active.episodes[0] && active.episodes[0].preferredRenderMode)
+        || STORY_DEFAULT_RENDER_MODE[active.id] || '2d';
+      const nameEl = document.getElementById('seriesPickerName');
+      const partsEl = document.getElementById('seriesPickerParts');
+      const modeEl = document.getElementById('seriesPickerMode');
+      if (nameEl) nameEl.textContent = active.label;
+      if (partsEl) partsEl.textContent = `${nParts} ${nParts === 1 ? 'PART' : 'PARTS'}`;
+      if (modeEl) modeEl.textContent = getRenderModeShortLabel(prefMode);
+
+      const dlAllBtn = document.getElementById('btnExportAllParts');
+      if (dlAllBtn) {
+        dlAllBtn.textContent = nParts > 1
+          ? `⬇ Download All ${nParts} Parts (.mp4)`
+          : `⬇ Download Series (1 Part .mp4)`;
+      }
+    }
+
+    // Populate Multi-Box Pick Cards inside the Dropdown Menu
     stories.forEach(st => {
+      const isAct = st.id === state.activeStoryId;
+      const nParts = (st.episodes && st.episodes.length) || 1;
+      const prefMode = (st.episodes && st.episodes[0] && st.episodes[0].preferredRenderMode)
+        || STORY_DEFAULT_RENDER_MODE[st.id] || '2d';
       const btn = document.createElement('button');
-      btn.className = 'story-pill' + (st.id === state.activeStoryId ? ' active' : '');
-      btn.innerHTML = `<strong>${st.label}</strong><span>${st.subtitle}</span>`;
+      btn.type = 'button';
+      btn.className = 'series-box' + (isAct ? ' active' : '');
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      btn.innerHTML = `
+        <div class="series-box-top">
+          <strong>${st.label}</strong>
+          ${isAct ? '<span class="active-check">✓ ACTIVE</span>' : ''}
+        </div>
+        <div class="series-box-sub">${st.subtitle || ''}</div>
+        <div class="series-box-foot">
+          <span class="meta-tag parts">${nParts} ${nParts === 1 ? 'PART' : 'PARTS'}</span>
+          <span class="meta-tag mode">${getRenderModeShortLabel(prefMode)}</span>
+        </div>
+      `;
       btn.onclick = () => {
+        closeSeriesDropdown();
         state.activeStoryId = st.id;
-        if (st.episodes && st.episodes.length) loadProjectJSON(st.episodes[0]);
+        if (st.episodes && st.episodes.length) {
+          loadProjectJSON(st.episodes[0]);
+          showToast(`Switched series → ${st.label} (${nParts} ${nParts === 1 ? 'part' : 'parts'})`);
+        }
       };
       wrap.appendChild(btn);
     });
@@ -673,15 +854,18 @@
     const activeEp = state.timeline ? state.timeline.episodeNumber : 1;
     list.forEach(ep => {
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'ep-pill' + (ep.episodeNumber === activeEp ? ' active' : '');
-      const label = ep.episodeNumber === 7 && list.length === 7 ? 'EP 7 ★' : `EP ${ep.episodeNumber}`;
-      btn.innerHTML = `<strong>${label}</strong><span>${(ep.episodeTitle || '').slice(0, 22)}</span>`;
+      const label = ep.episodeNumber === 7 && list.length === 7 ? 'PART 7 ★' : `PART ${ep.episodeNumber}`;
+      const shortTitle = (ep.episodeTitle || '').replace(/^.*?(?:PART\s*\d+|EPISODE\s*\d+)\s*[:—-]\s*/i, '').trim() || ep.episodeTitle || '';
+      btn.title = `${label}: ${ep.episodeTitle || ''}`;
+      btn.innerHTML = `<strong>${label}</strong><span>${shortTitle.slice(0, 26)}</span>`;
       btn.onclick = () => loadProjectJSON(ep);
       wrap.appendChild(btn);
     });
   }
 
-  function loadProjectJSON(obj) {
+  function loadProjectJSON(obj, opts) {
     stopPlayback();
     state.rawJson = obj;
     const nextStoryId = (obj && obj.storyId) || state.activeStoryId || 'unknown';
@@ -708,22 +892,28 @@
     const totalEps = story && story.episodes ? story.episodes.length : 1;
     const titleEl = document.getElementById('projectTitle');
     if (titleEl) {
-      titleEl.textContent = `EP ${state.timeline.episodeNumber}/${totalEps}: ${state.timeline.episodeTitle} (${state.timeline.clips.length} Clips · ${state.timeline.totalDuration.toFixed(1)}s)`;
+      titleEl.textContent = `PART ${state.timeline.episodeNumber}/${totalEps}: ${state.timeline.episodeTitle} (${state.timeline.clips.length} Clips · ${state.timeline.totalDuration.toFixed(1)}s)`;
     }
     rebuildStoryTabsUI();
     rebuildEpisodeTabsUI();
     rebuildClipTabsUI();
+    rebuildScrubTicks();
     rebuildBeatListUI();
     renderPreview();
+    updateStageBadges();
     if (global.HorrorElevenLabs) {
       global.HorrorElevenLabs.refreshUI();
-      global.HorrorElevenLabs.restoreEpisodeCache(state.activeStoryId, state.timeline);
+      if (!(opts && opts.skipAsyncRestore)) {
+        Promise.resolve(global.HorrorElevenLabs.restoreEpisodeCache(state.activeStoryId, state.timeline))
+          .then(() => updateStageBadges())
+          .catch(() => {});
+      }
     }
     const qaSum = document.getElementById('qaSummary');
     const qaList = document.getElementById('qaFindingsList');
-    if (qaSum) { qaSum.className = 'qa-summary'; qaSum.textContent = 'Click "Scan Full 60s Episode" to detect chair/wall clipping, seat misalignment, dark frames, or cropped faces.'; }
+    if (qaSum) { qaSum.className = 'qa-summary'; qaSum.textContent = 'Click "Scan Full 60s Episode" to detect clipping, alignment, dark frames, or cropped faces — or export 18-beat PNG Critic Contact Sheets.'; }
     if (qaList) qaList.innerHTML = '';
-    setStatus(`Loaded ${story ? story.label : 'Story'} Ep ${state.timeline.episodeNumber}: ${state.timeline.clips.length} clips (${state.timeline.beats.length} beats, ${state.timeline.totalDuration.toFixed(1)}s). Ready.`, 0);
+    setStatus(`Loaded ${story ? story.label : 'Story'} Part ${state.timeline.episodeNumber}/${totalEps}: ${state.timeline.clips.length} clips (${state.timeline.beats.length} beats, ${state.timeline.totalDuration.toFixed(1)}s). Ready.`, 0);
   }
 
   function runAutoQAUI() {
@@ -790,6 +980,95 @@
       await runExport(0, state.timeline.totalDuration, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_full_60s`);
     };
 
+    const allPartsBtn = document.getElementById('btnExportAllParts');
+    if (allPartsBtn) {
+      allPartsBtn.onclick = async () => {
+        await exportAllSeriesParts();
+      };
+    }
+
+    const cancelSeriesBtn = document.getElementById('btnCancelSeriesExport');
+    if (cancelSeriesBtn) {
+      cancelSeriesBtn.onclick = () => {
+        state.seriesExportCancelled = true;
+        setStatus('Cancelling after current part finishes...', 0);
+      };
+    }
+
+    // Series Multi-Box Dropdown Picker Toggle + Outside Click / Escape Close
+    const picker = document.getElementById('seriesPicker');
+    const pickerBtn = document.getElementById('seriesPickerBtn');
+    if (picker && pickerBtn) {
+      pickerBtn.onclick = (e) => {
+        e.stopPropagation();
+        const willOpen = !picker.classList.contains('open');
+        picker.classList.toggle('open', willOpen);
+        pickerBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      };
+      document.addEventListener('click', (e) => {
+        if (!picker.contains(e.target)) closeSeriesDropdown();
+      });
+    }
+
+    // Prev / Next Episode Part arrows
+    function stepEpisode(delta) {
+      const story = getActiveStory();
+      const list = (story && story.episodes) || [];
+      if (list.length <= 1 || !state.timeline) return;
+      const curIdx = list.findIndex(e => e.episodeNumber === state.timeline.episodeNumber);
+      const nextIdx = (curIdx + delta + list.length) % list.length;
+      loadProjectJSON(list[nextIdx]);
+    }
+    const prevEpBtn = document.getElementById('btnPrevEp');
+    const nextEpBtn = document.getElementById('btnNextEp');
+    if (prevEpBtn) prevEpBtn.onclick = () => stepEpisode(-1);
+    if (nextEpBtn) nextEpBtn.onclick = () => stepEpisode(1);
+
+    // Studio Workspace Tabs (Voices & Beats | Auto-QA & Critic | Storyboard JSON)
+    document.querySelectorAll('.ws-tab').forEach(tabBtn => {
+      tabBtn.onclick = () => {
+        const target = tabBtn.dataset.tab;
+        state.activeWsTab = target;
+        document.querySelectorAll('.ws-tab').forEach(b => b.classList.toggle('active', b === tabBtn));
+        document.querySelectorAll('.ws-panel').forEach(p => p.classList.toggle('active', p.id === `wsPanel-${target}`));
+      };
+    });
+
+    // Click Canvas to Play / Pause
+    previewCanvas.onclick = () => {
+      if (state.isPlaying) stopPlayback();
+      else startPlayback(state.currentTime >= state.timeline.totalDuration - 0.1 ? 0 : state.currentTime, state.timeline.totalDuration);
+    };
+
+    // Global Creator Keyboard Shortcuts (ignored inside inputs/textareas/selects)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeSeriesDropdown(); return; }
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (!state.timeline) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (state.isPlaying) stopPlayback();
+        else startPlayback(state.currentTime >= state.timeline.totalDuration - 0.1 ? 0 : state.currentTime, state.timeline.totalDuration);
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stopPlayback();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        if (e.shiftKey) {
+          const { index } = findBeatAtTime(state.timeline, state.currentTime);
+          const nextBeat = state.timeline.beats[Math.max(0, Math.min(state.timeline.beats.length - 1, index + dir))];
+          if (nextBeat) state.currentTime = nextBeat.globalStart + 0.05;
+        } else {
+          state.currentTime = Math.max(0, Math.min(state.timeline.totalDuration - 0.02, state.currentTime + dir * 1.0));
+        }
+        renderPreview();
+      } else if (e.key === '[') {
+        stepEpisode(-1);
+      } else if (e.key === ']') {
+        stepEpisode(1);
+      }
+    });
+
     document.getElementById('btnExportClip').onclick = async () => {
       const cm = state.timeline.clipsMeta[state.activeClipIdx];
       if (cm) await runExport(cm.start, cm.end, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_clip${cm.index + 1}`);
@@ -807,7 +1086,9 @@
     };
 
     document.getElementById('btnExportPng').onclick = () => {
-      global.HorrorExporter.exportFramePng(renderFrameAt, state.currentTime, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_t${state.currentTime.toFixed(1)}.png`);
+      const fname = `${getExportPrefix()}_ep${state.timeline.episodeNumber}_t${state.currentTime.toFixed(1)}.png`;
+      global.HorrorExporter.exportFramePng(renderFrameAt, state.currentTime, fname);
+      showToast(`📷 Saved ${fname}`);
     };
 
     const qaBtn = document.getElementById('btnRunAutoQA');
@@ -860,6 +1141,7 @@
         state.renderMode = e.target.value;
         if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
         renderPreview();
+        updateStageBadges();
         const modeNames = {
           dither8: '8-Bit Ditherpunk Uncanny 3D',
           '3d': 'Three.js 3D PSX/VHS Horror',
@@ -1021,6 +1303,9 @@
     },
     exportStitchedEpisode: async () => {
       return await runExport(0, state.timeline.totalDuration, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_full_60s`);
+    },
+    exportAllSeriesParts: async () => {
+      return await exportAllSeriesParts();
     },
     runFullEpisodeQA: () => runAutoQAUI(),
     exportCriticSheets: async () => {
