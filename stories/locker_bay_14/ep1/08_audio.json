@@ -1,0 +1,184 @@
+{
+  "clips": {
+    "1": {
+      "droneFreqHz": 46
+    },
+    "2": {
+      "droneFreqHz": 44
+    },
+    "3": {
+      "droneFreqHz": 42
+    },
+    "4": {
+      "droneFreqHz": 40
+    },
+    "5": {
+      "droneFreqHz": 38
+    },
+    "6": {
+      "droneFreqHz": 35
+    }
+  },
+  "beats": {
+    "lb14_ep1_c1_b1": {
+      "sfx": "bulb_pop",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "shutter_rattle",
+          "offsetSec": 1.8
+        }
+      ],
+      "pulse": 96
+    },
+    "lb14_ep1_c1_b2": {
+      "sfx": "heavy_footsteps",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "bulb_pop",
+          "offsetSec": 1.5
+        }
+      ],
+      "pulse": 104
+    },
+    "lb14_ep1_c1_b3": {
+      "sfx": "static_beep",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "phone_vibrate",
+          "offsetSec": 0.45
+        }
+      ],
+      "pulse": 112
+    },
+    "lb14_ep1_c2_b1": {
+      "sfx": "shutter_rattle",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 114
+    },
+    "lb14_ep1_c2_b2": {
+      "sfx": "ui_tick_cascade",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 118
+    },
+    "lb14_ep1_c2_b3": {
+      "sfx": "clink",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "heavy_footsteps",
+          "offsetSec": 1.6
+        }
+      ],
+      "pulse": 122
+    },
+    "lb14_ep1_c3_b1": {
+      "sfx": "bolt_latch",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 124
+    },
+    "lb14_ep1_c3_b2": {
+      "sfx": "creak",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 116
+    },
+    "lb14_ep1_c3_b3": {
+      "sfx": "bulb_pop",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 108
+    },
+    "lb14_ep1_c4_b1": {
+      "sfx": "clink",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "shutter_rattle",
+          "offsetSec": 1.6
+        }
+      ],
+      "pulse": 128
+    },
+    "lb14_ep1_c4_b2": {
+      "sfx": "clink",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "heavy_footsteps",
+          "offsetSec": 1.4
+        }
+      ],
+      "pulse": 134
+    },
+    "lb14_ep1_c4_b3": {
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 140
+    },
+    "lb14_ep1_c5_b1": {
+      "sfx": "creak",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 142
+    },
+    "lb14_ep1_c5_b2": {
+      "sfx": "heavy_footsteps",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "clink",
+          "offsetSec": 1.5
+        }
+      ],
+      "pulse": 148
+    },
+    "lb14_ep1_c5_b3": {
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 152,
+      "audioMode": "hush_drop"
+    },
+    "lb14_ep1_c6_b1": {
+      "sfx": "heavy_footsteps",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "shutter_rattle",
+          "offsetSec": 2.0
+        }
+      ],
+      "pulse": 156
+    },
+    "lb14_ep1_c6_b2": {
+      "sfx": "riser",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "clink",
+          "offsetSec": 1.8
+        }
+      ],
+      "pulse": 164
+    },
+    "lb14_ep1_c6_b3": {
+      "sfx": "shutter_rattle",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "sting",
+          "offsetSec": 1.8
+        }
+      ],
+      "pulse": 174,
+      "audioMode": "hard_cut_end"
+    }
+  }
+}

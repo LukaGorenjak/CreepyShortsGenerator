@@ -11,6 +11,7 @@ JS_ORDER = [
     'art_props.js',
     'art_characters.js',
     'art_scenes_series.js',
+    'art_scenes_storage.js',
     'art_scenes.js',
     'three_textures_rig.js',
     'three_action_engine.js',
@@ -65,6 +66,9 @@ if series_eps:
         'episodes': series_eps,
     })
 
+STORY_PRIORITY = {'lockerbay14': 0, 'flat4b': 1, 'nightbus': 2}
+stories_catalog.sort(key=lambda s: (STORY_PRIORITY.get(s['id'], 99), s['id']))
+
 stories_embedded = json.dumps(stories_catalog).replace('</', '<\\/')
 series_embedded = json.dumps(series_eps).replace('</', '<\\/')
 
@@ -78,7 +82,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HORROR SHORTS STUDIO v4.6 — Viral Horror & ElevenLabs Voice Studio</title>
+  <title>HORROR SHORTS STUDIO v4.7 — Behind The Latch 2D Flagship</title>
   <style>
     :root {{
       --bg: #080b13;
@@ -382,7 +386,7 @@ HTML = f"""<!DOCTYPE html>
           </label>
           <label><input id="chkScanlines" type="checkbox" checked /> VHS Scanlines</label>
           <label><input id="chkProMix" type="checkbox" checked /> Pro Audio Mix</label>
-          <label><input id="chkMinimalHud" type="checkbox" /> Minimal HUD</label>
+          <label><input id="chkMinimalHud" type="checkbox" checked /> Minimal HUD</label>
           <label><input id="chkSafeZone" type="checkbox" /> Safe-Zone Guide</label>
           <label title="Keep clips locked to exact 10.0s (may trim long voice lines without pitch-shifting)"><input id="chkStrictLock" type="checkbox" /> Strict 10s Lock</label>
         </div>

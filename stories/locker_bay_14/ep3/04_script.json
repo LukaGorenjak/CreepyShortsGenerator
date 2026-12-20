@@ -1,0 +1,247 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "2:49 A.M.",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep3_c1_b1",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "2:49 a.m. A red-stamped clipboard sits inside your locker.",
+          "visualNote": "2D storage_roller_gap"
+        },
+        {
+          "id": "lb14_ep3_c1_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You press all your weight onto the coat. The chirp dies.",
+          "visualNote": "2D storage_airtag_box",
+          "dreadHold": true
+        },
+        {
+          "id": "lb14_ep3_c1_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "The gloved hand pulls back. His boots step half a metre away.",
+          "visualNote": "2D under_door_shadows",
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "EXIT NOT LOGGED",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep3_c2_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your phone lights up one last time. Exit not logged.",
+          "visualNote": "2D storage_keypad_phone"
+        },
+        {
+          "id": "lb14_ep3_c2_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "He wasn't hunting a stranger. He's closing an overdue unit.",
+          "visualNote": "2D storage_inside_unit"
+        },
+        {
+          "id": "lb14_ep3_c2_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Heavy crimson jaws clamp cleanly onto your brass padlock.",
+          "visualNote": "2D storage_padlock_breach"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "NO BACK DOOR",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep3_c3_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You brace both boots against the corrugated steel shutter.",
+          "visualNote": "2D storage_inside_unit"
+        },
+        {
+          "id": "lb14_ep3_c3_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "One thin sheet of metal. No back door. No window.",
+          "visualNote": "2D wall_split_blueprint"
+        },
+        {
+          "id": "lb14_ep3_c3_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Brass groans. Sparks spit. The slide-bolt bends inward.",
+          "visualNote": "2D storage_padlock_breach"
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE CRACK",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep3_c4_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Then the bolt-cutters lower to the concrete floor.",
+          "visualNote": "2D under_door_shadows",
+          "dreadHold": true
+        },
+        {
+          "id": "lb14_ep3_c4_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Knees hit concrete. Your yellow lanyard brushes the gap.",
+          "visualNote": "2D storage_roller_gap",
+          "dreadHold": true
+        },
+        {
+          "id": "lb14_ep3_c4_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Two pale bloodshot eyes fill the orange crack.",
+          "visualNote": "2D storage_roller_gap",
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "SIGN OUT",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "flash_cut",
+      "beats": [
+        {
+          "id": "lb14_ep3_c5_b1",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "His gloved fingers curl under the steel.",
+          "visualNote": "2D storage_roller_gap",
+          "dreadHold": true
+        },
+        {
+          "id": "lb14_ep3_c5_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "And a quiet voice:",
+          "visualNote": "2D storage_roller_gap",
+          "dreadHold": true
+        },
+        {
+          "id": "lb14_ep3_c5_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "auditor",
+          "speakerTag": "AUDITOR",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Callum. You forgot to sign out.",
+          "visualNote": "2D storage_roller_gap",
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "THE SNAP",
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "black_snap",
+      "beats": [
+        {
+          "id": "lb14_ep3_c6_b1",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The bolt-cutters bite down hard.",
+          "visualNote": "2D storage_padlock_breach"
+        },
+        {
+          "id": "lb14_ep3_c6_b2",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The brass padlock screams.",
+          "visualNote": "2D storage_roller_gap"
+        },
+        {
+          "id": "lb14_ep3_c6_b3",
+          "dur": 4.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "",
+          "visualNote": "4.8s ZERO-NARRATION rapid-cut climax alternating padlock breach, roller gap eyes, and killer grin -> hard black_snap",
+          "wordless": true
+        }
+      ]
+    }
+  ]
+}

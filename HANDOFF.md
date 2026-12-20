@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-17` | **Current Version / Tag:** `v4.6.1-natural-voice-fix` | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v4.7-locker-bay-14` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -8,56 +8,60 @@
 Before writing stories, editing code, or building episodes:
 1. Read **`AGENTS.md`** (repo rules, workflow, and build verification).
 2. Read **`.agents/skills/horror-story-director/SKILL.md`** (original 3-part serialized cliffhanger story craft).
-3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`** and **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.19`** — captures all confirmed user likes/avoids).
-4. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
+3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`** and **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (captures all confirmed user likes/avoids).
+4. **Brand Lock:** Always use **`@BehindTheLatch`** / **`#BehindTheLatch`** — **NEVER** `#creepydilemmas`.
+5. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
 
 ---
 
-## 2. Confirmed Gold-Standard Formula (Approved on FLAT 4B Ep 1)
+## 2. Confirmed Gold-Standard Formula (`@BehindTheLatch`)
 
-### Visuals & HUD (`src/art_characters.js`, `src/art_scenes.js`, `src/hud_postfx.js`, `src/app.js`)
-- **Primary Style:** `🎨 2D Flat-Vector` (plus `💀 8-Bit Ditherpunk 3D` and `🎮 3D PSX/VHS` modes).
+### Visuals, Safe Zone & HUD (`src/art_characters.js`, `src/art_scenes*.js`, `src/hud_postfx.js`, `src/app.js`)
+- **Primary Flagship Style:** `🎨 2D Flat-Vector` (`lockerbay14` and `flat4b` auto-select `'2d'` on load/story switch; `nightbus` auto-selects `'dither8'`; manual engine toggles stick within the same story).
 - **Approved Face (`v1.14` + `v4.6`):** Preserve the user-approved v1.14 2D horror face anatomy — deeply sunken bloodshot eyes with pale icy-cyan **`#8EB4B2`** iris pop & pinpoint pupils, heavy eye bags, and wide jagged smile.
-- **Minimal HUD & Captions:** Opt-in **`Minimal HUD`** (`#chkMinimalHud` / `clip.hudStyle: "minimal"` / `HorrorStudioAPI.setMinimalHud`) with borderless glowing red top-left clock, cleaner geometric sans captions, borderless speaker headers, and `wordless: true` caption suppression for kinetic climaxes.
-- **Viral Spatial Infographics & Climax FX (`v4.6`):**
-  - 4 reusable 2D cutaway scenes (`building_grid_counter`, `wall_split_blueprint`, `vertical_floor_distance`, `under_door_shadows`) callable mid-episode via `beat.cutaway2d` even during 3D/Ditherpunk episodes.
-  - Beat-triggered contextual overlays (`silence_stopwatch_ecg`, `sonar_ring`, `red_marker_annotation`), `colorWash: "crimson"` / `"cold_blue"` dread tint, fast offscreen `rgbSplit` & `dofBlur`, and sub-beat `rapidCuts` climax alternator.
+- **Minimal HUD (Default ON in v4.7) & Universal YouTube Shorts / TikTok Safe Zone:**
+  - `#chkMinimalHud` is **checked by default** (`state.minimalHud = true`, `clip.hudStyle: "minimal"`): borderless glowing red top-left clock, geometric sans captions, borderless `— SPEAKER —` headers, and `wordless: true` caption suppression for kinetic climaxes.
+  - **YouTube Shorts / TikTok Safe-Zone Captions (`v4.7`):** Strictly inside `x: 48..888` (`SAFE_W = 840`, clear of YouTube's 192px right rail) and elevated to **`y = 1070..1234`** (1-line `y = 1155`; 2-line `y = 1110 / 1194`; speaker header `y = 1018..1038`) — 100% clear of YouTube Shorts' 672px bottom overlay (`y = 1248..1920`).
+- **2D Spatial Infographics & Bespoke Storage Scenes (`src/art_scenes.js`, `src/art_scenes_storage.js`):**
+  - 4 reusable viral spatial cutaways: `building_grid_counter` (supports `unitWord` e.g. `BAYS` / `DOORS`), `wall_split_blueprint`, `vertical_floor_distance`, `under_door_shadows`.
+  - 6 bespoke self-storage scenes for **LOCKER BAY 14**: `storage_corridor_lights`, `storage_keypad_phone`, `storage_inside_unit`, `storage_airtag_box`, `storage_roller_gap`, `storage_padlock_breach` (all registered in `CUTAWAY_2D_SCENES`).
+  - Contextual overlays (`silence_stopwatch_ecg`, `sonar_ring`, `red_marker_annotation`), `colorWash: "crimson"` / `"cold_blue"`, fast offscreen `rgbSplit` & `dofBlur`, and sub-beat `rapidCuts` climax alternator.
 
 ### Audio & Voice (`src/audio.js`, `src/elevenlabs_ui.js`, `src/app.js`)
 - **100% In-Browser Voice Studio (`index.html`):** Zero PowerShell required — user pastes ElevenLabs API key locally in browser (`localStorage` only, never committed), auditions voices for 0 credits, generates per-beat or full-episode MP3s, persists them in **IndexedDB**, and downloads **`.zip`** backups.
 - **Zero Pitch-Shifting & Zero Beat Overlap (`v1.17` / `v4.6.1`):**
   - Voice playback is **hard-locked to native `1.0x` `playbackRate` ALWAYS** — never speed up / pitch-shift voices.
-  - **Auto-Fit Beat Timing is ON by default** (`state.strictClipLock = false`, `#chkStrictLock` unchecked): beat durations automatically expand to `Math.max(beat.dur, voiceDur + 0.24s)` for a crisp breathing gap.
-  - `src/audio.js` strictly clamps every voice clip to `(bEnd - bStart) - 0.03s` with a smooth `0.025s` tail fade-out so consecutive lines can never overlap even if Strict 10s Lock is toggled on.
+  - **Auto-Fit Beat Timing is ON by default** (`state.strictClipLock = false`, `#chkStrictLock` unchecked): beat durations expand to `Math.max(beat.dur, voiceDur + 0.24s)` + strict `(bEnd - bStart) - 0.03s` clamp with `0.025s` tail fade in `src/audio.js`.
 - **Pro Audio Mix (ON by default):**
-  - Tension-driven **~110 BPM dark thriller synth-bass ostinato**, `-6 dB` auto-ducking under narration, adaptive 3 a.m. room tone, warm close-mic `narrator_intimate` EQ (`65 Hz` HPF, `+3.0 dB @ 160 Hz`, `+1.2 dB @ 3000 Hz`), and `letterbox_hush` hallway-slapback DSP.
-  - Beat `audioMode` support: `silence_vacuum` (2–5s stripped void + faint 1Hz timer/heartbeat), `hush_drop` (`-16 dB` intimate reveal), and `hard_cut_end` (zero-fade cliffhanger snap).
-  - 5 grounded everyday foley SFX: `phone_vibrate`, `dtmf_dial`, `handle_turn`, `door_bash_chain`, `ui_tick_cascade`.
+  - Tension-driven **~110 BPM dark thriller synth-bass ostinato**, `-6 dB` auto-ducking, warm close-mic `narrator_intimate` EQ (`65 Hz` HPF, `+3.0 dB @ 160 Hz`, `+1.2 dB @ 3000 Hz`), `letterbox_hush` hallway-slapback DSP, and adaptive room tone (apartment fridge, night-bus rain, or **120 Hz storage fluorescent ballast buzz**).
+  - Beat `audioMode` support: `silence_vacuum` (2–5s stripped void + faint 1Hz timer/heartbeat), `hush_drop` (`-16 dB` intimate reveal), `hard_cut_end` (zero-fade cliffhanger snap).
+  - 8 grounded foley SFX: `phone_vibrate`, `dtmf_dial`, `handle_turn`, `door_bash_chain`, `ui_tick_cascade`, **`airtag_chime`**, **`shutter_rattle`**, **`bolt_cutter_snap`**.
 
 ### Storytelling (`horror-story-director`)
-- **Format:** 3-part (~3-minute: `3 × 60s`) serialized survival-horror cliffhanger arcs.
-- **Core Rules (`v1.16`):** Verbalized Sampling anti-cliché ideation, shrinking **spatial countdown math** (`32 doors → Floor 5 / 2.7m → under-door crack → chain`), **2–3 False Relief Dips**, **mundane tech / everyday friction betrayal** (e.g., charging phone / automated call buzz), **1 sharp in-media-res inverted rule**, **silent visual breadcrumbs** planted 10–30s before payoff, and a **1-line polite antagonist reveal** (`≤6` hushed words) followed by a **4–5s wordless rapid-cut hard-cut climax**.
+- **Format:** 3-part (~3-minute: `3 × 60s`) serialized survival-horror cliffhanger arcs (zero gore / zero self-harm; dry UK late-night voice).
+- **Core Rules (`v1.16`):** Verbalized Sampling anti-cliché ideation, shrinking **spatial countdown math**, **2–3 False Relief Dips**, **mundane tech betrayal** (AirTag chime, gate code app, charging phone), **1 sharp in-media-res inverted rule**, **silent visual breadcrumbs** planted 10–30s before payoff, and a **1-line polite antagonist reveal** (`≤6` hushed words) followed by a **4–5s wordless rapid-cut hard-cut climax**.
 
 ---
 
-## 3. What's Already Built & Verified
-- **`FLAT 4B (3:07 A.M.)`** — Full 7-part apartment survival series (`episodes/episode1_bundle.json` … `episode7_bundle.json`). **Episode 1 is user-approved** with v4.6.1 natural voices + Pro Audio Mix.
-- **`NIGHT BUS — ROUTE 00` (Ep 1)** — Schema v3.0 kinetic action 3D showcase (`episodes/nightbus_ep1_bundle.json`, compiled from `stories/night_bus/ep1/`).
-- **10-Director Modular Pipeline & Auto-QA:** `directors/01..10`, `merge_directors.py` (now preserving per-beat `elevenLabsSettings` + all v4.6 fields and exempting `silence_vacuum` dread holds), and live in-studio `🔍 Auto-QA Episode Inspector` (`src/auto_qa_inspector.js`).
-- **Self-Contained Studio (`index.html`):** Built cleanly with `py build.py` (all 13 JS modules pass `node --check`; verified WebCodecs `1080×1920 @ 30fps` `.mp4` export).
+## 3. What's Already Built & Verified (3 Stories · 11 Episodes)
+1. **`LOCKER BAY 14 (2:47 A.M.)`** *(Flagship #1 — `episodes/lockerbay14_ep1..3_bundle.json`, `stories/locker_bay_14/`)* — Brand-new 3-part (`3 × 60s`) UK 24-hour self-storage survival-horror series with `lore_wiki.md`, 3-pass `script_doctor_report.md`, 6 bespoke 2D storage scenes, 3 storage foley SFX, and full v4.7 viral mechanics.
+2. **`FLAT 4B (3:07 A.M.)`** *(Series #2 — `episodes/episode1..7_bundle.json`)* — Complete 7-part apartment survival series (`7 × 60s`, seamless loop). **Episode 1 is user-approved** with v4.6.1 natural voices + Pro Audio Mix.
+3. **`NIGHT BUS — ROUTE 00`** *(Story #3 — `episodes/nightbus_ep1_bundle.json`)* — Schema v3.0 kinetic action 3D showcase (`60s`, `dither8` default).
+- **Self-Contained Studio (`index.html`):** Built via `py build.py` (14 JS modules, `node --check` verified, WebCodecs `1080×1920 @ 30fps` `.mp4` export, `#BehindTheLatch` brand cleanup complete across all bundles and templates).
 
 ---
 
 ## 4. Next Up (Where We Left Off)
-1. **Finish FLAT 4B Series:** User can voice & export **FLAT 4B Episodes 2–7** directly in `index.html` using the in-browser ElevenLabs Voice Studio + `Pro Audio Mix` + Auto-Fit timing.
-2. **New Original 3-Part Series (Next Big Creative Milestone):** Brainstorm, write, and produce our **first original 3-part (~3-minute) cliffhanger horror series** using `horror-story-director` and showcasing the full v4.6.1 feature set (spatial infographics, ~110 BPM ostinato, `silence_vacuum` holds, everyday foley, `Minimal HUD`, and a wordless `rapidCuts` hard-cut climax).
+1. **Voice & Export `LOCKER BAY 14` Parts 1–3:** Open `index.html` (opens straight to `LOCKER BAY 14` Ep 1 in `2D Flat-Vector` + `Minimal HUD` + `Pro Audio Mix` + Auto-Fit timing), generate British Narrator & polite Auditor voices in the built-in ElevenLabs Voice Studio, and export all 3 `.mp4` episodes.
+2. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish **FLAT 4B** (finish voicing Eps 2–7 as needed) and **`LOCKER BAY 14` Parts 1–3** with the new universal YouTube/TikTok safe-zone captions (`y = 1070..1234`) and `#BehindTheLatch` metadata.
 
 ---
 
-## 5. Session Log (Latest Entry)
+## 5. Session Log (Latest Entries)
+- **`2026-12-20` (`v4.7-locker-bay-14`):**
+  - Locked official channel brand **`@BehindTheLatch`** (`#BehindTheLatch`) and scrubbed every `#creepydilemmas` occurrence across `compile_episodes.py`, `directors/01_showrunner_director.md`, and all episode bundles.
+  - Wrote & compiled our first original 3-part (`3 × 60s`) flagship 2D series **`LOCKER BAY 14 (2:47 A.M.)`** (`stories/locker_bay_14/` with `lore_wiki.md` + 3-pass `script_doctor_report.md` → `episodes/lockerbay14_ep1..3_bundle.json`).
+  - Built 6 bespoke 2D self-storage scenes (`src/art_scenes_storage.js`) and 3 storage foley SFX (`airtag_chime`, `shutter_rattle`, `bolt_cutter_snap`) + 120 Hz fluorescent-ballast room tone (`src/audio.js`).
+  - Upgraded `src/hud_postfx.js` captions to universal **YouTube Shorts / TikTok safe zone** (`x: 48..888`, `y: 1070..1234`, speaker headers `y: 1018..1038`), enabled **`Minimal HUD` by default**, prioritized `LOCKER BAY 14` first in `build.py`, and added smart per-story default render-mode switching (`lockerbay14`/`flat4b` → `2d`, `nightbus` → `dither8`) in `src/app.js`.
 - **`2026-12-17` (`v4.3` → `v4.6.1-natural-voice-fix`):**
-  - Built `horror-story-director` skill & upgraded v1.14 2D horror faces (`v4.3`).
-  - Added voice-synced captions, `Pro Audio Mix` (`v4.4`), and the full zero-PowerShell in-browser ElevenLabs Voice Studio with IndexedDB persistence & `.zip` backup (`v4.5`).
-  - Teardown of viral UK tower-block horror reference led to full Tier 1 + 2 + 3 upgrade (`v4.6`): ~110 BPM thriller ostinato, `silence_vacuum`/`hush_drop`/`hard_cut_end`, 5 everyday foley SFX, close-mic/letterbox voice DSP, 4 reusable 2D spatial infographic cutaways (`cutaway2d`), `Minimal HUD`, `rapidCuts`, `wordless` beats, contextual overlays, icy-cyan eyes, crimson wash, fast offscreen RGB split/DOF blur, and `merge_directors.py` + skill updates (`v1.16`).
-  - Fixed voice pitch-shifting & beat overlap in `v4.6.1`: locked `playbackRate` to `1.0`, enabled Auto-Fit beat timing (`+0.24s`) by default, added strict beat-end audio clamp with `0.025s` tail fade, and warmed narrator EQ (`v1.17`).
-  - User approved finished **FLAT 4B Episode 1** (`v1.18`) and established this living **`HANDOFF.md`** session-end workflow (`v1.19`).
+  - Built `horror-story-director`, v1.14 2D horror faces, in-browser ElevenLabs Voice Studio + IndexedDB + `.zip` backup (`v4.5`), full viral Tier 1–3 engine/audio/skill upgrades (`v4.6`), and natural `1.0x` pitch + Auto-Fit anti-overlap voice fix (`v4.6.1`); user approved finished FLAT 4B Episode 1 (`v1.18`) and living `HANDOFF.md` (`v1.19`).

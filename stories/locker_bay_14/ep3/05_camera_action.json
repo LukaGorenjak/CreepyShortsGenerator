@@ -1,0 +1,396 @@
+{
+  "beats": {
+    "lb14_ep3_c1_b1": {
+      "environment": "shutter_threshold",
+      "cameraMove": "slow_creep_push",
+      "scene": "storage_roller_gap",
+      "cutaway2d": "storage_roller_gap",
+      "sceneProps": {
+        "showClipboard": true,
+        "clipboardText": "ACCOUNT CLOSED — CALLUM",
+        "showEyes": false,
+        "gapPx": 120,
+        "yellowLanyard": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep3_c1_b2": {
+      "environment": "bay_14_interior",
+      "cameraMove": "crouch_peek",
+      "scene": "storage_airtag_box",
+      "cutaway2d": "storage_airtag_box",
+      "sceneProps": {
+        "smothered": true,
+        "pulseRing": false,
+        "boxLabel": "CALLUM — SPARE KEYS"
+      },
+      "entities": [],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep3_c1_b3": {
+      "environment": "shutter_threshold",
+      "cameraMove": "slow_creep_push",
+      "scene": "under_door_shadows",
+      "cutaway2d": "under_door_shadows",
+      "sceneProps": {
+        "flickerLight": false
+      },
+      "entities": [],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep3_c2_b1": {
+      "environment": "bay_14_interior",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_keypad_phone",
+      "cutaway2d": "storage_keypad_phone",
+      "sceneProps": {
+        "phoneMode": "gate_alert",
+        "phoneTitle": "UNIT 14 AUDIT",
+        "phoneSub": "EXIT NOT LOGGED — 02:47"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep3_c2_b2": {
+      "environment": "bay_14_interior",
+      "cameraMove": "dolly_zoom_vertigo",
+      "scene": "storage_inside_unit",
+      "cutaway2d": "storage_inside_unit",
+      "sceneProps": {
+        "sensorBlink": true,
+        "boxGlow": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep3_c2_b3": {
+      "environment": "shutter_threshold",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_padlock_breach",
+      "cutaway2d": "storage_padlock_breach",
+      "sceneProps": {
+        "cuttersClamped": true,
+        "snapTension": 0.45
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep3_c3_b1": {
+      "environment": "bay_14_interior",
+      "cameraMove": "handheld_walk",
+      "scene": "storage_inside_unit",
+      "cutaway2d": "storage_inside_unit",
+      "sceneProps": {
+        "sensorBlink": true,
+        "boxGlow": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep3_c3_b2": {
+      "environment": "storage_corridor",
+      "cameraMove": "dolly_zoom_vertigo",
+      "scene": "wall_split_blueprint",
+      "cutaway2d": "wall_split_blueprint",
+      "sceneProps": {
+        "leftLabel": "AUDITOR",
+        "rightLabel": "BAY 14",
+        "jacketColor": "#334155"
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "lb14_ep3_c3_b3": {
+      "environment": "shutter_threshold",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_padlock_breach",
+      "cutaway2d": "storage_padlock_breach",
+      "sceneProps": {
+        "cuttersClamped": true,
+        "snapTension": 0.72
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep3_c4_b1": {
+      "environment": "shutter_threshold",
+      "cameraMove": "slow_creep_push",
+      "scene": "under_door_shadows",
+      "cutaway2d": "under_door_shadows",
+      "sceneProps": {
+        "flickerLight": true
+      },
+      "entities": [],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep3_c4_b2": {
+      "environment": "shutter_threshold",
+      "cameraMove": "crouch_peek",
+      "scene": "storage_roller_gap",
+      "cutaway2d": "storage_roller_gap",
+      "sceneProps": {
+        "showClipboard": false,
+        "showEyes": false,
+        "gapPx": 148,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep3_c4_b3": {
+      "environment": "shutter_threshold",
+      "cameraMove": "slow_creep_push",
+      "scene": "storage_roller_gap",
+      "cutaway2d": "storage_roller_gap",
+      "sceneProps": {
+        "showClipboard": false,
+        "showEyes": true,
+        "gapPx": 170,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep3_c5_b1": {
+      "environment": "shutter_threshold",
+      "cameraMove": "slow_creep_push",
+      "scene": "storage_roller_gap",
+      "cutaway2d": "storage_roller_gap",
+      "sceneProps": {
+        "showClipboard": false,
+        "showEyes": true,
+        "gapPx": 180,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep3_c5_b2": {
+      "environment": "shutter_threshold",
+      "cameraMove": "slow_creep_push",
+      "scene": "storage_roller_gap",
+      "cutaway2d": "storage_roller_gap",
+      "sceneProps": {
+        "showClipboard": false,
+        "showEyes": true,
+        "gapPx": 186,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep3_c5_b3": {
+      "environment": "shutter_threshold",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_roller_gap",
+      "cutaway2d": "storage_roller_gap",
+      "sceneProps": {
+        "showClipboard": false,
+        "showEyes": true,
+        "gapPx": 190,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep3_c6_b1": {
+      "environment": "shutter_threshold",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_padlock_breach",
+      "cutaway2d": "storage_padlock_breach",
+      "sceneProps": {
+        "cuttersClamped": true,
+        "snapTension": 0.92
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep3_c6_b2": {
+      "environment": "shutter_threshold",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_roller_gap",
+      "cutaway2d": "storage_roller_gap",
+      "sceneProps": {
+        "showClipboard": false,
+        "showEyes": true,
+        "gapPx": 190,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "lb14_ep3_c6_b3": {
+      "environment": "shutter_threshold",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_padlock_breach",
+      "cutaway2d": "storage_padlock_breach",
+      "sceneProps": {
+        "cuttersClamped": true,
+        "snapTension": 1.0,
+        "showClipboard": false,
+        "showEyes": true,
+        "gapPx": 190,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": [],
+      "rapidCuts": [
+        {
+          "scene": "storage_padlock_breach",
+          "zoom": [
+            1.06,
+            1.18
+          ],
+          "shake": 18,
+          "flash": true,
+          "rgbSplit": true,
+          "durSec": 0.45
+        },
+        {
+          "scene": "storage_roller_gap",
+          "zoom": [
+            1.06,
+            1.14
+          ],
+          "shake": 16,
+          "flash": false,
+          "rgbSplit": true,
+          "durSec": 0.45
+        },
+        {
+          "scene": "killer_grin",
+          "zoom": [
+            1.14,
+            1.28
+          ],
+          "shake": 20,
+          "flash": true,
+          "rgbSplit": true,
+          "durSec": 0.45
+        },
+        {
+          "scene": "storage_padlock_breach",
+          "zoom": [
+            1.1,
+            1.22
+          ],
+          "shake": 20,
+          "flash": false,
+          "rgbSplit": true,
+          "durSec": 0.45
+        },
+        {
+          "scene": "storage_roller_gap",
+          "zoom": [
+            1.1,
+            1.2
+          ],
+          "shake": 18,
+          "flash": true,
+          "rgbSplit": true,
+          "durSec": 0.45
+        },
+        {
+          "scene": "killer_grin",
+          "zoom": [
+            1.2,
+            1.34
+          ],
+          "shake": 22,
+          "flash": true,
+          "rgbSplit": true,
+          "durSec": 0.45
+        }
+      ]
+    }
+  }
+}

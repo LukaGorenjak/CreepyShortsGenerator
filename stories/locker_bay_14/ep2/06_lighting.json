@@ -1,0 +1,247 @@
+{
+  "clips": {
+    "1": {
+      "ceilingOffsetPx": [
+        0,
+        0
+      ]
+    },
+    "2": {
+      "ceilingOffsetPx": [
+        0,
+        0
+      ]
+    },
+    "3": {
+      "ceilingOffsetPx": [
+        0,
+        0
+      ]
+    },
+    "4": {
+      "ceilingOffsetPx": [
+        0,
+        0
+      ]
+    },
+    "5": {
+      "ceilingOffsetPx": [
+        0,
+        0
+      ]
+    },
+    "6": {
+      "ceilingOffsetPx": [
+        0,
+        0
+      ]
+    }
+  },
+  "beats": {
+    "lb14_ep2_c1_b1": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "colorWash": "crimson"
+    },
+    "lb14_ep2_c1_b2": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c1_b3": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c2_b1": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c2_b2": {
+      "lighting": {
+        "preset": "pitch_flashlight"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c2_b3": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c3_b1": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c3_b2": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 10,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c3_b3": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c4_b1": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "colorWash": "crimson"
+    },
+    "lb14_ep2_c4_b2": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 8,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c4_b3": {
+      "lighting": {
+        "preset": "fluorescent_flicker"
+      },
+      "shake": 11,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c5_b1": {
+      "lighting": {
+        "preset": "fluorescent_flicker"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "colorWash": "crimson"
+    },
+    "lb14_ep2_c5_b2": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c5_b3": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 9,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "colorWash": "crimson"
+    },
+    "lb14_ep2_c6_b1": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 10,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ]
+    },
+    "lb14_ep2_c6_b2": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "colorWash": "crimson"
+    },
+    "lb14_ep2_c6_b3": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 14,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "colorWash": "crimson",
+      "rgbSplit": true
+    }
+  }
+}

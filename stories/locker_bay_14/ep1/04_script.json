@@ -1,0 +1,241 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "2:47 A.M.",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep1_c1_b1",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "2:47 a.m. Motion lights are clicking off down your storage corridor.",
+          "visualNote": "2D storage_corridor_lights"
+        },
+        {
+          "id": "lb14_ep1_c1_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Each fluorescent tube snaps black behind a man. Toward Bay Fourteen.",
+          "visualNote": "2D storage_corridor_lights"
+        },
+        {
+          "id": "lb14_ep1_c1_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your phone pings. Gate code fourteen used twelve seconds ago.",
+          "visualNote": "2D storage_keypad_phone"
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "24 BAYS",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep1_c2_b1",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You are already inside Bay Fourteen. Alone.",
+          "visualNote": "2D storage_inside_unit"
+        },
+        {
+          "id": "lb14_ep1_c2_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Twenty-four steel lockers on this floor. You're behind one.",
+          "visualNote": "2D building_grid_counter"
+        },
+        {
+          "id": "lb14_ep1_c2_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "He doesn't know which shutter hides you. Not yet.",
+          "visualNote": "2D storage_corridor_lights"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "RULE THREE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep1_c3_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 3: NEVER TRIP THE MOTION SENSOR",
+          "highlightColor": "#FF4D2E",
+          "text": "Rule three on the wall: never trip the motion sensor.",
+          "visualNote": "2D storage_inside_unit"
+        },
+        {
+          "id": "lb14_ep1_c3_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You crouch behind your boxes and wait for the bulb to die.",
+          "visualNote": "2D storage_inside_unit",
+          "dreadHold": true
+        },
+        {
+          "id": "lb14_ep1_c3_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Pitch black. The corridor footsteps stop at Bay Twelve.",
+          "visualNote": "2D storage_corridor_lights",
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE BOLT-CUTTERS",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep1_c4_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Then steel taps brass. He's testing every padlock by hand.",
+          "visualNote": "2D storage_padlock_breach"
+        },
+        {
+          "id": "lb14_ep1_c4_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Bay Ten, rattle. Bay Eleven, rattle. He leans in close.",
+          "visualNote": "2D wall_split_blueprint"
+        },
+        {
+          "id": "lb14_ep1_c4_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You check your coat pocket for your keys. It's empty.",
+          "visualNote": "2D storage_inside_unit"
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "FOUR METRES",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep1_c5_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your spare keys sit sealed inside the box beside you.",
+          "visualNote": "2D storage_airtag_box"
+        },
+        {
+          "id": "lb14_ep1_c5_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Four point two metres away. Metal scrapes Bay Thirteen's latch.",
+          "visualNote": "2D wall_split_blueprint"
+        },
+        {
+          "id": "lb14_ep1_c5_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Don't shift a millimetre. One red blink lights the whole bay.",
+          "visualNote": "2D storage_inside_unit",
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "THE LANYARD",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap",
+      "beats": [
+        {
+          "id": "lb14_ep1_c6_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Under your steel shutter, an orange strip of hallway light.",
+          "visualNote": "2D under_door_shadows"
+        },
+        {
+          "id": "lb14_ep1_c6_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Two wet boots slide straight into the crack.",
+          "visualNote": "2D under_door_shadows"
+        },
+        {
+          "id": "lb14_ep1_c6_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Something bright yellow dangles beside his boot. Your lanyard.",
+          "visualNote": "2D storage_roller_gap"
+        }
+      ]
+    }
+  ]
+}

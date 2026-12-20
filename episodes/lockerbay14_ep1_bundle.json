@@ -1,0 +1,1677 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "lockerbay14",
+  "storyLabel": "LOCKER BAY 14",
+  "storySubtitle": "Behind The Latch \u00b7 2D Flagship 3-Part Series",
+  "hudUnitLabel": "BAY 14",
+  "episodeNumber": 1,
+  "episodeTitle": "LOCKER BAY 14 \u2014 PART 1: GATE CODE #14",
+  "title": "2:47 AM: Gate Code #14 Was Just Used... From Inside \ud83d\udd12",
+  "description": "2:47 a.m. Motion lights are clicking off down your UK self-storage corridor\u2014and your app says GATE CODE #14 WAS JUST USED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "episodeBundle": [
+    {
+      "schemaVersion": "3.0",
+      "storyId": "lockerbay14",
+      "hudUnitLabel": "BAY 14",
+      "episodeNumber": 1,
+      "episodeTitle": "LOCKER BAY 14 \u2014 PART 1: GATE CODE #14",
+      "clipIndex": 1,
+      "totalClips": 6,
+      "clipTitle": "2:47 A.M.",
+      "title": "2:47 AM: Gate Code #14 Was Just Used... From Inside \ud83d\udd12",
+      "description": "2:47 a.m. Motion lights are clicking off down your UK self-storage corridor\u2014and your app says GATE CODE #14 WAS JUST USED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 46,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        2,
+        47,
+        0
+      ],
+      "hudMode": "pulse",
+      "hudStart": 96,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "appearance": null
+        },
+        {
+          "id": "auditor",
+          "name": "AUDITOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Overly polite, hushed British night-shift facility auditor whispering calmly through a metal shutter gap",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.18,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "bolt_cutters",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "lb14_ep1_c1_b1",
+          "dur": 3.2,
+          "scene": "storage_corridor_lights",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_corridor_lights",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "2:47 a.m. Motion lights are clicking off down your storage corridor.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "2:47 a.m. Motion lights are clicking off down your storage corridor.",
+          "environment": {
+            "type": "corridor",
+            "label": "Corridor B \u2014 Self-Storage"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "fluorescent_flicker"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sfx": "bulb_pop",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "shutter_rattle",
+              "offsetSec": 1.8
+            }
+          ],
+          "pulse": 96,
+          "sceneProps": {
+            "lightsOffCount": 2,
+            "bayNumber": "14",
+            "silhouetteNear": false,
+            "yellowLanyard": false
+          },
+          "cutaway2d": "storage_corridor_lights"
+        },
+        {
+          "id": "lb14_ep1_c1_b2",
+          "dur": 3.4,
+          "scene": "storage_corridor_lights",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_corridor_lights",
+          "cast": [
+            "auditor"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Each fluorescent tube snaps black behind a man. Toward Bay Fourteen.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Each fluorescent tube snaps black behind a man... Toward Bay Fourteen.",
+          "environment": {
+            "type": "corridor",
+            "label": "Corridor B \u2014 Self-Storage"
+          },
+          "cameraMove": "handheld_walk",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "auditor",
+              "charId": "auditor",
+              "pos": [
+                0,
+                0,
+                -2.8
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "fluorescent_flicker"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heavy_footsteps",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "bulb_pop",
+              "offsetSec": 1.5
+            }
+          ],
+          "pulse": 104,
+          "sceneProps": {
+            "lightsOffCount": 4,
+            "bayNumber": "14",
+            "silhouetteNear": true,
+            "yellowLanyard": true
+          },
+          "overlay": {
+            "type": "red_marker_annotation",
+            "x": 540,
+            "y": 710,
+            "radius": 96,
+            "label": "?"
+          },
+          "cutaway2d": "storage_corridor_lights"
+        },
+        {
+          "id": "lb14_ep1_c1_b3",
+          "dur": 3.4,
+          "scene": "storage_keypad_phone",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_keypad_phone",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Your phone pings. Gate code fourteen used twelve seconds ago.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Your phone pings. Gate code fourteen used... twelve seconds ago.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Locker Bay 14 Interior"
+          },
+          "cameraMove": "snap_zoom_scare",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "static_beep",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "phone_vibrate",
+              "offsetSec": 0.45
+            }
+          ],
+          "pulse": 112,
+          "sceneProps": {
+            "phoneMode": "gate_alert",
+            "phoneTitle": "SELF-STORE GATE APP",
+            "phoneSub": "GATE CODE #14 USED \u2014 12s AGO"
+          },
+          "cutaway2d": "storage_keypad_phone"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "lockerbay14",
+      "hudUnitLabel": "BAY 14",
+      "episodeNumber": 1,
+      "episodeTitle": "LOCKER BAY 14 \u2014 PART 1: GATE CODE #14",
+      "clipIndex": 2,
+      "totalClips": 6,
+      "clipTitle": "24 BAYS",
+      "title": "2:47 AM: Gate Code #14 Was Just Used... From Inside \ud83d\udd12",
+      "description": "2:47 a.m. Motion lights are clicking off down your UK self-storage corridor\u2014and your app says GATE CODE #14 WAS JUST USED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 44,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        2,
+        47,
+        10
+      ],
+      "hudMode": "pulse",
+      "hudStart": 114,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "appearance": null
+        },
+        {
+          "id": "auditor",
+          "name": "AUDITOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Overly polite, hushed British night-shift facility auditor whispering calmly through a metal shutter gap",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.18,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "bolt_cutters",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "lb14_ep1_c2_b1",
+          "dur": 3.2,
+          "scene": "storage_inside_unit",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_inside_unit",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You are already inside Bay Fourteen. Alone.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 0.96
+          },
+          "elevenLabsPromptText": "You are already inside Bay Fourteen... Alone.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Locker Bay 14 Interior"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "shutter_rattle",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 114,
+          "sceneProps": {
+            "sensorBlink": true,
+            "boxGlow": false
+          },
+          "cutaway2d": "storage_inside_unit"
+        },
+        {
+          "id": "lb14_ep1_c2_b2",
+          "dur": 3.4,
+          "scene": "building_grid_counter",
+          "schemaVersion": "3.0",
+          "visualNote": "2D building_grid_counter",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Twenty-four steel lockers on this floor. You're behind one.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Twenty-four steel lockers on this floor. You're behind one.",
+          "environment": {
+            "type": "corridor",
+            "label": "Corridor B \u2014 Self-Storage"
+          },
+          "cameraMove": "dolly_zoom_vertigo",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "ui_tick_cascade",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 118,
+          "sceneProps": {
+            "floors": 6,
+            "cols": 4,
+            "totalDoors": 24,
+            "targetFloor": 4,
+            "targetCol": 2,
+            "targetLabel": "BAY 14",
+            "unitWord": "BAYS"
+          },
+          "cutaway2d": "building_grid_counter"
+        },
+        {
+          "id": "lb14_ep1_c2_b3",
+          "dur": 3.4,
+          "scene": "storage_corridor_lights",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_corridor_lights",
+          "cast": [
+            "auditor"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "He doesn't know which shutter hides you. Not yet.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 0.98
+          },
+          "elevenLabsPromptText": "He doesn't know which shutter hides you... Not yet.",
+          "environment": {
+            "type": "corridor",
+            "label": "Corridor B \u2014 Self-Storage"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "auditor",
+              "charId": "auditor",
+              "pos": [
+                0,
+                0,
+                -2.8
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "clink",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "heavy_footsteps",
+              "offsetSec": 1.6
+            }
+          ],
+          "pulse": 122,
+          "sceneProps": {
+            "lightsOffCount": 5,
+            "bayNumber": "14",
+            "silhouetteNear": true,
+            "yellowLanyard": true
+          },
+          "cutaway2d": "storage_corridor_lights"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "lockerbay14",
+      "hudUnitLabel": "BAY 14",
+      "episodeNumber": 1,
+      "episodeTitle": "LOCKER BAY 14 \u2014 PART 1: GATE CODE #14",
+      "clipIndex": 3,
+      "totalClips": 6,
+      "clipTitle": "RULE THREE",
+      "title": "2:47 AM: Gate Code #14 Was Just Used... From Inside \ud83d\udd12",
+      "description": "2:47 a.m. Motion lights are clicking off down your UK self-storage corridor\u2014and your app says GATE CODE #14 WAS JUST USED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 42,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        2,
+        47,
+        20
+      ],
+      "hudMode": "pulse",
+      "hudStart": 120,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "appearance": null
+        },
+        {
+          "id": "auditor",
+          "name": "AUDITOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Overly polite, hushed British night-shift facility auditor whispering calmly through a metal shutter gap",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.18,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "bolt_cutters",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "lb14_ep1_c3_b1",
+          "dur": 3.3,
+          "scene": "storage_inside_unit",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_inside_unit",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 3: NEVER TRIP THE MOTION SENSOR",
+          "highlightColor": "#FF4D2E",
+          "text": "Rule three on the wall: never trip the motion sensor.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Rule three on the wall: never trip the motion sensor.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Locker Bay 14 Interior"
+          },
+          "cameraMove": "look_up_reveal",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "fluorescent_flicker"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "bolt_latch",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 124,
+          "sceneProps": {
+            "sensorBlink": true,
+            "boxGlow": false
+          },
+          "cutaway2d": "storage_inside_unit"
+        },
+        {
+          "id": "lb14_ep1_c3_b2",
+          "dur": 3.3,
+          "scene": "storage_inside_unit",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_inside_unit",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You crouch behind your boxes and wait for the bulb to die.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "You crouch behind your boxes and wait for the bulb to die.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Locker Bay 14 Interior"
+          },
+          "cameraMove": "crouch_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "pitch_flashlight"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "creak",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 116,
+          "sceneProps": {
+            "sensorBlink": false,
+            "boxGlow": false
+          },
+          "cutaway2d": "storage_inside_unit",
+          "dreadHold": true
+        },
+        {
+          "id": "lb14_ep1_c3_b3",
+          "dur": 3.4,
+          "scene": "storage_corridor_lights",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_corridor_lights",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Pitch black. The corridor footsteps stop at Bay Twelve.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 0.96
+          },
+          "elevenLabsPromptText": "Pitch black. The corridor footsteps stop at Bay Twelve.",
+          "environment": {
+            "type": "corridor",
+            "label": "Corridor B \u2014 Self-Storage"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "moonlit_fog"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "bulb_pop",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 108,
+          "sceneProps": {
+            "lightsOffCount": 6,
+            "bayNumber": "14",
+            "silhouetteNear": false,
+            "yellowLanyard": false
+          },
+          "cutaway2d": "storage_corridor_lights",
+          "dreadHold": true
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "lockerbay14",
+      "hudUnitLabel": "BAY 14",
+      "episodeNumber": 1,
+      "episodeTitle": "LOCKER BAY 14 \u2014 PART 1: GATE CODE #14",
+      "clipIndex": 4,
+      "totalClips": 6,
+      "clipTitle": "THE BOLT-CUTTERS",
+      "title": "2:47 AM: Gate Code #14 Was Just Used... From Inside \ud83d\udd12",
+      "description": "2:47 a.m. Motion lights are clicking off down your UK self-storage corridor\u2014and your app says GATE CODE #14 WAS JUST USED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 40,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        2,
+        47,
+        30
+      ],
+      "hudMode": "pulse",
+      "hudStart": 128,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "appearance": null
+        },
+        {
+          "id": "auditor",
+          "name": "AUDITOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Overly polite, hushed British night-shift facility auditor whispering calmly through a metal shutter gap",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.18,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "bolt_cutters",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "lb14_ep1_c4_b1",
+          "dur": 3.4,
+          "scene": "storage_padlock_breach",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_padlock_breach",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Then steel taps brass. He's testing every padlock by hand.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Then steel taps brass. He's testing every padlock by hand.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Bay 14 Roller Shutter Gap"
+          },
+          "cameraMove": "snap_zoom_scare",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "clink",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "shutter_rattle",
+              "offsetSec": 1.6
+            }
+          ],
+          "pulse": 128,
+          "sceneProps": {
+            "cuttersClamped": false,
+            "snapTension": 0.15
+          },
+          "cutaway2d": "storage_padlock_breach"
+        },
+        {
+          "id": "lb14_ep1_c4_b2",
+          "dur": 3.3,
+          "scene": "wall_split_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D wall_split_blueprint",
+          "cast": [
+            "auditor"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Bay Ten, rattle. Bay Eleven, rattle. He leans in close.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.05
+          },
+          "elevenLabsPromptText": "Bay Ten, rattle. Bay Eleven, rattle. He leans in close.",
+          "environment": {
+            "type": "corridor",
+            "label": "Corridor B \u2014 Self-Storage"
+          },
+          "cameraMove": "handheld_walk",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "auditor",
+              "charId": "auditor",
+              "pos": [
+                0,
+                0,
+                -2.8
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "clink",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "heavy_footsteps",
+              "offsetSec": 1.4
+            }
+          ],
+          "pulse": 134,
+          "sceneProps": {
+            "leftLabel": "CORRIDOR",
+            "rightLabel": "BAY 14",
+            "jacketColor": "#334155"
+          },
+          "cutaway2d": "wall_split_blueprint"
+        },
+        {
+          "id": "lb14_ep1_c4_b3",
+          "dur": 3.3,
+          "scene": "storage_inside_unit",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_inside_unit",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You check your coat pocket for your keys. It's empty.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "You check your coat pocket for your keys... It's empty.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Locker Bay 14 Interior"
+          },
+          "cameraMove": "crouch_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 140,
+          "sceneProps": {
+            "sensorBlink": true,
+            "boxGlow": false
+          },
+          "colorWash": "crimson",
+          "cutaway2d": "storage_inside_unit"
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "lockerbay14",
+      "hudUnitLabel": "BAY 14",
+      "episodeNumber": 1,
+      "episodeTitle": "LOCKER BAY 14 \u2014 PART 1: GATE CODE #14",
+      "clipIndex": 5,
+      "totalClips": 6,
+      "clipTitle": "FOUR METRES",
+      "title": "2:47 AM: Gate Code #14 Was Just Used... From Inside \ud83d\udd12",
+      "description": "2:47 a.m. Motion lights are clicking off down your UK self-storage corridor\u2014and your app says GATE CODE #14 WAS JUST USED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 38,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        2,
+        47,
+        40
+      ],
+      "hudMode": "pulse",
+      "hudStart": 142,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "appearance": null
+        },
+        {
+          "id": "auditor",
+          "name": "AUDITOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Overly polite, hushed British night-shift facility auditor whispering calmly through a metal shutter gap",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.18,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "bolt_cutters",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "lb14_ep1_c5_b1",
+          "dur": 3.4,
+          "scene": "storage_airtag_box",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_airtag_box",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your spare keys sit sealed inside the box beside you.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Your spare keys sit sealed inside the box beside you.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Locker Bay 14 Interior"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "creak",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 142,
+          "sceneProps": {
+            "smothered": false,
+            "pulseRing": false,
+            "boxLabel": "CALLUM \u2014 SPARE KEYS"
+          },
+          "overlay": {
+            "type": "red_marker_annotation",
+            "x": 540,
+            "y": 690,
+            "radius": 130,
+            "label": "SPARE"
+          },
+          "cutaway2d": "storage_airtag_box"
+        },
+        {
+          "id": "lb14_ep1_c5_b2",
+          "dur": 3.3,
+          "scene": "wall_split_blueprint",
+          "schemaVersion": "3.0",
+          "visualNote": "2D wall_split_blueprint",
+          "cast": [
+            "auditor"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Four point two metres away. Metal scrapes Bay Thirteen's latch.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Four point two metres away. Metal scrapes Bay Thirteen's latch.",
+          "environment": {
+            "type": "corridor",
+            "label": "Corridor B \u2014 Self-Storage"
+          },
+          "cameraMove": "dolly_zoom_vertigo",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "auditor",
+              "charId": "auditor",
+              "pos": [
+                0,
+                0,
+                -2.8
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heavy_footsteps",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "clink",
+              "offsetSec": 1.5
+            }
+          ],
+          "pulse": 148,
+          "sceneProps": {
+            "leftLabel": "BAY 13",
+            "rightLabel": "BAY 14",
+            "jacketColor": "#334155"
+          },
+          "cutaway2d": "wall_split_blueprint"
+        },
+        {
+          "id": "lb14_ep1_c5_b3",
+          "dur": 3.3,
+          "scene": "storage_inside_unit",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_inside_unit",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Don't shift a millimetre. One red blink lights the whole bay.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 0.95
+          },
+          "elevenLabsPromptText": "Don't shift a millimetre. One red blink lights the whole bay.",
+          "environment": {
+            "type": "enclosed_box",
+            "label": "Locker Bay 14 Interior"
+          },
+          "cameraMove": "crouch_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "pitch_flashlight"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 152,
+          "sceneProps": {
+            "sensorBlink": true,
+            "boxGlow": false
+          },
+          "audioMode": "hush_drop",
+          "cutaway2d": "storage_inside_unit",
+          "dreadHold": true
+        }
+      ],
+      "hudStyle": "minimal"
+    },
+    {
+      "schemaVersion": "3.0",
+      "storyId": "lockerbay14",
+      "hudUnitLabel": "BAY 14",
+      "episodeNumber": 1,
+      "episodeTitle": "LOCKER BAY 14 \u2014 PART 1: GATE CODE #14",
+      "clipIndex": 6,
+      "totalClips": 6,
+      "clipTitle": "THE LANYARD",
+      "title": "2:47 AM: Gate Code #14 Was Just Used... From Inside \ud83d\udd12",
+      "description": "2:47 a.m. Motion lights are clicking off down your UK self-storage corridor\u2014and your app says GATE CODE #14 WAS JUST USED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap",
+      "ceilingOffsetPx": [
+        0,
+        0
+      ],
+      "droneFreqHz": 35,
+      "look": {
+        "style": "2D Flat-Vector Survival Horror",
+        "bgHex": "#070b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.72,
+        "grainOpacity": 0.05
+      },
+      "clockStart": [
+        2,
+        47,
+        50
+      ],
+      "hudMode": "pulse",
+      "hudStart": 156,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "appearance": null
+        },
+        {
+          "id": "auditor",
+          "name": "AUDITOR",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "letterbox_hush",
+          "elevenLabsPersona": "Overly polite, hushed British night-shift facility auditor whispering calmly through a metal shutter gap",
+          "elevenLabsSettings": {
+            "stability": 0.56,
+            "similarity_boost": 0.78,
+            "style": 0.18,
+            "speed": 0.88
+          },
+          "appearance": {
+            "skinTone": "#b4afa4",
+            "hairStyle": "short",
+            "hairColor": "#141820",
+            "outfitType": "trenchcoat",
+            "outfitColor": "#1e293b",
+            "expression": "grin",
+            "accessory": "bolt_cutters",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#8EB4B2"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "lb14_ep1_c6_b1",
+          "dur": 3.4,
+          "scene": "under_door_shadows",
+          "schemaVersion": "3.0",
+          "visualNote": "2D under_door_shadows",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Under your steel shutter, an orange strip of hallway light.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Under your steel shutter, an orange strip of hallway light.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Bay 14 Roller Shutter Gap"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "heavy_footsteps",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "shutter_rattle",
+              "offsetSec": 2.0
+            }
+          ],
+          "pulse": 156,
+          "sceneProps": {
+            "flickerLight": true
+          },
+          "cutaway2d": "under_door_shadows"
+        },
+        {
+          "id": "lb14_ep1_c6_b2",
+          "dur": 3.3,
+          "scene": "under_door_shadows",
+          "schemaVersion": "3.0",
+          "visualNote": "2D under_door_shadows",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Two wet boots slide straight into the crack.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Two wet boots slide straight into the crack.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Bay 14 Roller Shutter Gap"
+          },
+          "cameraMove": "snap_zoom_scare",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "riser",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "clink",
+              "offsetSec": 1.8
+            }
+          ],
+          "pulse": 164,
+          "sceneProps": {
+            "flickerLight": true
+          },
+          "colorWash": "crimson",
+          "cutaway2d": "under_door_shadows"
+        },
+        {
+          "id": "lb14_ep1_c6_b3",
+          "dur": 3.3,
+          "scene": "storage_roller_gap",
+          "schemaVersion": "3.0",
+          "visualNote": "2D storage_roller_gap",
+          "cast": [
+            "auditor"
+          ],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Something bright yellow dangles beside his boot. Your lanyard.",
+          "elevenLabsSettings": {
+            "stability": 0.44,
+            "similarity_boost": 0.78,
+            "style": 0.22,
+            "speed": 1.03
+          },
+          "elevenLabsPromptText": "Something bright yellow dangles beside his boot... Your lanyard.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Bay 14 Roller Shutter Gap"
+          },
+          "cameraMove": "snap_zoom_scare",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [
+            {
+              "id": "auditor",
+              "charId": "auditor",
+              "pos": [
+                0,
+                0,
+                -2.8
+              ]
+            }
+          ],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 14,
+          "flash": true,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "shutter_rattle",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [
+            {
+              "sfx": "sting",
+              "offsetSec": 1.8
+            }
+          ],
+          "pulse": 174,
+          "sceneProps": {
+            "showClipboard": false,
+            "showEyes": false,
+            "gapPx": 68,
+            "yellowLanyard": true
+          },
+          "audioMode": "hard_cut_end",
+          "colorWash": "crimson",
+          "rgbSplit": true,
+          "cutaway2d": "storage_roller_gap"
+        }
+      ],
+      "hudStyle": "minimal"
+    }
+  ],
+  "preferredRenderMode": "2d"
+}

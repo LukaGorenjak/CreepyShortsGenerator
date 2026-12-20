@@ -1,0 +1,202 @@
+{
+  "clips": {
+    "1": {
+      "droneFreqHz": 42
+    },
+    "2": {
+      "droneFreqHz": 40
+    },
+    "3": {
+      "droneFreqHz": 38
+    },
+    "4": {
+      "droneFreqHz": 36
+    },
+    "5": {
+      "droneFreqHz": 34
+    },
+    "6": {
+      "droneFreqHz": 32
+    }
+  },
+  "beats": {
+    "lb14_ep3_c1_b1": {
+      "sfx": "shutter_rattle",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "heartbeat",
+          "offsetSec": 1.3
+        }
+      ],
+      "pulse": 162
+    },
+    "lb14_ep3_c1_b2": {
+      "sfx": "creak",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 148
+    },
+    "lb14_ep3_c1_b3": {
+      "sfx": "heavy_footsteps",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 136,
+      "audioMode": "silence_vacuum"
+    },
+    "lb14_ep3_c2_b1": {
+      "sfx": "static_beep",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "phone_vibrate",
+          "offsetSec": 0.65
+        }
+      ],
+      "pulse": 152
+    },
+    "lb14_ep3_c2_b2": {
+      "sfx": "bulb_pop",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "clink",
+          "offsetSec": 1.5
+        }
+      ],
+      "pulse": 158
+    },
+    "lb14_ep3_c2_b3": {
+      "sfx": "clink",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "shutter_rattle",
+          "offsetSec": 1.4
+        }
+      ],
+      "pulse": 166
+    },
+    "lb14_ep3_c3_b1": {
+      "sfx": "shutter_rattle",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "heartbeat",
+          "offsetSec": 1.3
+        }
+      ],
+      "pulse": 170
+    },
+    "lb14_ep3_c3_b2": {
+      "sfx": "plaster_groan",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "shutter_rattle",
+          "offsetSec": 1.6
+        }
+      ],
+      "pulse": 174
+    },
+    "lb14_ep3_c3_b3": {
+      "sfx": "riser",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "clink",
+          "offsetSec": 1.5
+        }
+      ],
+      "pulse": 178
+    },
+    "lb14_ep3_c4_b1": {
+      "sfx": "creak",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 160,
+      "audioMode": "hush_drop"
+    },
+    "lb14_ep3_c4_b2": {
+      "sfx": "shutter_rattle",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 164,
+      "audioMode": "hush_drop"
+    },
+    "lb14_ep3_c4_b3": {
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 170,
+      "audioMode": "hush_drop"
+    },
+    "lb14_ep3_c5_b1": {
+      "sfx": "handle_turn",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 176,
+      "audioMode": "silence_vacuum"
+    },
+    "lb14_ep3_c5_b2": {
+      "sfx": "none",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 178,
+      "audioMode": "hush_drop"
+    },
+    "lb14_ep3_c5_b3": {
+      "sfx": "whisper_burst",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 184,
+      "audioMode": "hush_drop"
+    },
+    "lb14_ep3_c6_b1": {
+      "sfx": "riser",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "shutter_rattle",
+          "offsetSec": 1.1
+        }
+      ],
+      "pulse": 188
+    },
+    "lb14_ep3_c6_b2": {
+      "sfx": "shutter_rattle",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "clink",
+          "offsetSec": 1.0
+        }
+      ],
+      "pulse": 194
+    },
+    "lb14_ep3_c6_b3": {
+      "sfx": "bolt_cutter_snap",
+      "sfxOffsetSec": 0.22,
+      "actionSfx": [
+        {
+          "sfx": "door_bash_chain",
+          "offsetSec": 1.25
+        },
+        {
+          "sfx": "shutter_rattle",
+          "offsetSec": 2.2
+        },
+        {
+          "sfx": "door_bash_chain",
+          "offsetSec": 3.05
+        },
+        {
+          "sfx": "bolt_cutter_snap",
+          "offsetSec": 4.05
+        }
+      ],
+      "pulse": 200,
+      "audioMode": "hard_cut_end"
+    }
+  }
+}

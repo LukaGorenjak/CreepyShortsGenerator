@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "lockerbay14",
+  "storyLabel": "LOCKER BAY 14",
+  "storySubtitle": "Behind The Latch · 2D Flagship 3-Part Series",
+  "hudUnitLabel": "BAY 14",
+  "preferredRenderMode": "2d",
+  "hudStyle": "minimal",
+  "episodeNumber": 3,
+  "episodeTitle": "LOCKER BAY 14 — PART 3: SIGN OUT",
+  "title": "2:49 AM: 'Callum. You Forgot To Sign Out.' (FINALE) 🔒",
+  "description": "2:49 a.m. The shutter lifts four inches and a quiet polite voice calls your name from the dark. Part 3 (Finale) of LOCKER BAY 14. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [
+    2,
+    49,
+    0
+  ],
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "rules": [
+    "RULE 3: NEVER TRIP THE MOTION SENSOR"
+  ],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "2:49 A.M.",
+      "hudMode": "pulse",
+      "hudStart": 162,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "EXIT NOT LOGGED",
+      "hudMode": "pulse",
+      "hudStart": 152,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "NO BACK DOOR",
+      "hudMode": "pulse",
+      "hudStart": 170,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE CRACK",
+      "hudMode": "pulse",
+      "hudStart": 172,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "SIGN OUT",
+      "hudMode": "pulse",
+      "hudStart": 176,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "THE SNAP",
+      "hudMode": "pulse",
+      "hudStart": 188,
+      "hudStyle": "minimal"
+    }
+  ]
+}

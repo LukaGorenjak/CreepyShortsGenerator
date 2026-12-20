@@ -53,6 +53,8 @@ ALLOWED_SFX = {
     "heavy_footsteps", "whisper_burst", "rain_thunder",
     # v4.6 grounded everyday survival foley
     "phone_vibrate", "dtmf_dial", "handle_turn", "door_bash_chain", "ui_tick_cascade",
+    # v4.7 self-storage survival foley (LOCKER BAY 14)
+    "airtag_chime", "shutter_rattle", "bolt_cutter_snap",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}
@@ -478,6 +480,8 @@ def compile_directors(story_dir: pathlib.Path):
         "mode": d1.get("mode", "cliffhanger"),
         "episodeBundle": episode_bundle,
     }
+    if d1.get("preferredRenderMode"):
+        bundle["preferredRenderMode"] = d1["preferredRenderMode"]
 
     qa_summary = {
         "passed": len(errors) == 0,

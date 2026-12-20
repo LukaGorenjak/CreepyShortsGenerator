@@ -871,6 +871,249 @@
         }
         break;
       }
+
+      // ---- SCHEMA v4.7 SELF-STORAGE SURVIVAL FOLEY (LOCKER BAY 14) ----
+      case 'airtag_chime': {
+        // Unmistakable AirTag-style sparkling high-pitched 2-tone/arpeggio tracker chirp inside cardboard box
+        const bursts = (beatDur || 1.6) >= 1.25 ? 2 : 1;
+        const chirpBus = ctx.createGain();
+        chirpBus.gain.value = 1.0;
+
+        // Subtle cardboard-box resonance + crisp phone-speaker clarity
+        const boxLp = ctx.createBiquadFilter();
+        boxLp.type = 'lowpass';
+        boxLp.frequency.value = 4600;
+        boxLp.Q.value = 1.4;
+
+        const boxDry = ctx.createGain();
+        boxDry.gain.value = 0.88;
+        const boxDelay = ctx.createDelay(0.05);
+        boxDelay.delayTime.value = 0.009;
+        const boxWet = ctx.createGain();
+        boxWet.gain.value = 0.22;
+
+        chirpBus.connect(boxLp);
+        boxLp.connect(boxDry);
+        boxDry.connect(dest);
+        boxLp.connect(boxDelay);
+        boxDelay.connect(boxWet);
+        boxWet.connect(dest);
+
+        // Sparkling upward tracker motif: C7 (2093) -> E7 (2637) -> G7 (3136) -> E7 shimmer
+        const notes = [
+          [0.00, 2093, 0.070, 0.24],
+          [0.068, 2637, 0.072, 0.26],
+          [0.136, 3136, 0.095, 0.28],
+          [0.230, 2637, 0.085, 0.18]
+        ];
+        for (let b = 0; b < bursts; b++) {
+          const bt = t + b * 0.68;
+          for (const [off, freq, ndur, amp] of notes) {
+            const nt = bt + off;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, nt);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.008, nt + ndur);
+            g.gain.setValueAtTime(0.001, nt);
+            g.gain.linearRampToValueAtTime(amp, nt + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.001, nt + ndur);
+            osc.connect(g); g.connect(chirpBus);
+            osc.start(nt); osc.stop(nt + ndur + 0.015);
+
+            // Delicate triangle sparkle overtone
+            const ov = ctx.createOscillator();
+            const ovg = ctx.createGain();
+            ov.type = 'triangle';
+            ov.frequency.value = freq;
+            ovg.gain.setValueAtTime(0.001, nt);
+            ovg.gain.linearRampToValueAtTime(amp * 0.28, nt + 0.004);
+            ovg.gain.exponentialRampToValueAtTime(0.001, nt + ndur * 0.85);
+            ov.connect(ovg); ovg.connect(chirpBus);
+            ov.start(nt); ov.stop(nt + ndur + 0.01);
+          }
+        }
+        break;
+      }
+
+      case 'shutter_rattle': {
+        // Hollow corrugated sheet-metal roller door impact/scrape + rattling side-track clatter
+        // 1. Low sheet-metal panel thump (95 -> 45Hz)
+        const thump = ctx.createOscillator();
+        const tg = ctx.createGain();
+        thump.type = 'sine';
+        thump.frequency.setValueAtTime(95, t);
+        thump.frequency.exponentialRampToValueAtTime(45, t + 0.24);
+        tg.gain.setValueAtTime(0.001, t);
+        tg.gain.linearRampToValueAtTime(0.58, t + 0.012);
+        tg.gain.exponentialRampToValueAtTime(0.001, t + 0.30);
+        thump.connect(tg); tg.connect(dest);
+        thump.start(t); thump.stop(t + 0.32);
+
+        const panel2 = ctx.createOscillator();
+        const p2g = ctx.createGain();
+        panel2.type = 'triangle';
+        panel2.frequency.setValueAtTime(118, t);
+        panel2.frequency.exponentialRampToValueAtTime(52, t + 0.20);
+        p2g.gain.setValueAtTime(0.24, t);
+        p2g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        panel2.connect(p2g); p2g.connect(dest);
+        panel2.start(t); panel2.stop(t + 0.26);
+
+        // 2. Metallic bandpass scrape/impact burst (750 -> 2400Hz)
+        const scrape = ctx.createBufferSource();
+        scrape.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(750, t);
+        bp.frequency.exponentialRampToValueAtTime(2400, t + 0.22);
+        bp.frequency.exponentialRampToValueAtTime(1150, t + 0.42);
+        bp.Q.value = 2.2;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.46, t + 0.015);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.44);
+        scrape.connect(bp); bp.connect(sg); sg.connect(dest);
+        scrape.start(t); scrape.stop(t + 0.46);
+
+        // Hollow corrugated sheet resonance partials
+        for (const [freq, amp] of [[640, 0.11], [1120, 0.09], [1890, 0.07]]) {
+          const ro = ctx.createOscillator();
+          const rg = ctx.createGain();
+          ro.type = 'triangle';
+          ro.frequency.setValueAtTime(freq, t);
+          ro.frequency.exponentialRampToValueAtTime(freq * 0.96, t + 0.32);
+          rg.gain.setValueAtTime(amp, t);
+          rg.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+          ro.connect(rg); rg.connect(dest);
+          ro.start(t); ro.stop(t + 0.36);
+        }
+
+        // 3. Diminishing side-track metallic clatter
+        const clatterOffsets = [0.07, 0.15, 0.24, 0.35, 0.47];
+        clatterOffsets.forEach((off, idx) => {
+          const ct = t + off;
+          const decay = 1 - idx * 0.16;
+          const cn = ctx.createBufferSource();
+          cn.buffer = noiseBuf;
+          const cbp = ctx.createBiquadFilter();
+          cbp.type = 'bandpass';
+          cbp.frequency.value = 1650 + (idx % 3) * 480;
+          cbp.Q.value = 4.8;
+          const cng = ctx.createGain();
+          cng.gain.setValueAtTime(0.28 * decay, ct);
+          cng.gain.exponentialRampToValueAtTime(0.001, ct + 0.075);
+          cn.connect(cbp); cbp.connect(cng); cng.connect(dest);
+          cn.start(ct); cn.stop(ct + 0.09);
+
+          const co = ctx.createOscillator();
+          const cog = ctx.createGain();
+          co.type = 'triangle';
+          co.frequency.value = 2150 + idx * 240;
+          cog.gain.setValueAtTime(0.09 * decay, ct);
+          cog.gain.exponentialRampToValueAtTime(0.001, ct + 0.065);
+          co.connect(cog); cog.connect(dest);
+          co.start(ct); co.stop(ct + 0.08);
+        });
+        break;
+      }
+
+      case 'bolt_cutter_snap': {
+        // Heavy steel jaws clamping brass padlock -> strained creak -> explosive brass shackle PING/SNAP!
+        // Phase 1 (t+0.00): heavy metallic jaw clank
+        for (const [freq, amp] of [[1650, 0.18], [2740, 0.14]]) {
+          const cl = ctx.createOscillator();
+          const clg = ctx.createGain();
+          cl.type = 'triangle';
+          cl.frequency.value = freq;
+          clg.gain.setValueAtTime(0.001, t);
+          clg.gain.linearRampToValueAtTime(amp, t + 0.004);
+          clg.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+          cl.connect(clg); clg.connect(dest);
+          cl.start(t); cl.stop(t + 0.13);
+        }
+        const jawThud = ctx.createOscillator();
+        const jtg = ctx.createGain();
+        jawThud.type = 'sine';
+        jawThud.frequency.setValueAtTime(165, t);
+        jawThud.frequency.exponentialRampToValueAtTime(68, t + 0.07);
+        jtg.gain.setValueAtTime(0.32, t);
+        jtg.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        jawThud.connect(jtg); jtg.connect(dest);
+        jawThud.start(t); jawThud.stop(t + 0.10);
+
+        // Phase 2 (t+0.13): strained brass/steel bite creak building tension
+        const creakStart = t + 0.13;
+        const creakDur = 0.32;
+        const cr = ctx.createOscillator();
+        const crf = ctx.createBiquadFilter();
+        const crg = ctx.createGain();
+        cr.type = 'sawtooth';
+        cr.frequency.setValueAtTime(310, creakStart);
+        cr.frequency.exponentialRampToValueAtTime(510, creakStart + creakDur);
+        crf.type = 'bandpass';
+        crf.frequency.setValueAtTime(1350, creakStart);
+        crf.frequency.exponentialRampToValueAtTime(2350, creakStart + creakDur);
+        crf.Q.value = 8.0;
+        crg.gain.setValueAtTime(0.001, creakStart);
+        crg.gain.linearRampToValueAtTime(0.18, creakStart + creakDur * 0.85);
+        crg.gain.exponentialRampToValueAtTime(0.001, creakStart + creakDur);
+        cr.connect(crf); crf.connect(crg); crg.connect(dest);
+        cr.start(creakStart); cr.stop(creakStart + creakDur + 0.02);
+
+        // Phase 3 (t+0.46): EXPLOSIVE high-tension brass shackle PING/SNAP + 3800/5400Hz steel ring-out
+        const snapT = t + 0.46;
+        // Punchy sub-shock impulse
+        const snapSub = ctx.createOscillator();
+        const ssg = ctx.createGain();
+        snapSub.type = 'sine';
+        snapSub.frequency.setValueAtTime(185, snapT);
+        snapSub.frequency.exponentialRampToValueAtTime(42, snapT + 0.14);
+        ssg.gain.setValueAtTime(0.76, snapT);
+        ssg.gain.exponentialRampToValueAtTime(0.001, snapT + 0.22);
+        snapSub.connect(ssg); ssg.connect(dest);
+        snapSub.start(snapT); snapSub.stop(snapT + 0.24);
+
+        // Razor-sharp crack transient
+        const crack = ctx.createBufferSource();
+        crack.buffer = noiseBuf;
+        const chp = ctx.createBiquadFilter();
+        chp.type = 'highpass'; chp.frequency.value = 2300;
+        const crkg = ctx.createGain();
+        crkg.gain.setValueAtTime(0.72, snapT);
+        crkg.gain.exponentialRampToValueAtTime(0.001, snapT + 0.085);
+        crack.connect(chp); chp.connect(crkg); crkg.connect(dest);
+        crack.start(snapT); crack.stop(snapT + 0.10);
+
+        // High-tension brass/steel ring-out (3800Hz, 4620Hz, 5400Hz)
+        for (const [freq, amp, decay] of [[3800, 0.24, 0.52], [5400, 0.20, 0.48], [4620, 0.12, 0.36]]) {
+          const ring = ctx.createOscillator();
+          const rg = ctx.createGain();
+          ring.type = freq === 3800 ? 'sine' : 'triangle';
+          ring.frequency.setValueAtTime(freq, snapT);
+          ring.frequency.exponentialRampToValueAtTime(freq * 0.992, snapT + decay);
+          rg.gain.setValueAtTime(0.001, snapT);
+          rg.gain.linearRampToValueAtTime(amp, snapT + 0.002);
+          rg.gain.exponentialRampToValueAtTime(0.001, snapT + decay);
+          ring.connect(rg); rg.connect(dest);
+          ring.start(snapT); ring.stop(snapT + decay + 0.03);
+        }
+
+        // Detached brass shackle clinking onto concrete 0.14s later
+        const dropT = snapT + 0.14;
+        for (const freq of [3120, 4480]) {
+          const dr = ctx.createOscillator();
+          const drg = ctx.createGain();
+          dr.type = 'triangle';
+          dr.frequency.value = freq;
+          drg.gain.setValueAtTime(0.001, dropT);
+          drg.gain.linearRampToValueAtTime(0.11, dropT + 0.003);
+          drg.gain.exponentialRampToValueAtTime(0.001, dropT + 0.14);
+          dr.connect(drg); drg.connect(dest);
+          dr.start(dropT); dr.stop(dropT + 0.16);
+        }
+        break;
+      }
     }
   }
 
@@ -966,9 +1209,28 @@
     air.start(ctxStart);
     air.stop(ctxStart + duration + 0.05);
 
-    // ---- 1b. SUBTLE 3 A.M. APARTMENT / TRANSIT ROOM-TONE FOLEY BED (Pro Mix) ----
+    // ---- 1b. SUBTLE 3 A.M. APARTMENT / STORAGE / TRANSIT ROOM-TONE FOLEY BED (Pro Mix) ----
     if (proMix) {
       const isRainTransit = timeline.beats.some(it => it.beat.environment && (it.beat.environment.type === 'vehicle_cabin' || it.beat.environment.weather === 'rain'));
+      const firstClip = timeline.clips && timeline.clips[0];
+      const storyHint = [
+        opts?.storyId,
+        timeline.storyId,
+        timeline.episodeTitle,
+        firstClip?.storyId,
+        firstClip?.id,
+        firstClip?.episodeTitle,
+        firstClip?.clipTitle,
+        firstClip?.location,
+        firstClip?.unitLabel
+      ].filter(Boolean).join(' ').toLowerCase();
+      const hasStorageScene = timeline.beats.some(it => {
+        const s = String(it.beat?.cutaway2d || it.beat?.scene || '').toLowerCase();
+        const env = String(it.beat?.environment?.type || '').toLowerCase();
+        return s.startsWith('storage_') || env.includes('storage') || env.includes('locker');
+      });
+      const isStorageFacility = !isRainTransit && (/locker|storage/.test(storyHint) || hasStorageScene);
+
       if (isRainTransit) {
         // Distant wet rain-on-bus-roof hiss + deep diesel idle thrum
         const rainSrc = ctx.createBufferSource();
@@ -980,6 +1242,41 @@
         rainG.gain.value = 0.055;
         rainSrc.connect(rainBp); rainBp.connect(rainG); rainG.connect(droneBus);
         rainSrc.start(ctxStart); rainSrc.stop(ctxStart + duration + 0.05);
+      } else if (isStorageFacility) {
+        // Eerie 2:47 a.m. self-storage 120Hz fluorescent ballast buzz + cavernous concrete corridor air
+        const ballastFilter = ctx.createBiquadFilter();
+        ballastFilter.type = 'bandpass';
+        ballastFilter.frequency.value = 220;
+        ballastFilter.Q.value = 1.1;
+        ballastFilter.connect(droneBus);
+
+        for (const [type, hz, amp] of [['triangle', 120, 0.032], ['sawtooth', 240, 0.014], ['sine', 360, 0.007]]) {
+          const bOsc = ctx.createOscillator();
+          const bG = ctx.createGain();
+          bOsc.type = type;
+          bOsc.frequency.value = hz;
+          bG.gain.value = amp;
+          bOsc.connect(bG); bG.connect(ballastFilter);
+          bOsc.start(ctxStart); bOsc.stop(ctxStart + duration + 0.05);
+        }
+
+        // Cavernous concrete corridor air with subtle 28ms hollow slapback
+        const corrAir = ctx.createBufferSource();
+        corrAir.buffer = noiseBuf;
+        corrAir.loop = true;
+        const corrBp = ctx.createBiquadFilter();
+        corrBp.type = 'bandpass'; corrBp.frequency.value = 380; corrBp.Q.value = 1.8;
+        const corrDry = ctx.createGain();
+        corrDry.gain.value = 0.048;
+        const corrSlap = ctx.createDelay(0.1);
+        corrSlap.delayTime.value = 0.028;
+        const corrWet = ctx.createGain();
+        corrWet.gain.value = 0.022;
+
+        corrAir.connect(corrBp);
+        corrBp.connect(corrDry); corrDry.connect(droneBus);
+        corrBp.connect(corrSlap); corrSlap.connect(corrWet); corrWet.connect(droneBus);
+        corrAir.start(ctxStart); corrAir.stop(ctxStart + duration + 0.05);
       } else {
         // Subtle 3 a.m. quiet apartment mains/fridge 60Hz + 120Hz fluorescent hum!
         for (const [hz, amp] of [[60, 0.055], [120, 0.028], [180, 0.012]]) {
@@ -1154,7 +1451,7 @@
 
         // Schedule 0.24s vacuum silence-drop right before major scare stingers!
         const isMajorScare = item.beat.sfx === 'sting' || item.beat.sfx === 'glass_slam'
-          || item.beat.sfx === 'door_bash_chain'
+          || item.beat.sfx === 'door_bash_chain' || item.beat.sfx === 'bolt_cutter_snap'
           || (item.beat.sfx === 'bang' && (item.beat.shake || 0) >= 10);
         if (proMix && isMajorScare && localHit > 0.28) {
           silenceDrops.push([Math.max(0, localHit - 0.24), Math.max(0.02, localHit - 0.01)]);
@@ -1168,7 +1465,7 @@
           if (atGlobal >= windowStartSec - 0.02 && atGlobal < windowEndSec) {
             const localHit = Math.max(0, atGlobal - windowStartSec);
             triggerSfx(ctx, sfxBus, noiseBuf, asfx.sfx, ctxStart + localHit, Math.max(0.4, item.dur - (Number(asfx.offsetSec) || 0)));
-            if (proMix && (asfx.sfx === 'sting' || asfx.sfx === 'glass_slam' || asfx.sfx === 'door_bash_chain') && localHit > 0.26) {
+            if (proMix && (asfx.sfx === 'sting' || asfx.sfx === 'glass_slam' || asfx.sfx === 'door_bash_chain' || asfx.sfx === 'bolt_cutter_snap') && localHit > 0.26) {
               silenceDrops.push([Math.max(0, localHit - 0.22), Math.max(0.02, localHit - 0.01)]);
             }
           }

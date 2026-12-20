@@ -1,0 +1,102 @@
+{
+  "characterOverrides": {
+    "narrator": {
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.03
+      }
+    },
+    "auditor": {
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.18,
+        "speed": 0.88
+      }
+    }
+  },
+  "beatDirection": {
+    "lb14_ep2_c1_b1": {
+      "deliveryNote": "Immediate continuation hook from Part 1"
+    },
+    "lb14_ep2_c1_b2": {
+      "deliveryNote": "Crisp sickening realization"
+    },
+    "lb14_ep2_c1_b3": {
+      "deliveryNote": "Chilling calm rule inversion",
+      "elevenLabsSettings": {
+        "speed": 0.99
+      }
+    },
+    "lb14_ep2_c2_b1": {
+      "deliveryNote": "Stripped dead-air countdown; slow deliberate pauses",
+      "elevenLabsPromptText": "The bolt-cutters stop... Silence... Three seconds... Five.",
+      "elevenLabsSettings": {
+        "speed": 0.9
+      }
+    },
+    "lb14_ep2_c2_b2": {
+      "deliveryNote": "Genuine relief exhale",
+      "elevenLabsSettings": {
+        "speed": 0.94
+      }
+    },
+    "lb14_ep2_c2_b3": {
+      "deliveryNote": "False relief peak"
+    },
+    "lb14_ep2_c3_b1": {
+      "deliveryNote": "Hope surging — slightly quicker",
+      "elevenLabsSettings": {
+        "speed": 1.06
+      }
+    },
+    "lb14_ep2_c3_b2": {
+      "deliveryNote": "Clipped panic snap",
+      "elevenLabsSettings": {
+        "speed": 1.08
+      }
+    },
+    "lb14_ep2_c3_b3": {
+      "deliveryNote": "Horror realization hitting mid-sentence"
+    },
+    "lb14_ep2_c4_b1": {
+      "deliveryNote": "Breathless realization",
+      "elevenLabsSettings": {
+        "speed": 1.06
+      }
+    },
+    "lb14_ep2_c4_b2": {
+      "deliveryNote": "Sharp sensory punch on 'fire bell'"
+    },
+    "lb14_ep2_c4_b3": {
+      "deliveryNote": "Catastrophic Rule 3 breach"
+    },
+    "lb14_ep2_c5_b1": {
+      "deliveryNote": "Urgent clipped pace",
+      "elevenLabsSettings": {
+        "speed": 1.07
+      }
+    },
+    "lb14_ep2_c5_b2": {
+      "deliveryNote": "Hard drop on 'Too late'",
+      "elevenLabsPromptText": "You bury the box under your winter coat... Too late."
+    },
+    "lb14_ep2_c5_b3": {
+      "deliveryNote": "Impact cadence"
+    },
+    "lb14_ep2_c6_b1": {
+      "deliveryNote": "Tense tight pacing"
+    },
+    "lb14_ep2_c6_b2": {
+      "deliveryNote": "Creeping uncanny shift"
+    },
+    "lb14_ep2_c6_b3": {
+      "deliveryNote": "Ice-cold cliffhanger reveal of protagonist's name",
+      "elevenLabsPromptText": "A metal clipboard stamped red... Account Closed, Callum."
+    }
+  }
+}

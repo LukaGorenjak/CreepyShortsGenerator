@@ -11,11 +11,25 @@
     'building_grid_counter',
     'wall_split_blueprint',
     'vertical_floor_distance',
-    'under_door_shadows'
+    'under_door_shadows',
+    'storage_corridor_lights',
+    'storage_keypad_phone',
+    'storage_inside_unit',
+    'storage_airtag_box',
+    'storage_roller_gap',
+    'storage_padlock_breach'
   ]);
 
+  const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
+  const STORY_DEFAULT_RENDER_MODE = {
+    lockerbay14: '2d',
+    flat4b: '2d',
+    nightbus: 'dither8'
+  };
+
   const state = {
-    activeStoryId: 'nightbus',
+    activeStoryId: 'lockerbay14',
+    lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,
     currentTime: 0,
@@ -31,10 +45,10 @@
     singleAuditionCtx: null,
     strictClipLock: false,
     showSafeZoneGuide: false,
-    renderMode: 'dither8', // 'dither8' (8-Bit Ditherpunk Uncanny 3D), '3d' (PSX/VHS), or '2d' (Flat-Vector)
+    renderMode: '2d', // '2d' (Flat-Vector), 'dither8' (8-Bit Ditherpunk Uncanny 3D), or '3d' (PSX/VHS)
     vhsScanlines: true,
     proMix: true,
-    minimalHud: false,
+    minimalHud: true,
     droneVolume: 0.28,
     sfxVolume: 0.85,
     voiceVolume: 1.0,
@@ -670,7 +684,20 @@
   function loadProjectJSON(obj) {
     stopPlayback();
     state.rawJson = obj;
+    const nextStoryId = (obj && obj.storyId) || state.activeStoryId || 'unknown';
+    const isStoryChange = !state.lastLoadedStoryId || nextStoryId !== state.lastLoadedStoryId;
     if (obj && obj.storyId) state.activeStoryId = obj.storyId;
+    if (isStoryChange) {
+      const preferred = (obj && VALID_RENDER_MODES.includes(obj.preferredRenderMode))
+        ? obj.preferredRenderMode
+        : STORY_DEFAULT_RENDER_MODE[nextStoryId];
+      if (preferred) {
+        state.renderMode = preferred;
+        const sel = document.getElementById('selRenderMode');
+        if (sel) sel.value = state.renderMode;
+      }
+    }
+    state.lastLoadedStoryId = nextStoryId;
     if (global.HorrorThreeEngine) global.HorrorThreeEngine.resetCache();
     state.timeline = buildTimeline(obj);
     state.currentTime = 0;

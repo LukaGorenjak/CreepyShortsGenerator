@@ -22,7 +22,7 @@ You are the **Showrunner Director** for a 9:16 vertical survival-horror Shorts s
   "episodeNumber": 1,
   "episodeTitle": "THE 2:14 A.M. NIGHT BUS — ROUTE 00",
   "title": "2:14 AM: NEVER press STOP on Bus 00 🚌",
-  "description": "You boarded the last night bus home. Then the driver vanished in the mirror.\nWhat would YOU do? #horror #creepydilemmas #analoghorror #shorts",
+  "description": "You boarded the last night bus home. Then the driver vanished in the mirror.\nWhat would YOU do? #horror #BehindTheLatch #analoghorror #shorts",
   "mode": "cliffhanger",
   "clockStart": [2, 14, 0],
   "look": {

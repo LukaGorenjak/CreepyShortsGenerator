@@ -1790,22 +1790,22 @@
     const litDoors = Math.min(totalDoors, Math.max(cols, Math.round(fillProg * totalDoors / cols) * cols));
     const lockOnP = clamp((p - 0.62) / 0.28, 0, 1);
 
-    // Top-center live climbing door counter (clear of top-left HUD clock at x:56..340)
+    // Top-center live climbing door/bay counter (clear of top-left HUD clock)
     ctx.save();
     ctx.textAlign = 'center';
     ctx.fillStyle = lockOnP > 0 ? '#ef4444' : '#f5b727';
-    ctx.font = '900 92px "Montserrat", "Poppins", "Arial Black", sans-serif';
-    ctx.fillText(String(lockOnP > 0 ? totalDoors : litDoors), W * 0.5, 425);
+    ctx.font = '900 88px "Montserrat", "Poppins", "Arial Black", sans-serif';
+    ctx.fillText(String(lockOnP > 0 ? totalDoors : litDoors), W * 0.5, 408);
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = '800 30px "Montserrat", "Arial Black", sans-serif';
-    ctx.fillText(props.unitWord || 'DOORS', W * 0.5, 466);
+    ctx.font = '800 28px "Montserrat", "Arial Black", sans-serif';
+    ctx.fillText((props.unitWord || 'DOORS').toUpperCase(), W * 0.5, 446);
     ctx.restore();
 
-    // Building elevation outer frame (kept safely between y: 495..1240 above captions!)
+    // Building elevation outer frame (kept safely inside y: 470..1015 above YouTube/TikTok captions!)
     const gridX = 165;
-    const gridY = 495;
+    const gridY = 470;
     const gridW = 750;
-    const gridH = 740;
+    const gridH = 545;
     ctx.fillStyle = '#0c1322';
     ctx.strokeStyle = '#334155';
     ctx.lineWidth = 5;
@@ -1960,13 +1960,13 @@
 
     // Architectural room headers (below top clock)
     ctx.fillStyle = 'rgba(191,219,254,0.72)';
-    ctx.font = '800 30px "Montserrat", monospace';
+    ctx.font = '800 28px "Montserrat", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(leftLabel, 260, 472);
-    ctx.fillText(rightLabel, 820, 472);
+    ctx.fillText(leftLabel, 260, 442);
+    ctx.fillText(rightLabel, 820, 442);
 
-    // Center cutaway door/wall cross-section divider (x: 518..562, y: 505..1145)
-    const wallX = 518, wallW = 44, wallTop = 505, wallBot = 1145;
+    // Center cutaway door/wall cross-section divider (x: 518..562, y: 472..940 — cleanly above captions!)
+    const wallX = 518, wallW = 44, wallTop = 472, wallBot = 940;
     // Top concrete lintel cap
     ctx.fillStyle = '#cbd5e1';
     ctx.fillRect(wallX - 24, wallTop - 22, wallW + 48, 28);
@@ -1992,12 +1992,12 @@
     const leanX = lerp(290, 345, easeOutCubic(p));
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, 480, wallX - 2, wallBot - 480);
+    ctx.rect(0, 450, wallX - 2, wallBot - 450);
     ctx.clip();
     global.HorrorCharacters.drawCharacterRig(ctx, antag, {
       x: leanX,
-      y: 985,
-      scale: 0.96,
+      y: 805,
+      scale: 0.88,
       t,
       expressionOverride: props.expressionOverride || 'stitched_grin'
     });
@@ -2005,11 +2005,11 @@
 
     // Animated golden listening sound-wave arcs radiating across the door!
     const waveOriginX = wallX + wallW + 10;
-    const waveOriginY = 835;
+    const waveOriginY = 695;
     ctx.save();
     for (let w = 0; w < 3; w++) {
       const wavePhase = ((t * 1.4 + w * 0.33) % 1);
-      const r = 34 + wavePhase * 110;
+      const r = 30 + wavePhase * 102;
       const alpha = (1 - wavePhase) * 0.85;
       ctx.strokeStyle = `rgba(250,204,21,${alpha})`;
       ctx.lineWidth = 6;
@@ -2020,15 +2020,15 @@
     ctx.restore();
 
     // Right side: Terrified protagonist crouching on dark floor holding sleeve to mouth
-    drawCrouchingProtagonist(ctx, 785, 975, 1.24, t, props.jacketColor);
+    drawCrouchingProtagonist(ctx, 785, 795, 1.08, t, props.jacketColor);
 
-    // Bottom mini door-check status strip (safely above captions at y: 1172..1234!)
+    // Bottom mini door-check status strip (safely above elevated YouTube/TikTok captions at y: 958..1006!)
     const stripCount = 8;
     const activeIdx = Math.min(stripCount - 1, Math.floor(p * stripCount));
-    const slotW = 58, slotH = 54, gap = 22;
+    const slotW = 54, slotH = 46, gap = 20;
     const totalW = stripCount * slotW + (stripCount - 1) * gap;
     const startX = (W - totalW) / 2;
-    const stripY = 1174;
+    const stripY = 960;
     for (let i = 0; i < stripCount; i++) {
       const sx = startX + i * (slotW + gap);
       const isCur = i === activeIdx;
@@ -2299,54 +2299,57 @@
 
   function drawScene(ctx, beat, clip, beatProgress, globalTime) {
     const scene = beat.cutaway2d || beat.scene || beat.fallbackScene || 'hallway_dark';
-    switch (scene) {
-      case 'building_grid_counter':
-        drawBuildingGridCounter(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'wall_split_blueprint':
-        drawWallSplitBlueprint(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'vertical_floor_distance':
-        drawVerticalFloorDistance(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'under_door_shadows':
-        drawUnderDoorShadows(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'tape_measure_slot':
-        drawTapeMeasureSlot(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'peephole_pov':
-        drawPeepholeScene(ctx, beat, clip, beatProgress, globalTime, false);
-        break;
-      case 'killer_peephole':
-        drawPeepholeScene(ctx, beat, clip, beatProgress, globalTime, true);
-        break;
-      case 'killer_grin':
-        drawKillerGrin(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'door_chain':
-        drawDoorChain(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'ceiling_drop':
-        drawCeilingDrop(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'hallway_dark':
-        drawHallwayDark(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'letterbox_hand':
-        drawLetterboxHand(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'flat_lock_snap':
-        drawFlatLockSnap(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      case 'door_breach':
-        drawDoorBreach(ctx, beat, clip, beatProgress, globalTime);
-        break;
-      default:
-        if (!global.HorrorSeriesScenes || !global.HorrorSeriesScenes.drawSeriesScene(ctx, scene, beat, clip, beatProgress, globalTime)) {
-          drawSeriesFallbackScene(ctx, scene, beat, clip, beatProgress, globalTime);
-        }
-        break;
+    const handledStorage = !!(global.HorrorStorageScenes && global.HorrorStorageScenes.drawStorageScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    if (!handledStorage) {
+      switch (scene) {
+        case 'building_grid_counter':
+          drawBuildingGridCounter(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'wall_split_blueprint':
+          drawWallSplitBlueprint(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'vertical_floor_distance':
+          drawVerticalFloorDistance(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'under_door_shadows':
+          drawUnderDoorShadows(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'tape_measure_slot':
+          drawTapeMeasureSlot(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'peephole_pov':
+          drawPeepholeScene(ctx, beat, clip, beatProgress, globalTime, false);
+          break;
+        case 'killer_peephole':
+          drawPeepholeScene(ctx, beat, clip, beatProgress, globalTime, true);
+          break;
+        case 'killer_grin':
+          drawKillerGrin(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'door_chain':
+          drawDoorChain(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'ceiling_drop':
+          drawCeilingDrop(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'hallway_dark':
+          drawHallwayDark(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'letterbox_hand':
+          drawLetterboxHand(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'flat_lock_snap':
+          drawFlatLockSnap(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        case 'door_breach':
+          drawDoorBreach(ctx, beat, clip, beatProgress, globalTime);
+          break;
+        default:
+          if (!global.HorrorSeriesScenes || !global.HorrorSeriesScenes.drawSeriesScene(ctx, scene, beat, clip, beatProgress, globalTime)) {
+            drawSeriesFallbackScene(ctx, scene, beat, clip, beatProgress, globalTime);
+          }
+          break;
+      }
     }
 
     // Optional fast shallow-DOF blur via cached 180x320 offscreen layer (zero per-pixel loops)

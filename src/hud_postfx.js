@@ -1,6 +1,6 @@
 // ============================================================================
 // FLAT 4B HORROR STUDIO — Post-FX, Claustrophobia Compression, Safe-Zone HUD &
-// Karaoke Captions (Strictly bounded inside TikTok/Shorts Safe Zone x:48..900, y:290..1440)
+// Karaoke Captions (Strictly bounded inside YT Shorts/TikTok Safe Zone x:48..888, y:288..1248)
 // ============================================================================
 (function (global) {
   'use strict';
@@ -437,9 +437,9 @@
     const isMinimal = !!(state.minimalHud || (clip && clip.hudStyle === 'minimal'));
     const isWordless = !!(state.wordless || (beat && beat.wordless));
 
-    // SAFE ZONE: x = 48..900 (width 852, center 474), y = 290..1440
+    // UNIVERSAL YT SHORTS + TIKTOK SAFE ZONE: x = 48..888 (width 840, center 468), y = 288..1248
     const SAFE_X = 48;
-    const SAFE_W = 852;
+    const SAFE_W = 840;
     const SAFE_CX = SAFE_X + SAFE_W / 2;
 
     if (showSafeZoneGuide) {
@@ -447,16 +447,16 @@
       ctx.strokeStyle = 'rgba(34,197,94,0.75)';
       ctx.lineWidth = 3;
       ctx.setLineDash([12, 8]);
-      ctx.strokeRect(48, 290, 852, 1150);
+      ctx.strokeRect(48, 288, 840, 960);
       ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(34,197,94,0.85)';
       ctx.font = 'bold 20px monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('TIKTOK / SHORTS SAFE ZONE (x:48..900, y:290..1440)', 58, 278);
-      // Faded right-rail & bottom TikTok UI hazard preview
+      ctx.fillText('YT SHORTS / TIKTOK SAFE ZONE (x:48..888, y:288..1248)', 58, 276);
+      // Faded right-rail (192px YT buttons) & bottom (672px YT/TikTok overlay) hazard preview
       ctx.fillStyle = 'rgba(239,68,68,0.12)';
-      ctx.fillRect(910, 290, 170, 1150);
-      ctx.fillRect(0, 1445, W, 475);
+      ctx.fillRect(888, 288, 192, 960);
+      ctx.fillRect(0, 1248, W, 672);
       ctx.restore();
     }
 
@@ -534,7 +534,7 @@
     if (!isMinimal || (beat && beat.showTelemetry === true)) {
       ctx.save();
       const boxW = 312;
-      const boxX = 894 - boxW;
+      const boxX = (SAFE_X + SAFE_W - 6) - boxW;
       ctx.fillStyle = 'rgba(7,10,18,0.84)';
       ctx.strokeStyle = clip.hudMode === 'police'
         ? (Math.sin(globalTime * 12) > 0 ? '#38bdf8' : '#ef4444')
@@ -643,45 +643,22 @@
     }
 
     // ---- 4 & 5. SPEAKER TAG + KARAOKE CAPTIONS (suppressed cleanly on wordless climax beats!) ----
+    // Universal YT Shorts + TikTok safe band: speaker y:1018/1038, captions y:1070..1234 (clear of 672px bottom UI!)
     if (!isWordless) {
-      // ---- 4. SPEAKER TAG (borderless "— SPEAKER —" in minimal mode, pill in classic mode) ----
-      if (beat.speakerTag) {
-        ctx.save();
-        const label = beat.speakerTag.toUpperCase().slice(0, 18);
-        if (isMinimal) {
-          ctx.font = '800 24px "Montserrat", "Poppins", "Arial Black", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.shadowColor = 'rgba(0,0,0,0.9)';
-          ctx.shadowBlur = 8;
-          ctx.fillStyle = beat.highlightColor || '#f87171';
-          ctx.fillText(`— ${label} —`, SAFE_CX, 1188);
-        } else {
-          ctx.font = '900 26px monospace';
-          const tw = Math.max(150, ctx.measureText(label.slice(0, 14)).width + 44);
-          ctx.fillStyle = 'rgba(9,13,24,0.92)';
-          ctx.strokeStyle = beat.highlightColor || '#f59e0b';
-          ctx.lineWidth = 3.5;
-          ctx.beginPath();
-          ctx.roundRect(SAFE_CX - tw / 2, 1146, tw, 46, 23);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = beat.highlightColor || '#f59e0b';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(label.slice(0, 14), SAFE_CX, 1170);
-        }
-        ctx.restore();
-      }
-
-      // ---- 5. BOLD KARAOKE CAPTIONS (2-4 word bursts strictly inside safe zone y: 1230..1420) ----
-      // Uses real voice-synced progress (`captionProgress`) when an ElevenLabs MP3 is mapped!
       const capP = typeof state.captionProgress === 'number' ? state.captionProgress : beatProgress;
       const weighted = splitWordsWeighted(beat.text);
+      const baseFontSize = isMinimal ? 68 : 72;
+      const captionFont = isMinimal
+        ? `900 ${baseFontSize}px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif`
+        : `900 ${baseFontSize}px Impact, "Arial Black", "Segoe UI Black", sans-serif`;
+      const spaceW = isMinimal ? 18 : 20;
+
+      let activeWordIdx = -1;
+      const lines = [];
       if (weighted.length) {
         const chunks = groupWordChunks(weighted, 3);
         let activeChunk = chunks[chunks.length - 1];
-        let activeWordIdx = weighted[weighted.length - 1].idx;
+        activeWordIdx = weighted[weighted.length - 1].idx;
         for (const ch of chunks) {
           if (capP >= ch[0].start && capP <= ch[ch.length - 1].end + 0.001) {
             activeChunk = ch;
@@ -696,20 +673,10 @@
         }
 
         ctx.save();
-        const baseFontSize = isMinimal ? 68 : 72;
-        ctx.font = isMinimal
-          ? `900 ${baseFontSize}px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif`
-          : `900 ${baseFontSize}px Impact, "Arial Black", "Segoe UI Black", sans-serif`;
-        ctx.textBaseline = 'middle';
-        ctx.lineJoin = 'round';
-        ctx.miterLimit = 2;
-
-        // Wrap activeChunk onto 1 or 2 lines inside SAFE_W - 40
+        ctx.font = captionFont;
         const maxLineW = SAFE_W - 44;
-        const lines = [];
         let line = [];
         let lineW = 0;
-        const spaceW = isMinimal ? 18 : 20;
         for (const w of activeChunk) {
           const txt = w.word.toUpperCase();
           const ww = ctx.measureText(txt).width;
@@ -724,9 +691,50 @@
           }
         }
         if (line.length) lines.push({ words: line, width: lineW });
+        ctx.restore();
+      }
 
-        const startY = lines.length === 1 ? 1315 : 1272;
-        const lineH = 88;
+      // ---- 4. SPEAKER TAG (lifted cleanly above captions: y=1038 for 1-line, y=1018 for 2-line) ----
+      if (beat.speakerTag) {
+        const speakerY = lines.length >= 2 ? 1018 : 1038;
+        ctx.save();
+        const label = beat.speakerTag.toUpperCase().slice(0, 18);
+        if (isMinimal) {
+          ctx.font = '800 24px "Montserrat", "Poppins", "Arial Black", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.shadowColor = 'rgba(0,0,0,0.9)';
+          ctx.shadowBlur = 8;
+          ctx.fillStyle = beat.highlightColor || '#f87171';
+          ctx.fillText(`— ${label} —`, SAFE_CX, speakerY);
+        } else {
+          ctx.font = '900 26px monospace';
+          const tw = Math.max(150, ctx.measureText(label.slice(0, 14)).width + 44);
+          ctx.fillStyle = 'rgba(9,13,24,0.92)';
+          ctx.strokeStyle = beat.highlightColor || '#f59e0b';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.roundRect(SAFE_CX - tw / 2, speakerY - 23, tw, 46, 23);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = beat.highlightColor || '#f59e0b';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label.slice(0, 14), SAFE_CX, speakerY);
+        }
+        ctx.restore();
+      }
+
+      // ---- 5. BOLD KARAOKE CAPTIONS (strictly inside YT Shorts/TikTok safe zone y: 1070..1234!) ----
+      if (lines.length) {
+        ctx.save();
+        ctx.font = captionFont;
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        ctx.miterLimit = 2;
+
+        const startY = lines.length === 1 ? 1155 : 1110;
+        const lineH = 84;
 
         lines.forEach((ln, li) => {
           let curX = SAFE_CX - ln.width / 2;
@@ -771,13 +779,13 @@
       }
     }
 
-    // Subtle thin bottom timeline progress bar (hidden in Minimal HUD unless beat.showProgressBar === true)
+    // Subtle thin bottom timeline progress bar inside safe zone (hidden in Minimal HUD unless beat.showProgressBar === true)
     if (!isMinimal || (beat && beat.showProgressBar === true)) {
       ctx.save();
       ctx.fillStyle = 'rgba(255,255,255,0.14)';
-      ctx.fillRect(56, 1430, SAFE_W - 16, 5);
+      ctx.fillRect(56, 1240, SAFE_W - 16, 5);
       ctx.fillStyle = accent;
-      ctx.fillRect(56, 1430, (SAFE_W - 16) * Math.min(1, globalTime / Math.max(0.1, totalDuration)), 5);
+      ctx.fillRect(56, 1240, (SAFE_W - 16) * Math.min(1, globalTime / Math.max(0.1, totalDuration)), 5);
       ctx.restore();
     }
   }

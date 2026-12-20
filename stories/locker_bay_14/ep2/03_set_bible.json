@@ -1,0 +1,16 @@
+{
+  "locations": {
+    "storage_corridor": {
+      "type": "corridor",
+      "label": "Corridor B — Self-Storage"
+    },
+    "bay_14_interior": {
+      "type": "enclosed_box",
+      "label": "Locker Bay 14 Interior"
+    },
+    "shutter_threshold": {
+      "type": "threshold_peephole",
+      "label": "Bay 14 Roller Shutter Gap"
+    }
+  }
+}

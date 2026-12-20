@@ -1,0 +1,116 @@
+{
+  "characterOverrides": {
+    "narrator": {
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.03
+      }
+    },
+    "auditor": {
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.18,
+        "speed": 0.88
+      }
+    }
+  },
+  "beatDirection": {
+    "lb14_ep3_c1_b1": {
+      "deliveryNote": "Immediate cold continuation from Part 2"
+    },
+    "lb14_ep3_c1_b2": {
+      "deliveryNote": "False relief dip #3 — hushed hope",
+      "elevenLabsSettings": {
+        "speed": 0.98
+      }
+    },
+    "lb14_ep3_c1_b3": {
+      "deliveryNote": "Suspended silence — did he leave?",
+      "elevenLabsSettings": {
+        "speed": 0.93
+      }
+    },
+    "lb14_ep3_c2_b1": {
+      "deliveryNote": "Recontextualization click — cold clarity"
+    },
+    "lb14_ep3_c2_b2": {
+      "deliveryNote": "Uncanny bureaucratic horror twist"
+    },
+    "lb14_ep3_c2_b3": {
+      "deliveryNote": "Crisp metallic tension"
+    },
+    "lb14_ep3_c3_b1": {
+      "deliveryNote": "Tight physical urgency",
+      "elevenLabsSettings": {
+        "speed": 1.06
+      }
+    },
+    "lb14_ep3_c3_b2": {
+      "deliveryNote": "Staccato claustrophobic facts"
+    },
+    "lb14_ep3_c3_b3": {
+      "deliveryNote": "Punchy 2-word staccato bursts",
+      "elevenLabsSettings": {
+        "speed": 1.07
+      }
+    },
+    "lb14_ep3_c4_b1": {
+      "deliveryNote": "Sudden hushed drop — drawing viewer in",
+      "elevenLabsSettings": {
+        "speed": 0.94
+      }
+    },
+    "lb14_ep3_c4_b2": {
+      "deliveryNote": "Intimate hushed whisper-proximity",
+      "elevenLabsSettings": {
+        "speed": 0.92
+      }
+    },
+    "lb14_ep3_c4_b3": {
+      "deliveryNote": "Chilled slow close-in",
+      "elevenLabsSettings": {
+        "speed": 0.9
+      }
+    },
+    "lb14_ep3_c5_b1": {
+      "deliveryNote": "Near-silent dread",
+      "elevenLabsSettings": {
+        "speed": 0.9
+      }
+    },
+    "lb14_ep3_c5_b2": {
+      "deliveryNote": "Barely above a breath — hang before the killer speaks",
+      "elevenLabsPromptText": "[quietly] And a quiet voice...",
+      "elevenLabsSettings": {
+        "speed": 0.88
+      }
+    },
+    "lb14_ep3_c5_b3": {
+      "deliveryNote": "THE ONLY ANTAGONIST LINE IN ALL 3 PARTS — warm, overly polite, soft British whisper through metal gap",
+      "elevenLabsPromptText": "[whispering] Callum... You forgot to sign out.",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.18,
+        "speed": 0.88
+      }
+    },
+    "lb14_ep3_c6_b1": {
+      "deliveryNote": "Clipped explosive tension",
+      "elevenLabsSettings": {
+        "speed": 1.08
+      }
+    },
+    "lb14_ep3_c6_b2": {
+      "deliveryNote": "Final spoken words before 4.8s wordless chaos",
+      "elevenLabsSettings": {
+        "speed": 1.08
+      }
+    }
+  }
+}

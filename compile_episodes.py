@@ -180,7 +180,7 @@ def build_episode(ep_num, ep_title, title, desc, clips):
 EP2_TITLE = "3:08 a.m. The lift only goes to Floor 4B (Folded) 🛗"
 EP2_DESC = (
     "You escaped your flat—only to find your coat hooks bolted to the hallway.\n"
-    "Would YOU take the lift or the shrinking stairs? #creepydilemmas #horrorshorts #animatedhorror #survivalrules"
+    "Would YOU take the lift or the shrinking stairs? #BehindTheLatch #horrorshorts #animatedhorror #survivalrules"
 )
 ep2_chars_hall = [CHAR_NARRATOR, make_inspector(voice_filter="clean", accessory="clipboard_mug")]
 ep2_chars_door = [CHAR_NARRATOR, make_inspector(voice_filter="door_muffle", accessory="none")]
@@ -302,7 +302,7 @@ EP2 = build_episode(2, "THE HALLWAY THAT ONLY GOES IN", EP2_TITLE, EP2_DESC, [
 EP3_TITLE = "3:09 a.m. A studio flat only has TWO doors 🚪"
 EP3_DESC = (
     "You locked yourself back inside—and found a third half-size door beside the fridge.\n"
-    "Would YOU listen to the voice coming from your kitchen sink? #creepydilemmas #scarystories #animatedhorror #backrooms"
+    "Would YOU listen to the voice coming from your kitchen sink? #BehindTheLatch #scarystories #animatedhorror #backrooms"
 )
 ep3_chars = [CHAR_NARRATOR, make_inspector(voice_filter="door_muffle", accessory="none"), make_neighbor("pipe_echo")]
 
@@ -423,7 +423,7 @@ EP3 = build_episode(3, "COUNT YOUR DOORS", EP3_TITLE, EP3_DESC, [
 EP4_TITLE = "3:10 a.m. Your own number is calling from under the bed 📱"
 EP4_DESC = (
     "You answered a call from yourself four minutes in the past—and your battery hit 104%.\n"
-    "Would YOU hang up or look under the bed? #creepydilemmas #horrorstories #timeloop #animatedhorror"
+    "Would YOU hang up or look under the bed? #BehindTheLatch #horrorstories #timeloop #animatedhorror"
 )
 ep4_chars = [CHAR_NARRATOR, make_inspector(), CHAR_ECHO, CHAR_OPERATOR]
 
@@ -544,7 +544,7 @@ EP4 = build_episode(4, "THE CALL FROM 4 MINUTES AGO", EP4_TITLE, EP4_DESC, [
 EP5_TITLE = "3:11 a.m. The 999 operator asked if I'd been folded yet ☎️"
 EP5_DESC = (
     "You opened the curtains to scream for help—and found a wall two feet outside your window.\n"
-    "Would YOU answer her 'routine height check'? #creepydilemmas #horrorstories #claustrophobia #animatedhorror"
+    "Would YOU answer her 'routine height check'? #BehindTheLatch #horrorstories #claustrophobia #animatedhorror"
 )
 ep5_chars = [CHAR_NARRATOR, make_inspector(voice_filter="door_muffle", outfit="hivis_over_coat"), CHAR_OPERATOR]
 
@@ -665,7 +665,7 @@ EP5 = build_episode(5, "THE 999 DISPATCHER KNOWS YOUR MEASUREMENTS", EP5_TITLE, 
 EP6_TITLE = "3:12 a.m. The second policeman is standing on a stool 🚔"
 EP6_DESC = (
     "Flashing blue lights outside your door—until you see the cheap bike lamp on his collar.\n"
-    "What would YOU do when the smiling stops? #creepydilemmas #animatedhorror #scarystories #plottwist"
+    "What would YOU do when the smiling stops? #BehindTheLatch #animatedhorror #scarystories #plottwist"
 )
 ep6_chars_cop = [
     CHAR_NARRATOR,
@@ -795,7 +795,7 @@ EP6 = build_episode(6, "NEVER OPEN THE DOOR FOR TWO POLICEMEN", EP6_TITLE, EP6_D
 EP7_TITLE = "3:13 a.m. You were NEVER inside Flat 4B... (Finale) 👁️"
 EP7_DESC = (
     "You hid inside the third door—only to find a yellow coat and a brass tape measure waiting.\n"
-    "Watch how the ending loops straight back into Part 1. #creepydilemmas #horrorfinale #plottwist #animatedhorror"
+    "Watch how the ending loops straight back into Part 1. #BehindTheLatch #horrorfinale #plottwist #animatedhorror"
 )
 ep7_chars = [
     CHAR_NARRATOR,

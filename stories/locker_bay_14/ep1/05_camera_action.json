@@ -1,0 +1,304 @@
+{
+  "beats": {
+    "lb14_ep1_c1_b1": {
+      "environment": "storage_corridor",
+      "cameraMove": "slow_creep_push",
+      "scene": "storage_corridor_lights",
+      "cutaway2d": "storage_corridor_lights",
+      "sceneProps": {
+        "lightsOffCount": 2,
+        "bayNumber": "14",
+        "silhouetteNear": false,
+        "yellowLanyard": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep1_c1_b2": {
+      "environment": "storage_corridor",
+      "cameraMove": "handheld_walk",
+      "scene": "storage_corridor_lights",
+      "cutaway2d": "storage_corridor_lights",
+      "sceneProps": {
+        "lightsOffCount": 4,
+        "bayNumber": "14",
+        "silhouetteNear": true,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": [],
+      "overlay": {
+        "type": "red_marker_annotation",
+        "x": 540,
+        "y": 710,
+        "radius": 96,
+        "label": "?"
+      }
+    },
+    "lb14_ep1_c1_b3": {
+      "environment": "bay_14_interior",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_keypad_phone",
+      "cutaway2d": "storage_keypad_phone",
+      "sceneProps": {
+        "phoneMode": "gate_alert",
+        "phoneTitle": "SELF-STORE GATE APP",
+        "phoneSub": "GATE CODE #14 USED — 12s AGO"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep1_c2_b1": {
+      "environment": "bay_14_interior",
+      "cameraMove": "slow_creep_push",
+      "scene": "storage_inside_unit",
+      "cutaway2d": "storage_inside_unit",
+      "sceneProps": {
+        "sensorBlink": true,
+        "boxGlow": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep1_c2_b2": {
+      "environment": "storage_corridor",
+      "cameraMove": "dolly_zoom_vertigo",
+      "scene": "building_grid_counter",
+      "cutaway2d": "building_grid_counter",
+      "sceneProps": {
+        "floors": 6,
+        "cols": 4,
+        "totalDoors": 24,
+        "targetFloor": 4,
+        "targetCol": 2,
+        "targetLabel": "BAY 14",
+        "unitWord": "BAYS"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep1_c2_b3": {
+      "environment": "storage_corridor",
+      "cameraMove": "slow_creep_push",
+      "scene": "storage_corridor_lights",
+      "cutaway2d": "storage_corridor_lights",
+      "sceneProps": {
+        "lightsOffCount": 5,
+        "bayNumber": "14",
+        "silhouetteNear": true,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "lb14_ep1_c3_b1": {
+      "environment": "bay_14_interior",
+      "cameraMove": "look_up_reveal",
+      "scene": "storage_inside_unit",
+      "cutaway2d": "storage_inside_unit",
+      "sceneProps": {
+        "sensorBlink": true,
+        "boxGlow": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep1_c3_b2": {
+      "environment": "bay_14_interior",
+      "cameraMove": "crouch_peek",
+      "scene": "storage_inside_unit",
+      "cutaway2d": "storage_inside_unit",
+      "sceneProps": {
+        "sensorBlink": false,
+        "boxGlow": false
+      },
+      "entities": [],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep1_c3_b3": {
+      "environment": "storage_corridor",
+      "cameraMove": "slow_creep_push",
+      "scene": "storage_corridor_lights",
+      "cutaway2d": "storage_corridor_lights",
+      "sceneProps": {
+        "lightsOffCount": 6,
+        "bayNumber": "14",
+        "silhouetteNear": false,
+        "yellowLanyard": false
+      },
+      "entities": [],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep1_c4_b1": {
+      "environment": "shutter_threshold",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_padlock_breach",
+      "cutaway2d": "storage_padlock_breach",
+      "sceneProps": {
+        "cuttersClamped": false,
+        "snapTension": 0.15
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep1_c4_b2": {
+      "environment": "storage_corridor",
+      "cameraMove": "handheld_walk",
+      "scene": "wall_split_blueprint",
+      "cutaway2d": "wall_split_blueprint",
+      "sceneProps": {
+        "leftLabel": "CORRIDOR",
+        "rightLabel": "BAY 14",
+        "jacketColor": "#334155"
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "lb14_ep1_c4_b3": {
+      "environment": "bay_14_interior",
+      "cameraMove": "crouch_peek",
+      "scene": "storage_inside_unit",
+      "cutaway2d": "storage_inside_unit",
+      "sceneProps": {
+        "sensorBlink": true,
+        "boxGlow": false
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep1_c5_b1": {
+      "environment": "bay_14_interior",
+      "cameraMove": "slow_creep_push",
+      "scene": "storage_airtag_box",
+      "cutaway2d": "storage_airtag_box",
+      "sceneProps": {
+        "smothered": false,
+        "pulseRing": false,
+        "boxLabel": "CALLUM — SPARE KEYS"
+      },
+      "entities": [],
+      "actions": [],
+      "overlay": {
+        "type": "red_marker_annotation",
+        "x": 540,
+        "y": 690,
+        "radius": 130,
+        "label": "SPARE"
+      }
+    },
+    "lb14_ep1_c5_b2": {
+      "environment": "storage_corridor",
+      "cameraMove": "dolly_zoom_vertigo",
+      "scene": "wall_split_blueprint",
+      "cutaway2d": "wall_split_blueprint",
+      "sceneProps": {
+        "leftLabel": "BAY 13",
+        "rightLabel": "BAY 14",
+        "jacketColor": "#334155"
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "lb14_ep1_c5_b3": {
+      "environment": "bay_14_interior",
+      "cameraMove": "crouch_peek",
+      "scene": "storage_inside_unit",
+      "cutaway2d": "storage_inside_unit",
+      "sceneProps": {
+        "sensorBlink": true,
+        "boxGlow": false
+      },
+      "entities": [],
+      "actions": [],
+      "dreadHold": true
+    },
+    "lb14_ep1_c6_b1": {
+      "environment": "shutter_threshold",
+      "cameraMove": "slow_creep_push",
+      "scene": "under_door_shadows",
+      "cutaway2d": "under_door_shadows",
+      "sceneProps": {
+        "flickerLight": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep1_c6_b2": {
+      "environment": "shutter_threshold",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "under_door_shadows",
+      "cutaway2d": "under_door_shadows",
+      "sceneProps": {
+        "flickerLight": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "lb14_ep1_c6_b3": {
+      "environment": "shutter_threshold",
+      "cameraMove": "snap_zoom_scare",
+      "scene": "storage_roller_gap",
+      "cutaway2d": "storage_roller_gap",
+      "sceneProps": {
+        "showClipboard": false,
+        "showEyes": false,
+        "gapPx": 68,
+        "yellowLanyard": true
+      },
+      "entities": [
+        {
+          "id": "auditor",
+          "charId": "auditor",
+          "pos": [
+            0,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "actions": []
+    }
+  }
+}

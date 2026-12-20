@@ -1,0 +1,240 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "2:48 A.M.",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep2_c1_b1",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "2:48 a.m. Your bright yellow lanyard swings outside your shutter.",
+          "visualNote": "2D storage_roller_gap"
+        },
+        {
+          "id": "lb14_ep2_c1_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You dropped it at the keypad. Your PIN's taped inside.",
+          "visualNote": "2D storage_keypad_phone"
+        },
+        {
+          "id": "lb14_ep2_c1_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 3: STILLNESS MARKS YOU",
+          "highlightColor": "#FF4D2E",
+          "text": "He isn't checking noisy bays. He's hunting the one holding its breath.",
+          "visualNote": "2D wall_split_blueprint"
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "TEN SECONDS",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep2_c2_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "The bolt-cutters stop. Silence. Three seconds. Five.",
+          "visualNote": "2D under_door_shadows",
+          "dreadHold": true
+        },
+        {
+          "id": "lb14_ep2_c2_b2",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Ten seconds. The wet boots turn away toward Bay Fifteen.",
+          "visualNote": "2D storage_inside_unit",
+          "dreadHold": true
+        },
+        {
+          "id": "lb14_ep2_c2_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "He missed you. The corridor empties down the bend.",
+          "visualNote": "2D storage_corridor_lights"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "PLAYING SOUND",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "flash_cut",
+      "beats": [
+        {
+          "id": "lb14_ep2_c3_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#4ADE80",
+          "text": "One bar of signal. Your shaking thumb dials nine-nine-nine.",
+          "visualNote": "2D storage_keypad_phone"
+        },
+        {
+          "id": "lb14_ep2_c3_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Too late. A banner hijacks your screen. Playing sound.",
+          "visualNote": "2D storage_keypad_phone"
+        },
+        {
+          "id": "lb14_ep2_c3_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Inside the cardboard box, your spare AirTag starts to chime.",
+          "visualNote": "2D storage_airtag_box"
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE CHIRP",
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep2_c4_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Someone holding your lanyard just tapped Find My Keys.",
+          "visualNote": "2D storage_inside_unit"
+        },
+        {
+          "id": "lb14_ep2_c4_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Inside the steel unit, that tiny chirp echoes like a fire bell.",
+          "visualNote": "2D storage_airtag_box"
+        },
+        {
+          "id": "lb14_ep2_c4_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You lunge to crush it. The ceiling sensor blinks red.",
+          "visualNote": "2D storage_inside_unit"
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "FOOTSTEPS SPRINT",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "lb14_ep2_c5_b1",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Fluorescent light floods Bay Fourteen. Down the hall, footsteps sprint.",
+          "visualNote": "2D storage_corridor_lights"
+        },
+        {
+          "id": "lb14_ep2_c5_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You bury the box under your winter coat. Too late.",
+          "visualNote": "2D storage_airtag_box"
+        },
+        {
+          "id": "lb14_ep2_c5_b3",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Boots sprint back up the corridor. Dead-centre outside Bay Fourteen.",
+          "visualNote": "2D under_door_shadows"
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "ACCOUNT CLOSED",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap",
+      "beats": [
+        {
+          "id": "lb14_ep2_c6_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "The outer slide-bolt rattles once. Your brass padlock barely holds.",
+          "visualNote": "2D storage_padlock_breach"
+        },
+        {
+          "id": "lb14_ep2_c6_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The shutter inches up. A gloved hand slides paper through.",
+          "visualNote": "2D storage_roller_gap"
+        },
+        {
+          "id": "lb14_ep2_c6_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "A metal clipboard stamped red: Account Closed, Callum.",
+          "visualNote": "2D storage_roller_gap"
+        }
+      ]
+    }
+  ]
+}

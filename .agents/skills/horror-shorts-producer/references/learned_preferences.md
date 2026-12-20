@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.19", "totalLearnings": 23, "lastUpdated": "2026-12-17"} -->
+<!-- SKILL_META: {"version": "1.20", "totalLearnings": 24, "lastUpdated": "2026-12-17"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -33,6 +33,7 @@
 - **[2026-12-10 | v1.10 | PROMOTED] Automated Full-Episode 3D Spatial Clipping & Frame QA Inspector**: Include an automated episode-wide QA Inspector (auto_qa_inspector.js + Director 10) that scans every beat/frame of an episode for 3D bounding-box clipping (e.g., characters passing through chairs/walls), floating/misaligned seated entities, camera occlusion, cropped/backwards faces, pitch-black dead frames, and frozen static beats before shipping. *(Context: User spotted character clipping through a bus chair at 35.50s and requested a dedicated system to automatically spot weird features and collisions across the whole episode.)*
 - **[2026-12-17 | v1.15] Zero-PowerShell 1-Click Browser UI Controls**: Provide 1-click browser UI controls inside index.html (API key input, voice picker, batch/per-beat generation, IndexedDB persistence, and ZIP backup) so the user never needs PowerShell or CLI commands for routine voiceover or export tasks. *(Context: User asked to move ElevenLabs voice generation fully into the studio UI instead of running PowerShell commands.)*
 - **[2026-12-17 | v1.19] Update Living HANDOFF.md at Session End**: At the end of every session or milestone before pushing to GitHub, update HANDOFF.md at the repository root with current version, recent changes, confirmed user preferences, and next steps so Remote Projects and future sessions pick up seamlessly. *(Context: User explicitly asked for a living HANDOFF.md file that updates whenever a session ends.)*
+- **[2026-12-17 | v1.20] Official Channel Brand: Behind The Latch (@BehindTheLatch)**: Use 'Behind The Latch' (@BehindTheLatch) and hashtag #BehindTheLatch (never #creepydilemmas) across all YouTube, TikTok, and Instagram metadata, descriptions, and branding. *(Context: User chose BehindTheLatch as their official channel name and handle.)*
 
 ## Explicit Corrections & Anti-Patterns (Never Repeat)
 - **[2026-12-06 | v1.1 | PROMOTED] Reject Primitive Box/Circle Placeholders & Label Crutches**: Never represent props (trainers, lamps, mugs, beds, phones, coats, drains) as plain rectangles/ellipses with text labels pasted on top, and never allow `RULE X` banners to overlap tall focal UIs (`hasRule` dynamic clearance below `y = 515`). *(Context: Visual QA + user feedback on object recognizability.)*
@@ -60,3 +61,4 @@
 - `v1.17` (2026-12-17): [AVOID/audio] Never Pitch-Shift Voices or Overlap Beats.
 - `v1.18` (2026-12-17): [LIKE/audio] Approved FLAT 4B Episode 1 Reference Mix & Voice Pipeline.
 - `v1.19` (2026-12-17): [PATTERN/pipeline] Update Living HANDOFF.md at Session End.
+- `v1.20` (2026-12-17): [LIKE/pipeline] Official Channel Brand: Behind The Latch (@BehindTheLatch).

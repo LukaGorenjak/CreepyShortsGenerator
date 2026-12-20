@@ -1,0 +1,99 @@
+{
+  "characterOverrides": {
+    "narrator": {
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.03
+      }
+    },
+    "auditor": {
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.18,
+        "speed": 0.88
+      }
+    }
+  },
+  "beatDirection": {
+    "lb14_ep1_c1_b1": {
+      "deliveryNote": "Crisp deadpan UK hook; immediate urgency without shouting"
+    },
+    "lb14_ep1_c1_b2": {
+      "deliveryNote": "Measured dread; slight beat before 'Toward Bay Fourteen'",
+      "elevenLabsPromptText": "Each fluorescent tube snaps black behind a man... Toward Bay Fourteen."
+    },
+    "lb14_ep1_c1_b3": {
+      "deliveryNote": "Sharp micro-pause before 'twelve seconds ago'",
+      "elevenLabsPromptText": "Your phone pings. Gate code fourteen used... twelve seconds ago."
+    },
+    "lb14_ep1_c2_b1": {
+      "deliveryNote": "Flat chilled drop on 'Alone'",
+      "elevenLabsPromptText": "You are already inside Bay Fourteen... Alone.",
+      "elevenLabsSettings": {
+        "speed": 0.96
+      }
+    },
+    "lb14_ep1_c2_b2": {
+      "deliveryNote": "Crisp tactical enumeration"
+    },
+    "lb14_ep1_c2_b3": {
+      "deliveryNote": "Deliberate 0.35s drop before 'Not yet.'",
+      "elevenLabsPromptText": "He doesn't know which shutter hides you... Not yet.",
+      "elevenLabsSettings": {
+        "speed": 0.98
+      }
+    },
+    "lb14_ep1_c3_b1": {
+      "deliveryNote": "Authoritative rule delivery"
+    },
+    "lb14_ep1_c3_b2": {
+      "deliveryNote": "Lower, breath-held cadence"
+    },
+    "lb14_ep1_c3_b3": {
+      "deliveryNote": "False relief dip — slight exhale",
+      "elevenLabsSettings": {
+        "speed": 0.96
+      }
+    },
+    "lb14_ep1_c4_b1": {
+      "deliveryNote": "Sharp reversal breaking false relief"
+    },
+    "lb14_ep1_c4_b2": {
+      "deliveryNote": "Rhythmic ticking cadence",
+      "elevenLabsSettings": {
+        "speed": 1.05
+      }
+    },
+    "lb14_ep1_c4_b3": {
+      "deliveryNote": "Cold dread drop on 'It's empty'",
+      "elevenLabsPromptText": "You check your coat pocket for your keys... It's empty."
+    },
+    "lb14_ep1_c5_b1": {
+      "deliveryNote": "Grounded factual plant"
+    },
+    "lb14_ep1_c5_b2": {
+      "deliveryNote": "Tight spatial countdown"
+    },
+    "lb14_ep1_c5_b3": {
+      "deliveryNote": "Whispered urgent hush",
+      "elevenLabsSettings": {
+        "speed": 0.95
+      }
+    },
+    "lb14_ep1_c6_b1": {
+      "deliveryNote": "Hushed close-in build"
+    },
+    "lb14_ep1_c6_b2": {
+      "deliveryNote": "Tight breathless staccato"
+    },
+    "lb14_ep1_c6_b3": {
+      "deliveryNote": "Cliffhanger punch right on 'Your lanyard'",
+      "elevenLabsPromptText": "Something bright yellow dangles beside his boot... Your lanyard."
+    }
+  }
+}

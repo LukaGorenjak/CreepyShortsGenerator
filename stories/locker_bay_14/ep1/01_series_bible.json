@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "lockerbay14",
+  "storyLabel": "LOCKER BAY 14",
+  "storySubtitle": "Behind The Latch · 2D Flagship 3-Part Series",
+  "hudUnitLabel": "BAY 14",
+  "preferredRenderMode": "2d",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "LOCKER BAY 14 — PART 1: GATE CODE #14",
+  "title": "2:47 AM: Gate Code #14 Was Just Used... From Inside 🔒",
+  "description": "2:47 a.m. Motion lights are clicking off down your UK self-storage corridor—and your app says GATE CODE #14 WAS JUST USED. What would YOU do? Part 1 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [
+    2,
+    47,
+    0
+  ],
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "rules": [
+    "RULE 3: NEVER TRIP THE MOTION SENSOR"
+  ],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "2:47 A.M.",
+      "hudMode": "pulse",
+      "hudStart": 96,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "24 BAYS",
+      "hudMode": "pulse",
+      "hudStart": 114,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "RULE THREE",
+      "hudMode": "pulse",
+      "hudStart": 120,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE BOLT-CUTTERS",
+      "hudMode": "pulse",
+      "hudStart": 128,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "FOUR METRES",
+      "hudMode": "pulse",
+      "hudStart": 142,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "THE LANYARD",
+      "hudMode": "pulse",
+      "hudStart": 156,
+      "hudStyle": "minimal"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "lockerbay14",
+  "storyLabel": "LOCKER BAY 14",
+  "storySubtitle": "Behind The Latch · 2D Flagship 3-Part Series",
+  "hudUnitLabel": "BAY 14",
+  "preferredRenderMode": "2d",
+  "hudStyle": "minimal",
+  "episodeNumber": 2,
+  "episodeTitle": "LOCKER BAY 14 — PART 2: PLAY SOUND",
+  "title": "2:48 AM: Why Is My Spare AirTag Chiming in Bay 14? 🔒",
+  "description": "2:48 a.m. He walked past Bay 14—until your phone hijacked 999 with: CALLUM'S KEYS — PLAYING SOUND. Part 2 of 3. #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [
+    2,
+    48,
+    0
+  ],
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "rules": [
+    "RULE 3: NEVER TRIP THE MOTION SENSOR",
+    "RULE 3 INVERTED: STILLNESS MARKS YOU"
+  ],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "2:48 A.M.",
+      "hudMode": "pulse",
+      "hudStart": 146,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "TEN SECONDS",
+      "hudMode": "countdown",
+      "hudStart": 10,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "PLAYING SOUND",
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE CHIRP",
+      "hudMode": "pulse",
+      "hudStart": 158,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "FOOTSTEPS SPRINT",
+      "hudMode": "pulse",
+      "hudStart": 170,
+      "hudStyle": "minimal"
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "ACCOUNT CLOSED",
+      "hudMode": "pulse",
+      "hudStart": 178,
+      "hudStyle": "minimal"
+    }
+  ]
+}
