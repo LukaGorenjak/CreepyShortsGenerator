@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v4.7.1-storage-visual-polish` | **Memory:** `v1.21` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v4.8-blind-critic-gate` | **Memory:** `v1.22` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -8,7 +8,7 @@
 Before writing stories, editing code, or building episodes:
 1. Read **`AGENTS.md`** (repo rules, workflow, and build verification).
 2. Read **`.agents/skills/horror-story-director/SKILL.md`** (original 3-part serialized cliffhanger story craft).
-3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including promoted **Section 6**), and **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.21`** — captures all confirmed user likes/avoids).
+3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including promoted **Section 6**), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.22`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
 4. **Brand Lock:** Always use **`@BehindTheLatch`** / **`#BehindTheLatch`** — **NEVER** `#creepydilemmas`.
 5. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
 
@@ -57,12 +57,24 @@ Before writing stories, editing code, or building episodes:
 ---
 
 ## 4. Next Up (Where We Left Off)
-1. **Voice & Export `LOCKER BAY 14` Parts 1–3:** Open `index.html` (opens straight to `LOCKER BAY 14` Ep 1 in `2D Flat-Vector` + `Minimal HUD` + `Pro Audio Mix` + Auto-Fit timing), generate British Narrator & polite Auditor voices in the built-in ElevenLabs Voice Studio, and export all 3 `.mp4` episodes.
-2. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish **FLAT 4B** (finish voicing Eps 2–7 as needed) and **`LOCKER BAY 14` Parts 1–3** with the new universal YouTube/TikTok safe-zone captions (`y = 1070..1234`) and `#BehindTheLatch` metadata.
+1. **Optional Targeted Polish Pass on `LOCKER BAY 14` Ep 1 (4 remaining Round 3 Blind-Critic items):**
+   - `sensor_look_up` (`c3_b1`) & `box_shadow_tense` (`c5_b3`): extend lower torso/boxes cleanly to bottom edge (eliminate bottom dark void).
+   - `pocket_check_cu` (`c4_b3`) & `behind_boxes_dark` (`c3_b2`): sharpen jacket contrast & finger articulation on hands.
+   - `c1_b1`/`c1_b2` (`00:00–00:06`): drop back-corridor warm glow more visibly in motion as fluorescent tubes snap off.
+   - `c6_b1` (`00:50–00:52`): verify zero faint boot/shadow bleed before `00:53`.
+2. **Voice & Export `LOCKER BAY 14` Parts 1–3 (and run Blind-Critic Gate on Parts 2–3 before delivery):** Open `index.html` (opens straight to `LOCKER BAY 14` Ep 1 in `2D Flat-Vector` + `Minimal HUD` + `Pro Audio Mix` + Auto-Fit timing), generate British Narrator & polite Auditor voices in the built-in ElevenLabs Voice Studio, and export all 3 `.mp4` episodes.
+3. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish **FLAT 4B** (finish voicing Eps 2–7 as needed) and **`LOCKER BAY 14` Parts 1–3** with the new universal YouTube/TikTok safe-zone captions (`y = 1070..1234`, `maxLineW = 720` centered at `444` with `>=22%` right-rail clearance) and `#BehindTheLatch` metadata.
 
 ---
 
 ## 5. Session Log (Latest Entries)
+- **`2026-12-20` (`v4.8-blind-critic-gate`):**
+  - Built the **Unbiased Dual Blind Critic -> Creator Auto-Fix Gate** (`horror-blind-critic` skill synced to `.agents/skills/horror-blind-critic/`, mandatory pre-delivery gate in `AGENTS.md` + `horror-shorts-producer/SKILL.md`, and **`v1.22`** recursive learning entry).
+  - Added 18-beat high-res PNG contact-sheet exporter (`exportCriticContactSheets()` in `src/auto_qa_inspector.js`, `#btnExportCriticSheets` button, `HorrorStudioAPI.exportCriticSheets()`).
+  - Live-tested **3 full blind-critic rounds** on **`LOCKER BAY 14` Episode 1** with two fresh isolated read-only subagents (`blind-visual-critic` on PNG contact sheets + `blind-viewer-critic` on the exported 60s `.mp4`):
+    - **Round 1 -> Round 3 Scores:** Visual Art Director **`3.5 -> 5.0 -> 7.6 / 10`** (`5 CRITICAL -> 0 CRITICAL`; `safe_zone_captions: 9.0`, `visual_variety: 8.4`, `atmosphere_lighting: 8.2`); First-Time Viewer **`4.0 -> 6.8 -> 7.9 / 10`** (`3 CRITICAL -> 0 CRITICAL`; `audio_sfx_mix: 8.9`, `cliffhanger_payoff: 8.8`, `creepiness_dread: 8.4`, `motion_cut_rhythm: 8.3`).
+    - **Major Auto-Fixes Shipped:** Replaced goofy `creak`/siren `riser`/arcade `ui_tick_cascade` with cinema industrial foley & dark `<=215 Hz` ostinato (`src/audio.js`); fixed empty climax reveal, decoupled early yellow lanyard spoiler, added bolted U-staple + 5 distinct inside-unit camera angles + single-floor `corridor_floorplan` + grounded `storage_airtag_box` concrete floor + monotonic bay continuity (`Bay 10 -> 11 -> 13 -> 14`) (`src/art_scenes_storage.js`, `src/art_scenes.js`, `stories/locker_bay_14/ep1/`); raised Minimal HUD pill (`y=212`), moved `RULE` banner to `y=332`, widened caption spacing (`spaceW=28`, `maxLineW=720`, `>=22%` right-rail margin) (`src/hud_postfx.js`); rebuilt `index.html` (`14/14` modules `node --check` clean).
+    - Capped at 3 rounds per protocol with 4 transparent non-critical polish items logged above for user decision.
 - **`2026-12-20` (`v4.7.1-storage-visual-polish`):**
   - Overhauled `drawStorageKeypadPhone` (sleek `416×816` ~`1:2` OLED smartphone with Dynamic Island, brushed titanium bezel, natural forearm/hand/finger grip, and word-boundary `drawWrappedCenterText()` zero-truncation wrapping) and `drawStorageInsideUnit` (true 2.5D perspective floor/stacked boxes seated flush below baseboards with dark ambient-occlusion shadows + editorial grounded crouched Callum) in `src/art_scenes_storage.js`.
   - User approved the overhaul (*"alright remember that from now on"*): recorded **`v1.21`** and permanently promoted the **Grounded 2.5D Interiors, Characters & Modern Smartphone Craft** standard into `object_craft_standard.md` (Section 6) across global & workspace skills so all future stories follow it automatically.

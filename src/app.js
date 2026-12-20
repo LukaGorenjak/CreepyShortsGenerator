@@ -813,6 +813,20 @@
     const qaBtn = document.getElementById('btnRunAutoQA');
     if (qaBtn) qaBtn.onclick = () => runAutoQAUI();
 
+    const criticSheetsBtn = document.getElementById('btnExportCriticSheets');
+    if (criticSheetsBtn) {
+      criticSheetsBtn.onclick = async () => {
+        if (!state.timeline || !global.HorrorAutoQA || !global.HorrorAutoQA.exportCriticContactSheets) return;
+        stopPlayback();
+        const savedTime = state.currentTime;
+        setStatus('Rendering 18-beat Blind Critic contact sheets...', 0.25);
+        const res = await global.HorrorAutoQA.exportCriticContactSheets(state.timeline, renderFrameAt, getExportPrefix());
+        state.currentTime = savedTime;
+        renderPreview();
+        setStatus(`Exported ${res.sheetsExported} Blind Critic contact sheets (${res.beatsCaptured} beats): ${res.filenames.join(', ')}`, 1);
+      };
+    }
+
     document.getElementById('btnVoiceSheet').onclick = downloadVoiceSheet;
 
     const scrubber = document.getElementById('scrubber');
@@ -1009,6 +1023,15 @@
       return await runExport(0, state.timeline.totalDuration, `${getExportPrefix()}_ep${state.timeline.episodeNumber}_full_60s`);
     },
     runFullEpisodeQA: () => runAutoQAUI(),
+    exportCriticSheets: async () => {
+      if (!state.timeline || !global.HorrorAutoQA || !global.HorrorAutoQA.exportCriticContactSheets) return null;
+      stopPlayback();
+      const savedTime = state.currentTime;
+      const res = await global.HorrorAutoQA.exportCriticContactSheets(state.timeline, renderFrameAt, getExportPrefix());
+      state.currentTime = savedTime;
+      renderPreview();
+      return res;
+    },
     getStateSummary: () => ({
       storyId: state.activeStoryId,
       episodeNumber: state.timeline?.episodeNumber,

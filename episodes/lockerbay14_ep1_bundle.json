@@ -137,7 +137,7 @@
             1.0,
             1.07
           ],
-          "sfx": "bulb_pop",
+          "sfx": "ui_tick_cascade",
           "sfxOffsetSec": 0.0,
           "actionSfx": [
             {
@@ -147,7 +147,10 @@
           ],
           "pulse": 96,
           "sceneProps": {
-            "lightsOffCount": 2,
+            "lightsOffRange": [
+              0,
+              3
+            ],
             "bayNumber": "14",
             "silhouetteNear": false,
             "yellowLanyard": false
@@ -222,10 +225,13 @@
           ],
           "pulse": 104,
           "sceneProps": {
-            "lightsOffCount": 4,
+            "lightsOffRange": [
+              2,
+              5
+            ],
             "bayNumber": "14",
             "silhouetteNear": true,
-            "yellowLanyard": true
+            "yellowLanyard": false
           },
           "overlay": {
             "type": "red_marker_annotation",
@@ -428,13 +434,14 @@
             1.0,
             1.06
           ],
-          "sfx": "shutter_rattle",
+          "sfx": "heartbeat",
           "sfxOffsetSec": 0.0,
           "actionSfx": [],
           "pulse": 114,
           "sceneProps": {
+            "unitView": "wide_crouch",
             "sensorBlink": true,
-            "boxGlow": false
+            "lightsOut": false
           },
           "cutaway2d": "storage_inside_unit"
         },
@@ -489,11 +496,9 @@
           "actionSfx": [],
           "pulse": 118,
           "sceneProps": {
-            "floors": 6,
-            "cols": 4,
+            "layout": "corridor_floorplan",
             "totalDoors": 24,
-            "targetFloor": 4,
-            "targetCol": 2,
+            "targetBay": 14,
             "targetLabel": "BAY 14",
             "unitWord": "BAYS"
           },
@@ -557,20 +562,23 @@
             1.0,
             1.06
           ],
-          "sfx": "clink",
+          "sfx": "heavy_footsteps",
           "sfxOffsetSec": 0.0,
           "actionSfx": [
             {
-              "sfx": "heavy_footsteps",
+              "sfx": "clink",
               "offsetSec": 1.6
             }
           ],
           "pulse": 122,
           "sceneProps": {
-            "lightsOffCount": 5,
+            "lightsOffRange": [
+              4,
+              5
+            ],
             "bayNumber": "14",
             "silhouetteNear": true,
-            "yellowLanyard": true
+            "yellowLanyard": false
           },
           "cutaway2d": "storage_corridor_lights"
         }
@@ -709,8 +717,9 @@
           "actionSfx": [],
           "pulse": 124,
           "sceneProps": {
+            "unitView": "sensor_look_up",
             "sensorBlink": true,
-            "boxGlow": false
+            "lightsOut": false
           },
           "cutaway2d": "storage_inside_unit"
         },
@@ -765,8 +774,9 @@
           "actionSfx": [],
           "pulse": 116,
           "sceneProps": {
+            "unitView": "behind_boxes_dark",
             "sensorBlink": false,
-            "boxGlow": false
+            "lightsOut": true
           },
           "cutaway2d": "storage_inside_unit",
           "dreadHold": true
@@ -782,14 +792,14 @@
           "speakerTag": "",
           "rule": "",
           "highlightColor": "#FACC15",
-          "text": "Pitch black. The corridor footsteps stop at Bay Twelve.",
+          "text": "Footsteps echo down the concrete. Then stop at Bay Ten.",
           "elevenLabsSettings": {
             "stability": 0.44,
             "similarity_boost": 0.78,
             "style": 0.22,
             "speed": 0.96
           },
-          "elevenLabsPromptText": "Pitch black. The corridor footsteps stop at Bay Twelve.",
+          "elevenLabsPromptText": "Footsteps echo down the concrete. Then stop at Bay Ten.",
           "environment": {
             "type": "corridor",
             "label": "Corridor B \u2014 Self-Storage"
@@ -817,14 +827,18 @@
             1.0,
             1.06
           ],
-          "sfx": "bulb_pop",
+          "sfx": "heavy_footsteps",
           "sfxOffsetSec": 0.0,
           "actionSfx": [],
           "pulse": 108,
           "sceneProps": {
-            "lightsOffCount": 6,
+            "lowAngleDark": true,
+            "lightsOffRange": [
+              5,
+              6
+            ],
             "bayNumber": "14",
-            "silhouetteNear": false,
+            "silhouetteNear": true,
             "yellowLanyard": false
           },
           "cutaway2d": "storage_corridor_lights",
@@ -970,8 +984,10 @@
           ],
           "pulse": 128,
           "sceneProps": {
+            "bayLabel": "BAY 10",
             "cuttersClamped": false,
-            "snapTension": 0.15
+            "testingTap": true,
+            "snapTension": 0.25
           },
           "cutaway2d": "storage_padlock_breach"
         },
@@ -1033,7 +1049,7 @@
             1.0,
             1.06
           ],
-          "sfx": "clink",
+          "sfx": "shutter_rattle",
           "sfxOffsetSec": 0.0,
           "actionSfx": [
             {
@@ -1043,7 +1059,8 @@
           ],
           "pulse": 134,
           "sceneProps": {
-            "leftLabel": "CORRIDOR",
+            "stage": "approach",
+            "leftLabel": "BAY 11",
             "rightLabel": "BAY 14",
             "jacketColor": "#334155"
           },
@@ -1100,8 +1117,9 @@
           "actionSfx": [],
           "pulse": 140,
           "sceneProps": {
-            "sensorBlink": true,
-            "boxGlow": false
+            "unitView": "pocket_check_cu",
+            "sensorBlink": false,
+            "lightsOut": true
           },
           "colorWash": "crimson",
           "cutaway2d": "storage_inside_unit"
@@ -1248,9 +1266,9 @@
           "overlay": {
             "type": "red_marker_annotation",
             "x": 540,
-            "y": 690,
+            "y": 695,
             "radius": 130,
-            "label": "SPARE"
+            "label": "MISSING KEYS"
           },
           "cutaway2d": "storage_airtag_box"
         },
@@ -1312,7 +1330,7 @@
             1.0,
             1.06
           ],
-          "sfx": "heavy_footsteps",
+          "sfx": "shutter_rattle",
           "sfxOffsetSec": 0.0,
           "actionSfx": [
             {
@@ -1322,6 +1340,7 @@
           ],
           "pulse": 148,
           "sceneProps": {
+            "stage": "adjacent",
             "leftLabel": "BAY 13",
             "rightLabel": "BAY 14",
             "jacketColor": "#334155"
@@ -1379,8 +1398,9 @@
           "actionSfx": [],
           "pulse": 152,
           "sceneProps": {
+            "unitView": "box_shadow_tense",
             "sensorBlink": true,
-            "boxGlow": false
+            "lightsOut": true
           },
           "audioMode": "hush_drop",
           "cutaway2d": "storage_inside_unit",
@@ -1526,8 +1546,10 @@
           ],
           "pulse": 156,
           "sceneProps": {
-            "flickerLight": true
+            "flickerLight": true,
+            "bootApproach": 0.15
           },
+          "audioMode": "hush_drop",
           "cutaway2d": "under_door_shadows"
         },
         {
@@ -1586,7 +1608,8 @@
           ],
           "pulse": 164,
           "sceneProps": {
-            "flickerLight": true
+            "flickerLight": true,
+            "bootApproach": 1.0
           },
           "colorWash": "crimson",
           "cutaway2d": "under_door_shadows"
@@ -1649,20 +1672,21 @@
             1.0,
             1.06
           ],
-          "sfx": "shutter_rattle",
+          "sfx": "sting",
           "sfxOffsetSec": 0.0,
           "actionSfx": [
             {
-              "sfx": "sting",
-              "offsetSec": 1.8
+              "sfx": "shutter_rattle",
+              "offsetSec": 0.1
             }
           ],
           "pulse": 174,
           "sceneProps": {
-            "showClipboard": false,
+            "showBoots": true,
+            "yellowLanyard": true,
             "showEyes": false,
-            "gapPx": 68,
-            "yellowLanyard": true
+            "showClipboard": false,
+            "gapPx": 155
           },
           "audioMode": "hard_cut_end",
           "colorWash": "crimson",

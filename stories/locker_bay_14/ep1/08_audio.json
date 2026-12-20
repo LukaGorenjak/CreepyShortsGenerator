@@ -21,7 +21,7 @@
   },
   "beats": {
     "lb14_ep1_c1_b1": {
-      "sfx": "bulb_pop",
+      "sfx": "ui_tick_cascade",
       "sfxOffsetSec": 0.0,
       "actionSfx": [
         {
@@ -54,7 +54,7 @@
       "pulse": 112
     },
     "lb14_ep1_c2_b1": {
-      "sfx": "shutter_rattle",
+      "sfx": "heartbeat",
       "sfxOffsetSec": 0.0,
       "actionSfx": [],
       "pulse": 114
@@ -66,11 +66,11 @@
       "pulse": 118
     },
     "lb14_ep1_c2_b3": {
-      "sfx": "clink",
+      "sfx": "heavy_footsteps",
       "sfxOffsetSec": 0.0,
       "actionSfx": [
         {
-          "sfx": "heavy_footsteps",
+          "sfx": "clink",
           "offsetSec": 1.6
         }
       ],
@@ -89,7 +89,7 @@
       "pulse": 116
     },
     "lb14_ep1_c3_b3": {
-      "sfx": "bulb_pop",
+      "sfx": "heavy_footsteps",
       "sfxOffsetSec": 0.0,
       "actionSfx": [],
       "pulse": 108
@@ -106,7 +106,7 @@
       "pulse": 128
     },
     "lb14_ep1_c4_b2": {
-      "sfx": "clink",
+      "sfx": "shutter_rattle",
       "sfxOffsetSec": 0.0,
       "actionSfx": [
         {
@@ -129,7 +129,7 @@
       "pulse": 142
     },
     "lb14_ep1_c5_b2": {
-      "sfx": "heavy_footsteps",
+      "sfx": "shutter_rattle",
       "sfxOffsetSec": 0.0,
       "actionSfx": [
         {
@@ -155,7 +155,8 @@
           "offsetSec": 2.0
         }
       ],
-      "pulse": 156
+      "pulse": 156,
+      "audioMode": "hush_drop"
     },
     "lb14_ep1_c6_b2": {
       "sfx": "riser",
@@ -169,12 +170,12 @@
       "pulse": 164
     },
     "lb14_ep1_c6_b3": {
-      "sfx": "shutter_rattle",
+      "sfx": "sting",
       "sfxOffsetSec": 0.0,
       "actionSfx": [
         {
-          "sfx": "sting",
-          "offsetSec": 1.8
+          "sfx": "shutter_rattle",
+          "offsetSec": 0.1
         }
       ],
       "pulse": 174,

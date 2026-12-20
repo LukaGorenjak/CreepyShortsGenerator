@@ -82,7 +82,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HORROR SHORTS STUDIO v4.7 — Behind The Latch 2D Flagship</title>
+  <title>HORROR SHORTS STUDIO v4.8 — Behind The Latch Studio &amp; Blind Critic QA</title>
   <style>
     :root {{
       --bg: #080b13;
@@ -408,8 +408,11 @@ HTML = f"""<!DOCTYPE html>
       <!-- AUTOMATED FULL-EPISODE QA INSPECTOR -->
       <div class="card">
         <h2>
-          <span>🔍 Auto-QA Episode Inspector (Collision, Framing & Readability)</span>
-          <button id="btnRunAutoQA" class="mini-btn" style="background:#dc2626;color:#fff;border-color:#ef4444;">▶ Scan Full 60s Episode</button>
+          <span>🔍 Auto-QA &amp; Blind Critic Inspector</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnExportCriticSheets" class="mini-btn" style="background:#ca8a04;color:#090d18;border-color:#eab308;font-weight:700;">🎞 Export Critic Sheets (18 Beats)</button>
+            <button id="btnRunAutoQA" class="mini-btn" style="background:#dc2626;color:#fff;border-color:#ef4444;">▶ Scan Full 60s Episode</button>
+          </div>
         </h2>
         <div id="qaSummary" class="qa-summary">Click "Scan Full 60s Episode" to detect chair/wall clipping, seat misalignment, dark frames, or cropped faces.</div>
         <div id="qaFindingsList" class="qa-list"></div>

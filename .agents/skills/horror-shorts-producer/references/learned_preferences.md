@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.21", "totalLearnings": 25, "lastUpdated": "2026-12-20"} -->
+<!-- SKILL_META: {"version": "1.22", "totalLearnings": 26, "lastUpdated": "2026-12-20"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -34,6 +34,7 @@
 - **[2026-12-17 | v1.15 | PROMOTED] Zero-PowerShell 1-Click Browser UI Controls**: Provide 1-click browser UI controls inside index.html (API key input, voice picker, batch/per-beat generation, IndexedDB persistence, and ZIP backup) so the user never needs PowerShell or CLI commands for routine voiceover or export tasks. *(Context: User asked to move ElevenLabs voice generation fully into the studio UI instead of running PowerShell commands.)*
 - **[2026-12-17 | v1.19 | PROMOTED] Update Living HANDOFF.md at Session End**: At the end of every session or milestone before pushing to GitHub, update HANDOFF.md at the repository root with current version, recent changes, confirmed user preferences, and next steps so Remote Projects and future sessions pick up seamlessly. *(Context: User explicitly asked for a living HANDOFF.md file that updates whenever a session ends.)*
 - **[2026-12-17 | v1.20 | PROMOTED] Official Channel Brand: Behind The Latch (@BehindTheLatch)**: Use 'Behind The Latch' (@BehindTheLatch) and hashtag #BehindTheLatch (never #creepydilemmas) across all YouTube, TikTok, and Instagram metadata, descriptions, and branding. *(Context: User chose BehindTheLatch as their official channel name and handle.)*
+- **[2026-12-20 | v1.22] Mandatory Dual Blind Critic Pre-Delivery Gate**: Before presenting any newly created or visually edited horror episode to the user, export real 18-beat contact sheets + full 60s MP4 and run two fresh isolated blind Critics in parallel (Visual Art Director + Ruthless First-Time Viewer, zero code/chat context). Auto-fix all CRITICAL and MAJOR defects and re-verify with fresh blind Critics up to 3 rounds until BOTH pass (0 CRITICAL, 0 MAJOR, score >= 8.5/10). *(Context: User requested an unbiased pre-delivery critic system that watches the whole video, reports defects to the main creator to fix, and only presents the video once polished.)*
 
 ## Explicit Corrections & Anti-Patterns (Never Repeat)
 - **[2026-12-06 | v1.1 | PROMOTED] Reject Primitive Box/Circle Placeholders & Label Crutches**: Never represent props (trainers, lamps, mugs, beds, phones, coats, drains) as plain rectangles/ellipses with text labels pasted on top, and never allow `RULE X` banners to overlap tall focal UIs (`hasRule` dynamic clearance below `y = 515`). *(Context: Visual QA + user feedback on object recognizability.)*
@@ -64,3 +65,4 @@
 - `v1.19` (2026-12-17): [PATTERN/pipeline] Update Living HANDOFF.md at Session End.
 - `v1.20` (2026-12-17): [LIKE/pipeline] Official Channel Brand: Behind The Latch (@BehindTheLatch).
 - `v1.21` (2026-12-20): [AVOID/visual] No Floating Props or Blocky Phone UI in 2D Scenes.
+- `v1.22` (2026-12-20): [PATTERN/pipeline] Mandatory Dual Blind Critic Pre-Delivery Gate.

@@ -296,7 +296,81 @@
     };
   }
 
+  // Render high-res labeled 3x3 Beat Contact Sheets (9 beats/sheet -> 2 sheets for 18-beat ep)
+  // Designed specifically for unbiased Dual Blind Critic multimodal inspection!
+  async function exportCriticContactSheets(timeline, renderFrameAt, prefix) {
+    ensureCanvas();
+    const beats = timeline.beats || [];
+    const cols = 3, rows = 3;
+    const perSheet = cols * rows;
+    const tileW = 540, tileH = 960;
+    const headerH = 38;
+    const pad = 12;
+    const sheetW = pad + cols * (tileW + pad);
+    const sheetH = pad + rows * (tileH + headerH + pad);
+
+    const sheetCanvas = document.createElement('canvas');
+    sheetCanvas.width = sheetW;
+    sheetCanvas.height = sheetH;
+    const sctx = sheetCanvas.getContext('2d', { alpha: false });
+
+    const sheetCount = Math.max(1, Math.ceil(beats.length / perSheet));
+    const filenames = [];
+
+    for (let si = 0; si < sheetCount; si++) {
+      sctx.fillStyle = '#05070d';
+      sctx.fillRect(0, 0, sheetW, sheetH);
+
+      for (let ti = 0; ti < perSheet; ti++) {
+        const bi = si * perSheet + ti;
+        if (bi >= beats.length) break;
+        const item = beats[bi];
+        const beat = item.beat;
+        const sampleP = 0.56;
+        const sampleT = Math.min(timeline.totalDuration - 0.05, item.globalStart + item.dur * sampleP);
+
+        renderFrameAt(qaCtx, sampleT, { exportMode: true });
+
+        const col = ti % cols;
+        const row = Math.floor(ti / cols);
+        const x = pad + col * (tileW + pad);
+        const y = pad + row * (tileH + headerH + pad);
+
+        // Labeled top bar for exact critic citation (beat # + timestamp + beat ID + scene)
+        sctx.fillStyle = '#0f172a';
+        sctx.fillRect(x, y, tileW, headerH);
+        sctx.strokeStyle = '#334155';
+        sctx.lineWidth = 2;
+        sctx.strokeRect(x, y, tileW, tileH + headerH);
+
+        const sceneLbl = beat.cutaway2d || beat.scene || (beat.environment && beat.environment.type) || 'scene';
+        const tag = `#${String(bi + 1).padStart(2, '0')} | t=${sampleT.toFixed(2)}s | ${beat.id} | ${sceneLbl}`;
+        sctx.fillStyle = '#facc15';
+        sctx.font = '700 17px Consolas, monospace';
+        sctx.textAlign = 'left';
+        sctx.textBaseline = 'middle';
+        sctx.fillText(tag.slice(0, 56), x + 10, y + headerH / 2);
+
+        // Draw crisp 0.5x downscaled real 1080x1920 frame
+        sctx.drawImage(qaCanvas, 0, 0, 1080, 1920, x, y + headerH, tileW, tileH);
+      }
+
+      const fname = `${prefix}_ep${timeline.episodeNumber}_critic_sheet${si + 1}.png`;
+      const blob = await new Promise(resolve => sheetCanvas.toBlob(resolve, 'image/png'));
+      if (blob && global.HorrorExporter) {
+        global.HorrorExporter.downloadBlob(blob, fname);
+        filenames.push(fname);
+      }
+      if (si + 1 < sheetCount) {
+        await new Promise(r => setTimeout(r, 260));
+      }
+    }
+
+    return { sheetsExported: filenames.length, filenames, beatsCaptured: beats.length };
+  }
+
   global.HorrorAutoQA = {
-    scanEpisode
+    scanEpisode,
+    exportCriticContactSheets
   };
 })(window);

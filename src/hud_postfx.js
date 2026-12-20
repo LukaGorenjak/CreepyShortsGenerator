@@ -144,6 +144,20 @@
       }
     }
     if (current.length) chunks.push(current);
+
+    // Eliminate any trailing 1-word orphan chunk so no single word flashes unreadable (<0.85s)!
+    if (chunks.length >= 2 && chunks[chunks.length - 1].length === 1) {
+      const prev = chunks[chunks.length - 2];
+      const last = chunks[chunks.length - 1];
+      if (prev.length >= 3) {
+        // Rebalance 3+1 into clean 2+2
+        last.unshift(prev.pop());
+      } else {
+        // Merge 2+1 into 3
+        prev.push(last[0]);
+        chunks.pop();
+      }
+    }
     return chunks;
   }
 
@@ -386,45 +400,48 @@
 
     if (type === 'red_marker_annotation') {
       const cx = cfg.x ?? 540;
-      const cy = cfg.y ?? 940;
-      const r = cfg.radius ?? cfg.r ?? 112;
+      const cy = cfg.y ?? 695;
+      const rx = cfg.rx ?? (cfg.radius ? cfg.radius * 1.4 : 265);
+      const ry = cfg.ry ?? (cfg.radius ? cfg.radius * 0.78 : 88);
       const label = cfg.label || '?';
       const drawP = Math.min(1, Math.max(0, (beatProgress - 0.06) / 0.38));
       if (drawP <= 0) return;
 
       ctx.save();
       ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 10;
+      ctx.lineWidth = 9;
       ctx.lineCap = 'round';
-      ctx.shadowColor = 'rgba(239,68,68,0.65)';
+      ctx.shadowColor = 'rgba(239,68,68,0.68)';
       ctx.shadowBlur = 14;
 
-      // Progressive hand-drawn red marker loop (slightly organic elliptical wobble)
-      const segs = 36;
+      // Wide hand-drawn crimson ellipse framing box labels cleanly without slicing through text!
+      const segs = 42;
       const maxSeg = Math.max(1, Math.floor(segs * drawP));
       ctx.beginPath();
       for (let i = 0; i <= maxSeg; i++) {
         const u = i / segs;
-        const ang = -Math.PI * 0.65 + u * Math.PI * 2.15;
-        const wobR = r * (1 + Math.sin(u * Math.PI * 5) * 0.045);
-        const px = cx + Math.cos(ang) * wobR * 1.18;
-        const py = cy + Math.sin(ang) * wobR * 0.72;
+        const ang = -Math.PI * 0.65 + u * Math.PI * 2.12;
+        const wob = 1 + Math.sin(u * Math.PI * 5) * 0.032;
+        const px = cx + Math.cos(ang) * rx * wob;
+        const py = cy + Math.sin(ang) * ry * wob;
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       }
       ctx.stroke();
 
-      // Animated "?" or label pop above/beside circle
-      if (drawP > 0.45) {
-        const lblAlpha = Math.min(1, (drawP - 0.45) / 0.35);
+      // Animated "?" or label cleanly ABOVE the crimson ellipse (cy - ry - 26)
+      if (drawP > 0.42) {
+        const lblAlpha = Math.min(1, (drawP - 0.42) / 0.35);
         ctx.globalAlpha = lblAlpha;
         ctx.fillStyle = '#ef4444';
         ctx.font = label.length <= 2
-          ? '900 108px "Montserrat", "Arial Black", sans-serif'
-          : '900 46px "Montserrat", "Arial Black", sans-serif';
+          ? '900 96px "Montserrat", "Arial Black", sans-serif'
+          : '900 42px "Montserrat", "Arial Black", sans-serif';
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(String(label).toUpperCase(), cfg.labelX ?? (cx + r * 0.55), cfg.labelY ?? (cy - r * 0.95));
+        ctx.textBaseline = 'bottom';
+        ctx.shadowColor = 'rgba(0,0,0,0.92)';
+        ctx.shadowBlur = 10;
+        ctx.fillText(String(label).toUpperCase(), cfg.labelX ?? cx, cfg.labelY ?? (cy - ry - 26));
       }
       ctx.restore();
     }
@@ -462,39 +479,44 @@
 
     // ---- 1. TOP-LEFT CLOCK + REC INDICATOR ----
     if (isMinimal) {
-      // Minimal viral HUD: borderless glowing red digital clock + subtle badge (no dark pill box!)
+      // Minimal viral HUD lifted cleanly to y=212 with subtle dark translucent pill (NEVER collides with bay labels!)
       ctx.save();
       const clockStr = formatClockMinimal(clip.clockStart, clipLocalTime);
       const unitLbl = (clip.hudUnitLabel || '').toUpperCase().slice(0, 10);
+      const pillH = unitLbl ? 76 : 58;
+      const pillW = 216;
+      const pillX = 52;
+      const pillY = 176;
 
-      // Soft dark-crimson readability halo behind clock
-      const halo = ctx.createRadialGradient(148, 338, 12, 148, 338, 130);
-      halo.addColorStop(0, 'rgba(60,6,10,0.58)');
-      halo.addColorStop(1, 'rgba(60,6,10,0)');
-      ctx.fillStyle = halo;
-      ctx.fillRect(36, 260, 260, 148);
+      ctx.fillStyle = 'rgba(5,7,14,0.74)';
+      ctx.strokeStyle = 'rgba(239,68,68,0.28)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(pillX, pillY, pillW, pillH, 14);
+      ctx.fill();
+      ctx.stroke();
 
       // Subtle blinking REC LED dot
       const recPulse = Math.sin(globalTime * 4.8) > -0.25 ? 0.95 : 0.30;
       ctx.fillStyle = `rgba(239,68,68,${recPulse})`;
       ctx.shadowColor = 'rgba(239,68,68,0.85)';
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = 10;
       ctx.beginPath();
-      ctx.arc(76, 334, 8, 0, Math.PI * 2);
+      ctx.arc(pillX + 26, 206, 7.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Glowing red digital time
+      // Glowing red digital time centered cleanly at y=212
       ctx.fillStyle = '#ef4444';
-      ctx.font = '900 46px "Courier New", monospace';
+      ctx.font = '900 42px "Courier New", monospace';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(clockStr, 98, 336);
+      ctx.fillText(clockStr, pillX + 46, 208);
       ctx.shadowBlur = 0;
 
       if (unitLbl) {
-        ctx.fillStyle = 'rgba(226,232,240,0.62)';
-        ctx.font = '700 18px "Montserrat", monospace';
-        ctx.fillText(unitLbl, 98, 370);
+        ctx.fillStyle = 'rgba(226,232,240,0.72)';
+        ctx.font = '800 16px "Montserrat", monospace';
+        ctx.fillText(unitLbl, pillX + 48, 236);
       }
       ctx.restore();
     } else {
@@ -606,12 +628,12 @@
     // ---- 2b. BEAT-TRIGGERED CONTEXTUAL IN-SCENE OVERLAYS ----
     drawContextualOverlay(ctx, state);
 
-    // ---- 3. SLAMMING RULE ALERT BANNER (y: 432) ----
+    // ---- 3. SLAMMING RULE ALERT BANNER (y: 332 — cleanly below y=212 Minimal HUD clock & above y=465 ceiling props!) ----
     if (beat.rule) {
       const slamP = Math.min(1, beatProgress / 0.14);
       const scale = slamP < 1 ? 1.32 - 0.32 * (1 - Math.pow(1 - slamP, 3)) : 1.0;
       ctx.save();
-      ctx.translate(SAFE_CX, 456);
+      ctx.translate(SAFE_CX, isMinimal ? 332 : 456);
       ctx.scale(scale, scale);
 
       const bw = 790, bh = 84;
@@ -643,15 +665,16 @@
     }
 
     // ---- 4 & 5. SPEAKER TAG + KARAOKE CAPTIONS (suppressed cleanly on wordless climax beats!) ----
-    // Universal YT Shorts + TikTok safe band: speaker y:1018/1038, captions y:1070..1234 (clear of 672px bottom UI!)
+    // Constrained strictly inside x: 64..824 (maxLineW=720, center=444 -> >=22% right-rail clearance!) & y: 1070..1234!
     if (!isWordless) {
+      const CAPTION_CX = 444;
       const capP = typeof state.captionProgress === 'number' ? state.captionProgress : beatProgress;
       const weighted = splitWordsWeighted(beat.text);
-      const baseFontSize = isMinimal ? 68 : 72;
+      const baseFontSize = isMinimal ? 64 : 68;
       const captionFont = isMinimal
         ? `900 ${baseFontSize}px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif`
         : `900 ${baseFontSize}px Impact, "Arial Black", "Segoe UI Black", sans-serif`;
-      const spaceW = isMinimal ? 18 : 20;
+      const spaceW = isMinimal ? 28 : 26;
 
       let activeWordIdx = -1;
       const lines = [];
@@ -674,7 +697,7 @@
 
         ctx.save();
         ctx.font = captionFont;
-        const maxLineW = SAFE_W - 44;
+        const maxLineW = 720;
         let line = [];
         let lineW = 0;
         for (const w of activeChunk) {
@@ -706,7 +729,7 @@
           ctx.shadowColor = 'rgba(0,0,0,0.9)';
           ctx.shadowBlur = 8;
           ctx.fillStyle = beat.highlightColor || '#f87171';
-          ctx.fillText(`— ${label} —`, SAFE_CX, speakerY);
+          ctx.fillText(`— ${label} —`, CAPTION_CX, speakerY);
         } else {
           ctx.font = '900 26px monospace';
           const tw = Math.max(150, ctx.measureText(label.slice(0, 14)).width + 44);
@@ -714,18 +737,18 @@
           ctx.strokeStyle = beat.highlightColor || '#f59e0b';
           ctx.lineWidth = 3.5;
           ctx.beginPath();
-          ctx.roundRect(SAFE_CX - tw / 2, speakerY - 23, tw, 46, 23);
+          ctx.roundRect(CAPTION_CX - tw / 2, speakerY - 23, tw, 46, 23);
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = beat.highlightColor || '#f59e0b';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(label.slice(0, 14), SAFE_CX, speakerY);
+          ctx.fillText(label.slice(0, 14), CAPTION_CX, speakerY);
         }
         ctx.restore();
       }
 
-      // ---- 5. BOLD KARAOKE CAPTIONS (strictly inside YT Shorts/TikTok safe zone y: 1070..1234!) ----
+      // ---- 5. BOLD KARAOKE CAPTIONS (strictly inside x: 64..824, y: 1070..1234!) ----
       if (lines.length) {
         ctx.save();
         ctx.font = captionFont;
@@ -735,18 +758,24 @@
 
         const startY = lines.length === 1 ? 1155 : 1110;
         const lineH = 84;
+        const maxLineW = 720;
 
         lines.forEach((ln, li) => {
-          let curX = SAFE_CX - ln.width / 2;
+          const lnScale = ln.width > maxLineW ? (maxLineW / ln.width) : 1.0;
           const cy = startY + li * lineH;
+
+          ctx.save();
+          ctx.translate(CAPTION_CX, cy);
+          ctx.scale(lnScale, lnScale);
+          let curX = -ln.width / 2;
 
           for (const w of ln.words) {
             const isActive = w.idx === activeWordIdx;
             const isPast = w.idx < activeWordIdx;
-            const popScale = isActive ? (isMinimal ? 1.06 : 1.09) : 1.0;
+            const popScale = isActive ? (isMinimal ? 1.05 : 1.07) : 1.0;
 
             ctx.save();
-            ctx.translate(curX + w.width / 2, cy);
+            ctx.translate(curX + w.width / 2, 0);
             ctx.scale(popScale, popScale);
             ctx.textAlign = 'center';
 
@@ -774,6 +803,7 @@
 
             curX += w.width + spaceW;
           }
+          ctx.restore();
         });
         ctx.restore();
       }

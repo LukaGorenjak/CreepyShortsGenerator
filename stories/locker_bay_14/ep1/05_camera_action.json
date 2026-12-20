@@ -6,7 +6,10 @@
       "scene": "storage_corridor_lights",
       "cutaway2d": "storage_corridor_lights",
       "sceneProps": {
-        "lightsOffCount": 2,
+        "lightsOffRange": [
+          0,
+          3
+        ],
         "bayNumber": "14",
         "silhouetteNear": false,
         "yellowLanyard": false
@@ -20,10 +23,13 @@
       "scene": "storage_corridor_lights",
       "cutaway2d": "storage_corridor_lights",
       "sceneProps": {
-        "lightsOffCount": 4,
+        "lightsOffRange": [
+          2,
+          5
+        ],
         "bayNumber": "14",
         "silhouetteNear": true,
-        "yellowLanyard": true
+        "yellowLanyard": false
       },
       "entities": [
         {
@@ -64,8 +70,9 @@
       "scene": "storage_inside_unit",
       "cutaway2d": "storage_inside_unit",
       "sceneProps": {
+        "unitView": "wide_crouch",
         "sensorBlink": true,
-        "boxGlow": false
+        "lightsOut": false
       },
       "entities": [],
       "actions": []
@@ -76,11 +83,9 @@
       "scene": "building_grid_counter",
       "cutaway2d": "building_grid_counter",
       "sceneProps": {
-        "floors": 6,
-        "cols": 4,
+        "layout": "corridor_floorplan",
         "totalDoors": 24,
-        "targetFloor": 4,
-        "targetCol": 2,
+        "targetBay": 14,
         "targetLabel": "BAY 14",
         "unitWord": "BAYS"
       },
@@ -93,10 +98,13 @@
       "scene": "storage_corridor_lights",
       "cutaway2d": "storage_corridor_lights",
       "sceneProps": {
-        "lightsOffCount": 5,
+        "lightsOffRange": [
+          4,
+          5
+        ],
         "bayNumber": "14",
         "silhouetteNear": true,
-        "yellowLanyard": true
+        "yellowLanyard": false
       },
       "entities": [
         {
@@ -117,8 +125,9 @@
       "scene": "storage_inside_unit",
       "cutaway2d": "storage_inside_unit",
       "sceneProps": {
+        "unitView": "sensor_look_up",
         "sensorBlink": true,
-        "boxGlow": false
+        "lightsOut": false
       },
       "entities": [],
       "actions": []
@@ -129,8 +138,9 @@
       "scene": "storage_inside_unit",
       "cutaway2d": "storage_inside_unit",
       "sceneProps": {
+        "unitView": "behind_boxes_dark",
         "sensorBlink": false,
-        "boxGlow": false
+        "lightsOut": true
       },
       "entities": [],
       "actions": [],
@@ -142,9 +152,13 @@
       "scene": "storage_corridor_lights",
       "cutaway2d": "storage_corridor_lights",
       "sceneProps": {
-        "lightsOffCount": 6,
+        "lowAngleDark": true,
+        "lightsOffRange": [
+          5,
+          6
+        ],
         "bayNumber": "14",
-        "silhouetteNear": false,
+        "silhouetteNear": true,
         "yellowLanyard": false
       },
       "entities": [],
@@ -157,8 +171,10 @@
       "scene": "storage_padlock_breach",
       "cutaway2d": "storage_padlock_breach",
       "sceneProps": {
+        "bayLabel": "BAY 10",
         "cuttersClamped": false,
-        "snapTension": 0.15
+        "testingTap": true,
+        "snapTension": 0.25
       },
       "entities": [],
       "actions": []
@@ -169,7 +185,8 @@
       "scene": "wall_split_blueprint",
       "cutaway2d": "wall_split_blueprint",
       "sceneProps": {
-        "leftLabel": "CORRIDOR",
+        "stage": "approach",
+        "leftLabel": "BAY 11",
         "rightLabel": "BAY 14",
         "jacketColor": "#334155"
       },
@@ -192,8 +209,9 @@
       "scene": "storage_inside_unit",
       "cutaway2d": "storage_inside_unit",
       "sceneProps": {
-        "sensorBlink": true,
-        "boxGlow": false
+        "unitView": "pocket_check_cu",
+        "sensorBlink": false,
+        "lightsOut": true
       },
       "entities": [],
       "actions": []
@@ -213,9 +231,9 @@
       "overlay": {
         "type": "red_marker_annotation",
         "x": 540,
-        "y": 690,
+        "y": 695,
         "radius": 130,
-        "label": "SPARE"
+        "label": "MISSING KEYS"
       }
     },
     "lb14_ep1_c5_b2": {
@@ -224,6 +242,7 @@
       "scene": "wall_split_blueprint",
       "cutaway2d": "wall_split_blueprint",
       "sceneProps": {
+        "stage": "adjacent",
         "leftLabel": "BAY 13",
         "rightLabel": "BAY 14",
         "jacketColor": "#334155"
@@ -247,8 +266,9 @@
       "scene": "storage_inside_unit",
       "cutaway2d": "storage_inside_unit",
       "sceneProps": {
+        "unitView": "box_shadow_tense",
         "sensorBlink": true,
-        "boxGlow": false
+        "lightsOut": true
       },
       "entities": [],
       "actions": [],
@@ -260,7 +280,8 @@
       "scene": "under_door_shadows",
       "cutaway2d": "under_door_shadows",
       "sceneProps": {
-        "flickerLight": true
+        "flickerLight": true,
+        "bootApproach": 0.15
       },
       "entities": [],
       "actions": []
@@ -271,7 +292,8 @@
       "scene": "under_door_shadows",
       "cutaway2d": "under_door_shadows",
       "sceneProps": {
-        "flickerLight": true
+        "flickerLight": true,
+        "bootApproach": 1.0
       },
       "entities": [],
       "actions": []
@@ -282,10 +304,11 @@
       "scene": "storage_roller_gap",
       "cutaway2d": "storage_roller_gap",
       "sceneProps": {
-        "showClipboard": false,
+        "showBoots": true,
+        "yellowLanyard": true,
         "showEyes": false,
-        "gapPx": 68,
-        "yellowLanyard": true
+        "showClipboard": false,
+        "gapPx": 155
       },
       "entities": [
         {

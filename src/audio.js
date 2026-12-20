@@ -144,68 +144,129 @@
 
     switch (sfx) {
       case 'sting': {
-        // Cinematic horror sub-hit + dissonant metallic screech
+        // Heavy industrial metallic sub-slam blackout stinger (zero bright chimes!)
         const sub = ctx.createOscillator();
         const subG = ctx.createGain();
         sub.type = 'sine';
-        sub.frequency.setValueAtTime(105, t);
-        sub.frequency.exponentialRampToValueAtTime(30, t + 0.55);
+        sub.frequency.setValueAtTime(115, t);
+        sub.frequency.exponentialRampToValueAtTime(28, t + 0.52);
         subG.gain.setValueAtTime(0.001, t);
-        subG.gain.linearRampToValueAtTime(0.75, t + 0.015);
-        subG.gain.exponentialRampToValueAtTime(0.001, t + 1.15);
+        subG.gain.linearRampToValueAtTime(0.92, t + 0.008);
+        subG.gain.exponentialRampToValueAtTime(0.001, t + 1.10);
         sub.connect(subG); subG.connect(dest);
-        sub.start(t); sub.stop(t + 1.2);
+        sub.start(t); sub.stop(t + 1.15);
 
-        // Tritone metallic shriek
-        for (const freq of [622, 880, 1244]) {
+        const sub2 = ctx.createOscillator();
+        const sub2G = ctx.createGain();
+        sub2.type = 'triangle';
+        sub2.frequency.setValueAtTime(78, t);
+        sub2.frequency.exponentialRampToValueAtTime(24, t + 0.45);
+        const sub2Lp = ctx.createBiquadFilter();
+        sub2Lp.type = 'lowpass'; sub2Lp.frequency.value = 140;
+        sub2G.gain.setValueAtTime(0.001, t);
+        sub2G.gain.linearRampToValueAtTime(0.42, t + 0.01);
+        sub2G.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
+        sub2.connect(sub2Lp); sub2Lp.connect(sub2G); sub2G.connect(dest);
+        sub2.start(t); sub2.stop(t + 0.90);
+
+        // Heavy dark metallic door-slam noise impact
+        const slam = ctx.createBufferSource();
+        slam.buffer = noiseBuf;
+        const slamLp = ctx.createBiquadFilter();
+        slamLp.type = 'lowpass';
+        slamLp.frequency.setValueAtTime(1150, t);
+        slamLp.frequency.exponentialRampToValueAtTime(240, t + 0.34);
+        const slamG = ctx.createGain();
+        slamG.gain.setValueAtTime(0.72, t);
+        slamG.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+        slam.connect(slamLp); slamLp.connect(slamG); slamG.connect(dest);
+        slam.start(t); slam.stop(t + 0.40);
+
+        // Dark iron-sheet body slap
+        const iron = ctx.createBufferSource();
+        iron.buffer = noiseBuf;
+        const ironBp = ctx.createBiquadFilter();
+        ironBp.type = 'bandpass'; ironBp.frequency.value = 520; ironBp.Q.value = 2.0;
+        const ironG = ctx.createGain();
+        ironG.gain.setValueAtTime(0.44, t);
+        ironG.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+        iron.connect(ironBp); ironBp.connect(ironG); ironG.connect(dest);
+        iron.start(t); iron.stop(t + 0.30);
+
+        // Brief dissonant low brass/iron cluster (C2 + C#2 + F#2, heavily low-passed)
+        const brassLp = ctx.createBiquadFilter();
+        brassLp.type = 'lowpass';
+        brassLp.frequency.setValueAtTime(640, t);
+        brassLp.frequency.exponentialRampToValueAtTime(175, t + 0.85);
+        brassLp.Q.value = 1.6;
+        brassLp.connect(dest);
+
+        for (const freq of [65.4, 69.3, 92.5]) {
           const osc = ctx.createOscillator();
-          const f = ctx.createBiquadFilter();
           const g = ctx.createGain();
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(freq, t);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.94, t + 0.95);
-          f.type = 'bandpass';
-          f.frequency.value = freq * 1.4;
-          f.Q.value = 5;
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.96, t + 0.85);
           g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(0.14, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
-          osc.connect(f); f.connect(g); g.connect(dest);
-          osc.start(t); osc.stop(t + 1.0);
+          g.gain.linearRampToValueAtTime(0.16, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
+          osc.connect(g); g.connect(brassLp);
+          osc.start(t); osc.stop(t + 0.90);
         }
-
-        // Sharp transient noise burst
-        const n = ctx.createBufferSource();
-        n.buffer = noiseBuf;
-        const nf = ctx.createBiquadFilter();
-        nf.type = 'highpass'; nf.frequency.value = 1800;
-        const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.32, t);
-        ng.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
-        n.connect(nf); nf.connect(ng); ng.connect(dest);
-        n.start(t); n.stop(t + 0.3);
         break;
       }
 
       case 'creak': {
-        // Metallic / wooden slow eerie creak
-        for (let i = 0; i < 4; i++) {
-          const ct = t + i * 0.22;
-          const osc = ctx.createOscillator();
-          const f = ctx.createBiquadFilter();
-          const g = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(210 + i * 42, ct);
-          osc.frequency.linearRampToValueAtTime(155 + i * 28, ct + 0.2);
-          f.type = 'bandpass';
-          f.frequency.value = 780 + i * 160;
-          f.Q.value = 9;
-          g.gain.setValueAtTime(0.001, ct);
-          g.gain.linearRampToValueAtTime(0.16, ct + 0.04);
-          g.gain.exponentialRampToValueAtTime(0.001, ct + 0.22);
-          osc.connect(f); f.connect(g); g.connect(dest);
-          osc.start(ct); osc.stop(ct + 0.24);
-        }
+        // Single dark, subtle slow wood/metal stress groan (zero repeating laugh rhythm!)
+        const dur = Math.min(1.45, Math.max(0.75, (beatDur || 1.2) * 0.65));
+
+        // Dark filtered brown-ish friction noise sweeping 180 -> 390 -> 240 Hz
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 460;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(180, t);
+        bp.frequency.linearRampToValueAtTime(390, t + dur * 0.52);
+        bp.frequency.linearRampToValueAtTime(230, t + dur);
+        bp.Q.value = 3.2;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.001, t);
+        ng.gain.linearRampToValueAtTime(0.24, t + dur * 0.28);
+        ng.gain.linearRampToValueAtTime(0.19, t + dur * 0.68);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        n.connect(lp); lp.connect(bp); bp.connect(ng); ng.connect(dest);
+        n.start(t); n.stop(t + dur + 0.04);
+
+        // Subtle low structural weight groan
+        const groan = ctx.createOscillator();
+        const glp = ctx.createBiquadFilter();
+        const gg = ctx.createGain();
+        groan.type = 'triangle';
+        groan.frequency.setValueAtTime(76, t);
+        groan.frequency.exponentialRampToValueAtTime(56, t + dur);
+        glp.type = 'lowpass'; glp.frequency.value = 150;
+        gg.gain.setValueAtTime(0.001, t);
+        gg.gain.linearRampToValueAtTime(0.15, t + dur * 0.30);
+        gg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        groan.connect(glp); glp.connect(gg); gg.connect(dest);
+        groan.start(t); groan.stop(t + dur + 0.04);
+
+        // Faint dark resonant metal/wood friction undertone
+        const grit = ctx.createBufferSource();
+        grit.buffer = noiseBuf;
+        const gbp = ctx.createBiquadFilter();
+        gbp.type = 'bandpass';
+        gbp.frequency.setValueAtTime(310, t);
+        gbp.frequency.linearRampToValueAtTime(490, t + dur * 0.65);
+        gbp.Q.value = 5.0;
+        const gritG = ctx.createGain();
+        gritG.gain.setValueAtTime(0.001, t);
+        gritG.gain.linearRampToValueAtTime(0.075, t + dur * 0.42);
+        gritG.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.92);
+        grit.connect(gbp); gbp.connect(gritG); gritG.connect(dest);
+        grit.start(t); grit.stop(t + dur + 0.04);
         break;
       }
 
@@ -230,53 +291,100 @@
       }
 
       case 'riser': {
+        // Dark cinema sub-bass pressure swell + dark low-passed air/metal rush (zero UFO siren!)
         const dur = Math.min(3.2, Math.max(1.4, (beatDur || 3.0) - 0.1));
-        const osc = ctx.createOscillator();
-        const f = ctx.createBiquadFilter();
-        const g = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(65, t);
-        osc.frequency.exponentialRampToValueAtTime(340, t + dur);
-        f.type = 'bandpass';
-        f.frequency.setValueAtTime(180, t);
-        f.frequency.exponentialRampToValueAtTime(2200, t + dur);
-        f.Q.value = 3.5;
-        g.gain.setValueAtTime(0.001, t);
-        g.gain.exponentialRampToValueAtTime(0.28, t + dur * 0.92);
-        g.gain.linearRampToValueAtTime(0.001, t + dur);
-        osc.connect(f); f.connect(g); g.connect(dest);
-        osc.start(t); osc.stop(t + dur + 0.05);
 
+        // 1. Deep sub-bass pressure swell (42 -> 58 Hz sine + beating triangle)
+        const subLp = ctx.createBiquadFilter();
+        subLp.type = 'lowpass'; subLp.frequency.value = 135;
+        subLp.connect(dest);
+
+        for (const [type, f0, f1, amp] of [['sine', 42, 58, 0.42], ['triangle', 42.8, 59.2, 0.18]]) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f0, t);
+          osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.exponentialRampToValueAtTime(amp, t + dur * 0.93);
+          g.gain.linearRampToValueAtTime(0.001, t + dur);
+          osc.connect(g); g.connect(subLp);
+          osc.start(t); osc.stop(t + dur + 0.04);
+        }
+
+        // 2. Dark low-passed air/metal tension rush (strictly 140 -> 880 Hz, capped <960 Hz)
         const n = ctx.createBufferSource();
         n.buffer = noiseBuf;
-        const nf = ctx.createBiquadFilter();
-        nf.type = 'bandpass';
-        nf.frequency.setValueAtTime(300, t);
-        nf.frequency.exponentialRampToValueAtTime(3600, t + dur);
-        nf.Q.value = 2.0;
+        n.loop = true;
+        const nbp = ctx.createBiquadFilter();
+        nbp.type = 'bandpass';
+        nbp.frequency.setValueAtTime(140, t);
+        nbp.frequency.exponentialRampToValueAtTime(880, t + dur);
+        nbp.Q.value = 1.6;
+        const nCeil = ctx.createBiquadFilter();
+        nCeil.type = 'lowpass'; nCeil.frequency.value = 960;
         const ng = ctx.createGain();
         ng.gain.setValueAtTime(0.001, t);
-        ng.gain.exponentialRampToValueAtTime(0.22, t + dur * 0.94);
+        ng.gain.exponentialRampToValueAtTime(0.26, t + dur * 0.94);
         ng.gain.linearRampToValueAtTime(0.001, t + dur);
-        n.connect(nf); nf.connect(ng); ng.connect(dest);
-        n.start(t); n.stop(t + dur + 0.05);
+        n.connect(nbp); nbp.connect(nCeil); nCeil.connect(ng); ng.connect(dest);
+        n.start(t); n.stop(t + dur + 0.04);
+
+        // 3. Ominous low minor-2nd pressure undertone (55Hz + 58.3Hz heavily low-passed)
+        const darkLp = ctx.createBiquadFilter();
+        darkLp.type = 'lowpass';
+        darkLp.frequency.setValueAtTime(150, t);
+        darkLp.frequency.linearRampToValueAtTime(300, t + dur);
+        darkLp.connect(dest);
+        for (const freq of [55, 58.3]) {
+          const d = ctx.createOscillator();
+          const dg = ctx.createGain();
+          d.type = 'sawtooth';
+          d.frequency.value = freq;
+          dg.gain.setValueAtTime(0.001, t);
+          dg.gain.exponentialRampToValueAtTime(0.085, t + dur * 0.92);
+          dg.gain.linearRampToValueAtTime(0.001, t + dur);
+          d.connect(dg); dg.connect(darkLp);
+          d.start(t); d.stop(t + dur + 0.04);
+        }
         break;
       }
 
       case 'clink': {
-        // Metallic brass chain/key clink
-        for (const [delay, partials] of [[0, [2420, 3680, 5140]], [0.16, [2860, 4120]]]) {
-          for (const freq of partials) {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.value = freq;
-            g.gain.setValueAtTime(0.001, t + delay);
-            g.gain.linearRampToValueAtTime(0.11, t + delay + 0.006);
-            g.gain.exponentialRampToValueAtTime(0.001, t + delay + 0.28);
-            osc.connect(g); g.connect(dest);
-            osc.start(t + delay); osc.stop(t + delay + 0.3);
-          }
+        // Cold, gritty, short damped industrial steel foley (zero musical keychain chime!)
+        // 1. Short crisp metallic noise burst (1200-2800 Hz)
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 1850; bp.Q.value = 2.4;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.36, t);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+        n.connect(bp); bp.connect(ng); ng.connect(dest);
+        n.start(t); n.stop(t + 0.06);
+
+        // 2. Low damped steel body thud (220 -> 95 Hz)
+        const body = ctx.createOscillator();
+        const bg = ctx.createGain();
+        body.type = 'sine';
+        body.frequency.setValueAtTime(220, t);
+        body.frequency.exponentialRampToValueAtTime(95, t + 0.06);
+        bg.gain.setValueAtTime(0.34, t);
+        bg.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+        body.connect(bg); bg.connect(dest);
+        body.start(t); body.stop(t + 0.09);
+
+        // 3. Tiny 35ms inharmonic brass/steel tick (zero long ringing)
+        for (const [freq, amp] of [[1410, 0.07], [2190, 0.055]]) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(amp, t + 0.003);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+          osc.connect(g); g.connect(dest);
+          osc.start(t); osc.stop(t + 0.045);
         }
         break;
       }
@@ -473,8 +581,53 @@
       }
 
       case 'bolt_latch': {
-        triggerSfx(ctx, dest, noiseBuf, 'clink', t, 0.3);
-        triggerSfx(ctx, dest, noiseBuf, 'bang', t + 0.12, 0.3);
+        // Cold industrial steel bolt slide + dull heavy lock engage (zero bright double-beep!)
+        const slide = ctx.createBufferSource();
+        slide.buffer = noiseBuf;
+        const sbp = ctx.createBiquadFilter();
+        sbp.type = 'bandpass';
+        sbp.frequency.setValueAtTime(950, t);
+        sbp.frequency.linearRampToValueAtTime(1550, t + 0.09);
+        sbp.Q.value = 2.6;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.24, t + 0.015);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+        slide.connect(sbp); sbp.connect(sg); sg.connect(dest);
+        slide.start(t); slide.stop(t + 0.11);
+
+        const seatT = t + 0.085;
+        const thud = ctx.createOscillator();
+        const tg = ctx.createGain();
+        thud.type = 'sine';
+        thud.frequency.setValueAtTime(195, seatT);
+        thud.frequency.exponentialRampToValueAtTime(62, seatT + 0.095);
+        tg.gain.setValueAtTime(0.54, seatT);
+        tg.gain.exponentialRampToValueAtTime(0.001, seatT + 0.12);
+        thud.connect(tg); tg.connect(dest);
+        thud.start(seatT); thud.stop(seatT + 0.14);
+
+        const snap = ctx.createBufferSource();
+        snap.buffer = noiseBuf;
+        const snbp = ctx.createBiquadFilter();
+        snbp.type = 'bandpass'; snbp.frequency.value = 1650; snbp.Q.value = 2.5;
+        const sng = ctx.createGain();
+        sng.gain.setValueAtTime(0.36, seatT);
+        sng.gain.exponentialRampToValueAtTime(0.001, seatT + 0.040);
+        snap.connect(snbp); snbp.connect(sng); sng.connect(dest);
+        snap.start(seatT); snap.stop(seatT + 0.055);
+
+        for (const [freq, amp] of [[1320, 0.065], [2080, 0.05]]) {
+          const tk = ctx.createOscillator();
+          const tkg = ctx.createGain();
+          tk.type = 'triangle';
+          tk.frequency.value = freq;
+          tkg.gain.setValueAtTime(0.001, seatT);
+          tkg.gain.linearRampToValueAtTime(amp, seatT + 0.003);
+          tkg.gain.exponentialRampToValueAtTime(0.001, seatT + 0.032);
+          tk.connect(tkg); tkg.connect(dest);
+          tk.start(seatT); tk.stop(seatT + 0.042);
+        }
         break;
       }
 
@@ -852,22 +1005,38 @@
       }
 
       case 'ui_tick_cascade': {
-        // Rapid crisp infographic counter blips (e.g. 4 -> 20 -> 32 DOORS lighting up)
-        const span = Math.min(1.6, Math.max(0.55, (beatDur || 1.6) * 0.68));
-        const count = 14;
+        // Subtle crisp mechanical electrical relay / breaker clicks (zero arcade melody!)
+        const span = Math.min(1.5, Math.max(0.55, (beatDur || 1.5) * 0.65));
+        const count = 11;
+        const relayBandHz = [740, 860, 680, 920, 780, 1020, 710, 890, 760, 960, 840];
         for (let i = 0; i < count; i++) {
           const frac = i / Math.max(1, count - 1);
-          const tt = t + Math.pow(frac, 0.88) * span;
+          const tt = t + Math.pow(frac, 0.92) * span;
           const isFinal = i === count - 1;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = isFinal ? 'sine' : 'triangle';
-          osc.frequency.value = isFinal ? 1760 : (780 + frac * 780);
-          g.gain.setValueAtTime(0.001, tt);
-          g.gain.linearRampToValueAtTime(isFinal ? 0.22 : 0.12, tt + 0.004);
-          g.gain.exponentialRampToValueAtTime(0.001, tt + (isFinal ? 0.18 : 0.036));
-          osc.connect(g); g.connect(dest);
-          osc.start(tt); osc.stop(tt + (isFinal ? 0.20 : 0.045));
+
+          // Tiny 10ms filtered dark mechanical switch click
+          const n = ctx.createBufferSource();
+          n.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = relayBandHz[i % relayBandHz.length];
+          bp.Q.value = 2.8;
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(isFinal ? 0.24 : 0.15, tt);
+          ng.gain.exponentialRampToValueAtTime(0.001, tt + (isFinal ? 0.022 : 0.011));
+          n.connect(bp); bp.connect(ng); ng.connect(dest);
+          n.start(tt); n.stop(tt + (isFinal ? 0.030 : 0.018));
+
+          // Subtle damped solenoid body thump
+          const sol = ctx.createOscillator();
+          const sg = ctx.createGain();
+          sol.type = 'sine';
+          sol.frequency.setValueAtTime(isFinal ? 135 : 155, tt);
+          sol.frequency.exponentialRampToValueAtTime(isFinal ? 52 : 76, tt + (isFinal ? 0.038 : 0.018));
+          sg.gain.setValueAtTime(isFinal ? 0.24 : 0.11, tt);
+          sg.gain.exponentialRampToValueAtTime(0.001, tt + (isFinal ? 0.045 : 0.022));
+          sol.connect(sg); sg.connect(dest);
+          sol.start(tt); sol.stop(tt + (isFinal ? 0.055 : 0.028));
         }
         break;
       }
@@ -1307,21 +1476,21 @@
       ostinatoBus.gain.setValueAtTime(droneVolume * 0.9, ostHoldEnd);
       ostinatoBus.gain.linearRampToValueAtTime(0.001, ctxStart + duration);
 
-      // Warm dark LPF keeps ostinato safely underneath narrator vocal presence (never fights 800Hz-4kHz)
+      // Deep, subby dark cinema LPF (strictly <= 220 Hz) — suffocating film-score pulse, zero drum ticks
       const ostLp = ctx.createBiquadFilter();
       ostLp.type = 'lowpass';
-      const lpStart = 240 + 150 * Math.max(0, Math.min(1, windowStartSec / totalDur));
-      const lpEnd = 240 + 150 * Math.max(0, Math.min(1, windowEndSec / totalDur));
+      const lpStart = 145 + 70 * Math.max(0, Math.min(1, windowStartSec / totalDur));
+      const lpEnd = 145 + 70 * Math.max(0, Math.min(1, windowEndSec / totalDur));
       ostLp.frequency.setValueAtTime(lpStart, ctxStart);
       ostLp.frequency.linearRampToValueAtTime(lpEnd, ctxStart + duration);
-      ostLp.Q.value = 2.1;
+      ostLp.Q.value = 1.5;
 
       ostinatoBus.connect(ostLp);
       ostLp.connect(duckGain);
 
       const bpm = 110;
       const stepSec = 60 / bpm / 2; // eighth-note pulse (~0.2727s)
-      const rootHz = Math.max(44, Math.min(62, (baseFreq || 42) * 1.25)); // dark ~52-55Hz thriller root
+      const rootHz = Math.max(42, Math.min(58, (baseFreq || 42) * 1.15)); // deep dark ~48-55Hz sub root
       // Minor-key phrygian/thriller 8-step ostinato contour (root, root, b3, root, 4th, root, b2, root)
       const ratios = [1.0, 1.0, 1.1892, 1.0, 1.3348, 1.0, 1.0595, 1.0];
       const firstIdx = Math.ceil(windowStartSec / stepSec);
@@ -1351,39 +1520,24 @@
         const tension = Math.max(0.15, Math.min(1.0, 0.28 + pulseVal * 0.42 + arcProgress * 0.22 + shakeBoost));
 
         const stepInBar = ((si % 8) + 8) % 8;
-        const accent = stepInBar === 0 ? 1.0 : (stepInBar === 4 ? 0.82 : 0.62);
+        const accent = stepInBar === 0 ? 1.0 : (stepInBar === 4 ? 0.82 : 0.60);
         const noteFreq = rootHz * ratios[stepInBar];
-        const noteDur = stepSec * 0.78;
+        const noteDur = stepSec * 0.84;
         const t0 = ctxStart + localT;
 
-        // Muted dark synth-bass pulse (triangle body + gentle saw edge)
+        // Deep subby dark film-score pulse (smooth triangle/sine body, zero bright ticks)
         const osc = ctx.createOscillator();
         const og = ctx.createGain();
-        osc.type = stepInBar % 2 === 0 ? 'sawtooth' : 'triangle';
+        osc.type = stepInBar % 2 === 0 ? 'triangle' : 'sine';
         osc.frequency.setValueAtTime(noteFreq, t0);
-        const peak = (0.14 + tension * 0.14) * accent;
+        const peak = (0.15 + tension * 0.14) * accent;
         og.gain.setValueAtTime(0.001, t0);
-        og.gain.linearRampToValueAtTime(peak, t0 + 0.012);
+        og.gain.linearRampToValueAtTime(peak, t0 + 0.022);
         og.gain.exponentialRampToValueAtTime(0.001, t0 + noteDur);
         osc.connect(og);
         og.connect(ostinatoBus);
         osc.start(t0);
         osc.stop(t0 + noteDur + 0.02);
-
-        // Subtle muted thriller clock-tick on quarter-note beats when tension builds
-        if (stepInBar % 2 === 0 && tension >= 0.42) {
-          const tk = ctx.createBufferSource();
-          tk.buffer = noiseBuf;
-          const tkf = ctx.createBiquadFilter();
-          tkf.type = 'bandpass';
-          tkf.frequency.value = stepInBar === 0 ? 1950 : 1450;
-          tkf.Q.value = 5.0;
-          const tkg = ctx.createGain();
-          tkg.gain.setValueAtTime(0.045 * tension * accent, t0);
-          tkg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.022);
-          tk.connect(tkf); tkf.connect(tkg); tkg.connect(ostinatoBus);
-          tk.start(t0); tk.stop(t0 + 0.03);
-        }
       }
     }
 
