@@ -31,7 +31,7 @@
 ---
 
 ## Pass 3 — Cross-Part Continuity & Cliffhanger Snap Audit
-- **Reverse Rule Countdown:** Part 1 (`RULE 3: STAY STILL WHEN SENSORS ARM`) → Part 2 (`RULE 2: RETURN ALL TAGGED ITEMS`) → Part 3 (`RULE 1: NEVER LEAVE A BOOTH UNLOCKED`).
+- **Sequential Rule Progression:** Part 1 (`RULE 1: STAY STILL WHEN SENSORS ARM`) → Part 2 (`RULE 2: RETURN ALL TAGGED ITEMS`) → Part 3 (`RULE 3: NEVER LEAVE A BOOTH UNLOCKED`).
 - **Coat & Tag Continuity:**
   - Part 1: On Hook 6 (`ITEMS: 3`) → Vanishes (`ITEMS: 4`) → Returned over door (`c5_b3` & `c6_b3`).
   - Part 2: Hannah grabs coat leaving Booth 6 (`c1_b2`) → Wears coat to Exit Gate (`c4_b1–b2`) → Finds blinking red RFID tag (`ITEM 4/4`) pinned inside burgundy pocket (`c4_b3`, `c5_b1`).

@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-21` | **Current Version / Tag:** `v5.4-fitting-room-6-trilogy` | **Memory:** `v1.24` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-21` | **Current Version / Tag:** `v5.4-fitting-room-6-trilogy` | **Memory:** `v1.25` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -8,7 +8,7 @@
 Before writing stories, editing code, or building episodes:
 1. Read **`AGENTS.md`** (repo rules, workflow, and build verification).
 2. Read **`.agents/skills/horror-story-director/SKILL.md`** (original 3-part serialized cliffhanger story craft).
-3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including **Section 6** Grounded 2.5D/Phone craft & **Section 7** Dual Selectable Stalker Looks), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.24`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
+3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including **Section 6** Grounded 2.5D/Phone craft & **Section 7** Dual Selectable Stalker Looks), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.25`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
 4. **Brand Lock:** Always use **`@BehindTheLatch`** / **`#BehindTheLatch`** — **NEVER** `#creepydilemmas`.
 5. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
 
@@ -81,6 +81,7 @@ Before writing stories, editing code, or building episodes:
     - **Round 2 → Round 3 Scores:** Ep2 Visual **`4.3 → 4.8`**, Ep2 Viewer **`5.4 → 5.5`**, Ep3 Visual **`4.4 → 4.25`**, Ep3 Viewer **`5.6 → 5.9`** (capped at Round 3 below `8.5` auto-pass bar; open non-critical polish items logged transparently above).
   - Applied final surgical visual polish pass resolving all 5 Round 3 `CRITICAL` artifacts & continuity bugs: extended `drawArticulatedHand5` sleeves (`1280px`) and under-desk forearms to eliminate all severed floating arms, lifted the brass shutter fob clearly off the dark desk during lamp click-out, dropped Floorwalker's inverted collar/tie below `deskLipY=496` with readable Hannah rim silhouette in `lean_over_half`, enlarged held `ITEM 4/4` RFID tag + connected sleeve in `face_red_realization`, boosted `rail_shove` push recoil & `coat_yank_cliffhanger` collar grip, tightened floor blueprint inside `x: 52..788` with `fwPos` advancing to `0.52`, and boosted `empty_booth_finale` contrast with an overhead amber strip light + wall-mounted `CUSTOMERS: 0` LED display.
   - Verified clean build: `16/16` JS modules `node --check` clean, `index.html` (`1829.3 KB`, `5 stories, 17 episodes`), Auto-QA **`0 errors, 0 warnings` across 90 frames** on BOTH Part 2 and Part 3, `0` uncaught JS console errors, and `classic`/`uncanny` Stalker Look toggle verified.
+  - **Follow-up fix (`v1.25` promoted):** Updated `FITTING ROOM 6` survival rules to forward sequential order (`Rule 1` in Part 1 `fr6_ep1_c1_b3` → `Rule 2` in Part 2 → `Rule 3` in Part 3 `fr6_ep3_c3_b3`), rebuilt bundles & `index.html`, and consolidated `v1.7`, `v1.17`, and `v1.25` into `horror-shorts-producer/SKILL.md` (marked `[PROMOTED]`).
 - **`2026-12-20` (`v5.3-fitting-room-6`):**
   - Created brand-new 60s (`18` beats) `@BehindTheLatch` 2D survival-horror pilot **`FITTING ROOM 6 (10:44 P.M.) — PART 1: GARMENT CHECK`** (`stories/fitting_room_6/` with `lore_wiki.md` + 3-pass `script_doctor_report.md` → `episodes/fittingroom6_ep1_bundle.json`, default `classic` Maniac look, switchable to `uncanny`).
   - Built 6 bespoke 2D fitting-room scenes (`src/art_scenes_fitting.js`: `fitting_booth_interior`, `fitting_threeway_mirror`, `fitting_door_gap`, `fitting_corridor_blueprint`, `fitting_phone_alarm`, `fitting_latch_hook_macro`) + 4 cinema retail foley SFX (`rail_wheel_squeak`, `hanger_clink`, `store_chime`, `latch_unlock` in `src/audio.js` & `merge_directors.py`).

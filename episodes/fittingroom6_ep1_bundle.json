@@ -229,16 +229,16 @@
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
-          "rule": "RULE 3: STAY STILL WHEN SENSORS ARM",
+          "rule": "RULE 1: STAY STILL WHEN SENSORS ARM",
           "highlightColor": "#FF4D2E",
-          "text": "The ceiling sensor blinks red. Rule three: never move when armed.",
+          "text": "The ceiling sensor blinks red. Rule one: never move when armed.",
           "elevenLabsSettings": {
             "stability": 0.44,
             "similarity_boost": 0.78,
             "style": 0.22,
             "speed": 1.02
           },
-          "elevenLabsPromptText": "The ceiling sensor blinks red. Rule three: never move when armed.",
+          "elevenLabsPromptText": "The ceiling sensor blinks red. Rule one: never move when armed.",
           "environment": {
             "type": "small_room",
             "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"

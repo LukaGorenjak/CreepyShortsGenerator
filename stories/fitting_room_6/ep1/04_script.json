@@ -30,9 +30,9 @@
           "dur": 3.4,
           "speakerCharacterId": "narrator",
           "speakerTag": "",
-          "rule": "RULE 3: STAY STILL WHEN SENSORS ARM",
+          "rule": "RULE 1: STAY STILL WHEN SENSORS ARM",
           "highlightColor": "#FF4D2E",
-          "text": "The ceiling sensor blinks red. Rule three: never move when armed.",
+          "text": "The ceiling sensor blinks red. Rule one: never move when armed.",
           "visualNote": "2D fitting_booth_interior"
         }
       ]

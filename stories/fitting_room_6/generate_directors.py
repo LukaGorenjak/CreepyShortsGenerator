@@ -80,7 +80,7 @@ EPISODES = [
         "yt_title": "10:44 PM: Locked Inside Fitting Room 6 After Closing 🔒",
         "desc": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6—and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
         "clock": [22, 44, 0],
-        "rules": ["RULE 3: STAY STILL WHEN SENSORS ARM."],
+        "rules": ["RULE 1: STAY STILL WHEN SENSORS ARM."],
         "clips": [
             ("10:44 P.M.", 96, None, None, [
                 B("fr6_ep1_c1_b1", 3.3, "10:44 p.m. Store shutters slam shut while you're in Fitting Room Six.",
@@ -89,9 +89,9 @@ EPISODES = [
                 B("fr6_ep1_c1_b2", 3.3, "Emergency strips flicker amber. Your coat hangs on hook six.",
                   "fitting_threeway_mirror", {"coatOnHook": True, "itemsCount": 3, "doorCrack": 0.0, "latchVacant": False, "alarmGlow": False},
                   "buzz", [{"sfx": "hanger_clink", "offsetSec": 1.4}], 102, "#FACC15", env="booth_inside"),
-                B("fr6_ep1_c1_b3", 3.4, "The ceiling sensor blinks red. Rule three: never move when armed.",
+                B("fr6_ep1_c1_b3", 3.4, "The ceiling sensor blinks red. Rule one: never move when armed.",
                   "fitting_booth_interior", {"pose": "sensor_look_up", "coatOnHook": True, "itemsCount": 3, "pirArmed": True, "pirPulse": True},
-                  "ding", [{"sfx": "heartbeat", "offsetSec": 1.3}], 108, "#FF4D2E", rule="RULE 3: STAY STILL WHEN SENSORS ARM", env="booth_inside"),
+                  "ding", [{"sfx": "heartbeat", "offsetSec": 1.3}], 108, "#FF4D2E", rule="RULE 1: STAY STILL WHEN SENSORS ARM", env="booth_inside"),
             ]),
             ("BOOTH 1 TO 6", 108, "hard_cut", None, [
                 B("fr6_ep1_c2_b1", 3.3, "Down the corridor, metal rail wheels squeak across oak floorboards.",
@@ -273,7 +273,7 @@ EPISODES = [
         "yt_title": "10:46 PM: Fitting Room 6 Finale — Why The Shutters Locked At 10:44",
         "desc": "Part 3 FINALE of FITTING ROOM 6 (10:46 p.m.). You drop the tagged coat and beat the security gate—then read the 10:44 closing log on the desk monitor. #BehindTheLatch #horror #shortstory #shorts",
         "clock": [22, 46, 0],
-        "rules": ["RULE 1: NEVER LEAVE A BOOTH UNLOCKED."],
+        "rules": ["RULE 3: NEVER LEAVE A BOOTH UNLOCKED."],
         "clips": [
             ("DROP THE COAT", 132, "hard_cut", None, [
                 B("fr6_ep3_c1_b1", 3.3, "10:46 p.m. Trapped in the store, you whip your coat into his face.",
@@ -315,7 +315,7 @@ EPISODES = [
                 B("fr6_ep3_c3_b3", 3.4, "Store closed at 10:30. He locked shutters at 10:44.",
                   "fitting_cctv_monitor", {"mode": "timestamp_twist"},
                   "store_chime", [{"sfx": "heartbeat", "offsetSec": 1.4}],
-                  154, "#FF4D2E", rule="RULE 1: NEVER LEAVE A BOOTH UNLOCKED", env="sales_floor", hud_unit="CASH DESK"),
+                  154, "#FF4D2E", rule="RULE 3: NEVER LEAVE A BOOTH UNLOCKED", env="sales_floor", hud_unit="CASH DESK"),
             ]),
             ("THE SIXTH COAT", 156, "hard_cut", None, [
                 B("fr6_ep3_c4_b1", 3.3, "Chrome wheels glide past the kick-plate and stop dead.",

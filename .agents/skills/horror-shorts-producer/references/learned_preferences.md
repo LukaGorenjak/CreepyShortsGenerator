@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.24", "totalLearnings": 28, "lastUpdated": "2026-12-20"} -->
+<!-- SKILL_META: {"version": "1.25", "totalLearnings": 29, "lastUpdated": "2026-12-21"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -40,9 +40,10 @@
 
 ## Explicit Corrections & Anti-Patterns (Never Repeat)
 - **[2026-12-06 | v1.1 | PROMOTED] Reject Primitive Box/Circle Placeholders & Label Crutches**: Never represent props (trainers, lamps, mugs, beds, phones, coats, drains) as plain rectangles/ellipses with text labels pasted on top, and never allow `RULE X` banners to overlap tall focal UIs (`hasRule` dynamic clearance below `y = 515`). *(Context: Visual QA + user feedback on object recognizability.)*
-- **[2026-12-10 | v1.7] No Repetitive Static 3.5s Clips — Require Kinetic Action Every Beat**: Never hold a beat on a single slow zoom or reuse the same static room angles back-to-back. Every 3s beat must include kinetic horror action (e.g., entity lunge, peek-and-duck, head-snap, lights cascading off toward camera, door slam/rattle, whip-pan behind, sprint bob, or mid-beat cutaway) using story-agnostic composable 3D environments and timed actions[] rather than hardcoded single-story scene enums. *(Context: User flagged that current reels feel repetitive with too little action happening and wants the system built for many unique stories)*
-- **[2026-12-17 | v1.17] Never Pitch-Shift Voices or Overlap Beats**: Always play ElevenLabs voiceovers at native playbackRate 1.0 (never Web Audio speed-up pitch-shift), auto-fit beat duration to voice length + 0.24s breathing gap by default, and strictly clamp voice playback to beat end so consecutive lines never overlap. *(Context: User reported narrator overspeaking Rule 1 and both narrator & stalker sounding unnaturally high-pitched from 1.22x playbackRate.)*
+- **[2026-12-10 | v1.7 | PROMOTED] No Repetitive Static 3.5s Clips — Require Kinetic Action Every Beat**: Never hold a beat on a single slow zoom or reuse the same static room angles back-to-back. Every 3s beat must include kinetic horror action (e.g., entity lunge, peek-and-duck, head-snap, lights cascading off toward camera, door slam/rattle, whip-pan behind, sprint bob, or mid-beat cutaway) using story-agnostic composable 3D environments and timed actions[] rather than hardcoded single-story scene enums. *(Context: User flagged that current reels feel repetitive with too little action happening and wants the system built for many unique stories)*
+- **[2026-12-17 | v1.17 | PROMOTED] Never Pitch-Shift Voices or Overlap Beats**: Always play ElevenLabs voiceovers at native playbackRate 1.0 (never Web Audio speed-up pitch-shift), auto-fit beat duration to voice length + 0.24s breathing gap by default, and strictly clamp voice playback to beat end so consecutive lines never overlap. *(Context: User reported narrator overspeaking Rule 1 and both narrator & stalker sounding unnaturally high-pitched from 1.22x playbackRate.)*
 - **[2026-12-20 | v1.21 | PROMOTED] No Floating Props or Blocky Phone UI in 2D Scenes**: Every floor prop, stacked box, and crouched character in 2D Flat-Vector interior scenes MUST sit strictly below wall-floor baseboard seams in true 2.5D perspective with dark ambient-occlusion contact shadows (zero floating boxes or bean-blob characters); smartphones MUST use sleek ~1:2 tall modern OLED proportions with realistic hand grip and auto-wrapped zero-truncation text. *(Context: User spotted floating boxes at 22.55s in LOCKER BAY 14 storage_inside_unit and requested a better-looking smartphone and grounded protagonist.)*
+- **[2026-12-21 | v1.25 | PROMOTED] Always Number Rules Forward Starting at Rule 1**: Always introduce survival rules in forward sequential order starting with Rule 1 in Episode 1 (Rule 1 -> Rule 2 -> Rule 3 across a 3-part series); never start Episode 1's narration on Rule 3 or use reverse rule countdowns. *(Context: User requested fixing FITTING ROOM 6 Episode 1 where the narrator started with Rule 3 instead of Rule 1.)*
 
 ## Versioned Evolution Log
 - `v1.0` (2026-12-06): Initial 9:16 modular 6×10s-clip horror Shorts skill (`SKILL.md`, Schema v2.0, validator script).
@@ -70,3 +71,4 @@
 - `v1.22` (2026-12-20): [PATTERN/pipeline] Mandatory Dual Blind Critic Pre-Delivery Gate.
 - `v1.23` (2026-12-20): [LIKE/visual] Graphic-Novel 2D Protagonist Rig (Keeping Squatting Pose) + Stalker Slow-Reveal Escalation Ladder.
 - `v1.24` (2026-12-20): [LIKE/visual] Dual Selectable Stalker Looks (Classic Maniac + Uncanny Unhuman).
+- `v1.25` (2026-12-21): [AVOID/story] Always Number Rules Forward Starting at Rule 1.

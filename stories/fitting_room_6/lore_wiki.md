@@ -29,12 +29,12 @@
 
 ---
 
-## 3. Reverse Survival Rule Countdown (Parts 1 → 2 → 3)
+## 3. Sequential Survival Rules (Parts 1 → 2 → 3)
 | Part | Rule | Exact Wording | Tactical Function & Inversion |
 | :--- | :--- | :--- | :--- |
-| Part 1 | **Rule 3** | `RULE 3: STAY STILL WHEN SENSORS ARM` | Freezes Hannah inside Booth 6 while he steals her coat from Hook 6 & slips Item #4 into her lining |
+| Part 1 | **Rule 1** | `RULE 1: STAY STILL WHEN SENSORS ARM` | Freezes Hannah inside Booth 6 while he steals her coat from Hook 6 & slips Item #4 into her lining |
 | Part 2 | **Rule 2** | `RULE 2: RETURN ALL TAGGED ITEMS` | Turns mundane retail EAS anti-theft pedestals into a shutter-locking trap via the planted RFID tag |
-| Part 3 | **Rule 1** | `RULE 1: NEVER LEAVE A BOOTH UNLOCKED` | Reveals the chilling closing-count protocol: the store wasn't locked by accident at closing — he locked it at `22:44` (`10:44 p.m.`) the instant Booth 6 latched `OCCUPIED`! |
+| Part 3 | **Rule 3** | `RULE 3: NEVER LEAVE A BOOTH UNLOCKED` | Reveals the chilling closing-count protocol: the store wasn't locked by accident at closing — he locked it at `22:44` (`10:44 p.m.`) the instant Booth 6 latched `OCCUPIED`! |
 
 ---
 

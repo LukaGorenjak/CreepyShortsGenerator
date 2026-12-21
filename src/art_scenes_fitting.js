@@ -4221,7 +4221,7 @@
       }
     }
 
-    // Monitor Chassis STRICTLY INSIDE x: 56..824 (64px right-rail safety margin even under zoom!) and y: 468..918 (30px clean below RULE 1!)
+    // Monitor Chassis STRICTLY INSIDE x: 56..824 (64px right-rail safety margin even under zoom!) and y: 468..918 (30px clean below RULE 3!)
     const mX = 56, mW = 768;
     const mY = hasRule ? 468 : 404;
     const mH = hasRule ? 462 : 526;

@@ -27,7 +27,7 @@
     "grainOpacity": 0.05
   },
   "rules": [
-    "RULE 3: STAY STILL WHEN SENSORS ARM."
+    "RULE 1: STAY STILL WHEN SENSORS ARM."
   ],
   "clipArc": [
     {

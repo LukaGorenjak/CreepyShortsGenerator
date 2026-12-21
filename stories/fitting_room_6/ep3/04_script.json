@@ -112,7 +112,7 @@
           "dur": 3.4,
           "speakerCharacterId": "narrator",
           "speakerTag": "",
-          "rule": "RULE 1: NEVER LEAVE A BOOTH UNLOCKED",
+          "rule": "RULE 3: NEVER LEAVE A BOOTH UNLOCKED",
           "highlightColor": "#FF4D2E",
           "text": "Store closed at 10:30. He locked shutters at 10:44.",
           "visualNote": "2D fitting_cctv_monitor",
