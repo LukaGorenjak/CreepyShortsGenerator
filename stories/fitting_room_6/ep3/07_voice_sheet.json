@@ -1,0 +1,106 @@
+{
+  "lines": [
+    {
+      "beatId": "fr6_ep3_c1_b1",
+      "speakerCharacterId": "narrator",
+      "text": "10:46 p.m. Trapped in the store, you whip your coat into his face.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c1_b2",
+      "speakerCharacterId": "narrator",
+      "text": "No coat. No tag. You vault the desk and slap override.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c1_b3",
+      "speakerCharacterId": "narrator",
+      "text": "You sprint through the security gates. The alarm stays dead silent.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep3_c2_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Cold rain hits your face. You drop to crawl outside.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c2_b2",
+      "speakerCharacterId": "narrator",
+      "text": "A brass click echoes behind. Heavy steel slams the floor.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c2_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Six inches from freedom. Every overhead aisle light cuts crimson.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep3_c3_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Press flat under the cash desk. Hold your breath.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c3_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Above you, the staff monitor glows. Six booths logged.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c3_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Store closed at 10:30. He locked shutters at 10:44.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep3_c4_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Chrome wheels glide past the kick-plate and stop dead.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c4_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Six coats hang on his rail. Five have tags. Yours doesn't.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c4_b3",
+      "speakerCharacterId": "narrator",
+      "text": "White gloves set a brass shutter fob on the ledge.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep3_c5_b1",
+      "speakerCharacterId": "narrator",
+      "text": "You reach up for the fob. White gloves clamp your wrist.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c5_b2",
+      "speakerCharacterId": "narrator",
+      "text": "You yank free. He lifts the fob and clicks the lamp out.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep3_c5_b3",
+      "speakerCharacterId": "narrator",
+      "text": "The booth chime rings once. Pale eyes slide under the desk.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep3_c6_b1",
+      "speakerCharacterId": "narrator",
+      "text": "He bends closer in the dark. Not a single sound.",
+      "targetDurSec": 2.5
+    },
+    {
+      "beatId": "fr6_ep3_c6_b2",
+      "speakerCharacterId": "floorwalker",
+      "text": "All six booths accounted for, Hannah.",
+      "targetDurSec": 3.1
+    }
+  ]
+}

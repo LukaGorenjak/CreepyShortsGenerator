@@ -84,7 +84,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEHIND THE LATCH — Horror Shorts Studio v5.3</title>
+  <title>BEHIND THE LATCH — Horror Shorts Studio v5.4</title>
   <style>
     :root {{
       --bg: #060911;
@@ -684,7 +684,7 @@ HTML = f"""<!DOCTYPE html>
         <div class="brand">
           <div class="brand-icon">🔒</div>
           <div>
-            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v5.3</span></h1>
+            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v5.4</span></h1>
             <div id="projectTitle" class="sub">Loading story bundle...</div>
           </div>
         </div>

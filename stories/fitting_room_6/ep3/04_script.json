@@ -1,0 +1,245 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "DROP THE COAT",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep3_c1_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "10:46 p.m. Trapped in the store, you whip your coat into his face.",
+          "visualNote": "2D fitting_mannequin_row",
+          "hudUnitLabel": "AISLE B"
+        },
+        {
+          "id": "fr6_ep3_c1_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "No coat. No tag. You vault the desk and slap override.",
+          "visualNote": "2D fitting_cash_desk",
+          "hudUnitLabel": "CASH DESK"
+        },
+        {
+          "id": "fr6_ep3_c1_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "You sprint through the security gates. The alarm stays dead silent.",
+          "visualNote": "2D fitting_exit_gate",
+          "hudUnitLabel": "EAS EXIT"
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "SIX INCHES",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep3_c2_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Cold rain hits your face. You drop to crawl outside.",
+          "visualNote": "2D fitting_exit_gate",
+          "hudUnitLabel": "EAS EXIT"
+        },
+        {
+          "id": "fr6_ep3_c2_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "A brass click echoes behind. Heavy steel slams the floor.",
+          "visualNote": "2D fitting_exit_gate",
+          "hudUnitLabel": "EAS EXIT"
+        },
+        {
+          "id": "fr6_ep3_c2_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Six inches from freedom. Every overhead aisle light cuts crimson.",
+          "visualNote": "2D fitting_sales_floor",
+          "hudUnitLabel": "SALES FLOOR"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "CLOSING LOG",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep3_c3_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Press flat under the cash desk. Hold your breath.",
+          "visualNote": "2D fitting_booth_interior",
+          "hudUnitLabel": "UNDER DESK"
+        },
+        {
+          "id": "fr6_ep3_c3_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Above you, the staff monitor glows. Six booths logged.",
+          "visualNote": "2D fitting_cctv_monitor",
+          "hudUnitLabel": "CASH DESK"
+        },
+        {
+          "id": "fr6_ep3_c3_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 1: NEVER LEAVE A BOOTH UNLOCKED",
+          "highlightColor": "#FF4D2E",
+          "text": "Store closed at 10:30. He locked shutters at 10:44.",
+          "visualNote": "2D fitting_cctv_monitor",
+          "hudUnitLabel": "CASH DESK"
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE SIXTH COAT",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep3_c4_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Chrome wheels glide past the kick-plate and stop dead.",
+          "visualNote": "2D fitting_door_gap",
+          "hudUnitLabel": "UNDER DESK"
+        },
+        {
+          "id": "fr6_ep3_c4_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Six coats hang on his rail. Five have tags. Yours doesn't.",
+          "visualNote": "2D fitting_latch_hook_macro",
+          "hudUnitLabel": "CASH DESK"
+        },
+        {
+          "id": "fr6_ep3_c4_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "White gloves set a brass shutter fob on the ledge.",
+          "visualNote": "2D fitting_cash_desk",
+          "hudUnitLabel": "CASH DESK"
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "UNDER THE DESK",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep3_c5_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You reach up for the fob. White gloves clamp your wrist.",
+          "visualNote": "2D fitting_cash_desk",
+          "hudUnitLabel": "CASH DESK"
+        },
+        {
+          "id": "fr6_ep3_c5_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You yank free. He lifts the fob and clicks the lamp out.",
+          "visualNote": "2D fitting_cash_desk",
+          "hudUnitLabel": "CASH DESK"
+        },
+        {
+          "id": "fr6_ep3_c5_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The booth chime rings once. Pale eyes slide under the desk.",
+          "visualNote": "2D fitting_cash_desk",
+          "hudUnitLabel": "UNDER DESK"
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "CUSTOMERS: ZERO",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep3_c6_b1",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "He bends closer in the dark. Not a single sound.",
+          "visualNote": "2D fitting_cash_desk",
+          "hudUnitLabel": "UNDER DESK"
+        },
+        {
+          "id": "fr6_ep3_c6_b2",
+          "dur": 3.1,
+          "speakerCharacterId": "floorwalker",
+          "speakerTag": "FLOORWALKER",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "All six booths accounted for, Hannah.",
+          "visualNote": "2D fitting_cash_desk",
+          "hudUnitLabel": "UNDER DESK"
+        },
+        {
+          "id": "fr6_ep3_c6_b3",
+          "dur": 4.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "",
+          "visualNote": "2D fitting_cash_desk",
+          "wordless": true,
+          "hudUnitLabel": "BOOTH 6"
+        }
+      ]
+    }
+  ]
+}

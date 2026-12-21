@@ -29,7 +29,14 @@
     'fitting_door_gap',
     'fitting_corridor_blueprint',
     'fitting_phone_alarm',
-    'fitting_latch_hook_macro'
+    'fitting_latch_hook_macro',
+    'fitting_sales_floor',
+    'fitting_exit_gate',
+    'fitting_floor_blueprint',
+    'fitting_mannequin_row',
+    'fitting_cash_desk',
+    'fitting_tag_macro',
+    'fitting_cctv_monitor'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];

@@ -1,0 +1,268 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "fittingroom6",
+  "hudUnitLabel": "BOOTH 6",
+  "episodeNumber": 2,
+  "episodeTitle": "FITTING ROOM 6 \u2014 PART 2: THE FOURTH ITEM",
+  "clipIndex": 3,
+  "totalClips": 6,
+  "clipTitle": "THE OVERRIDE",
+  "title": "10:45 PM: Fitting Room 6 Part 2 \u2014 There Were Only 4 Mannequins",
+  "description": "Part 2 of FITTING ROOM 6 (10:45 p.m.). You escape Booth 6 toward the Level 2 fire shutter\u2014until the security gate screams and you count FIVE mannequins. #BehindTheLatch #horror #shortstory #shorts",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    0,
+    0
+  ],
+  "droneFreqHz": 42,
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "clockStart": [
+    22,
+    45,
+    20
+  ],
+  "hudMode": "pulse",
+  "hudStart": 136,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "appearance": null
+    },
+    {
+      "id": "floorwalker",
+      "name": "FLOORWALKER",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.16,
+        "speed": 0.88
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#1e293b",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "classic"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "fr6_ep2_c3_b1",
+      "dur": 3.3,
+      "scene": "fitting_sales_floor",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_sales_floor",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Freeze between the coats. Three seconds. The ceiling sensor dims.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "Freeze between the coats. Three seconds. The ceiling sensor dims.",
+      "environment": {
+        "type": "store_aisle",
+        "label": "Alder & Finch \u2014 Level 2 Womenswear Floor"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "none",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 134,
+      "sceneProps": {
+        "mode": "breath_hold"
+      },
+      "audioMode": "silence_vacuum",
+      "overlay": {
+        "type": "silence_stopwatch_ecg",
+        "y": 505,
+        "maxSec": 3
+      },
+      "cutaway2d": "fitting_sales_floor",
+      "dreadHold": true,
+      "hudUnitLabel": "AISLE B"
+    },
+    {
+      "id": "fr6_ep2_c3_b2",
+      "dur": 3.3,
+      "scene": "fitting_cash_desk",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_cash_desk",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#38BDF8",
+      "text": "Ahead stands the empty cash desk\u2014and a green shutter override.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "Ahead stands the empty cash desk\u2014and a green shutter override.",
+      "environment": {
+        "type": "store_aisle",
+        "label": "Alder & Finch \u2014 Level 2 Womenswear Floor"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "ding",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "buzz",
+          "offsetSec": 1.2
+        }
+      ],
+      "pulse": 112,
+      "sceneProps": {
+        "mode": "overview"
+      },
+      "cutaway2d": "fitting_cash_desk",
+      "hudUnitLabel": "CASH DESK"
+    },
+    {
+      "id": "fr6_ep2_c3_b3",
+      "dur": 3.4,
+      "scene": "fitting_floor_blueprint",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_floor_blueprint",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#38BDF8",
+      "text": "You crawl past the counter. Four meters from the rain outside.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "You crawl past the counter. Four meters from the rain outside.",
+      "environment": {
+        "type": "corridor",
+        "label": "Alder & Finch \u2014 Booths 1 to 6 Corridor"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 106,
+      "sceneProps": {
+        "youPos": 0.74,
+        "fwPos": 0.36,
+        "distM": 4,
+        "relief": true
+      },
+      "cutaway2d": "fitting_floor_blueprint",
+      "hudUnitLabel": "CASH DESK"
+    }
+  ],
+  "hudStyle": "minimal"
+}

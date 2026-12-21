@@ -1395,53 +1395,54 @@
       }
 
       case 'rail_wheel_squeak': {
-        // Heavy steel clothes-rail caster rolling on oak floor + restrained metallic axle squeak
-        const dur = 0.92;
+        // Heavy steel clothes-rail casters rolling across oak floorboards + dry metallic friction rasp (ZERO cartoon whistle!)
+        const dur = 1.05;
         const roll = ctx.createBufferSource();
         roll.buffer = noiseBuf;
         const rlp = ctx.createBiquadFilter();
-        rlp.type = 'bandpass'; rlp.frequency.value = 185; rlp.Q.value = 1.8;
+        rlp.type = 'bandpass'; rlp.frequency.value = 145; rlp.Q.value = 1.4;
         const rg = ctx.createGain();
         rg.gain.setValueAtTime(0.001, t);
-        rg.gain.linearRampToValueAtTime(0.24, t + 0.14);
+        rg.gain.linearRampToValueAtTime(0.28, t + 0.14);
+        rg.gain.linearRampToValueAtTime(0.22, t + 0.65);
         rg.gain.exponentialRampToValueAtTime(0.001, t + dur);
         roll.connect(rlp); rlp.connect(rg); rg.connect(dest);
         roll.start(t); roll.stop(t + dur + 0.05);
 
-        // Subtle rhythmic metallic caster squeak pulses (never goofy cartoon bird!)
-        for (let k = 0; k < 2; k++) {
-          const st = t + 0.16 + k * 0.36;
-          const sq = ctx.createOscillator();
-          const sbp = ctx.createBiquadFilter();
-          const sg = ctx.createGain();
-          sq.type = 'triangle';
-          sq.frequency.setValueAtTime(1180 + k * 45, st);
-          sq.frequency.linearRampToValueAtTime(1320, st + 0.08);
-          sq.frequency.linearRampToValueAtTime(1080, st + 0.18);
-          sbp.type = 'bandpass'; sbp.frequency.value = 1240; sbp.Q.value = 6.5;
-          sg.gain.setValueAtTime(0.001, st);
-          sg.gain.linearRampToValueAtTime(0.065, st + 0.04);
-          sg.gain.exponentialRampToValueAtTime(0.001, st + 0.19);
-          sq.connect(sbp); sbp.connect(sg); sg.connect(dest);
-          sq.start(st); sq.stop(st + 0.22);
+        // Gritty steel axle friction & plank-seam thuds (100% noise-based dry metal rasp, never tonal!)
+        for (let k = 0; k < 3; k++) {
+          const st = t + 0.12 + k * 0.28;
+          const grit = ctx.createBufferSource();
+          grit.buffer = noiseBuf;
+          const gbp = ctx.createBiquadFilter();
+          gbp.type = 'bandpass'; gbp.frequency.value = 1950 + k * 140; gbp.Q.value = 9.0;
+          const gg = ctx.createGain();
+          gg.gain.setValueAtTime(0.001, st);
+          gg.gain.linearRampToValueAtTime(0.055, st + 0.025);
+          gg.gain.exponentialRampToValueAtTime(0.001, st + 0.14);
+          grit.connect(gbp); gbp.connect(gg); gg.connect(dest);
+          grit.start(st); grit.stop(st + 0.16);
         }
         break;
       }
 
       case 'hanger_clink': {
-        // Delicate metallic chrome coat-hangers chiming softly along a steel garment bar
-        const freqs = [2280, 3140, 2690];
-        freqs.forEach((f, idx) => {
-          const ct = t + idx * 0.085;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, ct);
-          g.gain.setValueAtTime(0.001, ct);
-          g.gain.linearRampToValueAtTime(0.11 - idx * 0.02, ct + 0.006);
-          g.gain.exponentialRampToValueAtTime(0.0008, ct + 0.24);
-          osc.connect(g); g.connect(dest);
-          osc.start(ct); osc.stop(ct + 0.26);
+        // Dry metallic wire coat-hangers rattling softly along a chrome bar (short inharmonic pings + metallic brush, zero checkout beep!)
+        const clanks = [
+          [0.0, 2940, 0.052], [0.055, 4180, 0.038], [0.12, 3420, 0.044]
+        ];
+        clanks.forEach(([off, f, amp]) => {
+          const ct = t + off;
+          const n = ctx.createBufferSource();
+          n.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 14;
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.001, ct);
+          ng.gain.linearRampToValueAtTime(amp, ct + 0.004);
+          ng.gain.exponentialRampToValueAtTime(0.0008, ct + 0.075);
+          n.connect(bp); bp.connect(ng); ng.connect(dest);
+          n.start(ct); n.stop(ct + 0.09);
         });
         break;
       }
@@ -1491,6 +1492,65 @@
         cg.gain.exponentialRampToValueAtTime(0.001, ct + 0.075);
         cl.connect(cg); cg.connect(dest);
         cl.start(ct); cl.stop(ct + 0.09);
+        break;
+      }
+
+      case 'eas_alarm': {
+        // Retail EAS anti-theft pedestal rapid dual-tone alert pulses (warm-filtered <2400 Hz, zero piercing harshness)
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 2350;
+        lp.connect(dest);
+        for (let k = 0; k < 5; k++) {
+          const bt = t + k * 0.24;
+          for (const [off, freq] of [[0, 1480], [0.095, 1180]]) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, bt + off);
+            g.gain.setValueAtTime(0.001, bt + off);
+            g.gain.linearRampToValueAtTime(0.20, bt + off + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.001, bt + off + 0.088);
+            osc.connect(g); g.connect(lp);
+            osc.start(bt + off); osc.stop(bt + off + 0.10);
+          }
+        }
+        break;
+      }
+
+      case 'fob_click': {
+        // Crisp tactile brass shutter fob switch click + distant heavy steel shutter relay clunk
+        const snap = ctx.createBufferSource();
+        snap.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 3.5;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.28, t);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+        snap.connect(bp); bp.connect(sg); sg.connect(dest);
+        snap.start(t); snap.stop(t + 0.045);
+
+        const tk = ctx.createOscillator();
+        const tg = ctx.createGain();
+        tk.type = 'square';
+        tk.frequency.setValueAtTime(1650, t);
+        tk.frequency.exponentialRampToValueAtTime(640, t + 0.028);
+        tg.gain.setValueAtTime(0.16, t);
+        tg.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+        tk.connect(tg); tg.connect(dest);
+        tk.start(t); tk.stop(t + 0.045);
+
+        // Distant heavy motorized shutter relay engage 0.14s later
+        const rt = t + 0.14;
+        const rel = ctx.createOscillator();
+        const rg = ctx.createGain();
+        rel.type = 'sine';
+        rel.frequency.setValueAtTime(135, rt);
+        rel.frequency.exponentialRampToValueAtTime(48, rt + 0.16);
+        rg.gain.setValueAtTime(0.001, rt);
+        rg.gain.linearRampToValueAtTime(0.36, rt + 0.014);
+        rg.gain.exponentialRampToValueAtTime(0.001, rt + 0.19);
+        rel.connect(rg); rg.connect(dest);
+        rel.start(rt); rel.stop(rt + 0.21);
         break;
       }
     }
@@ -1721,6 +1781,7 @@
           }
         }
         if (activeBeat && activeBeat.audioMode === 'silence_vacuum') continue;
+        if (activeBeat && activeBeat.audioMode === 'hard_cut_end' && gTime >= totalDur - 2.35) continue;
 
         const pulseVal = activeBeat
           ? (typeof activeBeat.pulse === 'number' ? activeBeat.pulse : (activeBeat.pulse ? 0.85 : 0.25))
@@ -1769,40 +1830,42 @@
       const localBeatStart = Math.max(0, bStart - windowStartSec);
       const localBeatEnd = Math.min(duration, bEnd - windowStartSec);
 
-      // Beat-level audioMode: silence_vacuum (dead air + 1Hz timer/heartbeat pulse) & hush_drop (-16 dB)
+      // Beat-level audioMode: silence_vacuum (dead air; only add 1Hz timer pulse when stopwatch overlay is active!)
       if (proMix && item.beat.audioMode === 'silence_vacuum' && localBeatEnd > localBeatStart + 0.05) {
         silenceVacuums.push([localBeatStart, localBeatEnd]);
 
-        // Faint crisp 1Hz timer / heartbeat monitor pulse inside the silence vacuum
-        const vacStartGlobal = Math.max(bStart, windowStartSec);
-        const vacEndGlobal = Math.min(bEnd, windowEndSec);
-        const firstTickOffset = Math.ceil(Math.max(0, vacStartGlobal - bStart));
-        for (let sec = firstTickOffset; bStart + sec < vacEndGlobal - 0.05; sec += 1.0) {
-          const hitLocal = (bStart + sec) - windowStartSec;
-          const ht = ctxStart + hitLocal;
+        if (item.beat.overlay) {
+          // Faint crisp 1Hz timer / heartbeat monitor pulse inside stopwatch silence vacuum
+          const vacStartGlobal = Math.max(bStart, windowStartSec);
+          const vacEndGlobal = Math.min(bEnd, windowEndSec);
+          const firstTickOffset = Math.ceil(Math.max(0, vacStartGlobal - bStart));
+          for (let sec = firstTickOffset; bStart + sec < vacEndGlobal - 0.05; sec += 1.0) {
+            const hitLocal = (bStart + sec) - windowStartSec;
+            const ht = ctxStart + hitLocal;
 
-          // Subtle muted sub-heartbeat thump
-          const hb = ctx.createOscillator();
-          const hbg = ctx.createGain();
-          hb.type = 'sine';
-          hb.frequency.setValueAtTime(64, ht);
-          hb.frequency.exponentialRampToValueAtTime(34, ht + 0.09);
-          hbg.gain.setValueAtTime(0.001, ht);
-          hbg.gain.linearRampToValueAtTime(0.16, ht + 0.01);
-          hbg.gain.exponentialRampToValueAtTime(0.001, ht + 0.12);
-          hb.connect(hbg); hbg.connect(sfxBus);
-          hb.start(ht); hb.stop(ht + 0.14);
+            // Subtle muted sub-heartbeat thump
+            const hb = ctx.createOscillator();
+            const hbg = ctx.createGain();
+            hb.type = 'sine';
+            hb.frequency.setValueAtTime(64, ht);
+            hb.frequency.exponentialRampToValueAtTime(34, ht + 0.09);
+            hbg.gain.setValueAtTime(0.001, ht);
+            hbg.gain.linearRampToValueAtTime(0.16, ht + 0.01);
+            hbg.gain.exponentialRampToValueAtTime(0.001, ht + 0.12);
+            hb.connect(hbg); hbg.connect(sfxBus);
+            hb.start(ht); hb.stop(ht + 0.14);
 
-          // Crisp faint 1Hz ECG/stopwatch micro-blip
-          const pip = ctx.createOscillator();
-          const pipg = ctx.createGain();
-          pip.type = 'sine';
-          pip.frequency.value = 1420;
-          pipg.gain.setValueAtTime(0.001, ht);
-          pipg.gain.linearRampToValueAtTime(0.055, ht + 0.004);
-          pipg.gain.exponentialRampToValueAtTime(0.001, ht + 0.032);
-          pip.connect(pipg); pipg.connect(sfxBus);
-          pip.start(ht); pip.stop(ht + 0.04);
+            // Crisp faint 1Hz ECG/stopwatch micro-blip
+            const pip = ctx.createOscillator();
+            const pipg = ctx.createGain();
+            pip.type = 'sine';
+            pip.frequency.value = 1420;
+            pipg.gain.setValueAtTime(0.001, ht);
+            pipg.gain.linearRampToValueAtTime(0.055, ht + 0.004);
+            pipg.gain.exponentialRampToValueAtTime(0.001, ht + 0.032);
+            pip.connect(pipg); pipg.connect(sfxBus);
+            pip.start(ht); pip.stop(ht + 0.04);
+          }
         }
       } else if (proMix && item.beat.audioMode === 'hush_drop' && localBeatEnd > localBeatStart + 0.05) {
         hushDrops.push([localBeatStart, localBeatEnd]);

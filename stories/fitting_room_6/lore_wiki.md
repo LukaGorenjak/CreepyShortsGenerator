@@ -1,30 +1,60 @@
-# FITTING ROOM 6 (10:44 P.M.) — Series Continuity Lore Wiki
+# FITTING ROOM 6 (10:44 P.M.) — 3-Part Series Continuity Lore Wiki
 
-> **Channel Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Engine:** `2D Flat-Vector` (`preferredRenderMode: "2d"`) | **Default Stalker Look:** `classic` (`😈 Classic Maniac`, switchable anytime to `👁 Uncanny Unhuman`) | **Pilot Format:** Single 60s Episode (Part 1: `GARMENT CHECK`, expandable to 3-part arc)
+> **Channel Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Series ID:** `fittingroom6` | **Format:** 3-Part Serialized Survival-Horror Shorts (`3 × 60s = 180s`, `6 × 10s` clips / `18` beats per part) | **Engine:** `2D Flat-Vector` (`preferredRenderMode: "2d"`, `Minimal HUD: ON`) | **Default Stalker Look:** `classic` (`😈 Classic Maniac`, switchable anytime live to `👁 Uncanny Unhuman`)
 
-## 1. Premise & Setting
-- **Location:** **Alder & Finch Department Store — Level 2 Womenswear Fitting Corridor**, after closing lock-in (`10:30 p.m.` steel shutters dropped; `10:44 p.m.` active anomaly).
-- **Geography:** Six numbered oak-louvered fitting booths (`01` through `06`) facing a pale oak corridor lit by warm amber emergency strips. Every booth door leaves an **11-inch bottom gap** above the floor and has an exterior coin-slot privacy latch (`OCCUPIED` red / `VACANT` green).
-- **Inside Booth 6:**
-  - Angled **3-way brass-framed tri-fold mirror** with vertical warm vanity tubes.
-  - Small oak bench holding Hannah's numbered plastic garment tag (**initially `"ITEMS: 3"`**, silently swapped to **`"ITEMS: 4"`**).
-  - Brass wall hook labelled **`6`** holding Hannah's **burgundy wool coat** (vanishes silently during Clip 4, then draped back over the top of the door by a white-gloved hand in Clip 5!).
-  - Overhead ceiling PIR motion sensor flashing amber/red every 20 seconds (`RULE 3: STAY STILL WHEN SENSORS ARM`).
+---
 
-## 2. Characters
-- **HANNAH (Protagonist):** Late 20s, dark charcoal ribbed jumper, dark denim jeans, laced trainers, dark ribbed beanie/short hair wisps (rendered with v4.9 Graphic-Novel Protagonist Rig; crouched & frozen inside Booth 6).
-- **THE FLOORWALKER (Antagonist — `speakerTag: "FLOORWALKER"`):**
-  - Tailored charcoal-navy store blazer, crisp white cotton inspection gloves, polished black leather brogues, silver collar pin.
-  - **Voice:** Hushed, overly polite British retail/floor-manager cadence (`letterbox_hush`, `speed: 0.88`).
-  - **Slow-Reveal Protocol (`v1.23`):** Face 100% hidden through Clips 1–5 (only rolling chrome rail wheels, brogues, and white-gloved hands). Clip 6 reveals sunken bloodshot icy-cyan eyes under the bottom door gap → polite 5-word line (`"Did that coat fit, Hannah?"`) → full `Classic Maniac` face & rapid-cut latch-turn climax.
+## 1. Premise & Geography
+- **Location:** **Alder & Finch Department Store — Level 2 Womenswear** (`10:44 p.m. – 10:47 p.m.`).
+- **Spatial Layout (`BOOTHS → SALES FLOOR → CASH DESK → FIRE EXIT`):**
+  1. **Fitting Corridor:** Six numbered oak-louvered booths (`01` through `06`) facing a pale oak parquet corridor lit by warm amber emergency strips. Every booth door has an **11-inch bottom gap** above continuous floorboards and an exterior coin-slot privacy latch (`OCCUPIED` red / `VACANT` green).
+  2. **Inside Booth 6:** Angled **3-way brass-framed tri-fold mirror** with vertical vanity tubes, grounded oak bench holding Hannah's laminated garment tag (`ITEMS: 3` → `ITEMS: 4` → `ITEMS: 0`), Brass Wall Hook **`6`** holding her **burgundy wool coat**, and overhead ceiling PIR motion sensor.
+  3. **Level 2 Womenswear Sales Floor (`18 m` run to Fire Exit):** Darkened parquet floor lined with chrome garment racks and **four** pale featureless plaster mannequins on weighted chrome bases (quietly joined by a **5th figure** in Part 2!).
+  4. **Unmanned Cash Desk (`4 m` from Fire Exit):** Grounded 2.5D dark oak checkout counter holding the **Alder & Finch Closing Terminal / CCTV Monitor**, magnetic tag detacher dock, green **`EXIT OVERRIDE`** button, and the Floorwalker's brass **`STAFF SHUTTER FOB`** (used as bait in Part 3).
+  5. **Level 2 Fire Exit Gate (`0 m`):** Twin brushed-chrome **EAS Anti-Theft Security Pedestals** flanking a heavy corrugated **steel fire shutter** opening onto cold rainy street pavement.
 
-## 3. Planted Breadcrumbs, Rules & Payoffs (Episode 1 — `GARMENT CHECK`)
-| Timestamp | Element | Type | Payoff |
+---
+
+## 2. Characters & Voice Signatures
+- **NARRATOR (`narrator`):** Dry, close-mic UK late-night survival narrator (`narrator_intimate` EQ, native `1.0x` pitch, zero melodrama).
+- **HANNAH (Protagonist):** Late 20s, dark charcoal ribbed turtleneck beneath structured dark-navy tailored jacket, dark denim jeans, laced white-soled trainers, sleek shoulder-length dark chestnut hair (`drawHannahHead`, `drawHannahBust`, `drawHannahSeated`).
+  - **Apparel Continuity:** Wears her **burgundy wool coat** from Part 2 Clip 1 (`10:45:03`) until Part 3 Clip 1 (`10:46:00`), when she rips it off and flings it over the Floorwalker's face so she runs **coatless** through the EAS gate!
+- **THE FLOORWALKER (`floorwalker`, `speakerTag: "FLOORWALKER"`):**
+  - Tailored dark-navy store blazer over crisp white dress shirt & dark silk tie, spotless white cotton inspection gloves, polished black leather brogues.
+  - **Voice Restraint:** Hushed, overly polite British department-store floor-manager cadence (`letterbox_hush`, `speed: 0.88`). Speaks **EXACTLY ONE ≤6-word line per part**:
+    - Part 1 (`0:52`): `"Did that coat fit, Hannah?"` *(5 words)*
+    - Part 2 (`0:52`): `"Unpaid merchandise can't leave, Hannah."` *(5 words)*
+    - Part 3 (`0:52`): `"All six booths accounted for, Hannah."` *(6 words)*
+  - **Slow-Reveal Protocol (`v1.23`):** Face stays 100% hidden through Clips 1–5 of every part (only chrome coat-rail casters, brogues, white-gloved hands, or backlit silhouette). Revealed strictly in Clip 6 via graduated reveal (`eyes_only` / `half_shadow` → `full_grin`) honoring both `classic` and `uncanny` Stalker Looks live!
+
+---
+
+## 3. Reverse Survival Rule Countdown (Parts 1 → 2 → 3)
+| Part | Rule | Exact Wording | Tactical Function & Inversion |
 | :--- | :--- | :--- | :--- |
-| `03.3s` (`c1_b2`) | Burgundy coat hangs on Brass Hook #6; bench tag reads `ITEMS: 3` | Silent Visual Breadcrumb | Vanishes at `33.3s` (`ITEMS: 4`); returned over door at `46.6s` |
-| `06.7s` (`c1_b3`) | `RULE 3: STAY STILL WHEN SENSORS ARM` | In-Media-Res Survival Rule | Traps Hannah frozen inside Booth 6 while Floorwalker checks Booths 1→6 |
-| `10.0s–23.3s` (`c2–c3`) | Spatial Countdown: `Booth 1 → 2 → 3 → 4 → 5 → 6` | Spatial Math | Shrinks safety margin from 6 booths down to 1 wooden door |
-| `23.3s–26.7s` (`c3_b2`) | Rolling clothes rail pauses at Booth 5, then rolls *away* | False Relief Dip #1 | Silence vacuum (`4s` hold), then coat is gone behind her |
-| `36.7s–40.0s` (`c4_b3`) | Store Wi-Fi pops `1 BAR` → taps `999` → trips overhead **Booth 6 Assistance Chime** | False Relief Dip #2 + Mundane Tech Betrayal | Red call-lamp lights directly above Booth 6, calling Floorwalker back |
-| `52.4s` (`c6_b2`) | `"Did that coat fit, Hannah?"` | Polite 5-Word Reveal | Proves he took her coat & read her name/tag from inside her pocket |
-| `55.6s–60.0s` (`c6_b3`) | Wordless 4-shot `rapidCuts` (`OCCUPIED → VACANT` coin turn → 3-way mirror door opening → Classic Maniac close-up → `black_snap`) | Wordless Kinetic Cliffhanger | Maximum replay & comment-bait ending (`What would YOU do?`) |
+| Part 1 | **Rule 3** | `RULE 3: STAY STILL WHEN SENSORS ARM` | Freezes Hannah inside Booth 6 while he steals her coat from Hook 6 & slips Item #4 into her lining |
+| Part 2 | **Rule 2** | `RULE 2: RETURN ALL TAGGED ITEMS` | Turns mundane retail EAS anti-theft pedestals into a shutter-locking trap via the planted RFID tag |
+| Part 3 | **Rule 1** | `RULE 1: NEVER LEAVE A BOOTH UNLOCKED` | Reveals the chilling closing-count protocol: the store wasn't locked by accident at closing — he locked it at `10:44:00` the instant Booth 6 latched `OCCUPIED`! |
+
+---
+
+## 4. Planted Breadcrumbs, False Relief Dips & Cross-Part Payoffs
+| Part & Time | Planted Element | Type | Payoff |
+| :--- | :--- | :--- | :--- |
+| **Pt 1 · `0:03`** | Burgundy coat on Brass Hook #6; bench tag reads `ITEMS: 3` | Silent Breadcrumb | Coat vanishes & tag flips to `ITEMS: 4` at `0:33`; returned over door at `0:46` |
+| **Pt 1 · `0:37`** | Store Wi-Fi `999` call trips overhead Booth 6 Assistance Chime | Tech Betrayal #1 | Red beacon calls Floorwalker straight back to Booth 6 |
+| **Pt 2 · `0:14`** | Four pale plaster mannequins line the sales floor aisle; far figure wears black brogues | Silent Breadcrumb | At `0:47`, Hannah hides behind them and realizes there are now **FIVE** figures |
+| **Pt 2 · `0:20–0:33`** | PIR sensors blink off (`silence_vacuum`) → green `EXIT OVERRIDE` lifts fire shutter 2 ft to wet night street! | False Relief #1 & #2 | EAS anti-theft gate screams (`ALARM · ITEM #4`) and slams steel shutter back down |
+| **Pt 2 · `0:37`** | Hannah rips open burgundy coat pocket: blinking grey **RFID Security Tag (`ITEM 4/4 · BOOTH 6`)** | Pt 1 Mystery Payoff | Explains *why* he took & returned her coat AND why her tag flipped from `3` to `4`! |
+| **Pt 3 · `0:00–0:10`** | Hannah rips coat off, throws it over his head, runs **coatless** through EAS gates → **ZERO ALARM! Shutter rises 3 ft into rain!** | False Relief #3 | Solves *"why not drop the coat?"* — then a calm metallic **brass fob click** slams the shutter shut 6 inches from the street! |
+| **Pt 3 · `0:23–0:44`** | Cash Desk CCTV Closing Log (`BOOTH 01–05 LOGGED ✓`, `BOOTH 06: HANNAH`) + 6 coats on chrome rail + `10:43:58 LATCHED -> 10:44:00 MANUAL LOCK` | Recontextualization Twist | Flips Part 1 Beat 1 completely: she wasn't accidentally locked in after closing — **he locked the store specifically for Booth 6 (`10:44:00`)!** |
+| **Pt 3 · `0:59`** | Final flash inside empty Booth 6: burgundy coat neatly hung on Hook #6, bench tag reads **`ITEMS: 0`**, red PIR blinking alone | Loop-Echo Finale | Zero gore, haunting full-circle visual echo straight back to Part 1 Beat 1 (`black_snap`) |
+
+---
+
+## 5. Cross-Part State Tracker (Airtight Continuity)
+| Part | Clock Window | Start State | End State | Ending Mode |
+| :--- | :--- | :--- | :--- | :--- |
+| **Part 1** (`GARMENT CHECK`) | `10:44:00–10:45:00` | Seated inside locked Booth 6 (`ITEMS: 3`, coat on Hook 6) | Booth 6 latch turned `VACANT`, door swinging open, coat draped over door, tag `ITEMS: 4` | `cliffhanger` (`black_snap`) |
+| **Part 2** (`THE FOURTH ITEM`) | `10:45:00–10:46:00` | Shoves rolling coat rail into Floorwalker, grabs burgundy coat, flees onto Level 2 floor | Trapped at sealed EAS Exit Gate (`ITEM 4/4` RFID blinking in coat pocket), 5th "mannequin" turns its head beside her | `cliffhanger` (`black_snap`) |
+| **Part 3** (`CLOSING COUNT`) | `10:46:00–10:47:00` | Rips coat off into Floorwalker's face, runs coatless past Cash Desk toward street | Caught reaching for bait Shutter Fob under Cash Desk; Booth 6 flashes empty (`ITEMS: 0`, coat back on Hook 6) | `cliffhanger` (`black_snap` loop-echo) |

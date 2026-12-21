@@ -59,6 +59,7 @@ ALLOWED_SFX = {
     "car_door_lock", "foam_jet_hiss", "brush_thump", "wiper_squeak",
     # v5.3 department-store fitting-room foley (FITTING ROOM 6)
     "rail_wheel_squeak", "hanger_clink", "store_chime", "latch_unlock",
+    "eas_alarm", "fob_click",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}
@@ -401,6 +402,8 @@ def compile_directors(story_dir: pathlib.Path):
                 beat_out["wordless"] = True
             if dread_hold:
                 beat_out["dreadHold"] = True
+            if sb.get("hudUnitLabel"):
+                beat_out["hudUnitLabel"] = sb["hudUnitLabel"]
 
             merged_beats.append(beat_out)
 

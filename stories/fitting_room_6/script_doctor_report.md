@@ -1,19 +1,41 @@
-# FITTING ROOM 6 (10:44 P.M.) — 3-Pass Script Doctor Report
+# FITTING ROOM 6 (10:44 P.M.) — 3-Part Script Doctor Report
 
-## Pass 1 — Tension, Value Turns & Delay Audit
-- **Clip 1 (0–10s):** Opens mid-anomaly (`10:44 p.m.`, shutters down, red PIR sensor arming inside Booth 6) with zero preamble. Plants the burgundy coat on Hook #6 and `ITEMS: 3` silently.
-- **Clip 2 (10–20s):** Spatial countdown launches immediately (`6 booths -> Booth 1 -> 2 -> 3`). Metallic rail wheels squeak + chrome hangers clink steadily closer.
-- **Clip 3 (20–30s):** **False Relief Dip #1** — rail stops outside Booth 5, holds in a 3.4s `silence_vacuum` (`silence_stopwatch_ecg`), then rolls back down the aisle. Emotional charge flips from dread → brief relief.
-- **Clip 4 (30–40s):** **Recontextualization + Dip #2 / Mundane Tech Betrayal** — Hannah looks up in the 3-way mirror: Hook #6 is EMPTY and the plastic tag now reads `ITEMS: 4`. Her phone grabs 1 bar of store Wi-Fi, she dials `999`, and the booth's assistance chime dings overhead — lighting the red beacon directly above Booth 6.
-- **Clip 5 (40–50s):** **Delay & Physical Proximity** — Wheels sprint back and stop dead at Booth 6. Polished black brogues rotate toward the gap. A white-gloved hand reaches *over the top rail* and calmly drapes her burgundy coat back on Hook #6.
-- **Clip 6 (50–60s):** **Slow-Reveal → 5-Word Polite Line → Wordless Climax** — Eyes peer upside-down under the bottom gap (`eyes_only` → `full_grin`), 5 hushed words (`"Did that coat fit, Hannah?"`), then a 4.4s wordless `rapidCuts` coin-unlock + 3-way mirror breach + `black_snap`.
+> Covers **Part 1 (`GARMENT CHECK`)**, **Part 2 (`THE FOURTH ITEM`)**, and **Part 3 (`CLOSING COUNT`)** (`3 × 60s = 54 beats`, all strictly `<= 14 words` or sanctioned `wordless: true` kinetic climaxes).
+
+---
+
+## Pass 1 — Tension, Value Turns & Breathing Delay Audit
+- **Part 1 (`10:44 P.M. — GARMENT CHECK`):**
+  - *Value Turns:* Safe booth lock-in (`0:00`) → False Relief #1 as coat rail rolls away after 3.4s `silence_vacuum` (`0:23–0:30`) → Dread flip (`ITEMS: 4`, coat gone, `999` triggers Booth 6 chime) → Under-door slow-reveal & latch-unlock breach (`0:50–1:00`).
+- **Part 2 (`10:45 P.M. — THE FOURTH ITEM`):**
+  - *Value Turns:* Immediate physical escape out of Booth 6 (`0:00–0:10`) → Spatial countdown across dark Womenswear sales floor (`18m → 10m → 4m`) with 4 mannequins + 3.3s `silence_vacuum` hold (`0:20`) → **False Relief #1 & #2** (PIR turns off, Hannah reaches unmanned Cash Desk, slaps green `EXIT OVERRIDE`, steel fire shutter lifts 2 feet into wet night street air!) → **Mundane Tech Betrayal** (twin EAS pedestals scream `ALARM · ITEM #4` and slam the shutter!) → **Payoff of Part 1's `ITEMS: 4`** (blinking grey RFID security tag pinned inside her burgundy coat pocket!) → **Information Asymmetry Payoff** (4 mannequins became 5; the 5th turns its head right beside her shoulder).
+- **Part 3 (`10:46 P.M. — CLOSING COUNT`):**
+  - *Value Turns:* Solves the #1 viewer question immediately (Hannah rips off the tagged burgundy coat and flings it over his face, vaulting coatless past the Cash Desk!) → **Massive False Relief Dip #1** (she passes the EAS gate in total silence — ZERO alarm — shutter rises 3 feet into pouring night rain!) → **Brutal Rug Pull** (a quiet brass remote click slams steel 6 inches from her fingertips) → **Breathing Silence Vacuum (`0:20`)** under the Cash Desk → **False Relief #2 + Recontextualization Twist** (brass shutter fob sits on desk ledge as bait while Closing Monitor reveals `BOOTH 01–05 LOGGED ✓`, `6 coats` on the rail, and `10:43:58 BOOTH 06 LATCHED -> 10:44:00 MANUAL SHUTTER LOCK` — proving he locked the store specifically for her!) → **Polite 6-Word Reveal + Wordless Kinetic Climax + Haunting Empty Booth 6 (`ITEMS: 0`) Loop-Echo Finale**.
+
+---
 
 ## Pass 2 — Subtext, Cliché Kill & Staccato Rhythm Audit
-- **Zero Banned Clichés:** Zero *"shadows creeping"*, *"dead silent"*, *"spine tingled"*, *"dark figure"*, or *"it was a dream"*. Every beat anchors on concrete objects (`10:44 p.m.`, `11-inch gap`, `ITEMS: 4`, `burgundy wool coat`, `brass privacy slot`, `Booth 6`).
-- **Staccato Cadence Compression:** Clip 1 averages 10–11 words/beat → Clip 5 drops to 7–8 words/beat → Clip 6 compresses to 5 words (`"Did that coat fit, Hannah?"`) → `0 words` (`wordless: true` kinetic climax).
-- **Word Limit Check:** All 18 beats strictly `<= 14 words` (max 11 words); `speakerTag` = `"FLOORWALKER"` (`11 chars <= 14`).
+- **Zero Banned Clichés:** Audited all 54 beats — zero *"shadows creeping"*, *"dead silent"*, *"spine tingled"*, *"dark figure"*, or *"it was a dream"*. Every beat is anchored to concrete physical retail props (`oak floorboards`, `chrome rail wheels`, `EAS pedestals`, `magnetic RFID pin`, `brass shutter fob`, `six numbered hangers`, `laminated tag`).
+- **Polite Retail Antagonist Discipline (Cover-the-Names Test):**
+  - Part 1: `"Did that coat fit, Hannah?"` *(5 words)*
+  - Part 2: `"Unpaid merchandise can't leave, Hannah."` *(5 words)*
+  - Part 3: `"All six booths accounted for, Hannah."` *(6 words)*
+  - Zero shouting, zero cartoon villain threats — pure customer-service British menace.
+- **Staccato Sentence Compression:**
+  - Clip 1–2 average `10–12 words/beat` → Clip 5 compresses to `7–9 words/beat` → Clip 6 drops to `5–6 words` → `0 words` (`wordless: true` rapid-cut climaxes across all 3 parts).
+- **Hard Platform & Schema Checks:**
+  - Every spoken beat strictly `<= 14 words` (max `13 words` across Parts 1–3).
+  - `speakerTag = "FLOORWALKER"` (`11 chars <= 14`).
+  - Zero gore, zero self-harm — 100% platform-safe psychological survival horror.
 
-## Pass 3 — Continuity & Cliffhanger Snap Audit
-- **Prop Continuity:** Burgundy coat visible on Hook #6 in `c1_b2` & `c2_b2` → absent (`coatMissing: true`, `itemsCount: 4`) in `c4_b1` & `c4_b2` → physically returned over the top door edge in `c5_b3` → hanging back on Hook #6 in `c6_b3` mirror cut!
-- **Door Latch Continuity:** Red `OCCUPIED` through Clips 1–5 → coin slot rotates exterior bolt to green `VACANT` in `c6_b3` rapid-cut #1 → door swings inward in rapid-cut #2!
-- **Cliffhanger Snap:** Zero gore, zero self-harm, sharp `black_snap` on final `0.22s` for high replay retention and comments.
+---
+
+## Pass 3 — Cross-Part Continuity & Cliffhanger Snap Audit
+- **Reverse Rule Countdown:** Part 1 (`RULE 3: STAY STILL WHEN SENSORS ARM`) → Part 2 (`RULE 2: RETURN ALL TAGGED ITEMS`) → Part 3 (`RULE 1: NEVER LEAVE A BOOTH UNLOCKED`).
+- **Coat & Tag Continuity:**
+  - Part 1: On Hook 6 (`ITEMS: 3`) → Vanishes (`ITEMS: 4`) → Returned over door (`c5_b3` & `c6_b3`).
+  - Part 2: Hannah grabs coat leaving Booth 6 (`c1_b2`) → Wears coat to Exit Gate (`c4_b1–b2`) → Finds blinking red RFID tag (`ITEM 4/4`) pinned inside burgundy pocket (`c4_b3`, `c5_b1`).
+  - Part 3: Rips burgundy coat off into Floorwalker's face (`c1_b1`) → Runs coatless past EAS gate (`c1_b2–c2_b2`, zero alarm!) → Sees her burgundy coat neatly hung as Coat #6 (`HANNAH — 10:44`) on his chrome rail (`c4_b2–b3`) → Finale flash shows empty Booth 6 with coat back on Hook #6 and bench tag reading `ITEMS: 0` (`c6_b3` Shot 4)!
+- **Cliffhanger & Recontextualization Payoff:**
+  - Part 1 & Part 2 end on razor-sharp unresolved `black_snap` cliffhangers.
+  - Part 3's `10:43:58 -> 10:44:00` CCTV log + empty Booth 6 (`ITEMS: 0`) recontextualizes Part 1 Beat 1 (`10:44 p.m. Store shutters slam shut while you're in Fitting Room Six`), driving immediate Part 1 rewatches!

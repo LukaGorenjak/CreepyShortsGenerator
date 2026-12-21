@@ -54,21 +54,23 @@ SET_BIBLE = {
     "locations": {
         "booth_inside": {"type": "small_room", "label": "Fitting Room 6 — Interior & 3-Way Mirror"},
         "door_gap": {"type": "threshold_peephole", "label": "Fitting Room 6 — 11-Inch Bottom Gap"},
-        "corridor_plan": {"type": "corridor", "label": "Alder & Finch — Booths 1 to 6 Corridor"}
+        "corridor_plan": {"type": "corridor", "label": "Alder & Finch — Booths 1 to 6 Corridor"},
+        "sales_floor": {"type": "store_aisle", "label": "Alder & Finch — Level 2 Womenswear Floor"}
     }
 }
 
 def B(bid, dur, text, scene, props, sfx, action_sfx=None, pulse=100, hi="#FACC15",
       speaker="narrator", speaker_tag="", rule="", cam="slow_creep_push", env="booth_inside",
       preset="sodium_hall", shake=1, flash=False, zoom=(1.0, 1.06), wash=None,
-      audio_mode=None, overlay=None, wordless=False, rapid_cuts=None, dread=False, antag=False):
+      audio_mode=None, overlay=None, wordless=False, rapid_cuts=None, dread=False, antag=False,
+      hud_unit=""):
     return {
         "id": bid, "dur": dur, "text": text, "scene": scene, "props": props,
         "sfx": sfx, "actionSfx": action_sfx or [], "pulse": pulse, "hi": hi,
         "speaker": speaker, "speakerTag": speaker_tag, "rule": rule, "cam": cam,
         "env": env, "preset": preset, "shake": shake, "flash": flash, "zoom": list(zoom),
         "wash": wash, "audioMode": audio_mode, "overlay": overlay, "wordless": wordless,
-        "rapidCuts": rapid_cuts, "dread": dread, "antag": antag
+        "rapidCuts": rapid_cuts, "dread": dread, "antag": antag, "hudUnitLabel": hud_unit
     }
 
 EPISODES = [
@@ -159,6 +161,216 @@ EPISODES = [
                   ]),
             ]),
         ]
+    },
+    {
+        "ep": 2,
+        "title_short": "THE FOURTH ITEM",
+        "yt_title": "10:45 PM: Fitting Room 6 Part 2 — There Were Only 4 Mannequins",
+        "desc": "Part 2 of FITTING ROOM 6 (10:45 p.m.). You escape Booth 6 toward the Level 2 fire shutter—until the security gate screams and you count FIVE mannequins. #BehindTheLatch #horror #shortstory #shorts",
+        "clock": [22, 45, 0],
+        "rules": ["RULE 2: RETURN ALL TAGGED ITEMS."],
+        "clips": [
+            ("OUT OF BOOTH 6", 118, "hard_cut", None, [
+                B("fr6_ep2_c1_b1", 3.3, "10:45 p.m. Locked inside the store, you ram the coat rail into him.",
+                  "fitting_sales_floor", {"mode": "rail_shove"},
+                  "bang", [{"sfx": "rail_wheel_squeak", "offsetSec": 0.45}],
+                  122, "#FF4D2E", shake=8, flash=True, env="sales_floor", hud_unit="BOOTH 6"),
+                B("fr6_ep2_c1_b2", 3.3, "You grab your burgundy coat and sprint down the dark floor.",
+                  "fitting_sales_floor", {"mode": "sprint_floor"},
+                  "heavy_footsteps", [{"sfx": "buzz", "offsetSec": 1.3}],
+                  126, "#FACC15", env="sales_floor", hud_unit="SALES FLOOR"),
+                B("fr6_ep2_c1_b3", 3.4, "The exit panel chimes red. Rule two: return all tagged items.",
+                  "fitting_exit_gate", {"mode": "rule_armed"},
+                  "store_chime", [{"sfx": "heartbeat", "offsetSec": 1.2}],
+                  130, "#FF4D2E", rule="RULE 2: RETURN ALL TAGGED ITEMS", env="sales_floor", hud_unit="EAS EXIT"),
+            ]),
+            ("18M TO EXIT", 128, "hard_cut", None, [
+                B("fr6_ep2_c2_b1", 3.3, "Eighteen meters to the shutter. Four mannequins line the aisle.",
+                  "fitting_floor_blueprint", {"youPos": 0.34, "fwPos": 0.14, "distM": 18, "lockdown": False},
+                  "rail_wheel_squeak", [{"sfx": "hanger_clink", "offsetSec": 1.3}],
+                  132, "#FACC15", env="corridor_plan", hud_unit="SALES FLOOR"),
+                B("fr6_ep2_c2_b2", 3.3, "Heavy wheels roll behind you. You drop behind a garment rack.",
+                  "fitting_sales_floor", {"mode": "rack_hide"},
+                  "rail_wheel_squeak", [{"sfx": "heartbeat", "offsetSec": 1.5}],
+                  136, "#FF4D2E", env="sales_floor", hud_unit="AISLE B"),
+                B("fr6_ep2_c2_b3", 3.4, "Ten meters left. His footsteps stop dead beside the mannequins.",
+                  "fitting_mannequin_row", {"mode": "aisle_dread"},
+                  "heavy_footsteps", [],
+                  140, "#FF4D2E", env="sales_floor", hud_unit="AISLE B"),
+            ]),
+            ("THE OVERRIDE", 136, "hard_cut", None, [
+                B("fr6_ep2_c3_b1", 3.3, "Freeze between the coats. Three seconds. The ceiling sensor dims.",
+                  "fitting_sales_floor", {"mode": "breath_hold"},
+                  "none", [],
+                  134, "#FACC15", audio_mode="silence_vacuum", overlay={"type": "silence_stopwatch_ecg", "y": 505, "maxSec": 3}, dread=True, env="sales_floor", hud_unit="AISLE B"),
+                B("fr6_ep2_c3_b2", 3.3, "Ahead stands the empty cash desk—and a green shutter override.",
+                  "fitting_cash_desk", {"mode": "overview"},
+                  "ding", [{"sfx": "buzz", "offsetSec": 1.2}],
+                  112, "#38BDF8", env="sales_floor", hud_unit="CASH DESK"),
+                B("fr6_ep2_c3_b3", 3.4, "You crawl past the counter. Four meters from the rain outside.",
+                  "fitting_floor_blueprint", {"youPos": 0.74, "fwPos": 0.36, "distM": 4, "relief": True},
+                  "heartbeat", [],
+                  106, "#38BDF8", env="corridor_plan", hud_unit="CASH DESK"),
+            ]),
+            ("ITEM FOUR", 118, "hard_cut", None, [
+                B("fr6_ep2_c4_b1", 3.3, "You slap override. The heavy fire shutter groans two feet up.",
+                  "fitting_exit_gate", {"mode": "shutter_lift"},
+                  "fob_click", [{"sfx": "shutter_rattle", "offsetSec": 0.30}, {"sfx": "rain_thunder", "offsetSec": 0.65}],
+                  114, "#38BDF8", env="sales_floor", hud_unit="EAS EXIT"),
+                B("fr6_ep2_c4_b2", 3.3, "You duck for the street—and the security gate screams crimson.",
+                  "fitting_exit_gate", {"mode": "eas_alarm"},
+                  "eas_alarm", [{"sfx": "bang", "offsetSec": 1.50}, {"sfx": "shutter_rattle", "offsetSec": 1.68}],
+                  148, "#FF4D2E", shake=10, flash=True, wash="crimson", env="sales_floor", hud_unit="EAS EXIT"),
+                B("fr6_ep2_c4_b3", 3.4, "You rip open your coat pocket. A security tag blinks red.",
+                  "fitting_tag_macro", {"mode": "pocket_reveal"},
+                  "sting", [{"sfx": "eas_alarm", "offsetSec": 1.4}],
+                  152, "#FF4D2E", shake=6, env="sales_floor", hud_unit="EAS EXIT"),
+            ]),
+            ("COUNT AGAIN", 150, "flash_cut", None, [
+                B("fr6_ep2_c5_b1", 3.3, "He pinned a fourth tag inside while you froze in Booth Six.",
+                  "fitting_tag_macro", {"mode": "face_red_realization"},
+                  "heartbeat", [{"sfx": "riser", "offsetSec": 1.1}],
+                  154, "#FF4D2E", zoom=(1.02, 1.10), env="sales_floor", hud_unit="EAS EXIT"),
+                B("fr6_ep2_c5_b2", 3.3, "Aisle lights snap pitch-dark one by one, pushing you back.",
+                  "fitting_sales_floor", {"mode": "lights_cascade_dark"},
+                  "bulb_pop", [{"sfx": "bulb_pop", "offsetSec": 1.05}, {"sfx": "rail_wheel_squeak", "offsetSec": 1.8}],
+                  158, "#FF4D2E", wash="crimson", env="sales_floor", hud_unit="SALES FLOOR"),
+                B("fr6_ep2_c5_b3", 3.4, "You crouch beside the mannequins. Wait. There were only four.",
+                  "fitting_mannequin_row", {"mode": "five_figures"},
+                  "sting", [{"sfx": "heartbeat", "offsetSec": 1.2}],
+                  162, "#FACC15", shake=6, env="sales_floor", hud_unit="AISLE B"),
+            ]),
+            ("UNPAID ITEM", 164, "hard_cut", "black_snap", [
+                B("fr6_ep2_c6_b1", 2.6, "The fifth figure beside your shoulder slowly turns its head.",
+                  "fitting_mannequin_row", {"mode": "head_turn_ots"},
+                  "riser", [],
+                  168, "#FF4D2E", audio_mode="hush_drop", shake=5, env="sales_floor", antag=True, hud_unit="AISLE B"),
+                B("fr6_ep2_c6_b2", 3.2, "Unpaid merchandise can't leave, Hannah.",
+                  "fitting_mannequin_row", {"mode": "head_turn_grin"},
+                  "sting", [{"sfx": "eas_alarm", "offsetSec": 2.3}],
+                  174, "#FF4D2E", speaker="floorwalker", speaker_tag="FLOORWALKER",
+                  audio_mode="hush_drop", shake=8, wash="crimson", env="sales_floor", antag=True, hud_unit="AISLE B"),
+                B("fr6_ep2_c6_b3", 4.2, "",
+                  "fitting_tag_macro", {"mode": "gloved_grab"},
+                  "eas_alarm", [{"sfx": "bang", "offsetSec": 1.40}, {"sfx": "door_bash_chain", "offsetSec": 1.98}, {"sfx": "sting", "offsetSec": 3.08}],
+                  180, "#FF4D2E", wordless=True, audio_mode="hard_cut_end", shake=14, flash=True, wash="crimson", env="sales_floor", antag=True, hud_unit="AISLE B",
+                  rapid_cuts=[
+                      {"durSec": 1.00, "scene": "fitting_tag_macro", "cutaway2d": "fitting_tag_macro", "zoom": [1.0, 1.12], "shake": 10, "flash": True,
+                       "sceneProps": {"mode": "gloved_grab"}},
+                      {"durSec": 0.95, "scene": "fitting_exit_gate", "cutaway2d": "fitting_exit_gate", "zoom": [1.04, 1.14], "shake": 12, "flash": False, "rgbSplit": 3,
+                       "sceneProps": {"mode": "shutter_slam"}},
+                      {"durSec": 1.15, "scene": "fitting_tag_macro", "cutaway2d": "fitting_tag_macro", "zoom": [1.04, 1.16], "shake": 12, "flash": True, "rgbSplit": 4,
+                       "sceneProps": {"mode": "coat_yank_cliffhanger"}},
+                      {"durSec": 1.10, "scene": "fitting_mannequin_row", "cutaway2d": "fitting_mannequin_row", "zoom": [1.08, 1.24], "shake": 15, "flash": False, "rgbSplit": 5,
+                       "sceneProps": {"mode": "mannequin_lunge"}}
+                  ]),
+            ]),
+        ]
+    },
+    {
+        "ep": 3,
+        "title_short": "CLOSING COUNT",
+        "yt_title": "10:46 PM: Fitting Room 6 Finale — Why The Shutters Locked At 10:44",
+        "desc": "Part 3 FINALE of FITTING ROOM 6 (10:46 p.m.). You drop the tagged coat and beat the security gate—then read the 10:44 closing log on the desk monitor. #BehindTheLatch #horror #shortstory #shorts",
+        "clock": [22, 46, 0],
+        "rules": ["RULE 1: NEVER LEAVE A BOOTH UNLOCKED."],
+        "clips": [
+            ("DROP THE COAT", 132, "hard_cut", None, [
+                B("fr6_ep3_c1_b1", 3.3, "10:46 p.m. Trapped in the store, you whip your coat into his face.",
+                  "fitting_mannequin_row", {"mode": "coat_throw"},
+                  "bang", [],
+                  136, "#FF4D2E", shake=9, flash=True, env="sales_floor", hud_unit="AISLE B"),
+                B("fr6_ep3_c1_b2", 3.3, "No coat. No tag. You vault the desk and slap override.",
+                  "fitting_cash_desk", {"mode": "vault_override"},
+                  "fob_click", [{"sfx": "shutter_rattle", "offsetSec": 0.5}],
+                  128, "#38BDF8", shake=5, env="sales_floor", hud_unit="CASH DESK"),
+                B("fr6_ep3_c1_b3", 3.4, "You sprint through the security gates. The alarm stays dead silent.",
+                  "fitting_exit_gate", {"mode": "gate_clear"},
+                  "heavy_footsteps", [],
+                  112, "#38BDF8", env="sales_floor", hud_unit="EAS EXIT"),
+            ]),
+            ("SIX INCHES", 114, "hard_cut", None, [
+                B("fr6_ep3_c2_b1", 3.3, "Cold rain hits your face. You drop to crawl outside.",
+                  "fitting_exit_gate", {"mode": "crawl_gap"},
+                  "rain_thunder", [],
+                  108, "#38BDF8", wash="cold_blue", env="sales_floor", hud_unit="EAS EXIT"),
+                B("fr6_ep3_c2_b2", 3.3, "A brass click echoes behind. Heavy steel slams the floor.",
+                  "fitting_exit_gate", {"mode": "shutter_slam"},
+                  "fob_click", [{"sfx": "bang", "offsetSec": 1.65}, {"sfx": "shutter_rattle", "offsetSec": 1.82}],
+                  148, "#FF4D2E", shake=13, flash=True, wash="crimson", env="sales_floor", hud_unit="EAS EXIT"),
+                B("fr6_ep3_c2_b3", 3.4, "Six inches from freedom. Every overhead aisle light cuts crimson.",
+                  "fitting_sales_floor", {"mode": "lights_cascade_red"},
+                  "bulb_pop", [{"sfx": "buzz", "offsetSec": 0.65}, {"sfx": "bulb_pop", "offsetSec": 1.45}],
+                  150, "#FF4D2E", wash="crimson", env="sales_floor", hud_unit="SALES FLOOR"),
+            ]),
+            ("CLOSING LOG", 148, "hard_cut", None, [
+                B("fr6_ep3_c3_b1", 3.3, "Press flat under the cash desk. Hold your breath.",
+                  "fitting_booth_interior", {"pose": "desk_hide_breath"},
+                  "none", [],
+                  146, "#FACC15", audio_mode="silence_vacuum", overlay={"type": "silence_stopwatch_ecg", "y": 495, "maxSec": 3}, dread=True, env="sales_floor", hud_unit="UNDER DESK"),
+                B("fr6_ep3_c3_b2", 3.3, "Above you, the staff monitor glows. Six booths logged.",
+                  "fitting_cctv_monitor", {"mode": "roster_log"},
+                  "buzz", [{"sfx": "heartbeat", "offsetSec": 1.3}],
+                  150, "#FF4D2E", env="sales_floor", hud_unit="CASH DESK"),
+                B("fr6_ep3_c3_b3", 3.4, "Store closed at 10:30. He locked shutters at 10:44.",
+                  "fitting_cctv_monitor", {"mode": "timestamp_twist"},
+                  "store_chime", [{"sfx": "heartbeat", "offsetSec": 1.4}],
+                  154, "#FF4D2E", rule="RULE 1: NEVER LEAVE A BOOTH UNLOCKED", env="sales_floor", hud_unit="CASH DESK"),
+            ]),
+            ("THE SIXTH COAT", 156, "hard_cut", None, [
+                B("fr6_ep3_c4_b1", 3.3, "Chrome wheels glide past the kick-plate and stop dead.",
+                  "fitting_door_gap", {"mode": "desk_kickplate", "railProgress": 1.0, "showShoes": True, "shoesFacing": True, "faceReveal": "none", "redLamp": True},
+                  "rail_wheel_squeak", [{"sfx": "hanger_clink", "offsetSec": 1.1}],
+                  158, "#FF4D2E", env="door_gap", hud_unit="UNDER DESK"),
+                B("fr6_ep3_c4_b2", 3.3, "Six coats hang on his rail. Five have tags. Yours doesn't.",
+                  "fitting_latch_hook_macro", {"mode": "six_coats_rail"},
+                  "sting", [{"sfx": "hanger_clink", "offsetSec": 1.3}],
+                  162, "#FF4D2E", shake=5, env="sales_floor", hud_unit="CASH DESK"),
+                B("fr6_ep3_c4_b3", 3.4, "White gloves set a brass shutter fob on the ledge.",
+                  "fitting_cash_desk", {"mode": "fob_bait"},
+                  "ding", [{"sfx": "heartbeat", "offsetSec": 1.2}],
+                  148, "#FACC15", env="sales_floor", hud_unit="CASH DESK"),
+            ]),
+            ("UNDER THE DESK", 164, "flash_cut", None, [
+                B("fr6_ep3_c5_b1", 3.3, "You reach up for the fob. White gloves clamp your wrist.",
+                  "fitting_cash_desk", {"mode": "fob_grab"},
+                  "bang", [{"sfx": "sting", "offsetSec": 0.4}],
+                  170, "#FF4D2E", shake=10, flash=True, wash="crimson", env="sales_floor", hud_unit="CASH DESK"),
+                B("fr6_ep3_c5_b2", 3.3, "You yank free. He lifts the fob and clicks the lamp out.",
+                  "fitting_cash_desk", {"mode": "lean_over_lamp"},
+                  "none", [{"sfx": "fob_click", "offsetSec": 1.56}, {"sfx": "riser", "offsetSec": 1.85}],
+                  174, "#FF4D2E", audio_mode="hush_drop", shake=6, env="sales_floor", antag=True, hud_unit="CASH DESK"),
+                B("fr6_ep3_c5_b3", 3.4, "The booth chime rings once. Pale eyes slide under the desk.",
+                  "fitting_cash_desk", {"mode": "lean_over_eyes"},
+                  "store_chime", [{"sfx": "heartbeat", "offsetSec": 1.4}],
+                  176, "#FF4D2E", audio_mode="hush_drop", shake=5, env="sales_floor", antag=True, hud_unit="UNDER DESK"),
+            ]),
+            ("CUSTOMERS: ZERO", 178, "hard_cut", "black_snap", [
+                B("fr6_ep3_c6_b1", 2.5, "He bends closer in the dark. Not a single sound.",
+                  "fitting_cash_desk", {"mode": "lean_over_half"},
+                  "none", [],
+                  180, "#FF4D2E", audio_mode="silence_vacuum", shake=4, env="sales_floor", antag=True, hud_unit="UNDER DESK"),
+                B("fr6_ep3_c6_b2", 3.1, "All six booths accounted for, Hannah.",
+                  "fitting_cash_desk", {"mode": "lean_over_grin"},
+                  "sting", [],
+                  184, "#FF4D2E", speaker="floorwalker", speaker_tag="FLOORWALKER",
+                  audio_mode="hush_drop", shake=8, wash="crimson", env="sales_floor", antag=True, hud_unit="UNDER DESK"),
+                B("fr6_ep3_c6_b3", 4.4, "",
+                  "fitting_cash_desk", {"mode": "lean_over_lunge"},
+                  "door_bash_chain", [{"sfx": "latch_unlock", "offsetSec": 0.85}, {"sfx": "sting", "offsetSec": 2.30}, {"sfx": "store_chime", "offsetSec": 3.05}],
+                  188, "#FF4D2E", wordless=True, audio_mode="hard_cut_end", shake=14, flash=True, wash="crimson", env="booth_inside", antag=True, hud_unit="BOOTH 6",
+                  rapid_cuts=[
+                      {"durSec": 0.80, "scene": "fitting_cash_desk", "cutaway2d": "fitting_cash_desk", "zoom": [1.08, 1.22], "shake": 14, "flash": True, "rgbSplit": 5,
+                       "sceneProps": {"mode": "lean_over_lunge"}},
+                      {"durSec": 0.75, "scene": "fitting_latch_hook_macro", "cutaway2d": "fitting_latch_hook_macro", "zoom": [1.0, 1.12], "shake": 10, "flash": True,
+                       "sceneProps": {"mode": "latch_lock_red"}},
+                      {"durSec": 0.75, "scene": "fitting_cctv_monitor", "cutaway2d": "fitting_cctv_monitor", "zoom": [1.02, 1.10], "shake": 8, "flash": False, "rgbSplit": 3,
+                       "sceneProps": {"mode": "all_six_cleared"}},
+                      {"durSec": 2.10, "scene": "fitting_booth_interior", "cutaway2d": "fitting_booth_interior", "zoom": [1.0, 1.05], "shake": 1, "flash": False,
+                       "sceneProps": {"pose": "empty_booth_finale", "coatOnHook": True, "itemsCount": 0, "pirArmed": True, "pirPulse": True}}
+                  ]),
+            ]),
+        ]
     }
 ]
 
@@ -171,7 +383,7 @@ def emit_episode(ep_cfg):
         "schemaVersion": "3.0",
         "storyId": "fittingroom6",
         "storyLabel": "FITTING ROOM 6 (10:44 P.M.)",
-        "storySubtitle": "Behind The Latch · 2D Department Store Lock-In Pilot (60s)",
+        "storySubtitle": "Behind The Latch · 3-Part 2D Store Lock-In Series (3 × 60s)",
         "hudUnitLabel": "BOOTH 6",
         "preferredRenderMode": "2d",
         "preferredStalkerLook": "classic",
@@ -229,6 +441,8 @@ def emit_episode(ep_cfg):
             }
             if b["wordless"]:
                 s_beat["wordless"] = True
+            if b.get("hudUnitLabel"):
+                s_beat["hudUnitLabel"] = b["hudUnitLabel"]
             s_beats.append(s_beat)
 
             cam_entry = {

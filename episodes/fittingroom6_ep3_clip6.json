@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "fittingroom6",
+  "hudUnitLabel": "BOOTH 6",
+  "episodeNumber": 3,
+  "episodeTitle": "FITTING ROOM 6 \u2014 PART 3: CLOSING COUNT",
+  "clipIndex": 6,
+  "totalClips": 6,
+  "clipTitle": "CUSTOMERS: ZERO",
+  "title": "10:46 PM: Fitting Room 6 Finale \u2014 Why The Shutters Locked At 10:44",
+  "description": "Part 3 FINALE of FITTING ROOM 6 (10:46 p.m.). You drop the tagged coat and beat the security gate\u2014then read the 10:44 closing log on the desk monitor. #BehindTheLatch #horror #shortstory #shorts",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "black_snap",
+  "ceilingOffsetPx": [
+    0,
+    0
+  ],
+  "droneFreqHz": 36,
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "clockStart": [
+    22,
+    46,
+    50
+  ],
+  "hudMode": "pulse",
+  "hudStart": 178,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "appearance": null
+    },
+    {
+      "id": "floorwalker",
+      "name": "FLOORWALKER",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.16,
+        "speed": 0.88
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#1e293b",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "classic"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "fr6_ep3_c6_b1",
+      "dur": 2.5,
+      "scene": "fitting_cash_desk",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_cash_desk",
+      "cast": [
+        "floorwalker"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "He bends closer in the dark. Not a single sound.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "He bends closer in the dark. Not a single sound.",
+      "environment": {
+        "type": "store_aisle",
+        "label": "Alder & Finch \u2014 Level 2 Womenswear Floor"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "none",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 180,
+      "sceneProps": {
+        "mode": "lean_over_half"
+      },
+      "audioMode": "silence_vacuum",
+      "cutaway2d": "fitting_cash_desk",
+      "hudUnitLabel": "UNDER DESK"
+    },
+    {
+      "id": "fr6_ep3_c6_b2",
+      "dur": 3.1,
+      "scene": "fitting_cash_desk",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_cash_desk",
+      "cast": [
+        "floorwalker"
+      ],
+      "speakerCharacterId": "floorwalker",
+      "speakerTag": "FLOORWALKER",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "All six booths accounted for, Hannah.",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.16,
+        "speed": 0.88
+      },
+      "elevenLabsPromptText": "All six booths accounted for, Hannah.",
+      "environment": {
+        "type": "store_aisle",
+        "label": "Alder & Finch \u2014 Level 2 Womenswear Floor"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 8,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "sting",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 184,
+      "sceneProps": {
+        "mode": "lean_over_grin"
+      },
+      "audioMode": "hush_drop",
+      "colorWash": "crimson",
+      "cutaway2d": "fitting_cash_desk",
+      "hudUnitLabel": "UNDER DESK"
+    },
+    {
+      "id": "fr6_ep3_c6_b3",
+      "dur": 4.4,
+      "scene": "fitting_cash_desk",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_cash_desk",
+      "cast": [
+        "floorwalker"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "",
+      "environment": {
+        "type": "small_room",
+        "label": "Fitting Room 6 \u2014 Interior & 3-Way Mirror"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 14,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "door_bash_chain",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "latch_unlock",
+          "offsetSec": 0.85
+        },
+        {
+          "sfx": "sting",
+          "offsetSec": 2.3
+        },
+        {
+          "sfx": "store_chime",
+          "offsetSec": 3.05
+        }
+      ],
+      "pulse": 188,
+      "sceneProps": {
+        "mode": "lean_over_lunge"
+      },
+      "audioMode": "hard_cut_end",
+      "colorWash": "crimson",
+      "cutaway2d": "fitting_cash_desk",
+      "rapidCuts": [
+        {
+          "durSec": 0.8,
+          "scene": "fitting_cash_desk",
+          "cutaway2d": "fitting_cash_desk",
+          "zoom": [
+            1.08,
+            1.22
+          ],
+          "shake": 14,
+          "flash": true,
+          "rgbSplit": 5,
+          "sceneProps": {
+            "mode": "lean_over_lunge"
+          }
+        },
+        {
+          "durSec": 0.75,
+          "scene": "fitting_latch_hook_macro",
+          "cutaway2d": "fitting_latch_hook_macro",
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "shake": 10,
+          "flash": true,
+          "sceneProps": {
+            "mode": "latch_lock_red"
+          }
+        },
+        {
+          "durSec": 0.75,
+          "scene": "fitting_cctv_monitor",
+          "cutaway2d": "fitting_cctv_monitor",
+          "zoom": [
+            1.02,
+            1.1
+          ],
+          "shake": 8,
+          "flash": false,
+          "rgbSplit": 3,
+          "sceneProps": {
+            "mode": "all_six_cleared"
+          }
+        },
+        {
+          "durSec": 2.1,
+          "scene": "fitting_booth_interior",
+          "cutaway2d": "fitting_booth_interior",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 1,
+          "flash": false,
+          "sceneProps": {
+            "pose": "empty_booth_finale",
+            "coatOnHook": true,
+            "itemsCount": 0,
+            "pirArmed": true,
+            "pirPulse": true
+          }
+        }
+      ],
+      "wordless": true,
+      "hudUnitLabel": "BOOTH 6"
+    }
+  ],
+  "hudStyle": "minimal"
+}

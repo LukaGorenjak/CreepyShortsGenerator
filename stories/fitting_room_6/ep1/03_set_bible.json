@@ -11,6 +11,10 @@
     "corridor_plan": {
       "type": "corridor",
       "label": "Alder & Finch \u2014 Booths 1 to 6 Corridor"
+    },
+    "sales_floor": {
+      "type": "store_aisle",
+      "label": "Alder & Finch \u2014 Level 2 Womenswear Floor"
     }
   }
 }

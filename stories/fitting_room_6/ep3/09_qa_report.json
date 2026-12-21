@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "clips": 6,
+  "beats": 18,
+  "kineticBeats": 18,
+  "cutaways": 18,
+  "lightingPresetsUsed": [
+    "sodium_hall"
+  ],
+  "errors": []
+}

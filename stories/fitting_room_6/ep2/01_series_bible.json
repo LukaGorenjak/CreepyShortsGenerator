@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "fittingroom6",
+  "storyLabel": "FITTING ROOM 6 (10:44 P.M.)",
+  "storySubtitle": "Behind The Latch \u00b7 3-Part 2D Store Lock-In Series (3 \u00d7 60s)",
+  "hudUnitLabel": "BOOTH 6",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "hudStyle": "minimal",
+  "episodeNumber": 2,
+  "episodeTitle": "FITTING ROOM 6 \u2014 PART 2: THE FOURTH ITEM",
+  "title": "10:45 PM: Fitting Room 6 Part 2 \u2014 There Were Only 4 Mannequins",
+  "description": "Part 2 of FITTING ROOM 6 (10:45 p.m.). You escape Booth 6 toward the Level 2 fire shutter\u2014until the security gate screams and you count FIVE mannequins. #BehindTheLatch #horror #shortstory #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [
+    22,
+    45,
+    0
+  ],
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "rules": [
+    "RULE 2: RETURN ALL TAGGED ITEMS."
+  ],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "OUT OF BOOTH 6",
+      "hudMode": "pulse",
+      "hudStart": 118,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "18M TO EXIT",
+      "hudMode": "pulse",
+      "hudStart": 128,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE OVERRIDE",
+      "hudMode": "pulse",
+      "hudStart": 136,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "ITEM FOUR",
+      "hudMode": "pulse",
+      "hudStart": 118,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "COUNT AGAIN",
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut"
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "UNPAID ITEM",
+      "hudMode": "pulse",
+      "hudStart": 164,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "lines": [
+    {
+      "beatId": "fr6_ep2_c1_b1",
+      "speakerCharacterId": "narrator",
+      "text": "10:45 p.m. Locked inside the store, you ram the coat rail into him.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c1_b2",
+      "speakerCharacterId": "narrator",
+      "text": "You grab your burgundy coat and sprint down the dark floor.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c1_b3",
+      "speakerCharacterId": "narrator",
+      "text": "The exit panel chimes red. Rule two: return all tagged items.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep2_c2_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Eighteen meters to the shutter. Four mannequins line the aisle.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c2_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Heavy wheels roll behind you. You drop behind a garment rack.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c2_b3",
+      "speakerCharacterId": "narrator",
+      "text": "Ten meters left. His footsteps stop dead beside the mannequins.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep2_c3_b1",
+      "speakerCharacterId": "narrator",
+      "text": "Freeze between the coats. Three seconds. The ceiling sensor dims.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c3_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Ahead stands the empty cash desk\u2014and a green shutter override.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c3_b3",
+      "speakerCharacterId": "narrator",
+      "text": "You crawl past the counter. Four meters from the rain outside.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep2_c4_b1",
+      "speakerCharacterId": "narrator",
+      "text": "You slap override. The heavy fire shutter groans two feet up.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c4_b2",
+      "speakerCharacterId": "narrator",
+      "text": "You duck for the street\u2014and the security gate screams crimson.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c4_b3",
+      "speakerCharacterId": "narrator",
+      "text": "You rip open your coat pocket. A security tag blinks red.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep2_c5_b1",
+      "speakerCharacterId": "narrator",
+      "text": "He pinned a fourth tag inside while you froze in Booth Six.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c5_b2",
+      "speakerCharacterId": "narrator",
+      "text": "Aisle lights snap pitch-dark one by one, pushing you back.",
+      "targetDurSec": 3.3
+    },
+    {
+      "beatId": "fr6_ep2_c5_b3",
+      "speakerCharacterId": "narrator",
+      "text": "You crouch beside the mannequins. Wait. There were only four.",
+      "targetDurSec": 3.4
+    },
+    {
+      "beatId": "fr6_ep2_c6_b1",
+      "speakerCharacterId": "narrator",
+      "text": "The fifth figure beside your shoulder slowly turns its head.",
+      "targetDurSec": 2.6
+    },
+    {
+      "beatId": "fr6_ep2_c6_b2",
+      "speakerCharacterId": "floorwalker",
+      "text": "Unpaid merchandise can't leave, Hannah.",
+      "targetDurSec": 3.2
+    }
+  ]
+}

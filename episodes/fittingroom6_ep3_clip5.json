@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "fittingroom6",
+  "hudUnitLabel": "BOOTH 6",
+  "episodeNumber": 3,
+  "episodeTitle": "FITTING ROOM 6 \u2014 PART 3: CLOSING COUNT",
+  "clipIndex": 5,
+  "totalClips": 6,
+  "clipTitle": "UNDER THE DESK",
+  "title": "10:46 PM: Fitting Room 6 Finale \u2014 Why The Shutters Locked At 10:44",
+  "description": "Part 3 FINALE of FITTING ROOM 6 (10:46 p.m.). You drop the tagged coat and beat the security gate\u2014then read the 10:44 closing log on the desk monitor. #BehindTheLatch #horror #shortstory #shorts",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    0,
+    0
+  ],
+  "droneFreqHz": 38,
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "clockStart": [
+    22,
+    46,
+    40
+  ],
+  "hudMode": "pulse",
+  "hudStart": 164,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, close-mic UK late-night survival narrator; warm chest proximity, crisp consonants, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "appearance": null
+    },
+    {
+      "id": "floorwalker",
+      "name": "FLOORWALKER",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Eerily calm, overly polite British department-store floorwalker whispering under a fitting-room door",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.78,
+        "style": 0.16,
+        "speed": 0.88
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#1e293b",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "classic"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "fr6_ep3_c5_b1",
+      "dur": 3.3,
+      "scene": "fitting_cash_desk",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_cash_desk",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "You reach up for the fob. White gloves clamp your wrist.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "You reach up for the fob. White gloves clamp your wrist.",
+      "environment": {
+        "type": "store_aisle",
+        "label": "Alder & Finch \u2014 Level 2 Womenswear Floor"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 10,
+      "flash": true,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "bang",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "sting",
+          "offsetSec": 0.4
+        }
+      ],
+      "pulse": 170,
+      "sceneProps": {
+        "mode": "fob_grab"
+      },
+      "colorWash": "crimson",
+      "cutaway2d": "fitting_cash_desk",
+      "hudUnitLabel": "CASH DESK"
+    },
+    {
+      "id": "fr6_ep3_c5_b2",
+      "dur": 3.3,
+      "scene": "fitting_cash_desk",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_cash_desk",
+      "cast": [
+        "floorwalker"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "You yank free. He lifts the fob and clicks the lamp out.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "You yank free. He lifts the fob and clicks the lamp out.",
+      "environment": {
+        "type": "store_aisle",
+        "label": "Alder & Finch \u2014 Level 2 Womenswear Floor"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "none",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "fob_click",
+          "offsetSec": 1.56
+        },
+        {
+          "sfx": "riser",
+          "offsetSec": 1.85
+        }
+      ],
+      "pulse": 174,
+      "sceneProps": {
+        "mode": "lean_over_lamp"
+      },
+      "audioMode": "hush_drop",
+      "cutaway2d": "fitting_cash_desk",
+      "hudUnitLabel": "CASH DESK"
+    },
+    {
+      "id": "fr6_ep3_c5_b3",
+      "dur": 3.4,
+      "scene": "fitting_cash_desk",
+      "schemaVersion": "3.0",
+      "visualNote": "2D fitting_cash_desk",
+      "cast": [
+        "floorwalker"
+      ],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF4D2E",
+      "text": "The booth chime rings once. Pale eyes slide under the desk.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.22,
+        "speed": 1.02
+      },
+      "elevenLabsPromptText": "The booth chime rings once. Pale eyes slide under the desk.",
+      "environment": {
+        "type": "store_aisle",
+        "label": "Alder & Finch \u2014 Level 2 Womenswear Floor"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "store_chime",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "heartbeat",
+          "offsetSec": 1.4
+        }
+      ],
+      "pulse": 176,
+      "sceneProps": {
+        "mode": "lean_over_eyes"
+      },
+      "audioMode": "hush_drop",
+      "cutaway2d": "fitting_cash_desk",
+      "hudUnitLabel": "UNDER DESK"
+    }
+  ],
+  "hudStyle": "minimal"
+}

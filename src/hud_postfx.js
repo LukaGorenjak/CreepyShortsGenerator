@@ -137,25 +137,44 @@
     let current = [];
     for (const w of weightedWords) {
       current.push(w);
-      const endsClause = /[.!?—–:]["']?$/.test(w.word);
-      if (current.length >= maxPerChunk || (endsClause && current.length >= 2)) {
+      const endsSentence = /[.!?]["']?$/.test(w.word);
+      const endsClause = /[,;:—–-]["']?$/.test(w.word);
+      if (endsSentence) {
+        if (current.length === 1 && chunks.length > 0 && chunks[chunks.length - 1].length >= 2) {
+          const prev = chunks[chunks.length - 1];
+          // Only steal from prev if prev does NOT itself end a sentence
+          if (!/[.!?]["']?$/.test(prev[prev.length - 1].word)) {
+            if (prev.length >= 3) {
+              current.unshift(prev.pop()); // rebalance 3 + 1 -> 2 + 2
+              chunks.push(current);
+            } else {
+              prev.push(current[0]); // merge 2 + 1 -> 3
+            }
+          } else {
+            chunks.push(current);
+          }
+        } else {
+          chunks.push(current);
+        }
+        current = [];
+      } else if (current.length >= maxPerChunk || (endsClause && current.length >= 2)) {
         chunks.push(current);
         current = [];
       }
     }
     if (current.length) chunks.push(current);
 
-    // Eliminate any trailing 1-word orphan chunk so no single word flashes unreadable (<0.85s)!
+    // Eliminate any trailing 1-word orphan chunk (only if previous chunk doesn't end a different sentence!)
     if (chunks.length >= 2 && chunks[chunks.length - 1].length === 1) {
       const prev = chunks[chunks.length - 2];
       const last = chunks[chunks.length - 1];
-      if (prev.length >= 3) {
-        // Rebalance 3+1 into clean 2+2
-        last.unshift(prev.pop());
-      } else {
-        // Merge 2+1 into 3
-        prev.push(last[0]);
-        chunks.pop();
+      if (!/[.!?]["']?$/.test(prev[prev.length - 1].word)) {
+        if (prev.length >= 3) {
+          last.unshift(prev.pop());
+        } else {
+          prev.push(last[0]);
+          chunks.pop();
+        }
       }
     }
     return chunks;
@@ -268,11 +287,11 @@
     if (!type) return;
 
     if (type === 'silence_stopwatch_ecg') {
-      const cx = cfg.x ?? 540;
-      const cy = cfg.y ?? 590;
-      const R = cfg.radius ?? 126;
-      const maxSec = cfg.maxSec ?? 10;
-      const curSec = Math.min(maxSec, Math.floor(beatProgress * (maxSec + 0.8)));
+      const cx = cfg.x ?? 468;
+      const cy = cfg.y ?? 540;
+      const R = cfg.radius ?? 108;
+      const maxSec = cfg.maxSec ?? 4;
+      const curSec = Math.min(maxSec, Math.max(1, Math.floor(beatProgress * (maxSec + 0.85)) + 1));
 
       ctx.save();
       // Subtle crimson aura behind stopwatch
@@ -322,7 +341,7 @@
       ctx.shadowColor = 'rgba(239,68,68,0.8)';
       ctx.shadowBlur = 12;
       ctx.beginPath();
-      const leftX = 64, rightX = W - 64;
+      const leftX = 64, rightX = 856;
       const sweepPos = ((globalTime * 0.85) % 1);
       for (let x = leftX; x <= rightX; x += 6) {
         const u = (x - leftX) / (rightX - leftX);
@@ -479,20 +498,20 @@
 
     // ---- 1. TOP-LEFT CLOCK + REC INDICATOR ----
     if (isMinimal) {
-      // Minimal viral HUD lifted cleanly to y=212 with subtle dark translucent pill (NEVER collides with bay labels!)
+      // Minimal viral HUD cleanly inside y=286..356 universal YT Shorts/TikTok safe zone!
       ctx.save();
       const clockStr = formatClockMinimal(clip.clockStart, clipLocalTime);
-      const unitLbl = (clip.hudUnitLabel || '').toUpperCase().slice(0, 10);
-      const pillH = unitLbl ? 86 : 58;
-      const pillW = 232;
+      const unitLbl = ((beat && beat.hudUnitLabel) || clip.hudUnitLabel || '').toUpperCase().slice(0, 14);
+      const pillH = unitLbl ? 70 : 50;
+      const pillW = unitLbl.length > 9 ? 252 : 220;
       const pillX = 52;
-      const pillY = 174;
+      const pillY = 286;
 
-      ctx.fillStyle = 'rgba(5,7,14,0.80)';
-      ctx.strokeStyle = 'rgba(239,68,68,0.34)';
+      ctx.fillStyle = 'rgba(5,7,14,0.84)';
+      ctx.strokeStyle = 'rgba(239,68,68,0.40)';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.roundRect(pillX, pillY, pillW, pillH, 14);
+      ctx.roundRect(pillX, pillY, pillW, pillH, 13);
       ctx.fill();
       ctx.stroke();
 
@@ -502,21 +521,21 @@
       ctx.shadowColor = 'rgba(239,68,68,0.85)';
       ctx.shadowBlur = 10;
       ctx.beginPath();
-      ctx.arc(pillX + 26, 204, 7.5, 0, Math.PI * 2);
+      ctx.arc(pillX + 22, pillY + 25, 7, 0, Math.PI * 2);
       ctx.fill();
 
-      // Glowing red digital time centered cleanly at y=206
+      // Glowing red digital time centered cleanly at pillY + 26
       ctx.fillStyle = '#ef4444';
-      ctx.font = '900 42px "Courier New", monospace';
+      ctx.font = '900 36px "Courier New", monospace';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(clockStr, pillX + 46, 206);
+      ctx.fillText(clockStr, pillX + 40, pillY + 26);
       ctx.shadowBlur = 0;
 
       if (unitLbl) {
         ctx.fillStyle = 'rgba(241,245,249,0.92)';
-        ctx.font = '900 22px Consolas, "Courier New", monospace';
-        ctx.fillText(unitLbl, pillX + 46, 239);
+        ctx.font = '900 19px Consolas, "Courier New", monospace';
+        ctx.fillText(unitLbl, pillX + 40, pillY + 53);
       }
       ctx.restore();
     } else {
@@ -544,8 +563,8 @@
       ctx.textAlign = 'left';
       ctx.fillText(clockStr, 108, 345);
 
-      // Subtle unit badge (story-agnostic: uses clip.hudUnitLabel or defaults to FLAT 4B!)
-      const unitLbl = (clip.hudUnitLabel || 'FLAT 4B').toUpperCase().slice(0, 10);
+      // Subtle unit badge (story-agnostic: uses beat.hudUnitLabel or clip.hudUnitLabel!)
+      const unitLbl = ((beat && beat.hudUnitLabel) || clip.hudUnitLabel || 'FLAT 4B').toUpperCase().slice(0, 12);
       ctx.fillStyle = 'rgba(226,232,240,0.76)';
       ctx.font = 'bold 20px monospace';
       ctx.fillText(`${unitLbl}  ·  PART ${clip.episodeNumber || 1}  ·  C${clip.clipIndex || 1}/${clip.totalClips || 6}`, 80, 378);
@@ -628,22 +647,22 @@
     // ---- 2b. BEAT-TRIGGERED CONTEXTUAL IN-SCENE OVERLAYS ----
     drawContextualOverlay(ctx, state);
 
-    // ---- 3. SLAMMING RULE ALERT BANNER (y: 332 — cleanly below y=212 Minimal HUD clock & above y=465 ceiling props!) ----
+    // ---- 3. SLAMMING RULE ALERT BANNER (strictly inside x: 64..824, y: 374..438 with generous margin below HUD & left of right rail!) ----
     if (beat.rule) {
       const slamP = Math.min(1, beatProgress / 0.14);
-      const scale = slamP < 1 ? 1.32 - 0.32 * (1 - Math.pow(1 - slamP, 3)) : 1.0;
+      const scale = slamP < 1 ? 1.18 - 0.18 * (1 - Math.pow(1 - slamP, 3)) : 1.0;
       ctx.save();
-      ctx.translate(SAFE_CX, isMinimal ? 332 : 456);
+      ctx.translate(444, isMinimal ? 406 : 444);
       ctx.scale(scale, scale);
 
-      const bw = 790, bh = 84;
+      const bw = 752, bh = 64;
       ctx.fillStyle = '#090d18';
       ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 5;
-      ctx.shadowColor = 'rgba(239,68,68,0.5)';
-      ctx.shadowBlur = 24;
+      ctx.lineWidth = 4;
+      ctx.shadowColor = 'rgba(239,68,68,0.45)';
+      ctx.shadowBlur = 18;
       ctx.beginPath();
-      ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 12);
+      ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 11);
       ctx.fill();
       ctx.shadowBlur = 0;
       ctx.stroke();
@@ -651,16 +670,16 @@
       // Crimson left hazard tab
       ctx.fillStyle = '#dc2626';
       ctx.beginPath();
-      ctx.roundRect(-bw / 2, -bh / 2, 18, bh, [12, 0, 0, 12]);
+      ctx.roundRect(-bw / 2, -bh / 2, 16, bh, [11, 0, 0, 11]);
       ctx.fill();
 
       ctx.fillStyle = '#ffffff';
       ctx.font = isMinimal
-        ? '900 34px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif'
-        : '900 36px Impact, "Arial Black", sans-serif';
+        ? '900 28px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif'
+        : '900 30px Impact, "Arial Black", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(beat.rule.toUpperCase(), 6, 2);
+      ctx.fillText(beat.rule.toUpperCase(), 6, 1, bw - 48);
       ctx.restore();
     }
 

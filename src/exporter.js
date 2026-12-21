@@ -43,19 +43,24 @@
     return null;
   }
 
-  async function supportsAacAudio() {
-    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return false;
-    try {
-      const res = await AudioEncoder.isConfigSupported({
-        codec: 'mp4a.40.2',
-        numberOfChannels: 2,
-        sampleRate: 48000,
-        bitrate: 160_000
-      });
-      return !!(res && res.supported);
-    } catch (_) {
-      return false;
+  async function pickSupportedAudioCodec() {
+    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return null;
+    const candidates = [
+      { webCodec: 'mp4a.40.2', muxerCodec: 'aac', bitrate: 160_000 },
+      { webCodec: 'opus', muxerCodec: 'opus', bitrate: 128_000 }
+    ];
+    for (const c of candidates) {
+      try {
+        const res = await AudioEncoder.isConfigSupported({
+          codec: c.webCodec,
+          numberOfChannels: 2,
+          sampleRate: 48000,
+          bitrate: c.bitrate
+        });
+        if (res && res.supported) return c;
+      } catch (_) {}
     }
+    return null;
   }
 
   function downloadBlob(blob, filename) {
@@ -75,7 +80,8 @@
     const videoCodec = await pickSupportedVideoCodec();
     if (!mod || !videoCodec) return null;
 
-    const useAudio = await supportsAacAudio();
+    const audioCodec = await pickSupportedAudioCodec();
+    const useAudio = !!audioCodec;
     const duration = Math.max(0.1, endSec - startSec);
     const totalFrames = Math.max(1, Math.round(duration * FPS));
 
@@ -91,7 +97,7 @@
     const muxer = new mod.Muxer({
       target,
       video: { codec: 'avc', width: W, height: H },
-      audio: useAudio ? { codec: 'aac', numberOfChannels: 2, sampleRate: 48000 } : undefined,
+      audio: useAudio ? { codec: audioCodec.muxerCodec, numberOfChannels: 2, sampleRate: 48000 } : undefined,
       fastStart: 'in-memory'
     });
 
@@ -115,10 +121,10 @@
         error: (e) => { encoderErr = e; }
       });
       audioEncoder.configure({
-        codec: 'mp4a.40.2',
+        codec: audioCodec.webCodec,
         numberOfChannels: 2,
         sampleRate: 48000,
-        bitrate: 160_000
+        bitrate: audioCodec.bitrate
       });
 
       // Encode offline stereo PCM in 1-second planar chunks

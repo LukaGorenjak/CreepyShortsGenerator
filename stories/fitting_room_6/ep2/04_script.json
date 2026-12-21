@@ -1,0 +1,245 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "OUT OF BOOTH 6",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep2_c1_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "10:45 p.m. Locked inside the store, you ram the coat rail into him.",
+          "visualNote": "2D fitting_sales_floor",
+          "hudUnitLabel": "BOOTH 6"
+        },
+        {
+          "id": "fr6_ep2_c1_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You grab your burgundy coat and sprint down the dark floor.",
+          "visualNote": "2D fitting_sales_floor",
+          "hudUnitLabel": "SALES FLOOR"
+        },
+        {
+          "id": "fr6_ep2_c1_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "RULE 2: RETURN ALL TAGGED ITEMS",
+          "highlightColor": "#FF4D2E",
+          "text": "The exit panel chimes red. Rule two: return all tagged items.",
+          "visualNote": "2D fitting_exit_gate",
+          "hudUnitLabel": "EAS EXIT"
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "18M TO EXIT",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep2_c2_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Eighteen meters to the shutter. Four mannequins line the aisle.",
+          "visualNote": "2D fitting_floor_blueprint",
+          "hudUnitLabel": "SALES FLOOR"
+        },
+        {
+          "id": "fr6_ep2_c2_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Heavy wheels roll behind you. You drop behind a garment rack.",
+          "visualNote": "2D fitting_sales_floor",
+          "hudUnitLabel": "AISLE B"
+        },
+        {
+          "id": "fr6_ep2_c2_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Ten meters left. His footsteps stop dead beside the mannequins.",
+          "visualNote": "2D fitting_mannequin_row",
+          "hudUnitLabel": "AISLE B"
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE OVERRIDE",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep2_c3_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Freeze between the coats. Three seconds. The ceiling sensor dims.",
+          "visualNote": "2D fitting_sales_floor",
+          "hudUnitLabel": "AISLE B"
+        },
+        {
+          "id": "fr6_ep2_c3_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Ahead stands the empty cash desk\u2014and a green shutter override.",
+          "visualNote": "2D fitting_cash_desk",
+          "hudUnitLabel": "CASH DESK"
+        },
+        {
+          "id": "fr6_ep2_c3_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "You crawl past the counter. Four meters from the rain outside.",
+          "visualNote": "2D fitting_floor_blueprint",
+          "hudUnitLabel": "CASH DESK"
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "ITEM FOUR",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep2_c4_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "You slap override. The heavy fire shutter groans two feet up.",
+          "visualNote": "2D fitting_exit_gate",
+          "hudUnitLabel": "EAS EXIT"
+        },
+        {
+          "id": "fr6_ep2_c4_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You duck for the street\u2014and the security gate screams crimson.",
+          "visualNote": "2D fitting_exit_gate",
+          "hudUnitLabel": "EAS EXIT"
+        },
+        {
+          "id": "fr6_ep2_c4_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "You rip open your coat pocket. A security tag blinks red.",
+          "visualNote": "2D fitting_tag_macro",
+          "hudUnitLabel": "EAS EXIT"
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "COUNT AGAIN",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep2_c5_b1",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "He pinned a fourth tag inside while you froze in Booth Six.",
+          "visualNote": "2D fitting_tag_macro",
+          "hudUnitLabel": "EAS EXIT"
+        },
+        {
+          "id": "fr6_ep2_c5_b2",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Aisle lights snap pitch-dark one by one, pushing you back.",
+          "visualNote": "2D fitting_sales_floor",
+          "hudUnitLabel": "SALES FLOOR"
+        },
+        {
+          "id": "fr6_ep2_c5_b3",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You crouch beside the mannequins. Wait. There were only four.",
+          "visualNote": "2D fitting_mannequin_row",
+          "hudUnitLabel": "AISLE B"
+        }
+      ]
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "UNPAID ITEM",
+      "hudStyle": "minimal",
+      "beats": [
+        {
+          "id": "fr6_ep2_c6_b1",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "The fifth figure beside your shoulder slowly turns its head.",
+          "visualNote": "2D fitting_mannequin_row",
+          "hudUnitLabel": "AISLE B"
+        },
+        {
+          "id": "fr6_ep2_c6_b2",
+          "dur": 3.2,
+          "speakerCharacterId": "floorwalker",
+          "speakerTag": "FLOORWALKER",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "Unpaid merchandise can't leave, Hannah.",
+          "visualNote": "2D fitting_mannequin_row",
+          "hudUnitLabel": "AISLE B"
+        },
+        {
+          "id": "fr6_ep2_c6_b3",
+          "dur": 4.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF4D2E",
+          "text": "",
+          "visualNote": "2D fitting_tag_macro",
+          "wordless": true,
+          "hudUnitLabel": "AISLE B"
+        }
+      ]
+    }
+  ]
+}

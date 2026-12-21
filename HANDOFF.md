@@ -66,6 +66,7 @@ Before writing stories, editing code, or building episodes:
 ---
 
 ## 4. Next Up (Where We Left Off)
+0. **FIRST: finish FITTING ROOM 6 Parts 2 & 3** — paused at Dual Blind Critic Round 3 (quota limit). Follow **`RESUME_FITTING_ROOM_6.md`** step by step (re-run Auto-QA, export, launch 4 fresh critics, then finalize and tag `v5.4-fitting-room-6-trilogy`).
 1. **Test Both Stalker Looks Live in `index.html`:** Open `index.html` (defaults to `BAY 3 CAR WASH` Part 1 in `2D Flat-Vector`) and toggle **`😈 Stalker: Classic Maniac`** vs **`👁 Stalker: Uncanny Unhuman`** in the top bar across `BAY 3 CAR WASH` Part 3, `LOCKER BAY 14` Part 3, and `FLAT 4B` Part 1.
 2. **Voice & Export Series:** Generate British Narrator & Stalker voices in the built-in ElevenLabs Voice Studio and use 1-click **`⬇ Download All N Parts (.mp4)`** with your chosen Stalker Look active.
 3. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish `BAY 3 CAR WASH`, `LOCKER BAY 14`, and `FLAT 4B` with universal YouTube/TikTok safe-zone captions (`y = 1070..1234`, `>=22%` right-rail clearance) and `#BehindTheLatch` metadata.

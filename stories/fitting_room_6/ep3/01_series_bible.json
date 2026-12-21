@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "3.0",
+  "storyId": "fittingroom6",
+  "storyLabel": "FITTING ROOM 6 (10:44 P.M.)",
+  "storySubtitle": "Behind The Latch \u00b7 3-Part 2D Store Lock-In Series (3 \u00d7 60s)",
+  "hudUnitLabel": "BOOTH 6",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "hudStyle": "minimal",
+  "episodeNumber": 3,
+  "episodeTitle": "FITTING ROOM 6 \u2014 PART 3: CLOSING COUNT",
+  "title": "10:46 PM: Fitting Room 6 Finale \u2014 Why The Shutters Locked At 10:44",
+  "description": "Part 3 FINALE of FITTING ROOM 6 (10:46 p.m.). You drop the tagged coat and beat the security gate\u2014then read the 10:44 closing log on the desk monitor. #BehindTheLatch #horror #shortstory #shorts",
+  "mode": "cliffhanger",
+  "clockStart": [
+    22,
+    46,
+    0
+  ],
+  "look": {
+    "style": "2D Flat-Vector Survival Horror",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.72,
+    "grainOpacity": 0.05
+  },
+  "rules": [
+    "RULE 1: NEVER LEAVE A BOOTH UNLOCKED."
+  ],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "DROP THE COAT",
+      "hudMode": "pulse",
+      "hudStart": 132,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "SIX INCHES",
+      "hudMode": "pulse",
+      "hudStart": 114,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "CLOSING LOG",
+      "hudMode": "pulse",
+      "hudStart": 148,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE SIXTH COAT",
+      "hudMode": "pulse",
+      "hudStart": 156,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "UNDER THE DESK",
+      "hudMode": "pulse",
+      "hudStart": 164,
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut"
+    },
+    {
+      "clipIndex": 6,
+      "clipTitle": "CUSTOMERS: ZERO",
+      "hudMode": "pulse",
+      "hudStart": 178,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "black_snap"
+    }
+  ]
+}

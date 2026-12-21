@@ -1,0 +1,327 @@
+{
+  "beats": {
+    "fr6_ep3_c1_b1": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_mannequin_row",
+      "cutaway2d": "fitting_mannequin_row",
+      "sceneProps": {
+        "mode": "coat_throw"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c1_b2": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cash_desk",
+      "cutaway2d": "fitting_cash_desk",
+      "sceneProps": {
+        "mode": "vault_override"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c1_b3": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_exit_gate",
+      "cutaway2d": "fitting_exit_gate",
+      "sceneProps": {
+        "mode": "gate_clear"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c2_b1": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_exit_gate",
+      "cutaway2d": "fitting_exit_gate",
+      "sceneProps": {
+        "mode": "crawl_gap"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c2_b2": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_exit_gate",
+      "cutaway2d": "fitting_exit_gate",
+      "sceneProps": {
+        "mode": "shutter_slam"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c2_b3": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_sales_floor",
+      "cutaway2d": "fitting_sales_floor",
+      "sceneProps": {
+        "mode": "lights_cascade_red"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c3_b1": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_booth_interior",
+      "cutaway2d": "fitting_booth_interior",
+      "sceneProps": {
+        "pose": "desk_hide_breath"
+      },
+      "entities": [],
+      "actions": [],
+      "dreadHold": true,
+      "overlay": {
+        "type": "silence_stopwatch_ecg",
+        "y": 495,
+        "maxSec": 3
+      }
+    },
+    "fr6_ep3_c3_b2": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cctv_monitor",
+      "cutaway2d": "fitting_cctv_monitor",
+      "sceneProps": {
+        "mode": "roster_log"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c3_b3": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cctv_monitor",
+      "cutaway2d": "fitting_cctv_monitor",
+      "sceneProps": {
+        "mode": "timestamp_twist"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c4_b1": {
+      "environment": "door_gap",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_door_gap",
+      "cutaway2d": "fitting_door_gap",
+      "sceneProps": {
+        "mode": "desk_kickplate",
+        "railProgress": 1.0,
+        "showShoes": true,
+        "shoesFacing": true,
+        "faceReveal": "none",
+        "redLamp": true
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c4_b2": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_latch_hook_macro",
+      "cutaway2d": "fitting_latch_hook_macro",
+      "sceneProps": {
+        "mode": "six_coats_rail"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c4_b3": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cash_desk",
+      "cutaway2d": "fitting_cash_desk",
+      "sceneProps": {
+        "mode": "fob_bait"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c5_b1": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cash_desk",
+      "cutaway2d": "fitting_cash_desk",
+      "sceneProps": {
+        "mode": "fob_grab"
+      },
+      "entities": [],
+      "actions": []
+    },
+    "fr6_ep3_c5_b2": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cash_desk",
+      "cutaway2d": "fitting_cash_desk",
+      "sceneProps": {
+        "mode": "lean_over_lamp"
+      },
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "fr6_ep3_c5_b3": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cash_desk",
+      "cutaway2d": "fitting_cash_desk",
+      "sceneProps": {
+        "mode": "lean_over_eyes"
+      },
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "fr6_ep3_c6_b1": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cash_desk",
+      "cutaway2d": "fitting_cash_desk",
+      "sceneProps": {
+        "mode": "lean_over_half"
+      },
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "fr6_ep3_c6_b2": {
+      "environment": "sales_floor",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cash_desk",
+      "cutaway2d": "fitting_cash_desk",
+      "sceneProps": {
+        "mode": "lean_over_grin"
+      },
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": []
+    },
+    "fr6_ep3_c6_b3": {
+      "environment": "booth_inside",
+      "cameraMove": "slow_creep_push",
+      "scene": "fitting_cash_desk",
+      "cutaway2d": "fitting_cash_desk",
+      "sceneProps": {
+        "mode": "lean_over_lunge"
+      },
+      "entities": [
+        {
+          "id": "floorwalker",
+          "charId": "floorwalker",
+          "pos": [
+            0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "actions": [],
+      "rapidCuts": [
+        {
+          "durSec": 0.8,
+          "scene": "fitting_cash_desk",
+          "cutaway2d": "fitting_cash_desk",
+          "zoom": [
+            1.08,
+            1.22
+          ],
+          "shake": 14,
+          "flash": true,
+          "rgbSplit": 5,
+          "sceneProps": {
+            "mode": "lean_over_lunge"
+          }
+        },
+        {
+          "durSec": 0.75,
+          "scene": "fitting_latch_hook_macro",
+          "cutaway2d": "fitting_latch_hook_macro",
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "shake": 10,
+          "flash": true,
+          "sceneProps": {
+            "mode": "latch_lock_red"
+          }
+        },
+        {
+          "durSec": 0.75,
+          "scene": "fitting_cctv_monitor",
+          "cutaway2d": "fitting_cctv_monitor",
+          "zoom": [
+            1.02,
+            1.1
+          ],
+          "shake": 8,
+          "flash": false,
+          "rgbSplit": 3,
+          "sceneProps": {
+            "mode": "all_six_cleared"
+          }
+        },
+        {
+          "durSec": 2.1,
+          "scene": "fitting_booth_interior",
+          "cutaway2d": "fitting_booth_interior",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 1,
+          "flash": false,
+          "sceneProps": {
+            "pose": "empty_booth_finale",
+            "coatOnHook": true,
+            "itemsCount": 0,
+            "pirArmed": true,
+            "pirPulse": true
+          }
+        }
+      ]
+    }
+  }
+}
