@@ -2108,19 +2108,19 @@
 
     if (extendArm) {
       // Natural curved forearm sleeve with subtle cloth creases & cuff taper (ZERO ruler tube!)
-      const slG = ctx.createLinearGradient(-64, 52, 64, 340);
+      const slG = ctx.createLinearGradient(-64, 52, 64, 720);
       slG.addColorStop(0, sleeveCol); slG.addColorStop(1, '#080b12');
       ctx.fillStyle = slG; ctx.strokeStyle = '#05070e'; ctx.lineWidth = 4.6;
       ctx.beginPath();
       ctx.moveTo(-36, 48);
-      ctx.bezierCurveTo(-52, 145, -72, 265, -94, 485);
-      ctx.lineTo(74, 485);
-      ctx.bezierCurveTo(58, 260, 48, 145, 36, 48);
+      ctx.bezierCurveTo(-52, 165, -82, 420, -122, 1280);
+      ctx.lineTo(102, 1280);
+      ctx.bezierCurveTo(68, 420, 48, 165, 36, 48);
       ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = 'rgba(5,7,14,0.52)'; ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.moveTo(-18, 92); ctx.quadraticCurveTo(-26, 215, -36, 360);
-      ctx.moveTo(16, 120); ctx.quadraticCurveTo(22, 240, 28, 380);
+      ctx.moveTo(-18, 92); ctx.quadraticCurveTo(-30, 320, -52, 760);
+      ctx.moveTo(16, 120); ctx.quadraticCurveTo(26, 340, 42, 780);
       ctx.stroke();
       if (isGloved) {
         ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#05070e'; ctx.lineWidth = 3.4;
@@ -2880,20 +2880,26 @@
       ctx.fillStyle = lg; ctx.fillRect(0, 100, 620, 480);
 
       // Menacing shadowed Floorwalker staggering backward with connected bent suit arm & realistic human-scale glove (ZERO giant jazz hand!)
-      const fx = lerp(675, 758, ep);
+      const fx = lerp(675, 785, ep);
       ctx.save();
       ctx.translate(fx, 1060);
-      ctx.rotate(lerp(0.02, 0.13, ep));
+      ctx.rotate(lerp(0.02, 0.16, ep));
       drawPlasterMannequin(ctx, 0, 0, 1.12, {
         isFloorwalker: true, camouflage: 0.0, headTilt: -0.14, blockPose: 'rail', castShadowDir: 0.7, rimCol: 'rgba(239,68,68,0.78)'
       });
       ctx.restore();
 
       // True 3D perspective chrome rolling coat rail with crossbars, 4 grounded casters, wire hangers & sculpted draped wool coats!
-      const rx = lerp(315, 500, ep);
+      const rx = lerp(260, 520, ep);
       const ry = 995;
       ctx.save();
       ctx.translate(rx, ry);
+      ctx.rotate(lerp(0.0, 0.08, ep));
+      // Subtle kinetic speed streaks showing violent ramming push!
+      ctx.strokeStyle = 'rgba(226,232,240,0.40)'; ctx.lineWidth = 4;
+      for (const [sx, sy, sw] of [[-245, -360, 62], [-235, -210, 88], [-225, -45, 72]]) {
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + sw, sy); ctx.stroke();
+      }
       ctx.fillStyle = 'rgba(3,4,8,0.78)';
       ctx.beginPath(); ctx.ellipse(10, 66, 245, 32, 0, 0, Math.PI * 2); ctx.fill();
 
@@ -3367,8 +3373,8 @@
     for (let gx = 40; gx < W; gx += 54) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
     for (let gy = 40; gy < H; gy += 54) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
-    // Diegetic security tablet frame strictly inside x: 56..824 (64px margin to x=888 even under zoom!) and y: 392..1002 (36px clean below HUD!)
-    const px = 56, pw = 768; // right edge = 824 << 888!
+    // Diegetic security tablet frame strictly inside x: 52..788 (100px margin to x=888 even under zoom!) and y: 392..1002 (36px clean below HUD!)
+    const px = 52, pw = 736; // right edge = 788 << 888!
     const hdrY = 392;
 
     // Header Banner (y: 392..460)
@@ -3389,10 +3395,10 @@
     ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 14); ctx.fill(); ctx.stroke();
 
     const zones = [
-      { label: 'BOOTHS', sub: '01–06', x: px + 16, w: 164 },
-      { label: 'AISLE B', sub: '4 MANN.', x: px + 190, w: 192 },
-      { label: 'DESK', sub: 'OVERRIDE', x: px + 392, w: 174 },
-      { label: 'EXIT', sub: lockdown ? 'SEALED' : `${distM}M`, x: px + 576, w: 176 }
+      { label: 'BOOTHS', sub: '01–06', x: px + 16, w: 158 },
+      { label: 'AISLE B', sub: '4 MANN.', x: px + 184, w: 184 },
+      { label: 'DESK', sub: 'OVERRIDE', x: px + 378, w: 168 },
+      { label: 'EXIT', sub: lockdown ? 'SEALED' : `${distM}M`, x: px + 556, w: 164 }
     ];
     zones.forEach((z, idx) => {
       const isExit = idx === 3;
@@ -3413,9 +3419,9 @@
     for (let b = 0; b < 6; b++) ctx.strokeRect(px + 28, py + 120 + b * 46, 56, 38);
     for (let m = 0; m < 4; m++) {
       ctx.fillStyle = '#e2e8f0';
-      ctx.beginPath(); ctx.arc(px + 220 + m * 44, py + 178, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px + 206 + m * 42, py + 178, 11, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.fillStyle = '#334155'; ctx.fillRect(px + 422, py + 132, 114, 74);
+    ctx.fillStyle = '#334155'; ctx.fillRect(px + 404, py + 132, 114, 74);
 
     // Animated YOU & FLOORWALKER tracking dots strictly inside their clean zone lanes!
     const trackL = px + 62, trackR = px + pw - 62, trackY = py + 318;
@@ -3708,7 +3714,9 @@
       drawOakParquetFloor(ctx, 1480, lampOn ? 'rgba(251,191,36,0.14)' : 'rgba(239,68,68,0.14)', 0.14, 0.28);
 
       if (!lampOn) {
-        // Sudden crimson emergency rim light after lamp plunges pitch dark!
+        // Sudden darkness blackout wash + crimson emergency rim light after lamp plunges pitch dark!
+        ctx.fillStyle = 'rgba(3,4,9,0.44)';
+        ctx.fillRect(0, 0, W, H);
         const rG = ctx.createRadialGradient(468, 635, 30, 468, 660, 480);
         rG.addColorStop(0, 'rgba(239,68,68,0.28)'); rG.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = rG; ctx.fillRect(0, 260, W, 960);
@@ -3722,10 +3730,10 @@
         gloved: true, gripPose: 'pull_chain', rot: Math.PI + 0.28, flipX: false
       });
 
-      // IDENTICAL Horizontal 3D Brass SHUTTER / STAFF FOB being lifted smoothly by his right gloved hand!
-      const fobY = lerp(685, 585, ep);
+      // IDENTICAL Horizontal 3D Brass SHUTTER / STAFF FOB unmistakably LIFTED UP off the desk!
+      const fobY = lerp(680, 475, ep);
       drawBrassShutterFob(ctx, 645, fobY, -0.05, 0.94, { ledHot: true, shadow: p < 0.25 });
-      drawArticulatedHand5(ctx, 695, fobY - 46, 0.96, {
+      drawArticulatedHand5(ctx, 715, fobY - 52, 0.96, {
         gloved: true, gripPose: 'clamp', rot: Math.PI - 0.16, flipX: true
       });
       return;
@@ -3773,8 +3781,8 @@
       spillG.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = spillG; ctx.fillRect(88, 480, W - 176, 920);
 
-      // Detailed rim-lit silhouette of Hannah's head & flowing hair looking up (ZERO lumpy mound!)
-      drawHannahForegroundSilhouette(ctx, isEyes ? 395 : 468, isHalf ? 1565 : 1495, isHalf ? 'rgba(239,68,68,0.36)' : 'rgba(239,68,68,0.68)');
+      // Detailed rim-lit silhouette of Hannah's head & flowing hair looking up (remains visibly readable in lean_over_half!)
+      drawHannahForegroundSilhouette(ctx, isEyes ? 395 : 468, isHalf ? 1565 : 1495, isHalf ? 'rgba(239,68,68,0.52)' : 'rgba(239,68,68,0.68)');
 
       // Lowered oak overhang lip cleanly below Minimal HUD (deskLipY=496 -> hands sit at y=512+, 140px+ below HUD!)
       const deskLipY = 496;
@@ -3784,13 +3792,13 @@
       // PROGRESSIVE INVERTED HORROR ESCALATION:
       //   1. lean_over_eyes: ONLY forehead + gleaming pale bloodshot eyes slide below deskLipY (mouth hidden above oak lip!)
       //   2. lean_over_half: deeper closed-mouth dead-eyed face emerging from pitch-black darkness (silent dread!)
-      //   3. lean_over_grin: FULL inverted face + collar drops down with wide bloodshot jagged grin!
+      //   3. lean_over_grin: FULL inverted face + neck/collar/tie drop visibly BELOW deskLipY with wide bloodshot jagged grin!
       //   4. lean_over_lunge: explosive forward lunge into camera!
       const headY = isEyes
         ? lerp(420, 464, slideIn)
         : (isHalf
           ? lerp(486, 534, slideIn)
-          : (isLunge ? lerp(642, 705, slideIn) : 604));
+          : (isLunge ? lerp(642, 705, slideIn) : 648));
       const hScale = isLunge ? lerp(1.40, 1.58, slideIn) : (isEyes ? 1.16 : (isHalf ? 1.24 : 1.28));
       const speakJiggle = isGrin ? Math.sin(t * 15) * 3 : 0;
 
@@ -3808,12 +3816,12 @@
       });
       ctx.restore();
 
-      // Deep darkness veil on Beat 16 ('lean_over_half' — "In the dark. Not a single sound.") leaving eerie eyes gleaming out of pitch shadow!
+      // Deep darkness veil on Beat 16 ('lean_over_half' — "In the dark. Not a single sound.") leaving eerie eyes & Hannah rim readable!
       if (isHalf) {
         const darkV = ctx.createRadialGradient(fx, headY + 100 * hScale, 68, fx, headY + 75, 440);
         darkV.addColorStop(0, 'rgba(0,0,0,0.08)');
-        darkV.addColorStop(0.52, 'rgba(4,4,8,0.68)');
-        darkV.addColorStop(1, 'rgba(2,3,6,0.94)');
+        darkV.addColorStop(0.52, 'rgba(4,4,8,0.58)');
+        darkV.addColorStop(1, 'rgba(2,3,6,0.78)');
         ctx.fillStyle = darkV; ctx.fillRect(88, deskLipY, W - 176, H - deskLipY);
       }
 
@@ -3834,12 +3842,12 @@
       ctx.strokeStyle = 'rgba(239,68,68,0.62)'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(88, deskLipY); ctx.lineTo(W - 88, deskLipY); ctx.stroke();
 
-      // CONNECTED inverted suit cuffs + gripping white-gloved hands clamping BOTH sides of the desk lip (140px+ cleanly below HUD!)
+      // CONNECTED full-length suited forearms + gripping white-gloved hands clamping BOTH sides of the desk lip (140px+ cleanly below HUD!)
       const lxH = isEyes ? 245 : 215;
       const rxH = isEyes ? 810 : 755;
       for (const [hx, flip, rOff] of [[lxH, false, 0.14], [rxH, true, -0.14]]) {
-        ctx.fillStyle = '#111827'; ctx.strokeStyle = '#04060b'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.roundRect(hx - 32, deskLipY - 32, 64, 42, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#111827'; ctx.strokeStyle = '#04060b'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.roundRect(hx - 36, -180, 72, deskLipY + 186, 10); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#e2e8f0';
         ctx.beginPath(); ctx.roundRect(hx - 28, deskLipY - 6, 56, 16, 4); ctx.fill(); ctx.stroke();
         drawArticulatedHand5(ctx, hx, deskLipY + 28, 0.94, { gloved: true, gripPose: 'clamp', rot: Math.PI + rOff, flipX: flip, extendArm: false });
@@ -4033,7 +4041,7 @@
       });
 
       // Floorwalker's massive white-gloved hand & tailored navy sleeve lunging in from frame-left clamping directly onto her burgundy coat collar/shoulder!
-      drawArticulatedHand5(ctx, lerp(155, 382, ep), 935, 1.48, {
+      drawArticulatedHand5(ctx, lerp(175, 405, ep), 925, 1.48, {
         gloved: true, gripPose: 'clamp', rot: 1.56, flipX: false, extendArm: true
       });
       ctx.restore();
@@ -4072,17 +4080,17 @@
       ctx.beginPath();
       ctx.moveTo(-125, 160); ctx.quadraticCurveTo(-135, -35, -45, -72);
       ctx.quadraticCurveTo(85, -82, 138, 12); ctx.lineTo(148, 220); ctx.closePath(); ctx.fill(); ctx.stroke();
-      // Hard plastic RFID security tag pinned visibly inside pocket lining
+      // Hard plastic RFID security tag pinned visibly inside pocket lining (matches Beat 12 scale!)
       ctx.rotate(-0.14);
       ctx.fillStyle = '#64748b';
-      ctx.beginPath(); ctx.roundRect(-72, -32, 144, 68, 14); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(-38, 2, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-84, -38, 168, 76, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(-44, 0, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = `rgba(239,68,68,${0.65 + pulse * 0.35})`;
-      ctx.beginPath(); ctx.arc(46, -10, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(54, -12, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#f8fafc'; ctx.font = '900 18px Consolas, monospace'; ctx.textAlign = 'center';
-      ctx.fillText('4/4', 12, 10);
+      ctx.fillText('ITEM 4/4', 14, 10);
       ctx.restore();
-      drawArticulatedHand5(ctx, 745 + jitter, 1015, 0.92, { rot: -0.45, flipX: false, sleeveCol: '#6b1419' });
+      drawArticulatedHand5(ctx, 635 + jitter, 1008, 0.94, { rot: 0.44, flipX: false, sleeveCol: '#6b1419' });
       return;
     }
 

@@ -208,7 +208,7 @@ EPISODES = [
                   "ding", [{"sfx": "buzz", "offsetSec": 1.2}],
                   112, "#38BDF8", env="sales_floor", hud_unit="CASH DESK"),
                 B("fr6_ep2_c3_b3", 3.4, "You crawl past the counter. Four meters from the rain outside.",
-                  "fitting_floor_blueprint", {"youPos": 0.74, "fwPos": 0.36, "distM": 4, "relief": True},
+                  "fitting_floor_blueprint", {"youPos": 0.74, "fwPos": 0.52, "distM": 4, "relief": True},
                   "heartbeat", [],
                   106, "#38BDF8", env="corridor_plan", hud_unit="CASH DESK"),
             ]),

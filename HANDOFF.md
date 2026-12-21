@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-20` | **Current Version / Tag:** `v5.3-fitting-room-6` | **Memory:** `v1.24` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-21` | **Current Version / Tag:** `v5.4-fitting-room-6-trilogy` | **Memory:** `v1.24` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -55,25 +55,32 @@ Before writing stories, editing code, or building episodes:
 
 ---
 
-## 3. What's Already Built & Verified (5 Stories · 15 Episodes)
-1. **`FITTING ROOM 6 (10:44 P.M.)`** *(NEW Pilot — `episodes/fittingroom6_ep1_bundle.json`, `stories/fitting_room_6/`)* — Brand-new 60s (`18` beats) `@BehindTheLatch` 2D department-store lock-in survival-horror pilot (`PART 1: GARMENT CHECK`, default `classic` Maniac look, switchable to `uncanny`): `lore_wiki.md`, 3-pass `script_doctor_report.md`, 6 bespoke 2D fitting-room scenes (`src/art_scenes_fitting.js`), 4 cinema retail foley SFX (`rail_wheel_squeak`, `hanger_clink`, `store_chime`, `latch_unlock`), 3-way mirror reflections, continuous-floor under-door slow-reveal, and 3-round Blind Visual Critic polish.
+## 3. What's Already Built & Verified (5 Stories · 17 Episodes)
+1. **`FITTING ROOM 6 (10:44 P.M.)`** *(Complete 3-Part Trilogy — `episodes/fittingroom6_ep1..3_bundle.json`, `stories/fitting_room_6/`)* — Full 3-part (`3 × 60s`, `54` beats all `<=14` words) `@BehindTheLatch` 2D department-store lock-in survival-horror series (`PART 1: GARMENT CHECK`, `PART 2: THE FOURTH ITEM`, `PART 3: CLOSING COUNT`; default `classic` Maniac look, live toggle to `uncanny`): `lore_wiki.md`, 3-pass `script_doctor_report.md`, 13 bespoke 2D scenes (`src/art_scenes_fitting.js`), 4+ retail foley SFX (`rail_wheel_squeak`, `hanger_clink`, `store_chime`, `latch_unlock`, `fob_click`, `eas_alarm`), Opus WebCodecs audio export fallback (`src/exporter.js`), `0 errors, 0 warnings` Auto-QA across 90 frames on Parts 2 & 3, and 3-round Dual Blind Critic + final surgical polish pass.
 2. **`BAY 3 CAR WASH (3:14 A.M.)`** *(Series #2 — `episodes/carwashbay3_ep1..3_bundle.json`, `stories/car_wash_bay3/`)* — 3-part (`3 × 60s`) UK motorway automated rollover car-wash survival-horror series (defaults automatically to **`uncanny`** Stalker Look #2!) with 6 bespoke 2D car-wash scenes (`src/art_scenes_carwash.js`) and 4 car-wash foley SFX.
 3. **`LOCKER BAY 14 (2:47 A.M.)`** *(Series #3 — `episodes/lockerbay14_ep1..3_bundle.json`, `stories/locker_bay_14/`)* — 3-part (`3 × 60s`) UK 24-hour self-storage survival-horror series with 6 bespoke 2D storage scenes, v4.9 Graphic-Novel Protagonist Rig, and physical shutter-lift slow-reveal.
 4. **`FLAT 4B (3:07 A.M.)`** *(Series #4 — `episodes/episode1..7_bundle.json`)* — Complete 7-part apartment survival series (`7 × 60s`, seamless loop). **Episode 1 is user-approved** with v4.6.1 natural voices + Pro Audio Mix.
 5. **`NIGHT BUS — ROUTE 00`** *(Story #5 — `episodes/nightbus_ep1_bundle.json`)* — Schema v3.0 kinetic action 3D showcase (`60s`, `dither8` default).
-- **Self-Contained Studio (`index.html`):** Built via `py build.py` (16 JS modules, `node --check` verified, v5.3 Creator Cockpit with Series Multi-Box Dropdown Picker, Dual Stalker Look Selector, & 1-click **`⬇ Download All N Parts (.mp4)`** batch series export).
+- **Self-Contained Studio (`index.html`):** Built via `python3 build.py` (16 JS modules, `node --check` verified, 1829.3 KB, 5 stories, 17 episodes, v5.4 Creator Cockpit with Series Multi-Box Dropdown Picker, Dual Stalker Look Selector, Opus WebCodecs audio export fallback, & 1-click **`⬇ Download All N Parts (.mp4)`** batch series export).
 
 ---
 
 ## 4. Next Up (Where We Left Off)
-0. **FIRST: finish FITTING ROOM 6 Parts 2 & 3** — paused at Dual Blind Critic Round 3 (quota limit). Follow **`RESUME_FITTING_ROOM_6.md`** step by step (re-run Auto-QA, export, launch 4 fresh critics, then finalize and tag `v5.4-fitting-room-6-trilogy`).
-1. **Test Both Stalker Looks Live in `index.html`:** Open `index.html` (defaults to `BAY 3 CAR WASH` Part 1 in `2D Flat-Vector`) and toggle **`😈 Stalker: Classic Maniac`** vs **`👁 Stalker: Uncanny Unhuman`** in the top bar across `BAY 3 CAR WASH` Part 3, `LOCKER BAY 14` Part 3, and `FLAT 4B` Part 1.
-2. **Voice & Export Series:** Generate British Narrator & Stalker voices in the built-in ElevenLabs Voice Studio and use 1-click **`⬇ Download All N Parts (.mp4)`** with your chosen Stalker Look active.
-3. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish `BAY 3 CAR WASH`, `LOCKER BAY 14`, and `FLAT 4B` with universal YouTube/TikTok safe-zone captions (`y = 1070..1234`, `>=22%` right-rail clearance) and `#BehindTheLatch` metadata.
+1. **Review & Voice `FITTING ROOM 6` Trilogy (or Optional Art/Foley Upgrade Pass):** Open `index.html` locally, preview Parts 1–3 with both **`😈 Stalker: Classic Maniac`** and **`👁 Stalker: Uncanny Unhuman`**, attach ElevenLabs voices, and export. *(Optional next-level upgrade if desired after Round 3 critic cap: richer mannequin silhouette variety, more expressive Hannah hair/face rig, fuller multi-frame sprint/crawl animation, and heavier industrial EAS siren/shutter-slam foley.)*
+2. **Test Both Stalker Looks Across All Series:** Toggle **`classic`** vs **`uncanny`** in the top bar across `FITTING ROOM 6` Parts 1–3, `BAY 3 CAR WASH` Part 3, `LOCKER BAY 14` Part 3, and `FLAT 4B` Part 1.
+3. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish with universal YouTube/TikTok safe-zone captions (`y = 1070..1234`, `>=22%` right-rail clearance) and `#BehindTheLatch` metadata.
 
 ---
 
 ## 5. Session Log (Latest Entries)
+- **`2026-12-21` (`v5.4-fitting-room-6-trilogy`):**
+  - Completed **`FITTING ROOM 6 (10:44 P.M.)`** 3-part trilogy by adding **Part 2 (`THE FOURTH ITEM`)** and **Part 3 (`CLOSING COUNT`)** (`stories/fitting_room_6/generate_directors.py` → `episodes/fittingroom6_ep1..3_bundle.json`, 54 beats all `<=14` words, 13 bespoke 2D scenes in `src/art_scenes_fitting.js`, `lore_wiki.md` & `script_doctor_report.md` synced).
+  - Upgraded `src/exporter.js` (`pickSupportedAudioCodec()`) with AAC (`mp4a.40.2`) → **Opus (`48 kHz` stereo, ~`128 kb/s`)** WebCodecs fallback so full 60s `.mp4` exports carry crisp audio natively on Linux Chromium (`ffprobe` verified `60.02s`).
+  - Upgraded `src/audio.js` (filtered-noise rolling caster rumble replacing pure-tone `rail_wheel_squeak`, dry metallic `hanger_clink` rattles, muted 110 BPM ostinato during `hard_cut_end` finale, and pure dead-air `silence_vacuum` when no stopwatch overlay is active) and `src/hud_postfx.js` (sentence-boundary caption chunking, tightened Minimal HUD/RULE clearance, accurate `3 SEC` stopwatch count).
+  - Completed 3 full Dual Blind Critic rounds (`horror-blind-critic` protocol maximum, fresh isolated critics on rendered PNG sheets + transcoded MP4/MP3):
+    - **Round 2 → Round 3 Scores:** Ep2 Visual **`4.3 → 4.8`**, Ep2 Viewer **`5.4 → 5.5`**, Ep3 Visual **`4.4 → 4.25`**, Ep3 Viewer **`5.6 → 5.9`** (capped at Round 3 below `8.5` auto-pass bar; open non-critical polish items logged transparently above).
+  - Applied final surgical visual polish pass resolving all 5 Round 3 `CRITICAL` artifacts & continuity bugs: extended `drawArticulatedHand5` sleeves (`1280px`) and under-desk forearms to eliminate all severed floating arms, lifted the brass shutter fob clearly off the dark desk during lamp click-out, dropped Floorwalker's inverted collar/tie below `deskLipY=496` with readable Hannah rim silhouette in `lean_over_half`, enlarged held `ITEM 4/4` RFID tag + connected sleeve in `face_red_realization`, boosted `rail_shove` push recoil & `coat_yank_cliffhanger` collar grip, tightened floor blueprint inside `x: 52..788` with `fwPos` advancing to `0.52`, and boosted `empty_booth_finale` contrast with an overhead amber strip light + wall-mounted `CUSTOMERS: 0` LED display.
+  - Verified clean build: `16/16` JS modules `node --check` clean, `index.html` (`1829.3 KB`, `5 stories, 17 episodes`), Auto-QA **`0 errors, 0 warnings` across 90 frames** on BOTH Part 2 and Part 3, `0` uncaught JS console errors, and `classic`/`uncanny` Stalker Look toggle verified.
 - **`2026-12-20` (`v5.3-fitting-room-6`):**
   - Created brand-new 60s (`18` beats) `@BehindTheLatch` 2D survival-horror pilot **`FITTING ROOM 6 (10:44 P.M.) — PART 1: GARMENT CHECK`** (`stories/fitting_room_6/` with `lore_wiki.md` + 3-pass `script_doctor_report.md` → `episodes/fittingroom6_ep1_bundle.json`, default `classic` Maniac look, switchable to `uncanny`).
   - Built 6 bespoke 2D fitting-room scenes (`src/art_scenes_fitting.js`: `fitting_booth_interior`, `fitting_threeway_mirror`, `fitting_door_gap`, `fitting_corridor_blueprint`, `fitting_phone_alarm`, `fitting_latch_hook_macro`) + 4 cinema retail foley SFX (`rail_wheel_squeak`, `hanger_clink`, `store_chime`, `latch_unlock` in `src/audio.js` & `merge_directors.py`).
