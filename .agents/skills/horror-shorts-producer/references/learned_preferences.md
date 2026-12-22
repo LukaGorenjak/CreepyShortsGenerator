@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.26", "totalLearnings": 30, "lastUpdated": "2026-12-22"} -->
+<!-- SKILL_META: {"version": "1.27", "totalLearnings": 31, "lastUpdated": "2026-12-22"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -22,8 +22,9 @@
 
 ### Story & Pacing (`story`)
 - **[2026-12-06 | v1.0 | PROMOTED] Suffocating Absurdity + Survival Rules (*Creepy Dilemmas* DNA)**: Pair hyper-specific mundane time/flat anchors (`3:07 a.m.`, Flat 4B) with escalating physical claustrophobia, 2–3 numbered survival rules per episode that invert, surreal bureaucratic absurdity, and a full-series seamless loop finale. *(Context: User selected Creepy Dilemmas reference and approved 7-part FLAT 4B series arc.)*
-- **[2026-12-17 | v1.13] 3-Part (~3-Minute) Serialized Cliffhanger Arc + Breathing Tension (Not Nonstop Chaos)**: Default new horror series to tight 3-part (~3-minute total: 3 x 60s episodes) serialized arcs where every 60s part ends on a sharp cliffhanger (Part 3 delivers the recontextualization twist or loop). Let suspense breathe across parts instead of forcing nonstop action every 10s; use Verbalized Sampling anti-cliché ideation, adrenaline escalation with False Relief Dips, information asymmetry, and a Script Doctor twist pass. *(Context: User clarified stories are 60s parts of a ~3-minute series where every part ends on a cliffhanger, tension can breathe instead of nonstop 10s action, and approved the 4 horror-story-director pillars.)*
-- **[2026-12-17 | v1.16] Viral Tower-Block Horror Blueprint (Spatial Math, Silence Vacuum & Wordless Climax)**: Use shrinking spatial countdown math, 2-3 false relief dips, mundane tech betrayal, silent visual breadcrumbs, rhythmic ~110 BPM thriller pulse with 2-5s silence vacuums, a single hushed polite antagonist line, and a 4-5s wordless rapid-cut hard-cut climax. *(Context: User approved all 3 tiers from the viral TikTok horror teardown.)*
+- **[2026-12-17 | v1.13 | PROMOTED] 3-Part (~3-Minute) Serialized Cliffhanger Arc + Breathing Tension (Not Nonstop Chaos)**: Default new horror series to tight 3-part (~3-minute total: 3 x 60s episodes) serialized arcs where every 60s part ends on a sharp cliffhanger (Part 3 delivers the recontextualization twist or loop). Let suspense breathe across parts instead of forcing nonstop action every 10s; use Verbalized Sampling anti-cliché ideation, adrenaline escalation with False Relief Dips, information asymmetry, and a Script Doctor twist pass. *(Context: User clarified stories are 60s parts of a ~3-minute series where every part ends on a cliffhanger, tension can breathe instead of nonstop 10s action, and approved the 4 horror-story-director pillars.)*
+- **[2026-12-17 | v1.16 | PROMOTED] Viral Tower-Block Horror Blueprint (Spatial Math, Silence Vacuum & Wordless Climax)**: Use shrinking spatial countdown math, 2-3 false relief dips, mundane tech betrayal, silent visual breadcrumbs, rhythmic ~110 BPM thriller pulse with 2-5s silence vacuums, a single hushed polite antagonist line, and a 4-5s wordless rapid-cut hard-cut climax. *(Context: User approved all 3 tiers from the viral TikTok horror teardown.)*
+- **[2026-12-22 | v1.27 | PROMOTED] Standalone ~90s Single-Video Horror Format & Voiced Runtime Calibration**: For future new horror stories, default to complete standalone ~1:30 (85-95s voiced) single-video stories (~18-20 beats / ~175-195 spoken words at native 1.0x ElevenLabs pace + 0.24s Auto-Fit gaps) instead of stretching a 3-part series into 3x90s episodes; when targeting a strict 60s voiced clip, cap spoken script to ~115-125 words (~13-14 spoken beats). Preserve all existing finished series as-is. *(Context: User disliked a single voiced episode stretching to ~90s and wants newer releases planned as complete ~1m30s standalone videos while keeping existing series intact.)*
 
 ### Audio (`audio`)
 - **[2026-12-06 | v1.0] Continuous Cross-Seam Horror Drone + Diegetic Voice Filters**: Run a continuous detuned sub-bass drone seamlessly across all 6 × 10s clip boundaries with zero pops, paired with character-specific DSP filters (`door_muffle`, `telephone`, `pipe_echo`, `bluetooth_tinny`) and bulk ElevenLabs MP3 auto-mapping by beat ID. *(Context: Approved in Episode 1–7 production pipeline.)*
@@ -74,3 +75,4 @@
 - `v1.24` (2026-12-20): [LIKE/visual] Dual Selectable Stalker Looks (Classic Maniac + Uncanny Unhuman).
 - `v1.25` (2026-12-21): [AVOID/story] Always Number Rules Forward Starting at Rule 1.
 - `v1.26` (2026-12-22): [AVOID/visual] Never Draw Unclipped Rectangular Shadow Boxes Around Heads.
+- `v1.27` (2026-12-22): [PATTERN/story] Standalone ~90s Single-Video Horror Format & Voiced Runtime Calibration.

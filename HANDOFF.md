@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-22` | **Current Version / Tag:** `v5.4-fitting-room-6-trilogy` | **Memory:** `v1.26` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-22` | **Current Version / Tag:** `v5.4-fitting-room-6-trilogy` | **Memory:** `v1.27` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -8,7 +8,7 @@
 Before writing stories, editing code, or building episodes:
 1. Read **`AGENTS.md`** (repo rules, workflow, and build verification).
 2. Read **`.agents/skills/horror-story-director/SKILL.md`** (original 3-part serialized cliffhanger story craft).
-3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including **Section 6** Grounded 2.5D/Phone craft & **Section 7** Dual Selectable Stalker Looks), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.26`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
+3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including **Section 6** Grounded 2.5D/Phone craft & **Section 7** Dual Selectable Stalker Looks), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.27`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
 4. **Brand Lock:** Always use **`@BehindTheLatch`** / **`#BehindTheLatch`** — **NEVER** `#creepydilemmas`.
 5. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
 
@@ -66,9 +66,9 @@ Before writing stories, editing code, or building episodes:
 ---
 
 ## 4. Next Up (Where We Left Off)
-1. **Review & Voice `FITTING ROOM 6` Trilogy (or Optional Art/Foley Upgrade Pass):** Open `index.html` locally, preview Parts 1–3 with both **`😈 Stalker: Classic Maniac`** and **`👁 Stalker: Uncanny Unhuman`**, attach ElevenLabs voices, and export. *(Optional next-level upgrade if desired after Round 3 critic cap: richer mannequin silhouette variety, more expressive Hannah hair/face rig, fuller multi-frame sprint/crawl animation, and heavier industrial EAS siren/shutter-slam foley.)*
-2. **Test Both Stalker Looks Across All Series:** Toggle **`classic`** vs **`uncanny`** in the top bar across `FITTING ROOM 6` Parts 1–3, `BAY 3 CAR WASH` Part 3, `LOCKER BAY 14` Part 3, and `FLAT 4B` Part 1.
-3. **Launch `@BehindTheLatch` on YouTube Shorts, TikTok & Instagram Reels:** Publish with universal YouTube/TikTok safe-zone captions (`y = 1070..1234`, `>=22%` right-rail clearance) and `#BehindTheLatch` metadata.
+1. **Transition New Stories to Standalone `~1:30` Single-Video Format (`v1.27`):** Keep all 4 existing finished series (`16` videos) intact to post first. For new releases, pick 2–3 of the 5 pitched standalone `~1:30` (`85–95s` voiced) concepts awaiting user selection: **`LAUNDROMAT — MACHINE 9`**, **`SELF-CHECKOUT 4`**, **`MRI SUITE B`**, **`DRIVE-THRU WINDOW 2`**, **`PHOTO BOOTH 3`**.
+2. **Pick `@BehindTheLatch` Profile Branding Set (`branding/`):** 3 matching PFP (`1080×1080`) + Banner (`2560×1440`) sets are ready to upload (`Chain Latch`, `Peephole Stalker`, `Occupied / Vacant Lock-In`).
+3. **Review, Voice & Post Existing Vault:** Open `index.html` locally, attach ElevenLabs voices, preview **`😈 Stalker: Classic Maniac`** vs **`👁 Stalker: Uncanny Unhuman`**, export in H.264/AAC (Windows Chrome/Edge), and publish **`FITTING ROOM 6`**, **`BAY 3 CAR WASH`**, **`LOCKER BAY 14`**, and **`FLAT 4B`** with `#BehindTheLatch` metadata.
 
 ---
 
@@ -84,6 +84,7 @@ Before writing stories, editing code, or building episodes:
   - **Follow-up fix (`v1.25` promoted):** Updated `FITTING ROOM 6` survival rules to forward sequential order (`Rule 1` in Part 1 `fr6_ep1_c1_b3` → `Rule 2` in Part 2 → `Rule 3` in Part 3 `fr6_ep3_c3_b3`), rebuilt bundles & `index.html`, and consolidated `v1.7`, `v1.17`, and `v1.25` into `horror-shorts-producer/SKILL.md` (marked `[PROMOTED]`).
   - **2026-12-22 CTA end-cards:** Added reusable safe-zone **`cliffhanger_cta`** overlay (`src/hud_postfx.js`, hooked onto `black_snap` in `src/app.js`) wired into `FITTING ROOM 6` Part 1 (`PART 2 ON PROFILE →`) and Part 2 (`PART 3 FINALE ON PROFILE →`) with spoiler-free descriptions (no `#shorts`); verified `0 errors, 0 warnings` Auto-QA across 90 frames on both parts and `0` JS errors.
   - **2026-12-22 Shadow-box fix (`v1.26`):** Removed unclipped `380×390` `shG` shadow rectangle around the stalker's head in `head_turn_ots` (`fr6_ep2_c6_b1`, `~50s` in Part 2); verified clean render at `50.82s` + `0 errors, 0 warnings` Auto-QA (`90` frames) and `0` JS errors.
+  - **2026-12-22 Branding & `v1.27` format plan:** Exported 3 `@BehindTheLatch` PFP (`1080×1080`) + Banner (`2560×1440`) sets to `branding/` (`Chain Latch`, `Peephole Stalker`, `Occupied / Vacant Lock-In`, all spelling/crop checked), and recorded & promoted `v1.27` (**Standalone `~1:30` / `85–95s` voiced single-video default & runtime calibration**, consolidating `v1.13`, `v1.16`, `v1.27` into `horror-shorts-producer/SKILL.md`).
 - **`2026-12-20` (`v5.3-fitting-room-6`):**
   - Created brand-new 60s (`18` beats) `@BehindTheLatch` 2D survival-horror pilot **`FITTING ROOM 6 (10:44 P.M.) — PART 1: GARMENT CHECK`** (`stories/fitting_room_6/` with `lore_wiki.md` + 3-pass `script_doctor_report.md` → `episodes/fittingroom6_ep1_bundle.json`, default `classic` Maniac look, switchable to `uncanny`).
   - Built 6 bespoke 2D fitting-room scenes (`src/art_scenes_fitting.js`: `fitting_booth_interior`, `fitting_threeway_mirror`, `fitting_door_gap`, `fitting_corridor_blueprint`, `fitting_phone_alarm`, `fitting_latch_hook_macro`) + 4 cinema retail foley SFX (`rail_wheel_squeak`, `hanger_clink`, `store_chime`, `latch_unlock` in `src/audio.js` & `merge_directors.py`).
