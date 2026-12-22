@@ -293,6 +293,14 @@
         }
       ],
       "actions": [],
+      "overlay": {
+        "type": "cliffhanger_cta",
+        "startProg": 0.74,
+        "y": 1136,
+        "kicker": "FITTING ROOM 6 \u00b7 10:45 P.M.",
+        "headline": "PART 2 ON PROFILE \u2192",
+        "subline": "@BEHINDTHELATCH  \u00b7  WOULD YOU RUN?"
+      },
       "rapidCuts": [
         {
           "durSec": 1.35,

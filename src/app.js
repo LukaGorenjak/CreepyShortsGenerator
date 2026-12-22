@@ -299,6 +299,9 @@
     if (isFinalBeat && clip.seamOut === 'black_snap' && (tl.totalDuration - t) <= 0.22) {
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, W, H);
+      if (beat && beat.overlay && beat.overlay.type === 'cliffhanger_cta' && global.HorrorPostHUD && global.HorrorPostHUD.drawContextualOverlay) {
+        global.HorrorPostHUD.drawContextualOverlay(ctx, { beat, clip, beatProgress: 1.0, globalTime: t, blackSnap: true });
+      }
       return;
     }
 

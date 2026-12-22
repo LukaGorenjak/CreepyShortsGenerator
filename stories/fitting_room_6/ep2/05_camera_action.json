@@ -239,6 +239,14 @@
         }
       ],
       "actions": [],
+      "overlay": {
+        "type": "cliffhanger_cta",
+        "startProg": 0.72,
+        "y": 1136,
+        "kicker": "FITTING ROOM 6 \u00b7 FINAL PART",
+        "headline": "PART 3 FINALE ON PROFILE \u2192",
+        "subline": "@BEHINDTHELATCH  \u00b7  WHY 10:44 P.M.?"
+      },
       "rapidCuts": [
         {
           "durSec": 1.0,

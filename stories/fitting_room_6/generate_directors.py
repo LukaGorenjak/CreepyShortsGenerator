@@ -78,7 +78,7 @@ EPISODES = [
         "ep": 1,
         "title_short": "GARMENT CHECK",
         "yt_title": "10:44 PM: Locked Inside Fitting Room 6 After Closing 🔒",
-        "desc": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6—and a rolling coat rail just stopped at Booth 5. What would YOU do? #BehindTheLatch #horror #shortstory #survivalhorror #shorts",
+        "desc": "10:44 p.m. The store shutters dropped while you were in Fitting Room 6—and a rolling coat rail just stopped at Booth 5. Would YOU stay still? Part 2 on profile. #BehindTheLatch #horror #shortstory #survivalhorror",
         "clock": [22, 44, 0],
         "rules": ["RULE 1: STAY STILL WHEN SENSORS ARM."],
         "clips": [
@@ -148,7 +148,16 @@ EPISODES = [
                 B("fr6_ep1_c6_b3", 4.4, "",
                   "fitting_latch_hook_macro", {"mode": "latch_turn", "latchVacant": True, "coinTurn": True},
                   "latch_unlock", [{"sfx": "creak", "offsetSec": 1.1}, {"sfx": "door_bash_chain", "offsetSec": 2.5}, {"sfx": "sting", "offsetSec": 3.4}],
-                  174, "#FF4D2E", wordless=True, audio_mode="hard_cut_end", shake=14, flash=True, wash="crimson", env="booth_inside", antag=True,
+                  174, "#FF4D2E", wordless=True, audio_mode="hard_cut_end",
+                  overlay={
+                      "type": "cliffhanger_cta",
+                      "startProg": 0.74,
+                      "y": 1136,
+                      "kicker": "FITTING ROOM 6 · 10:45 P.M.",
+                      "headline": "PART 2 ON PROFILE →",
+                      "subline": "@BEHINDTHELATCH  ·  WOULD YOU RUN?"
+                  },
+                  shake=14, flash=True, wash="crimson", env="booth_inside", antag=True,
                   rapid_cuts=[
                       {"durSec": 1.35, "scene": "fitting_latch_hook_macro", "cutaway2d": "fitting_latch_hook_macro", "zoom": [1.0, 1.12], "shake": 10, "flash": True,
                        "sceneProps": {"mode": "latch_turn", "latchVacant": True, "coinTurn": True}},
@@ -166,7 +175,7 @@ EPISODES = [
         "ep": 2,
         "title_short": "THE FOURTH ITEM",
         "yt_title": "10:45 PM: Fitting Room 6 Part 2 — There Were Only 4 Mannequins",
-        "desc": "Part 2 of FITTING ROOM 6 (10:45 p.m.). You escape Booth 6 toward the Level 2 fire shutter—until the security gate screams and you count FIVE mannequins. #BehindTheLatch #horror #shortstory #shorts",
+        "desc": "Part 2 of FITTING ROOM 6 (10:45 p.m.). You made it out of Booth 6 toward the Level 2 fire shutter—so why did the security gate lock? Part 3 Finale on profile. #BehindTheLatch #horror #shortstory #survivalhorror",
         "clock": [22, 45, 0],
         "rules": ["RULE 2: RETURN ALL TAGGED ITEMS."],
         "clips": [
@@ -253,7 +262,16 @@ EPISODES = [
                 B("fr6_ep2_c6_b3", 4.2, "",
                   "fitting_tag_macro", {"mode": "gloved_grab"},
                   "eas_alarm", [{"sfx": "bang", "offsetSec": 1.40}, {"sfx": "door_bash_chain", "offsetSec": 1.98}, {"sfx": "sting", "offsetSec": 3.08}],
-                  180, "#FF4D2E", wordless=True, audio_mode="hard_cut_end", shake=14, flash=True, wash="crimson", env="sales_floor", antag=True, hud_unit="AISLE B",
+                  180, "#FF4D2E", wordless=True, audio_mode="hard_cut_end",
+                  overlay={
+                      "type": "cliffhanger_cta",
+                      "startProg": 0.72,
+                      "y": 1136,
+                      "kicker": "FITTING ROOM 6 · FINAL PART",
+                      "headline": "PART 3 FINALE ON PROFILE →",
+                      "subline": "@BEHINDTHELATCH  ·  WHY 10:44 P.M.?"
+                  },
+                  shake=14, flash=True, wash="crimson", env="sales_floor", antag=True, hud_unit="AISLE B",
                   rapid_cuts=[
                       {"durSec": 1.00, "scene": "fitting_tag_macro", "cutaway2d": "fitting_tag_macro", "zoom": [1.0, 1.12], "shake": 10, "flash": True,
                        "sceneProps": {"mode": "gloved_grab"}},

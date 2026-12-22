@@ -463,6 +463,95 @@
         ctx.fillText(String(label).toUpperCase(), cfg.labelX ?? cx, cfg.labelY ?? (cy - ry - 26));
       }
       ctx.restore();
+      return;
+    }
+
+    if (type === 'cliffhanger_cta') {
+      const startP = cfg.startProg ?? 0.72;
+      if (!state.blackSnap && beatProgress < startP) return;
+      const localP = state.blackSnap
+        ? 1
+        : Math.max(0, Math.min(1, (beatProgress - startP) / Math.max(0.05, 1 - startP)));
+      const enter = 1 - Math.pow(1 - Math.min(1, localP * 3.8), 3);
+      const slideY = (1 - enter) * 34;
+      const alpha = Math.min(1, enter * 1.15);
+
+      // Universal YT Shorts + TikTok safe zone: x: 48..888, y: 288..1248
+      const bw = 744, bh = 188, cx = 444, cy = (cfg.y ?? 1136) + slideY;
+      const left = cx - bw / 2;
+      const top = cy - bh / 2;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Obsidian card body with deep shadow & crimson frame
+      ctx.shadowColor = 'rgba(0,0,0,0.88)';
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 10;
+      ctx.fillStyle = 'rgba(6, 9, 16, 0.94)';
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.roundRect(left, top, bw, bh, 16);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.stroke();
+
+      // Subtle crimson inner top glow clipped cleanly to card
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(left, top, bw, bh, 16);
+      ctx.clip();
+      const glow = ctx.createRadialGradient(cx, top, 16, cx, top + 20, bw * 0.56);
+      glow.addColorStop(0, 'rgba(239,68,68,0.22)');
+      glow.addColorStop(1, 'rgba(239,68,68,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(left, top, bw, bh);
+      ctx.restore();
+
+      // Solid crimson left accent tab
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.roundRect(left, top, 14, bh, [16, 0, 0, 16]);
+      ctx.fill();
+
+      // Top eyebrow row with blinking red REC dot + kicker text
+      const kicker = String(cfg.kicker || '').toUpperCase();
+      ctx.font = '800 22px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const kickerW = ctx.measureText(kicker).width;
+      const dotX = (cx + 8) - kickerW / 2 - 18;
+      const recOn = Math.sin(globalTime * 7.5) > -0.35 ? 1 : 0.35;
+      ctx.fillStyle = `rgba(239,68,68,${recOn})`;
+      ctx.shadowColor = 'rgba(239,68,68,0.9)';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(dotX, cy - 54, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fca5a5';
+      ctx.fillText(kicker, cx + 8, cy - 54, bw - 88);
+
+      // Main bold headline
+      const headline = String(cfg.headline || '').toUpperCase();
+      ctx.font = '900 44px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#020617';
+      ctx.lineWidth = 6;
+      ctx.strokeText(headline, cx + 6, cy + 2, bw - 64);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(headline, cx + 6, cy + 2, bw - 64);
+
+      // Bottom amber subline
+      const subline = String(cfg.subline || '').toUpperCase();
+      ctx.font = '800 23px Consolas, monospace';
+      ctx.fillStyle = '#facc15';
+      ctx.fillText(subline, cx + 6, cy + 58, bw - 64);
+
+      ctx.restore();
+      return;
     }
   }
 
@@ -850,6 +939,7 @@
     drawClaustrophobiaFrame,
     drawPostFx,
     drawSafeZoneHudAndCaptions,
+    drawContextualOverlay,
     deterministicNoise
   };
 })(window);

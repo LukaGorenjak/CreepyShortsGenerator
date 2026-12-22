@@ -8,7 +8,7 @@
   "totalClips": 6,
   "clipTitle": "UNPAID ITEM",
   "title": "10:45 PM: Fitting Room 6 Part 2 \u2014 There Were Only 4 Mannequins",
-  "description": "Part 2 of FITTING ROOM 6 (10:45 p.m.). You escape Booth 6 toward the Level 2 fire shutter\u2014until the security gate screams and you count FIVE mannequins. #BehindTheLatch #horror #shortstory #shorts",
+  "description": "Part 2 of FITTING ROOM 6 (10:45 p.m.). You made it out of Booth 6 toward the Level 2 fire shutter\u2014so why did the security gate lock? Part 3 Finale on profile. #BehindTheLatch #horror #shortstory #survivalhorror",
   "mode": "cliffhanger",
   "seamIn": "hard_cut",
   "seamOut": "black_snap",
@@ -304,6 +304,14 @@
       },
       "audioMode": "hard_cut_end",
       "colorWash": "crimson",
+      "overlay": {
+        "type": "cliffhanger_cta",
+        "startProg": 0.72,
+        "y": 1136,
+        "kicker": "FITTING ROOM 6 \u00b7 FINAL PART",
+        "headline": "PART 3 FINALE ON PROFILE \u2192",
+        "subline": "@BEHINDTHELATCH  \u00b7  WHY 10:44 P.M.?"
+      },
       "cutaway2d": "fitting_tag_macro",
       "rapidCuts": [
         {
