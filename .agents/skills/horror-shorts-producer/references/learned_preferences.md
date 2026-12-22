@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.25", "totalLearnings": 29, "lastUpdated": "2026-12-21"} -->
+<!-- SKILL_META: {"version": "1.26", "totalLearnings": 30, "lastUpdated": "2026-12-22"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -44,6 +44,7 @@
 - **[2026-12-17 | v1.17 | PROMOTED] Never Pitch-Shift Voices or Overlap Beats**: Always play ElevenLabs voiceovers at native playbackRate 1.0 (never Web Audio speed-up pitch-shift), auto-fit beat duration to voice length + 0.24s breathing gap by default, and strictly clamp voice playback to beat end so consecutive lines never overlap. *(Context: User reported narrator overspeaking Rule 1 and both narrator & stalker sounding unnaturally high-pitched from 1.22x playbackRate.)*
 - **[2026-12-20 | v1.21 | PROMOTED] No Floating Props or Blocky Phone UI in 2D Scenes**: Every floor prop, stacked box, and crouched character in 2D Flat-Vector interior scenes MUST sit strictly below wall-floor baseboard seams in true 2.5D perspective with dark ambient-occlusion contact shadows (zero floating boxes or bean-blob characters); smartphones MUST use sleek ~1:2 tall modern OLED proportions with realistic hand grip and auto-wrapped zero-truncation text. *(Context: User spotted floating boxes at 22.55s in LOCKER BAY 14 storage_inside_unit and requested a better-looking smartphone and grounded protagonist.)*
 - **[2026-12-21 | v1.25 | PROMOTED] Always Number Rules Forward Starting at Rule 1**: Always introduce survival rules in forward sequential order starting with Rule 1 in Episode 1 (Rule 1 -> Rule 2 -> Rule 3 across a 3-part series); never start Episode 1's narration on Rule 3 or use reverse rule countdowns. *(Context: User requested fixing FITTING ROOM 6 Episode 1 where the narrator started with Rule 3 instead of Rule 1.)*
+- **[2026-12-22 | v1.26] Never Draw Unclipped Rectangular Shadow Boxes Around Heads**: Never paint directional shadows over character heads using unclipped fillRect rectangles; either omit the box or clip/feather strictly to the head silhouette so rectangular shadow edges never appear against the background. *(Context: User spotted a visible shaded square around the stalker head at 50s in FITTING ROOM 6 Part 2 (head_turn_ots).)*
 
 ## Versioned Evolution Log
 - `v1.0` (2026-12-06): Initial 9:16 modular 6×10s-clip horror Shorts skill (`SKILL.md`, Schema v2.0, validator script).
@@ -72,3 +73,4 @@
 - `v1.23` (2026-12-20): [LIKE/visual] Graphic-Novel 2D Protagonist Rig (Keeping Squatting Pose) + Stalker Slow-Reveal Escalation Ladder.
 - `v1.24` (2026-12-20): [LIKE/visual] Dual Selectable Stalker Looks (Classic Maniac + Uncanny Unhuman).
 - `v1.25` (2026-12-21): [AVOID/story] Always Number Rules Forward Starting at Rule 1.
+- `v1.26` (2026-12-22): [AVOID/visual] Never Draw Unclipped Rectangular Shadow Boxes Around Heads.

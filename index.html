@@ -13750,10 +13750,6 @@
       global.HorrorCharacters.drawCharacterRig(ctx, fwClean, {
         x: lerp(-28, -4, turnP), y: 0, scale: 1.06, t, macroFace: true, expressionOverride: 'scowl'
       });
-      // Receding side shadow revealing his bloodshot eyes as his head rotates into crimson light!
-      const shG = ctx.createLinearGradient(-170, -180, lerp(155, -25, turnP), 140);
-      shG.addColorStop(0, 'rgba(5,7,14,0.94)'); shG.addColorStop(0.60, 'rgba(5,7,14,0.52)'); shG.addColorStop(1, 'rgba(5,7,14,0)');
-      ctx.fillStyle = shG; ctx.fillRect(-190, -240, 380, 390);
       ctx.restore();
 
       // Foreground-left editorial silhouette of Hannah's burgundy coat shoulder & flowing black hair (kept cleanly clear of captions!)

@@ -1,6 +1,6 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-21` | **Current Version / Tag:** `v5.4-fitting-room-6-trilogy` | **Memory:** `v1.25` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-22` | **Current Version / Tag:** `v5.4-fitting-room-6-trilogy` | **Memory:** `v1.26` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
@@ -8,7 +8,7 @@
 Before writing stories, editing code, or building episodes:
 1. Read **`AGENTS.md`** (repo rules, workflow, and build verification).
 2. Read **`.agents/skills/horror-story-director/SKILL.md`** (original 3-part serialized cliffhanger story craft).
-3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including **Section 6** Grounded 2.5D/Phone craft & **Section 7** Dual Selectable Stalker Looks), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.25`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
+3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`**, **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`** (including **Section 6** Grounded 2.5D/Phone craft & **Section 7** Dual Selectable Stalker Looks), **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.26`** — captures all confirmed user likes/avoids), and **`.agents/skills/horror-blind-critic/SKILL.md`** (**Mandatory Pre-Delivery Gate** before presenting any new or visually edited episode to the user).
 4. **Brand Lock:** Always use **`@BehindTheLatch`** / **`#BehindTheLatch`** — **NEVER** `#creepydilemmas`.
 5. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
 
@@ -83,6 +83,7 @@ Before writing stories, editing code, or building episodes:
   - Verified clean build: `16/16` JS modules `node --check` clean, `index.html` (`1829.3 KB`, `5 stories, 17 episodes`), Auto-QA **`0 errors, 0 warnings` across 90 frames** on BOTH Part 2 and Part 3, `0` uncaught JS console errors, and `classic`/`uncanny` Stalker Look toggle verified.
   - **Follow-up fix (`v1.25` promoted):** Updated `FITTING ROOM 6` survival rules to forward sequential order (`Rule 1` in Part 1 `fr6_ep1_c1_b3` → `Rule 2` in Part 2 → `Rule 3` in Part 3 `fr6_ep3_c3_b3`), rebuilt bundles & `index.html`, and consolidated `v1.7`, `v1.17`, and `v1.25` into `horror-shorts-producer/SKILL.md` (marked `[PROMOTED]`).
   - **2026-12-22 CTA end-cards:** Added reusable safe-zone **`cliffhanger_cta`** overlay (`src/hud_postfx.js`, hooked onto `black_snap` in `src/app.js`) wired into `FITTING ROOM 6` Part 1 (`PART 2 ON PROFILE →`) and Part 2 (`PART 3 FINALE ON PROFILE →`) with spoiler-free descriptions (no `#shorts`); verified `0 errors, 0 warnings` Auto-QA across 90 frames on both parts and `0` JS errors.
+  - **2026-12-22 Shadow-box fix (`v1.26`):** Removed unclipped `380×390` `shG` shadow rectangle around the stalker's head in `head_turn_ots` (`fr6_ep2_c6_b1`, `~50s` in Part 2); verified clean render at `50.82s` + `0 errors, 0 warnings` Auto-QA (`90` frames) and `0` JS errors.
 - **`2026-12-20` (`v5.3-fitting-room-6`):**
   - Created brand-new 60s (`18` beats) `@BehindTheLatch` 2D survival-horror pilot **`FITTING ROOM 6 (10:44 P.M.) — PART 1: GARMENT CHECK`** (`stories/fitting_room_6/` with `lore_wiki.md` + 3-pass `script_doctor_report.md` → `episodes/fittingroom6_ep1_bundle.json`, default `classic` Maniac look, switchable to `uncanny`).
   - Built 6 bespoke 2D fitting-room scenes (`src/art_scenes_fitting.js`: `fitting_booth_interior`, `fitting_threeway_mirror`, `fitting_door_gap`, `fitting_corridor_blueprint`, `fitting_phone_alarm`, `fitting_latch_hook_macro`) + 4 cinema retail foley SFX (`rail_wheel_squeak`, `hanger_clink`, `store_chime`, `latch_unlock` in `src/audio.js` & `merge_directors.py`).
