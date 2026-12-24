@@ -20,8 +20,23 @@ ALLOWED_SCENES = {
     "bed_pov", "bedroom_corner", "stairwell_climb", "stairwell_shadow",
     "lift_broken", "lift_arriving", "flat_lock_snap", "street_night",
     "tape_measure_slot", "ceiling_drop", "door_count_wall", "sink_drain_pov",
-    "wardrobe_crack", "mirror_lag", "window_concrete_wall", "two_cops_stool",
-    "box_peephole_inside",
+    "wardrobe_crack", "mirror_lag",    "window_concrete_wall", "two_cops_stool", "box_peephole_inside",
+    # Bespoke 2D series scenes (LOCKER BAY 14, BAY 3 CAR WASH, FITTING ROOM 6, FRONT DOOR 1:42)
+    "storage_corridor_lights", "storage_keypad_phone", "storage_inside_unit",
+    "storage_airtag_box", "storage_roller_gap", "storage_padlock_breach",
+    "carwash_windscreen_foam", "carwash_side_window_reveal", "carwash_dashboard_bt",
+    "carwash_interior_crouch", "carwash_bay_blueprint", "carwash_rearview_mirror",
+    "fitting_booth_interior", "fitting_threeway_mirror", "fitting_door_gap",
+    "fitting_corridor_blueprint", "fitting_phone_alarm", "fitting_latch_hook_macro",
+    "fitting_sales_floor", "fitting_cash_desk", "fitting_exit_shutter",
+    "fitting_coat_rail", "fitting_rfid_tag_macro", "fitting_closing_log",
+    "fitting_empty_finale",
+    "frontdoor_apartment_door", "frontdoor_phone_call", "frontdoor_peephole_maya",
+    "frontdoor_rain_window", "frontdoor_hallway_ots", "frontdoor_closet_split",
+    "frontdoor_dilemma_backdrop",
+    # Spatial infographics
+    "building_grid_counter", "wall_split_blueprint", "vertical_floor_distance",
+    "under_door_shadows",
 }
 ALLOWED_SFX = {
     "none", "knock", "bang", "creak", "clink", "buzz", "ding", "heartbeat",
@@ -29,6 +44,12 @@ ALLOWED_SFX = {
     "static_beep", "bolt_latch",
     "bus_brakes", "bus_bell", "glass_slam", "bulb_pop", "pneumatic_door",
     "heavy_footsteps", "whisper_burst", "rain_thunder",
+    "phone_vibrate", "dtmf_dial", "handle_turn", "door_bash_chain", "ui_tick_cascade",
+    "airtag_chime", "shutter_rattle", "bolt_cutter_snap",
+    "car_door_lock", "foam_jet_hiss", "brush_thump", "wiper_squeak",
+    "rail_wheel_squeak", "hanger_clink", "store_chime", "latch_unlock",
+    "eas_alarm", "fob_click",
+    "alert_siren", "countdown_tick", "stamp_slam", "cold_open_boom",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",
@@ -57,8 +78,18 @@ ALLOWED_LIGHTING = {
     "emergency_red", "moonlit_fog", "ir_nightvision", "pitch_flashlight",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
-ALLOWED_FILTERS = {"clean", "door_muffle", "telephone", "pipe_echo", "bluetooth_tinny"}
-ALLOWED_SEAMS = {"hard_cut", "flash_cut", "match_zoom", "black_snap", "loop_seamless"}
+ALLOWED_FILTERS = {
+    "clean", "door_muffle", "telephone", "pipe_echo", "bluetooth_tinny",
+    "narrator_intimate", "letterbox_hush",
+}
+ALLOWED_SEAMS = {"hard_cut", "flash_cut", "match_zoom", "black_snap", "loop_seamless", "dilemma_hold"}
+ALLOWED_ENDING_TYPES = {"dilemma_ab", "twist_sting", "cliffhanger"}
+
+
+def _overlay_list(ov):
+    if ov is None:
+        return []
+    return ov if isinstance(ov, list) else [ov]
 
 
 def validate_bundle(path: pathlib.Path, split: bool = False):
@@ -69,20 +100,31 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
     seen_ids = set()
     voice_sheet = []
     total_dur = 0.0
+    total_words = 0
+    total_shots = 0
     max_words = 0
-    is_v3 = str(data.get("schemaVersion", "")).startswith("3")
+    schema_ver = str(data.get("schemaVersion", ""))
+    is_v4 = schema_ver.startswith("4")
+    is_v3 = schema_ver.startswith("3")
+    word_cap = 11 if is_v4 else 14
     prev_shot_sig = None
+    first_beat = None
+    last_beat = None
 
     title = data.get("title", "")
     if title and len(title) > 70:
         errors.append(f"Episode title too long ({len(title)} > 70): {title}")
+
+    ending_type = data.get("endingType")
+    if ending_type is not None and ending_type not in ALLOWED_ENDING_TYPES:
+        errors.append(f"Invalid endingType {ending_type!r}")
 
     for ci, clip in enumerate(clips, 1):
         c_idx = clip.get("clipIndex", ci)
         durs = [float(b.get("dur", 0)) for b in clip.get("beats", [])]
         c_dur = round(sum(durs), 3)
         total_dur += c_dur
-        if c_dur != 10.0:
+        if not is_v4 and c_dur != 10.0:
             errors.append(f"Ep{ep_num} Clip {c_idx}: beats sum to {c_dur}s (expected 10.0s)")
 
         if clip.get("hudMode") not in ALLOWED_HUD:
@@ -104,6 +146,10 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
                 errors.append(f"Ep{ep_num} Clip {c_idx}: missing/duplicate beat id {bid!r}")
             seen_ids.add(bid)
 
+            if first_beat is None:
+                first_beat = b
+            last_beat = b
+
             sc = b.get("scene")
             if sc not in ALLOWED_SCENES:
                 errors.append(f"{bid}: invalid scene {sc!r}")
@@ -114,38 +160,58 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
                 if asx.get("sfx") not in ALLOWED_SFX:
                     errors.append(f"{bid}: invalid actionSfx {asx.get('sfx')!r}")
 
-            # Schema v3.0 Kinetic Action & Anti-Repetition Audit
-            if is_v3 or b.get("environment") or b.get("actions"):
+            shots = b.get("shots") or []
+            rapid_cuts = b.get("rapidCuts") or []
+            total_shots += max(1, len(shots), len(rapid_cuts))
+            overlays = _overlay_list(b.get("overlay"))
+
+            is_dread_hold = (
+                b.get("audioMode") in ("silence_vacuum", "hush_drop")
+                or bool(b.get("dreadHold", False))
+                or len(overlays) > 0
+                or b.get("cutaway2d") is not None
+                or len(rapid_cuts) > 0
+                or len(shots) > 0
+            )
+
+            # Schema v3.0 / v4.0 Kinetic Action & Anti-Repetition Audit
+            if is_v3 or is_v4 or b.get("environment") or b.get("actions"):
                 env = b.get("environment") or {}
                 if env.get("type") not in ALLOWED_ENVS:
-                    errors.append(f"{bid}: invalid v3 environment.type {env.get('type')!r}")
+                    errors.append(f"{bid}: invalid environment.type {env.get('type')!r}")
                 cm = b.get("cameraMove", "handheld_walk")
                 if cm not in ALLOWED_CAM_MOVES:
-                    errors.append(f"{bid}: invalid v3 cameraMove {cm!r}")
+                    errors.append(f"{bid}: invalid cameraMove {cm!r}")
                 acts = b.get("actions", [])
                 for act in acts:
                     if act.get("type") not in ALLOWED_ACTIONS:
-                        errors.append(f"{bid}: invalid v3 action {act.get('type')!r}")
+                        errors.append(f"{bid}: invalid action {act.get('type')!r}")
                 cut = b.get("cutaway")
                 if cut is not None and cut.get("type") not in ALLOWED_CUTAWAYS:
-                    errors.append(f"{bid}: invalid v3 cutaway.type {cut.get('type')!r}")
+                    errors.append(f"{bid}: invalid cutaway.type {cut.get('type')!r}")
                 lg = b.get("lighting") or {}
                 if lg and lg.get("preset") not in ALLOWED_LIGHTING:
-                    errors.append(f"{bid}: invalid v3 lighting.preset {lg.get('preset')!r}")
-                if len(acts) == 0 and cut is None:
-                    errors.append(f"{bid}: v3 static beat violation — needs >=1 action or cutaway")
+                    errors.append(f"{bid}: invalid lighting.preset {lg.get('preset')!r}")
+                if len(acts) == 0 and cut is None and not is_dread_hold:
+                    errors.append(f"{bid}: static beat violation — needs >=1 action, cutaway, shots, or dreadHold/overlay")
                 sig = (env.get("type"), cm)
-                if prev_shot_sig == sig and cut is None:
-                    errors.append(f"{bid}: v3 repetitive angle violation — consecutive {sig} without cutaway")
+                if prev_shot_sig == sig and cut is None and b.get("cutaway2d") is None and not is_dread_hold:
+                    errors.append(f"{bid}: repetitive angle violation — consecutive {sig} without cutaway")
                 prev_shot_sig = sig
+
             tag = b.get("speakerTag", "")
             if len(tag) > 14:
                 errors.append(f"{bid}: speakerTag > 14 chars ({len(tag)}): {tag!r}")
+            wordless = bool(b.get("wordless", False))
             txt = b.get("text", "").strip()
-            wc = len(txt.split())
+            wc = len(txt.split()) if txt else 0
+            total_words += wc
             max_words = max(max_words, wc)
-            if wc == 0 or wc > 14:
-                errors.append(f"{bid}: text word count {wc} out of range (1..14): {txt!r}")
+            if wordless:
+                if wc > word_cap:
+                    errors.append(f"{bid}: text word count {wc} exceeds {word_cap} on wordless beat: {txt!r}")
+            elif wc == 0 or wc > word_cap:
+                errors.append(f"{bid}: text word count {wc} out of range (1..{word_cap}): {txt!r}")
 
             sp_id = b.get("speakerCharacterId", "narrator")
             if sp_id not in char_map:
@@ -169,6 +235,31 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
             out_clip = path.parent / f"ep{ep_num}_clip{c_idx}.json"
             out_clip.write_text(json.dumps(clip, indent=2), encoding="utf-8")
 
+    if is_v4:
+        if not (42.0 <= total_dur <= 78.0):
+            errors.append(f"v4.0 total duration {total_dur:.2f}s out of range (42.0..78.0s)")
+        if not (100 <= total_words <= 175):
+            errors.append(f"v4.0 total spoken words {total_words} out of range (100..175)")
+        if first_beat is not None:
+            fb_dur = float(first_beat.get("dur", 99))
+            fb_ovs = _overlay_list(first_beat.get("overlay"))
+            fb_punch = (
+                first_beat.get("sfx", "none") != "none"
+                or bool(first_beat.get("flash", False))
+                or float(first_beat.get("shake", 0) or 0) >= 5
+                or len(fb_ovs) > 0
+                or bool(first_beat.get("shots"))
+            )
+            if fb_dur > 3.5 or not fb_punch:
+                errors.append(f"v4.0 0-3.5s Hook Gate failed on {first_beat.get('id')}: dur={fb_dur}, punch={fb_punch}")
+        avg_shot = total_dur / max(1, total_shots)
+        if avg_shot > 2.7:
+            errors.append(f"v4.0 Cut Cadence Gate failed: avg shot {avg_shot:.2f}s > 2.7s ({total_shots} shots)")
+        if ending_type == "dilemma_ab":
+            last_ovs = _overlay_list(last_beat.get("overlay") if last_beat else None)
+            if not any(isinstance(o, dict) and o.get("type") == "dilemma_countdown" for o in last_ovs):
+                errors.append("v4.0 endingType='dilemma_ab' requires a dilemma_countdown overlay on the final beat")
+
     if split and "episodeBundle" in data:
         out_voice = path.parent / f"ep{ep_num}_elevenlabs_lines.json"
         out_voice.write_text(json.dumps(voice_sheet, indent=2), encoding="utf-8")
@@ -180,6 +271,8 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
         "beats": len(voice_sheet),
         "totalDuration": round(total_dur, 2),
         "maxWords": max_words,
+        "totalWords": total_words,
+        "shots": total_shots,
         "errors": errors,
         "voiceSheet": voice_sheet,
     }

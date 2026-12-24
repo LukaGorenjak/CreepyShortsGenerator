@@ -1,0 +1,32 @@
+{
+  "locations": {
+    "entry_door": {
+      "type": "threshold_peephole",
+      "label": "4th-Floor Apartment \u2014 Front Entry Door"
+    },
+    "phone_cu": {
+      "type": "small_room",
+      "label": "Entry Hallway \u2014 Smartphone POV"
+    },
+    "peephole": {
+      "type": "threshold_peephole",
+      "label": "Brass Peephole \u2014 Corridor Fisheye"
+    },
+    "window_rain": {
+      "type": "small_room",
+      "label": "Living Room \u2014 Storm Window"
+    },
+    "hall_ots": {
+      "type": "corridor",
+      "label": "Entry Hallway \u2014 Between Door & Closet"
+    },
+    "closet": {
+      "type": "small_room",
+      "label": "Bedroom Closet \u2014 Rear Wall Crack"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split Cyan/Crimson Dilemma Backdrop"
+    }
+  }
+}

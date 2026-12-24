@@ -60,6 +60,8 @@ ALLOWED_SFX = {
     # v5.3 department-store fitting-room foley (FITTING ROOM 6)
     "rail_wheel_squeak", "hanger_clink", "store_chime", "latch_unlock",
     "eas_alarm", "fob_click",
+    # v6.0 modern standalone / dilemma foley
+    "alert_siren", "countdown_tick", "stamp_slam", "cold_open_boom",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}
@@ -68,7 +70,8 @@ ALLOWED_FILTERS = {
     "narrator_intimate", "letterbox_hush",
 }
 ALLOWED_AUDIO_MODES = {"normal", "silence_vacuum", "hush_drop", "hard_cut_end"}
-ALLOWED_SEAMS = {"hard_cut", "flash_cut", "match_zoom", "black_snap", "loop_seamless"}
+ALLOWED_SEAMS = {"hard_cut", "flash_cut", "match_zoom", "black_snap", "loop_seamless", "dilemma_hold"}
+ALLOWED_ENDING_TYPES = {"dilemma_ab", "twist_sting", "cliffhanger"}
 
 BUS_SEAT_ROWS_Z = [-1.4, -3.2, -5.0, -6.8, -8.6, -10.4]
 BUS_SEAT_X = [-0.78, 0.78]
@@ -205,7 +208,20 @@ def compile_directors(story_dir: pathlib.Path):
     prev_shot_sig = None
     kinetic_count = 0
     cutaway_count = 0
+    total_shots = 0
+    total_words = 0
+    total_dur = 0.0
+    elapsed_sec = 0.0
+    first_beat_out = None
+    last_beat_out = None
     lighting_used = set()
+
+    schema_ver = str(d1.get("schemaVersion", "3.0"))
+    is_v4 = schema_ver.startswith("4.")
+    word_cap = 11 if is_v4 else 14
+    ending_type = d1.get("endingType")
+    if ending_type is not None and ending_type not in ALLOWED_ENDING_TYPES:
+        errors.append(f"Invalid endingType {ending_type!r}")
 
     base_clock = d1.get("clockStart", [2, 14, 0])
     total_clips = len(d4.get("clips", []))
@@ -216,8 +232,9 @@ def compile_directors(story_dir: pathlib.Path):
         l_clip = light_clips.get(str(c_idx), {})
         a_clip = audio_clips.get(str(c_idx), {})
 
-        # Advance clip clockStart by 10s per clip cleanly
-        base_sec = base_clock[0] * 3600 + base_clock[1] * 60 + (base_clock[2] if len(base_clock) > 2 else 0) + (c_idx - 1) * 10
+        # Advance clip clockStart cumulatively on v4.0; preserve fixed +10s/clip on legacy v3.0
+        base_offset = int(round(elapsed_sec)) if is_v4 else (c_idx - 1) * 10
+        base_sec = base_clock[0] * 3600 + base_clock[1] * 60 + (base_clock[2] if len(base_clock) > 2 else 0) + base_offset
         c_clock = [(base_sec // 3600) % 24, (base_sec % 3600) // 60, base_sec % 60]
 
         merged_beats = []
@@ -232,15 +249,16 @@ def compile_directors(story_dir: pathlib.Path):
             dur = float(sb.get("dur", 0))
             clip_dur += dur
 
-            # Validate text & speakerTag (wordless kinetic climax beats may omit spoken text)
+            # Validate text & speakerTag (wordless kinetic climax / countdown beats may omit spoken text)
             wordless = bool(sb.get("wordless", False))
             txt = sb.get("text", "").strip()
             wc = len(txt.split()) if txt else 0
+            total_words += wc
             if wordless:
-                if wc > 14:
-                    errors.append(f"{bid}: text word count {wc} exceeds 14 on wordless beat: {txt!r}")
-            elif wc == 0 or wc > 14:
-                errors.append(f"{bid}: text word count {wc} out of range (1..14): {txt!r}")
+                if wc > word_cap:
+                    errors.append(f"{bid}: text word count {wc} exceeds {word_cap} on wordless beat: {txt!r}")
+            elif wc == 0 or wc > word_cap:
+                errors.append(f"{bid}: text word count {wc} out of range (1..{word_cap}): {txt!r}")
             tag = sb.get("speakerTag", "")
             if len(tag) > 14:
                 errors.append(f"{bid}: speakerTag > 14 chars ({len(tag)}): {tag!r}")
@@ -253,17 +271,27 @@ def compile_directors(story_dir: pathlib.Path):
             ab = dict(audio_beats.get(bid, {}))
             vb = dict(voice_beats.get(bid, {}))
 
-            # Optional v4.6 viral horror beat fields
+            # Optional v4.6+ / v6.0 viral horror beat fields
             audio_mode = ab.get("audioMode") or sb.get("audioMode")
             if audio_mode is not None and audio_mode not in ALLOWED_AUDIO_MODES:
                 errors.append(f"{bid}: invalid audioMode {audio_mode!r}")
             color_wash = lb.get("colorWash") or cb.get("colorWash")
             rgb_split = lb.get("rgbSplit") if "rgbSplit" in lb else cb.get("rgbSplit")
             dof_blur = lb.get("dofBlur") if "dofBlur" in lb else cb.get("dofBlur")
-            overlay = cb.get("overlay") or lb.get("overlay") or sb.get("overlay")
+            overlay = cb.get("overlay") if "overlay" in cb else (lb.get("overlay") if "overlay" in lb else sb.get("overlay"))
             cutaway2d = cb.get("cutaway2d") or sb.get("cutaway2d")
             rapid_cuts = cb.get("rapidCuts")
+            shots = cb.get("shots") or sb.get("shots")
+            if shots is not None and not isinstance(shots, list):
+                errors.append(f"{bid}: shots must be a list")
+                shots = None
+            total_shots += max(1, len(shots or []), len(rapid_cuts or []))
             dread_hold = bool(cb.get("dreadHold", False) or sb.get("dreadHold", False) or ab.get("dreadHold", False))
+
+            voice_gap_sec = vb.get("voiceGapSec") if "voiceGapSec" in vb else sb.get("voiceGapSec")
+            hud_counters = sb.get("hudCounters") if "hudCounters" in sb else cb.get("hudCounters")
+            hud_right_badge = sb.get("hudRightBadge") if "hudRightBadge" in sb else cb.get("hudRightBadge")
+            caption_mode = sb.get("captionMode") or d1.get("captionMode")
 
             # Resolve optional location reference from 03_set_bible.json
             env = cb.get("environment")
@@ -301,24 +329,26 @@ def compile_directors(story_dir: pathlib.Path):
             elif cutaway2d is not None:
                 cutaway_count += 1
 
-            # ANTI-REPETITION & KINETIC ACTION AUDIT (v1.7 reconciled with v1.13 dread holds)
+            # ANTI-REPETITION & KINETIC ACTION AUDIT (v1.7 reconciled with v1.13 dread holds & v6.0 shots)
+            has_overlay = bool(overlay) if isinstance(overlay, list) else (overlay is not None)
             is_dread_hold = (
                 audio_mode in ("silence_vacuum", "hush_drop")
                 or dread_hold
-                or overlay is not None
+                or has_overlay
                 or cutaway2d is not None
                 or bool(rapid_cuts)
+                or bool(shots)
             )
             if len(actions) == 0 and cutaway is None and not is_dread_hold:
                 errors.append(
                     f"{bid}: STATIC BEAT VIOLATION (v1.7) — must have >=1 kinetic action, mid-beat cutaway, "
-                    "or explicit dreadHold / silence_vacuum / hush_drop / overlay"
+                    "shots[], or explicit dreadHold / silence_vacuum / hush_drop / overlay"
                 )
             else:
                 kinetic_count += 1
 
             shot_sig = (env.get("type") if isinstance(env, dict) else None, cam_move)
-            if prev_shot_sig == shot_sig and cutaway is None and cutaway2d is None and not rapid_cuts and not is_dread_hold:
+            if prev_shot_sig == shot_sig and cutaway is None and cutaway2d is None and not rapid_cuts and not shots and not is_dread_hold:
                 errors.append(f"{bid}: REPETITIVE ANGLE VIOLATION (v1.7) — consecutive beats share {shot_sig} without cutaway")
             prev_shot_sig = shot_sig
 
@@ -355,7 +385,7 @@ def compile_directors(story_dir: pathlib.Path):
                 "id": bid,
                 "dur": dur,
                 "scene": cb.get("scene") or sb.get("scene") or "hallway_dark",  # 2D fallback / cutaway enum
-                "schemaVersion": "3.0",
+                "schemaVersion": schema_ver,
                 "visualNote": sb.get("visualNote", ""),
                 "cast": [e.get("charId") or e.get("id") for e in entities if (e.get("charId") or e.get("id"))],
                 "speakerCharacterId": sp_id,
@@ -398,12 +428,26 @@ def compile_directors(story_dir: pathlib.Path):
                 beat_out["cutaway2d"] = cutaway2d
             if rapid_cuts is not None:
                 beat_out["rapidCuts"] = rapid_cuts
+            if shots is not None:
+                beat_out["shots"] = shots
             if wordless:
                 beat_out["wordless"] = True
             if dread_hold:
                 beat_out["dreadHold"] = True
             if sb.get("hudUnitLabel"):
                 beat_out["hudUnitLabel"] = sb["hudUnitLabel"]
+            if voice_gap_sec is not None:
+                beat_out["voiceGapSec"] = float(voice_gap_sec)
+            if hud_counters is not None:
+                beat_out["hudCounters"] = hud_counters
+            if hud_right_badge is not None:
+                beat_out["hudRightBadge"] = hud_right_badge
+            if caption_mode is not None:
+                beat_out["captionMode"] = caption_mode
+
+            if first_beat_out is None:
+                first_beat_out = beat_out
+            last_beat_out = beat_out
 
             merged_beats.append(beat_out)
 
@@ -425,7 +469,9 @@ def compile_directors(story_dir: pathlib.Path):
             })
 
         clip_dur = round(clip_dur, 3)
-        if clip_dur != 10.0:
+        total_dur += clip_dur
+        elapsed_sec += clip_dur
+        if not is_v4 and clip_dur != 10.0:
             errors.append(f"Clip {c_idx}: beats sum to {clip_dur}s (expected EXACTLY 10.0s)")
 
         hud_mode = arc.get("hudMode", "pulse")
@@ -436,13 +482,17 @@ def compile_directors(story_dir: pathlib.Path):
         if hud_style is not None and hud_style not in ALLOWED_HUD_STYLES:
             errors.append(f"Clip {c_idx}: invalid hudStyle {hud_style!r}")
 
+        default_seam_out = (
+            "dilemma_hold" if (c_idx == total_clips and ending_type == "dilemma_ab")
+            else ("black_snap" if c_idx == total_clips and d1.get("mode") == "cliffhanger" else "hard_cut")
+        )
         seam_in = s_clip.get("seamIn", "hard_cut")
-        seam_out = s_clip.get("seamOut", "black_snap" if c_idx == total_clips and d1.get("mode") == "cliffhanger" else "hard_cut")
+        seam_out = s_clip.get("seamOut", default_seam_out)
         if seam_in not in ALLOWED_SEAMS or seam_out not in ALLOWED_SEAMS:
             errors.append(f"Clip {c_idx}: invalid seamIn/seamOut ({seam_in!r}, {seam_out!r})")
 
         clip_obj = {
-            "schemaVersion": "3.0",
+            "schemaVersion": schema_ver,
             "storyId": d1.get("storyId", "story"),
             "hudUnitLabel": d1.get("hudUnitLabel", d1.get("storyId", "STORY").upper()),
             "episodeNumber": int(d1.get("episodeNumber", 1)),
@@ -468,17 +518,55 @@ def compile_directors(story_dir: pathlib.Path):
         }
         if hud_style is not None:
             clip_obj["hudStyle"] = hud_style
+        if d1.get("pacingMode"):
+            clip_obj["pacingMode"] = d1["pacingMode"]
+        if d1.get("captionMode"):
+            clip_obj["captionMode"] = d1["captionMode"]
+        if ending_type:
+            clip_obj["endingType"] = ending_type
+        if arc.get("hudCounters") is not None or d1.get("hudCounters") is not None:
+            clip_obj["hudCounters"] = arc.get("hudCounters") if arc.get("hudCounters") is not None else d1.get("hudCounters")
+        if arc.get("hudRightBadge") is not None or d1.get("hudRightBadge") is not None:
+            clip_obj["hudRightBadge"] = arc.get("hudRightBadge") if arc.get("hudRightBadge") is not None else d1.get("hudRightBadge")
         episode_bundle.append(clip_obj)
 
     title = d1.get("title", "")
     if len(title) > 70:
         errors.append(f"Episode title exceeds 70 chars ({len(title)}): {title}")
 
+    if is_v4:
+        if not (42.0 <= total_dur <= 78.0):
+            errors.append(f"v4.0 total duration {total_dur:.2f}s out of range (42.0..78.0s)")
+        if not (100 <= total_words <= 175):
+            errors.append(f"v4.0 total spoken words {total_words} out of range (100..175)")
+        if first_beat_out is not None:
+            fb_ovs = first_beat_out.get("overlay")
+            fb_has_ov = bool(fb_ovs) if isinstance(fb_ovs, list) else (fb_ovs is not None)
+            fb_punch = (
+                first_beat_out.get("sfx", "none") != "none"
+                or bool(first_beat_out.get("flash", False))
+                or float(first_beat_out.get("shake", 0) or 0) >= 5
+                or fb_has_ov
+                or bool(first_beat_out.get("shots"))
+            )
+            if first_beat_out["dur"] > 3.5 or not fb_punch:
+                errors.append(
+                    f"v4.0 0-3.5s Hook Gate failed on {first_beat_out['id']}: dur={first_beat_out['dur']}, punch={fb_punch}"
+                )
+        avg_shot = total_dur / max(1, total_shots)
+        if avg_shot > 2.7:
+            errors.append(f"v4.0 Cut Cadence Gate failed: avg shot {avg_shot:.2f}s > 2.7s ({total_shots} shots)")
+        if ending_type == "dilemma_ab":
+            last_ov = last_beat_out.get("overlay") if last_beat_out else None
+            last_ovs = last_ov if isinstance(last_ov, list) else ([last_ov] if last_ov else [])
+            if not any(isinstance(o, dict) and o.get("type") == "dilemma_countdown" for o in last_ovs):
+                errors.append("v4.0 endingType='dilemma_ab' requires a dilemma_countdown overlay on the final beat")
+
     bundle = {
-        "schemaVersion": "3.0",
+        "schemaVersion": schema_ver,
         "storyId": d1.get("storyId", "story"),
         "storyLabel": d1.get("storyLabel", d1.get("storyId", "STORY").upper()),
-        "storySubtitle": d1.get("storySubtitle", "Schema v3.0 Kinetic Action"),
+        "storySubtitle": d1.get("storySubtitle", "Schema v4.0 Modern Standalone" if is_v4 else "Schema v3.0 Kinetic Action"),
         "hudUnitLabel": d1.get("hudUnitLabel", d1.get("storyId", "STORY").upper()),
         "episodeNumber": int(d1.get("episodeNumber", 1)),
         "episodeTitle": d1.get("episodeTitle", ""),
@@ -489,11 +577,28 @@ def compile_directors(story_dir: pathlib.Path):
     }
     if d1.get("preferredRenderMode"):
         bundle["preferredRenderMode"] = d1["preferredRenderMode"]
+    if d1.get("preferredStalkerLook"):
+        bundle["preferredStalkerLook"] = d1["preferredStalkerLook"]
+    if d1.get("pacingMode"):
+        bundle["pacingMode"] = d1["pacingMode"]
+    if d1.get("captionMode"):
+        bundle["captionMode"] = d1["captionMode"]
+    if ending_type:
+        bundle["endingType"] = ending_type
+    if d1.get("hudCounters") is not None:
+        bundle["hudCounters"] = d1["hudCounters"]
+    if d1.get("hudRightBadge") is not None:
+        bundle["hudRightBadge"] = d1["hudRightBadge"]
 
     qa_summary = {
         "passed": len(errors) == 0,
+        "schemaVersion": schema_ver,
         "clips": len(episode_bundle),
         "beats": len(seen_ids),
+        "totalDuration": round(total_dur, 2),
+        "totalWords": total_words,
+        "totalShots": total_shots,
+        "avgShotSec": round(total_dur / max(1, total_shots), 2),
         "kineticBeats": kinetic_count,
         "cutaways": cutaway_count,
         "lightingPresetsUsed": sorted(lighting_used),

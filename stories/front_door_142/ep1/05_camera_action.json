@@ -1,0 +1,794 @@
+{
+  "beats": {
+    "fd_b01": {
+      "scene": "frontdoor_apartment_door",
+      "environment": {
+        "ref": "entry_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "shaking": true,
+        "chainState": "hanging",
+        "darkHall": false,
+        "keyOnHook": false
+      },
+      "overlay": [
+        {
+          "type": "cold_open_hook",
+          "text": "1:42 A.M. \u00b7 TWO MAYAS",
+          "y": 462,
+          "startProg": 0.0,
+          "endProg": 0.58
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_apartment_door",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "shake": 11,
+          "sceneProps": {
+            "shaking": true,
+            "chainState": "hanging",
+            "darkHall": false
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.0,
+            1.1
+          ],
+          "shake": 7,
+          "sceneProps": {
+            "state": "banging",
+            "framing": "wide_ring",
+            "dryHighlight": false
+          }
+        }
+      ]
+    },
+    "fd_b02": {
+      "scene": "frontdoor_phone_call",
+      "environment": {
+        "ref": "phone_cu"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "state": "incoming",
+        "caller": "MAYA",
+        "subtitle": "MOBILE",
+        "angle": "low_left"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_phone_call",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sceneProps": {
+            "state": "incoming",
+            "caller": "MAYA",
+            "subtitle": "MOBILE",
+            "angle": "low_left"
+          }
+        },
+        {
+          "at": 0.54,
+          "scene": "frontdoor_phone_call",
+          "zoom": [
+            1.08,
+            1.15
+          ],
+          "shake": 6,
+          "sceneProps": {
+            "state": "incoming",
+            "caller": "MAYA",
+            "subtitle": "MOBILE",
+            "angle": "low_left"
+          }
+        }
+      ]
+    },
+    "fd_b03": {
+      "scene": "frontdoor_apartment_door",
+      "environment": {
+        "ref": "entry_door"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "macro": "hook_empty",
+        "chainState": "hanging",
+        "keyOnHook": false
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_apartment_door",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sceneProps": {
+            "macro": "hook_empty",
+            "chainState": "hanging"
+          }
+        },
+        {
+          "at": 0.64,
+          "scene": "frontdoor_hallway_ots",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sceneProps": {
+            "framing": "mid_shoulder",
+            "chainState": "hanging",
+            "phoneInRightHand": true
+          }
+        }
+      ]
+    },
+    "fd_b04": {
+      "scene": "frontdoor_rain_window",
+      "environment": {
+        "ref": "window_rain"
+      },
+      "cameraMove": "window_pan_reflection",
+      "actions": [],
+      "sceneProps": {
+        "lightning": true,
+        "heavyRain": true
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_rain_window",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sceneProps": {
+            "lightning": true,
+            "heavyRain": true
+          }
+        },
+        {
+          "at": 0.55,
+          "scene": "frontdoor_rain_window",
+          "zoom": [
+            1.05,
+            1.13
+          ],
+          "pan": [
+            -14,
+            0
+          ],
+          "sceneProps": {
+            "lightning": false,
+            "heavyRain": true
+          }
+        }
+      ]
+    },
+    "fd_b05": {
+      "scene": "frontdoor_peephole_maya",
+      "environment": {
+        "ref": "peephole"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "state": "begging",
+        "framing": "standard",
+        "dutchDeg": -2,
+        "dryHighlight": false
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sceneProps": {
+            "state": "begging",
+            "framing": "standard",
+            "dutchDeg": -2
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.07,
+            1.14
+          ],
+          "sceneProps": {
+            "state": "begging",
+            "framing": "standard",
+            "dutchDeg": -2
+          }
+        }
+      ]
+    },
+    "fd_b06": {
+      "scene": "frontdoor_peephole_maya",
+      "environment": {
+        "ref": "peephole"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "coat_cu",
+        "framing": "shoulder_macro",
+        "dryHighlight": true
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "COAT: DRY",
+          "x": 468,
+          "y": 910,
+          "tone": "danger",
+          "angleDeg": -5,
+          "startProg": 0.08,
+          "endProg": 0.58,
+          "scale": 0.84
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sceneProps": {
+            "state": "coat_cu",
+            "framing": "shoulder_macro",
+            "dryHighlight": true
+          }
+        },
+        {
+          "at": 0.6,
+          "scene": "frontdoor_rain_window",
+          "zoom": [
+            1.02,
+            1.1
+          ],
+          "sceneProps": {
+            "wetMacro": true,
+            "heavyRain": true,
+            "lightning": false
+          }
+        }
+      ]
+    },
+    "fd_b07": {
+      "scene": "frontdoor_apartment_door",
+      "environment": {
+        "ref": "entry_door"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "macro": "chain_latch",
+        "chainState": "latched"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_apartment_door",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sceneProps": {
+            "macro": "chain_latch",
+            "chainState": "latched"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "frontdoor_phone_call",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sceneProps": {
+            "state": "connected",
+            "caller": "MAYA",
+            "subtitle": "00:01 \u00b7 CAR AUDIO",
+            "angle": "tilted_right"
+          }
+        }
+      ]
+    },
+    "fd_b08": {
+      "scene": "frontdoor_phone_call",
+      "environment": {
+        "ref": "phone_cu"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "warning",
+        "caller": "MAYA",
+        "subtitle": "00:04 \u00b7 CAR AUDIO",
+        "angle": "ots_angled"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_phone_call",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sceneProps": {
+            "state": "warning",
+            "caller": "MAYA",
+            "subtitle": "00:04 \u00b7 CAR AUDIO",
+            "angle": "ots_angled"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.02,
+            1.09
+          ],
+          "speakerTag": "",
+          "sceneProps": {
+            "state": "listening",
+            "framing": "tight_eyes"
+          }
+        }
+      ]
+    },
+    "fd_b09": {
+      "scene": "frontdoor_hallway_ots",
+      "environment": {
+        "ref": "hall_ots"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "framing": "close_ots",
+        "chainState": "latched",
+        "phoneInRightHand": true,
+        "phoneUp": true
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_hallway_ots",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sceneProps": {
+            "framing": "close_ots",
+            "chainState": "latched",
+            "phoneInRightHand": true,
+            "phoneUp": true
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.02,
+            1.08
+          ],
+          "sceneProps": {
+            "state": "freeze",
+            "framing": "tight_eyes"
+          }
+        }
+      ]
+    },
+    "fd_b10": {
+      "scene": "frontdoor_peephole_maya",
+      "environment": {
+        "ref": "peephole"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "pleading_dodge",
+        "framing": "dutch_close",
+        "dutchDeg": 3.8
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sceneProps": {
+            "state": "pleading_dodge",
+            "framing": "dutch_close",
+            "dutchDeg": 3.8
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.07,
+            1.14
+          ],
+          "sceneProps": {
+            "state": "pleading_dodge",
+            "framing": "dutch_close",
+            "dutchDeg": 3.8
+          }
+        }
+      ]
+    },
+    "fd_b11": {
+      "scene": "frontdoor_phone_call",
+      "environment": {
+        "ref": "phone_cu"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "thai",
+        "caller": "MAYA",
+        "subtitle": "00:12 \u00b7 CAR AUDIO",
+        "angle": "relief_green"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_phone_call",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sceneProps": {
+            "state": "thai",
+            "caller": "MAYA",
+            "subtitle": "00:12 \u00b7 CAR AUDIO",
+            "angle": "relief_green"
+          }
+        },
+        {
+          "at": 0.64,
+          "scene": "frontdoor_hallway_ots",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "speakerTag": "",
+          "sceneProps": {
+            "framing": "mid_shoulder",
+            "chainState": "latched",
+            "phoneInRightHand": true,
+            "stepBack": true
+          }
+        }
+      ]
+    },
+    "fd_b12": {
+      "scene": "frontdoor_hallway_ots",
+      "environment": {
+        "ref": "hall_ots"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "framing": "bulb_look_up",
+        "chainState": "latched",
+        "lightFlicker": true,
+        "phoneInRightHand": true
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_hallway_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sceneProps": {
+            "framing": "bulb_look_up",
+            "chainState": "latched",
+            "lightFlicker": true,
+            "phoneInRightHand": true
+          }
+        },
+        {
+          "at": 0.54,
+          "scene": "frontdoor_apartment_door",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sceneProps": {
+            "chainState": "latched",
+            "darkHall": true,
+            "shaking": false
+          }
+        }
+      ]
+    },
+    "fd_b13": {
+      "scene": "frontdoor_phone_call",
+      "environment": {
+        "ref": "phone_cu"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "knew_light",
+        "caller": "MAYA",
+        "subtitle": "00:19 \u00b7 LIVE AUDIO",
+        "angle": "crimson_dutch"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_phone_call",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sceneProps": {
+            "state": "knew_light",
+            "caller": "MAYA",
+            "subtitle": "00:19 \u00b7 LIVE AUDIO",
+            "angle": "crimson_dutch"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "frontdoor_closet_split",
+          "zoom": [
+            1.0,
+            1.09
+          ],
+          "speakerTag": "",
+          "sceneProps": {
+            "crack": 0.22,
+            "showEyes": false,
+            "framing": "wide_dark"
+          }
+        }
+      ]
+    },
+    "fd_b14": {
+      "scene": "frontdoor_phone_call",
+      "environment": {
+        "ref": "closet"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "state": "static_watch",
+        "caller": "MAYA",
+        "subtitle": "SIGNAL: LOCAL?",
+        "angle": "split_over_shoulder",
+        "closetBehind": true
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_phone_call",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sceneProps": {
+            "state": "static_watch",
+            "caller": "MAYA",
+            "subtitle": "SIGNAL: LOCAL?",
+            "angle": "split_over_shoulder",
+            "closetBehind": true
+          }
+        },
+        {
+          "at": 0.52,
+          "scene": "frontdoor_closet_split",
+          "zoom": [
+            1.0,
+            1.08
+          ],
+          "sceneProps": {
+            "crack": 0.44,
+            "showEyes": true,
+            "framing": "turning_ots"
+          }
+        }
+      ]
+    },
+    "fd_b15": {
+      "scene": "frontdoor_closet_split",
+      "environment": {
+        "ref": "closet"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "crack": 0.62,
+        "showEyes": true,
+        "framing": "wide_dark"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_closet_split",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sceneProps": {
+            "crack": 0.62,
+            "showEyes": true,
+            "framing": "wide_dark"
+          }
+        },
+        {
+          "at": 0.52,
+          "scene": "frontdoor_closet_split",
+          "zoom": [
+            1.04,
+            1.12
+          ],
+          "shake": 8,
+          "sceneProps": {
+            "crack": 0.92,
+            "showEyes": true,
+            "framing": "tight_crack"
+          }
+        }
+      ]
+    },
+    "fd_b16": {
+      "scene": "frontdoor_peephole_maya",
+      "environment": {
+        "ref": "peephole"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "grin",
+        "holdKey": true,
+        "framing": "macro_grin",
+        "dutchDeg": -3.2
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sceneProps": {
+            "state": "grin",
+            "holdKey": true,
+            "framing": "macro_grin",
+            "dutchDeg": -3.2
+          }
+        },
+        {
+          "at": 0.52,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.08,
+            1.16
+          ],
+          "sceneProps": {
+            "state": "grin",
+            "holdKey": true,
+            "framing": "macro_grin",
+            "dutchDeg": -3.2
+          }
+        }
+      ]
+    },
+    "fd_b17": {
+      "scene": "frontdoor_apartment_door",
+      "environment": {
+        "ref": "entry_door"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "macro": "deadbolt",
+        "chainState": "latched",
+        "boltTurning": true,
+        "darkHall": true
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_apartment_door",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sceneProps": {
+            "macro": "deadbolt",
+            "chainState": "latched",
+            "boltTurning": false,
+            "darkHall": true
+          }
+        },
+        {
+          "at": 0.44,
+          "scene": "frontdoor_apartment_door",
+          "zoom": [
+            1.06,
+            1.14
+          ],
+          "shake": 10,
+          "sceneProps": {
+            "macro": "deadbolt",
+            "chainState": "latched",
+            "boltTurning": true,
+            "darkHall": true
+          }
+        }
+      ]
+    },
+    "fd_b18": {
+      "scene": "frontdoor_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "split": true
+      },
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "door",
+            "title": "UNLATCH & CONFRONT",
+            "riskLabel": "RISK:",
+            "badges": [
+              "COAT: DRY",
+              "DODGED TEST"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "lock",
+            "title": "HOLD CHAIN & HIDE",
+            "riskLabel": "RISK:",
+            "badges": [
+              "SAW LIGHT OUT",
+              "CLOSET OPEN"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH \u00b7 PART 2 IF YOU SURVIVE"
+        }
+      ],
+      "dreadHold": true
+    }
+  }
+}

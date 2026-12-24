@@ -1,0 +1,162 @@
+{
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 42
+    },
+    "3": {
+      "droneFreqHz": 40
+    },
+    "4": {
+      "droneFreqHz": 38
+    },
+    "5": {
+      "droneFreqHz": 36
+    }
+  },
+  "beats": {
+    "fd_b01": {
+      "sfx": "cold_open_boom",
+      "actionSfx": [
+        {
+          "sfx": "bang",
+          "offsetSec": 0.35
+        },
+        {
+          "sfx": "bang",
+          "offsetSec": 1.15
+        }
+      ],
+      "pulse": 118
+    },
+    "fd_b02": {
+      "sfx": "alert_siren",
+      "actionSfx": [
+        {
+          "sfx": "phone_vibrate",
+          "offsetSec": 0.55
+        }
+      ],
+      "pulse": 122
+    },
+    "fd_b03": {
+      "sfx": "clink",
+      "actionSfx": [],
+      "pulse": 116
+    },
+    "fd_b04": {
+      "sfx": "rain_thunder",
+      "actionSfx": [],
+      "pulse": 114
+    },
+    "fd_b05": {
+      "sfx": "knock",
+      "actionSfx": [
+        {
+          "sfx": "knock",
+          "offsetSec": 0.55
+        }
+      ],
+      "pulse": 126
+    },
+    "fd_b06": {
+      "sfx": "stamp_slam",
+      "actionSfx": [
+        {
+          "sfx": "rain_thunder",
+          "offsetSec": 1.65
+        }
+      ],
+      "pulse": 134
+    },
+    "fd_b07": {
+      "sfx": "bolt_latch",
+      "actionSfx": [
+        {
+          "sfx": "clink",
+          "offsetSec": 1.65
+        }
+      ],
+      "pulse": 128
+    },
+    "fd_b08": {
+      "sfx": "heartbeat",
+      "actionSfx": [],
+      "pulse": 130
+    },
+    "fd_b09": {
+      "sfx": "heartbeat",
+      "actionSfx": [],
+      "pulse": 136
+    },
+    "fd_b10": {
+      "sfx": "heartbeat",
+      "actionSfx": [
+        {
+          "sfx": "stamp_slam",
+          "offsetSec": 1.3
+        }
+      ],
+      "pulse": 140
+    },
+    "fd_b11": {
+      "sfx": "stamp_slam",
+      "actionSfx": [],
+      "pulse": 120
+    },
+    "fd_b12": {
+      "sfx": "bang",
+      "actionSfx": [],
+      "pulse": 144
+    },
+    "fd_b13": {
+      "sfx": "sting",
+      "actionSfx": [
+        {
+          "sfx": "stamp_slam",
+          "offsetSec": 1.45
+        }
+      ],
+      "pulse": 158,
+      "audioMode": "hush_drop"
+    },
+    "fd_b14": {
+      "sfx": "heartbeat",
+      "actionSfx": [],
+      "pulse": 160
+    },
+    "fd_b15": {
+      "sfx": "creak",
+      "actionSfx": [
+        {
+          "sfx": "handle_turn",
+          "offsetSec": 0.4
+        }
+      ],
+      "pulse": 166
+    },
+    "fd_b16": {
+      "sfx": "heavy_footsteps",
+      "actionSfx": [],
+      "pulse": 170,
+      "audioMode": "hush_drop"
+    },
+    "fd_b17": {
+      "sfx": "latch_unlock",
+      "actionSfx": [
+        {
+          "sfx": "clink",
+          "offsetSec": 2.2
+        }
+      ],
+      "pulse": 176
+    },
+    "fd_b18": {
+      "sfx": "none",
+      "actionSfx": [],
+      "pulse": 180
+    }
+  }
+}

@@ -269,20 +269,164 @@
       ctx.restore();
     }
 
-    // White impact flash decay
-    if (beat.flash && beatProgress < 0.24) {
-      const flashA = Math.pow(1 - beatProgress / 0.24, 2) * 0.85;
+    // Crisp subtle impact flash (capped <= 0.18 over <= 0.08 progress — never washes out night scenes!)
+    if (beat.flash && beatProgress < 0.08) {
+      const flashA = Math.pow(1 - beatProgress / 0.08, 2) * 0.18;
       ctx.fillStyle = `rgba(255,255,255,${flashA})`;
       ctx.fillRect(0, 0, W, H);
     }
   }
 
-  // ---- BEAT-TRIGGERED CONTEXTUAL IN-SCENE OVERLAYS (`beat.overlay`) ----
+  // Helper: wrap text cleanly on word boundaries for speech bubbles & cards
+  function wrapHudLines(ctx, text, maxW) {
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const lines = [];
+    let cur = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const test = cur + ' ' + words[i];
+      if (ctx.measureText(test).width <= maxW) cur = test;
+      else { lines.push(cur); cur = words[i]; }
+    }
+    lines.push(cur);
+    return lines;
+  }
+
+  function hasCountdownOverlay(beat) {
+    if (!beat || !beat.overlay) return false;
+    const arr = Array.isArray(beat.overlay) ? beat.overlay : [beat.overlay];
+    return arr.some(o => o && o.type === 'dilemma_countdown');
+  }
+
+  function drawPipMiniVisual(ctx, visual, x, y, w, h, p, t) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 8);
+    ctx.clip();
+
+    if (visual === 'rain_street') {
+      const g = ctx.createLinearGradient(x, y, x, y + h);
+      g.addColorStop(0, '#070f1e'); g.addColorStop(1, '#152238');
+      ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+      // Wet streetlamp cone
+      const lg = ctx.createRadialGradient(x + w * 0.68, y + h * 0.25, 6, x + w * 0.68, y + h * 0.55, w * 0.5);
+      lg.addColorStop(0, 'rgba(253,224,71,0.55)'); lg.addColorStop(1, 'rgba(253,224,71,0)');
+      ctx.fillStyle = lg; ctx.fillRect(x, y, w, h);
+      // Distant car headlights in rain
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(x + w * 0.30, y + h * 0.72, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + w * 0.42, y + h * 0.72, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(254,240,138,0.18)';
+      ctx.fillRect(x + w * 0.14, y + h * 0.76, w * 0.46, h * 0.24);
+      // Slanted pouring rain streaks
+      ctx.strokeStyle = 'rgba(186,230,253,0.68)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 24; i++) {
+        const rx = x + ((i * 37 + t * 180) % (w + 60)) - 30;
+        const ry = y + ((i * 53 + t * 420) % (h + 40)) - 20;
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 12, ry + 32); ctx.stroke();
+      }
+    } else if (visual === 'deadbolt_turn') {
+      ctx.fillStyle = '#141926'; ctx.fillRect(x, y, w, h);
+      const cx = x + w * 0.5, cy = y + h * 0.52;
+      ctx.fillStyle = '#785a28';
+      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx, cy, Math.min(w, h) * 0.34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const ang = -0.35 + p * 1.45 + Math.sin(t * 14) * 0.04;
+      ctx.save();
+      ctx.translate(cx, cy); ctx.rotate(ang);
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#422006'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(-14, -Math.min(w, h) * 0.26, 28, Math.min(w, h) * 0.52, 8);
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+    } else if (visual === 'phone_signal') {
+      ctx.fillStyle = '#070b14'; ctx.fillRect(x, y, w, h);
+      // Waveform line + glowing dot
+      const cy = y + h * 0.52;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      ctx.beginPath();
+      for (let ix = 0; ix <= w - 32; ix += 6) {
+        const u = ix / (w - 32);
+        const env = Math.sin(u * Math.PI);
+        const amp = Math.sin(u * 26 + t * 14) * env * 28 * (0.55 + 0.45 * Math.sin(t * 6));
+        if (ix === 0) ctx.moveTo(x + 16 + ix, cy + amp);
+        else ctx.lineTo(x + 16 + ix, cy + amp);
+      }
+      ctx.stroke();
+    } else if (visual === 'closet_crack') {
+      ctx.fillStyle = '#05060b'; ctx.fillRect(x, y, w, h);
+      // Vertical closet door gap widening slightly with glowing eyes
+      const gap = 14 + p * 28;
+      ctx.fillStyle = '#1e1b24';
+      ctx.fillRect(x, y, w * 0.5 - gap / 2, h);
+      ctx.fillRect(x + w * 0.5 + gap / 2, y, w * 0.5 - gap / 2, h);
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x + w * 0.5 - gap / 2, y); ctx.lineTo(x + w * 0.5 - gap / 2, y + h);
+      ctx.moveTo(x + w * 0.5 + gap / 2, y); ctx.lineTo(x + w * 0.5 + gap / 2, y + h);
+      ctx.stroke();
+      const ea = 0.55 + 0.45 * p;
+      ctx.fillStyle = `rgba(224,242,254,${ea})`;
+      ctx.beginPath(); ctx.ellipse(x + w * 0.5 - 7, y + h * 0.48, 3.2, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + w * 0.5 + 7, y + h * 0.48, 3.2, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(x, y, w, h);
+    }
+    ctx.restore();
+  }
+
+  function drawDilemmaIcon(ctx, icon, cx, cy, col) {
+    ctx.save();
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 4;
+    if (icon === 'door') {
+      // Crisp ajar door frame + keyhole glow matching padlock stroke weight
+      ctx.beginPath(); ctx.roundRect(cx - 24, cy - 34, 48, 68, 5); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, cy - 34);
+      ctx.lineTo(cx + 4, cy - 22);
+      ctx.lineTo(cx + 4, cy + 28);
+      ctx.lineTo(cx - 24, cy + 34);
+      ctx.closePath();
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.25;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx - 6, cy + 2, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx + 14, cy - 20); ctx.lineTo(cx + 14, cy + 22); ctx.stroke();
+    } else if (icon === 'lock') {
+      ctx.beginPath(); ctx.arc(cx, cy - 12, 14, Math.PI, 0, false); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(cx - 22, cy - 12, 44, 38, 6); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy + 6, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (icon === 'phone') {
+      ctx.beginPath(); ctx.roundRect(cx - 18, cy - 32, 36, 64, 7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy + 22, 3, 0, Math.PI * 2); ctx.fill();
+    } else if (icon === 'eye') {
+      ctx.beginPath();
+      ctx.moveTo(cx - 32, cy);
+      ctx.quadraticCurveTo(cx, cy - 26, cx + 32, cy);
+      ctx.quadraticCurveTo(cx, cy + 26, cx - 32, cy);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // ---- BEAT-TRIGGERED CONTEXTUAL IN-SCENE OVERLAYS (`beat.overlay` object OR array) ----
   function drawContextualOverlay(ctx, state) {
-    const { beat, beatProgress, globalTime } = state;
+    const { beat } = state;
     if (!beat || !beat.overlay) return;
-    const raw = beat.overlay;
-    const cfg = typeof raw === 'string' ? { type: raw } : raw;
+    const list = Array.isArray(beat.overlay) ? beat.overlay : [beat.overlay];
+    for (let i = 0; i < list.length; i++) {
+      const raw = list[i];
+      if (!raw) continue;
+      const cfg = typeof raw === 'string' ? { type: raw } : raw;
+      if (cfg && cfg.type) drawSingleOverlay(ctx, state, cfg);
+    }
+  }
+
+  function drawSingleOverlay(ctx, state, cfg) {
+    const { beatProgress, globalTime } = state;
     const type = cfg.type;
     if (!type) return;
 
@@ -553,6 +697,368 @@
       ctx.restore();
       return;
     }
+
+    if (type === 'cold_open_hook') {
+      // High-impact 0-2.5s upper-stage shock kicker badge (chamfered crimson/obsidian matching cover thumbnails!)
+      const startP = cfg.startProg ?? 0.0;
+      const endP = cfg.endProg ?? 1.01;
+      if (beatProgress < startP || beatProgress > endP) return;
+      const slamP = Math.min(1, (beatProgress - startP) / 0.14);
+      const scale = slamP < 1 ? 1.16 - 0.16 * (1 - Math.pow(1 - slamP, 3)) : 1.0;
+      const bw = cfg.w ?? 740, bh = 66;
+      const cx = cfg.x ?? 464, cy = cfg.y ?? 462;
+      const ch = 16;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = 'rgba(7, 11, 20, 0.94)';
+      ctx.strokeStyle = cfg.borderColor || '#ef4444';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-bw / 2 + ch, -bh / 2);
+      ctx.lineTo(bw / 2 - ch, -bh / 2);
+      ctx.lineTo(bw / 2, -bh / 2 + ch);
+      ctx.lineTo(bw / 2, bh / 2 - ch);
+      ctx.lineTo(bw / 2 - ch, bh / 2);
+      ctx.lineTo(-bw / 2 + ch, bh / 2);
+      ctx.lineTo(-bw / 2, bh / 2 - ch);
+      ctx.lineTo(-bw / 2, -bh / 2 + ch);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+
+      ctx.fillStyle = cfg.textColor || '#f8fafc';
+      ctx.font = '900 30px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(cfg.text || '').toUpperCase(), 0, 1, bw - 48);
+      ctx.restore();
+      return;
+    }
+
+    if (type === 'pip_action_card') {
+      // Ref 4-style framed Picture-in-Picture inset action card + optional bottom meter bar
+      const w = cfg.w ?? 388, h = cfg.h ?? 272;
+      const cx = cfg.x ?? 468, cy = cfg.y ?? 615;
+      const left = cx - w / 2, top = cy - h / 2;
+      const enterP = Math.min(1, beatProgress / 0.16);
+      const scale = 0.88 + 0.12 * (1 - Math.pow(1 - enterP, 3));
+      const borderCol = cfg.tone === 'danger' ? '#ef4444' : (cfg.tone === 'info' ? '#38bdf8' : '#f59e0b');
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.translate(-cx, -cy);
+
+      ctx.shadowColor = 'rgba(0,0,0,0.88)';
+      ctx.shadowBlur = 24;
+      ctx.fillStyle = 'rgba(6, 9, 17, 0.96)';
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(left, top, w, h, 14);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+
+      // Header band
+      ctx.fillStyle = borderCol;
+      ctx.beginPath();
+      ctx.roundRect(left + 14, top + 12, Math.min(w - 28, Math.max(150, String(cfg.title || '').length * 14 + 26)), 30, 6);
+      ctx.fill();
+      ctx.fillStyle = '#020617';
+      ctx.font = '900 18px Consolas, "Courier New", monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(cfg.title || 'LIVE CAM').toUpperCase(), left + 26, top + 28, w - 52);
+
+      // Inner procedural visual
+      const hasBar = !!cfg.barLabel;
+      const visH = hasBar ? h - 102 : h - 66;
+      drawPipMiniVisual(ctx, cfg.visual || 'rain_street', left + 14, top + 50, w - 28, visH, beatProgress, globalTime);
+
+      // Optional bottom progress / status bar (e.g. "DEADBOLT: TURNING")
+      if (hasBar) {
+        const barY = top + h - 42;
+        ctx.fillStyle = 'rgba(15,23,42,0.95)';
+        ctx.beginPath(); ctx.roundRect(left + 14, barY, w - 28, 28, 6); ctx.fill();
+        const fillRatio = Math.max(0.08, Math.min(1, typeof cfg.barFill === 'number' ? cfg.barFill : beatProgress));
+        ctx.fillStyle = borderCol;
+        ctx.globalAlpha = 0.28;
+        ctx.beginPath(); ctx.roundRect(left + 14, barY, (w - 28) * fillRatio, 28, 6); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.font = '900 16px Consolas, monospace';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.textAlign = 'left';
+        ctx.fillText(String(cfg.barLabel).toUpperCase(), left + 24, barY + 15);
+        if (cfg.barValue) {
+          ctx.fillStyle = borderCol;
+          ctx.textAlign = 'right';
+          ctx.fillText(String(cfg.barValue).toUpperCase(), left + w - 24, barY + 15);
+        }
+      }
+      ctx.restore();
+      return;
+    }
+
+    if (type === 'evidence_stamp') {
+      // Ref 2/3-style tilted kinetic slamming stamp (COAT: DRY, DODGED, KNEW LIGHT, FAKE)
+      const startP = cfg.startProg ?? 0.06;
+      const endP = cfg.endProg ?? 1.01;
+      if (beatProgress < startP || beatProgress > endP) return;
+      const localP = Math.min(1, (beatProgress - startP) / 0.14);
+      const scaleBase = cfg.scale ?? 0.88;
+      const scale = (localP < 1 ? 1.55 - 0.55 * (1 - Math.pow(1 - localP, 3)) : 1.0) * scaleBase;
+      const alpha = Math.min(1, localP * 2.6);
+      const tone = cfg.tone || 'danger';
+      const col = tone === 'warn' ? '#facc15' : (tone === 'ok' ? '#22c55e' : (tone === 'info' ? '#38bdf8' : '#ef4444'));
+      const txt = String(cfg.text || 'CLUE').toUpperCase();
+      const tilt = ((cfg.angleDeg ?? -5) * Math.PI) / 180;
+
+      ctx.save();
+      ctx.translate(cfg.x ?? 468, cfg.y ?? 432);
+      ctx.rotate(tilt);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+      ctx.font = '900 40px "Montserrat", "Poppins", "Arial Black", sans-serif';
+      const tw = ctx.measureText(txt).width;
+      const bw = Math.min(620, tw + 52), bh = 68;
+
+      ctx.shadowColor = 'rgba(0,0,0,0.92)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = 'rgba(6, 9, 16, 0.94)';
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 10);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = alpha * 0.65;
+      ctx.beginPath();
+      ctx.roundRect(-bw / 2 + 8, -bh / 2 + 8, bw - 16, bh - 16, 6);
+      ctx.stroke();
+
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = col;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, 0, 2, bw - 34);
+      ctx.restore();
+      return;
+    }
+
+    if (type === 'speech_bubble') {
+      // Comic-noir rounded speech bubble with startProg/endProg gating so it clears instantly on shot cuts!
+      const startP = cfg.startProg ?? 0.0;
+      const endP = cfg.endProg ?? 1.01;
+      if (beatProgress < startP || beatProgress > endP) return;
+      const cx = cfg.x ?? 468, cy = cfg.y ?? 420;
+      const maxW = Math.min(540, cfg.maxW ?? 480);
+      const tone = cfg.tone || 'dark';
+      const bg = tone === 'light' ? '#f8fafc' : (tone === 'danger' ? '#1c0a0e' : 'rgba(7,11,20,0.96)');
+      const border = tone === 'danger' ? '#ef4444' : (tone === 'light' ? '#0f172a' : '#f8fafc');
+      const fg = tone === 'light' ? '#0f172a' : (tone === 'danger' ? '#fecaca' : '#f8fafc');
+      const tail = cfg.tail || 'down';
+      const enterP = Math.min(1, (beatProgress - startP) / 0.12);
+      const scale = 0.88 + 0.12 * (1 - Math.pow(1 - enterP, 3));
+
+      ctx.save();
+      ctx.font = '900 26px "Montserrat", "Poppins", "Arial Black", sans-serif';
+      const lines = wrapHudLines(ctx, cfg.text || '', maxW - 44);
+      const lineH = 33;
+      const longestW = lines.reduce((m, s) => Math.max(m, ctx.measureText(s).width), 110);
+      const bw = Math.min(maxW, longestW + 46);
+      const bh = Math.max(54, lines.length * lineH + 26);
+      const left = cx - bw / 2, top = cy - bh / 2;
+
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.translate(-cx, -cy);
+
+      ctx.shadowColor = 'rgba(0,0,0,0.88)';
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(left, top, bw, bh, 16);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+
+      if (tail !== 'none') {
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        if (tail === 'down') {
+          ctx.moveTo(cx - 13, top + bh - 2);
+          ctx.lineTo(cx, top + bh + 18);
+          ctx.lineTo(cx + 13, top + bh - 2);
+        } else if (tail === 'left') {
+          ctx.moveTo(left + 2, cy - 10);
+          ctx.lineTo(left - 20, cy + 4);
+          ctx.lineTo(left + 2, cy + 14);
+        } else if (tail === 'right') {
+          ctx.moveTo(left + bw - 2, cy - 10);
+          ctx.lineTo(left + bw + 20, cy + 4);
+          ctx.lineTo(left + bw - 2, cy + 14);
+        }
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = bg;
+        if (tail === 'down') ctx.fillRect(cx - 11, top + bh - 5, 22, 7);
+        else if (tail === 'left') ctx.fillRect(left - 2, cy - 8, 7, 19);
+        else if (tail === 'right') ctx.fillRect(left + bw - 5, cy - 8, 7, 19);
+      }
+
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const startY = cy - ((lines.length - 1) * lineH) / 2 + 1;
+      lines.forEach((ln, idx) => ctx.fillText(ln, cx, startY + idx * lineH, bw - 28));
+      ctx.restore();
+      return;
+    }
+
+    if (type === 'dilemma_countdown') {
+      // Ending Engine A — Strictly inside x: 52..834 (>22.7% TikTok/YT Shorts right-rail margin!), y: 312..1182!
+      const totalSec = cfg.seconds ?? 4;
+      const secsLeft = Math.max(0, Math.ceil((1 - beatProgress) * totalSec));
+      const frac = Math.max(0, Math.min(1, 1 - beatProgress));
+      const urgent = secsLeft <= 2;
+      const tickPulse = 1 + (urgent ? 0.13 : 0.08) * Math.pow(Math.max(0, Math.cos((globalTime % 1) * Math.PI * 2)), 4);
+      const centerX = 443;
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(3, 6, 12, 0.34)';
+      ctx.fillRect(0, 0, W, H);
+
+      // 1. Top-center countdown ring (y: 316..428)
+      const rCy = 372, rR = 54;
+      ctx.save();
+      ctx.translate(centerX, rCy);
+      ctx.scale(tickPulse, tickPulse);
+      ctx.fillStyle = 'rgba(7, 11, 20, 0.96)';
+      ctx.beginPath(); ctx.arc(0, 0, rR, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(239,68,68,0.32)';
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(0, 0, rR - 5, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = urgent ? '#ef4444' : '#facc15';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, 0, rR - 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 54px "Montserrat", "Arial Black", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(secsLeft), 0, 3);
+      ctx.restore();
+
+      // Subtle dashed center divider between A and B
+      ctx.strokeStyle = 'rgba(248,250,252,0.28)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([12, 10]);
+      ctx.beginPath(); ctx.moveTo(centerX, 454); ctx.lineTo(centerX, 1022); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 2. Side-by-side Split-Screen Cards (x: 52..834, y: 454..1020)
+      const cards = [
+        { side: cfg.left || {}, x: 52, w: 378, accent: '#38bdf8', keyDef: 'A' },
+        { side: cfg.right || {}, x: 456, w: 378, accent: '#ef4444', keyDef: 'B' },
+      ];
+      cards.forEach(({ side, x, w, accent, keyDef }) => {
+        const y = 454, h = 566, cx = x + w / 2;
+        const borderPulse = urgent && keyDef === 'B' ? (0.72 + 0.28 * Math.sin(globalTime * 14)) : 1;
+        ctx.save();
+        ctx.fillStyle = 'rgba(7, 11, 20, 0.92)';
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = urgent ? 6 : 5;
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = urgent ? 24 : 16;
+        ctx.globalAlpha = borderPulse;
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, 20); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.stroke();
+        ctx.restore();
+
+        // Key circle badge (A / B)
+        ctx.fillStyle = accent;
+        ctx.beginPath(); ctx.arc(cx, y + 66, 42, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#020617';
+        ctx.font = '900 54px "Montserrat", "Arial Black", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(side.key || keyDef).toUpperCase(), cx, y + 68);
+
+        // Crisp unmistakable emblem icon (ajar door w/ keyhole vs padlock)
+        drawDilemmaIcon(ctx, side.icon || (keyDef === 'A' ? 'door' : 'lock'), cx, y + 166, accent);
+
+        // Bold choice title
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '900 35px "Montserrat", "Poppins", "Arial Black", sans-serif';
+        const titleLines = wrapHudLines(ctx, String(side.title || '').toUpperCase(), w - 34);
+        titleLines.slice(0, 2).forEach((ln, li) => {
+          ctx.fillText(ln, cx, y + 252 + li * 40, w - 28);
+        });
+
+        // High-contrast RISK label
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '900 22px Consolas, "Courier New", monospace';
+        ctx.fillText(String(side.riskLabel || 'RISK:').toUpperCase(), cx, y + 356, w - 40);
+
+        // Crisp mobile-readable evidence pills
+        const badges = Array.isArray(side.badges) ? side.badges.slice(0, 2) : [];
+        badges.forEach((bTxt, bi) => {
+          const by = y + 412 + bi * 78;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.96)';
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(x + 18, by - 30, w - 36, 60, 12); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fef08a';
+          ctx.font = '900 25px Consolas, "Courier New", monospace';
+          ctx.fillText(String(bTxt).toUpperCase(), cx, by + 2, w - 52);
+        });
+      });
+
+      // 3. Bottom-center pulsing Comment CTA Pill (w=748 centered at 443 -> right edge 817px!)
+      const ctaY = 1118;
+      ctx.save();
+      ctx.translate(centerX, ctaY);
+      ctx.scale(1 + 0.03 * Math.sin(globalTime * 8), 1 + 0.03 * Math.sin(globalTime * 8));
+      ctx.fillStyle = 'rgba(6, 9, 17, 0.97)';
+      ctx.strokeStyle = urgent ? '#ef4444' : '#facc15';
+      ctx.lineWidth = 5;
+      ctx.shadowColor = urgent ? 'rgba(239,68,68,0.55)' : 'rgba(250,204,21,0.45)';
+      ctx.shadowBlur = 18;
+      ctx.beginPath(); ctx.roundRect(-374, -62, 748, 124, 18); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 46px "Montserrat", "Poppins", "Arial Black", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(cfg.prompt || 'COMMENT A OR B').toUpperCase(), 0, -14, 700);
+
+      ctx.fillStyle = '#fef08a';
+      ctx.font = '900 26px Consolas, monospace';
+      ctx.fillText(String(cfg.subprompt || '@BEHINDTHELATCH').toUpperCase(), 0, 32, 700);
+      ctx.restore();
+
+      ctx.restore();
+      return;
+    }
   }
 
   function drawSafeZoneHudAndCaptions(ctx, state) {
@@ -585,152 +1091,217 @@
       ctx.restore();
     }
 
-    // ---- 1. TOP-LEFT CLOCK + REC INDICATOR ----
-    if (isMinimal) {
-      // Minimal viral HUD cleanly inside y=286..356 universal YT Shorts/TikTok safe zone!
-      ctx.save();
-      const clockStr = formatClockMinimal(clip.clockStart, clipLocalTime);
-      const unitLbl = ((beat && beat.hudUnitLabel) || clip.hudUnitLabel || '').toUpperCase().slice(0, 14);
-      const pillH = unitLbl ? 70 : 50;
-      const pillW = unitLbl.length > 9 ? 252 : 220;
-      const pillX = 52;
-      const pillY = 286;
+    // ---- 1. TOP-LEFT CLOCK + REC INDICATOR (+ optional v6.0 live hudCounters) ----
+    const isVoteScreen = hasCountdownOverlay(beat);
+    const liveCounters = (beat && Array.isArray(beat.hudCounters) && beat.hudCounters.length)
+      ? beat.hudCounters.slice(0, 2)
+      : ((clip && Array.isArray(clip.hudCounters) && clip.hudCounters.length) ? clip.hudCounters.slice(0, 2) : null);
+    const liveRightBadge = (beat && beat.hudRightBadge) || (clip && clip.hudRightBadge) || null;
 
-      ctx.fillStyle = 'rgba(5,7,14,0.84)';
-      ctx.strokeStyle = 'rgba(239,68,68,0.40)';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.roundRect(pillX, pillY, pillW, pillH, 13);
-      ctx.fill();
-      ctx.stroke();
-
-      // Subtle blinking REC LED dot
-      const recPulse = Math.sin(globalTime * 4.8) > -0.25 ? 0.95 : 0.30;
-      ctx.fillStyle = `rgba(239,68,68,${recPulse})`;
-      ctx.shadowColor = 'rgba(239,68,68,0.85)';
-      ctx.shadowBlur = 10;
-      ctx.beginPath();
-      ctx.arc(pillX + 22, pillY + 25, 7, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Glowing red digital time centered cleanly at pillY + 26
-      ctx.fillStyle = '#ef4444';
-      ctx.font = '900 36px "Courier New", monospace';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(clockStr, pillX + 40, pillY + 26);
-      ctx.shadowBlur = 0;
-
-      if (unitLbl) {
-        ctx.fillStyle = 'rgba(241,245,249,0.92)';
-        ctx.font = '900 19px Consolas, "Courier New", monospace';
-        ctx.fillText(unitLbl, pillX + 40, pillY + 53);
-      }
-      ctx.restore();
-    } else {
-      // Classic boxed TOP-LEFT CLOCK + REC PILL (x: 56, y: 300)
-      ctx.save();
-      ctx.fillStyle = 'rgba(7,10,18,0.84)';
-      ctx.strokeStyle = 'rgba(239,68,68,0.72)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(56, 300, 344, 92, 14);
-      ctx.fill();
-      ctx.stroke();
-
-      // Blinking REC dot
-      const recPulse = Math.sin(globalTime * 5.2) > -0.25 ? 1 : 0.25;
-      ctx.fillStyle = `rgba(239,68,68,${recPulse})`;
-      ctx.beginPath();
-      ctx.arc(86, 333, 10, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Advancing red digital clock
-      const clockStr = formatClock(clip.clockStart, clipLocalTime);
-      ctx.fillStyle = accent;
-      ctx.font = '900 34px "Courier New", monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(clockStr, 108, 345);
-
-      // Subtle unit badge (story-agnostic: uses beat.hudUnitLabel or clip.hudUnitLabel!)
-      const unitLbl = ((beat && beat.hudUnitLabel) || clip.hudUnitLabel || 'FLAT 4B').toUpperCase().slice(0, 12);
-      ctx.fillStyle = 'rgba(226,232,240,0.76)';
-      ctx.font = 'bold 20px monospace';
-      ctx.fillText(`${unitLbl}  ·  PART ${clip.episodeNumber || 1}  ·  C${clip.clipIndex || 1}/${clip.totalClips || 6}`, 80, 378);
-      ctx.restore();
-    }
-
-    // ---- 2. TOP-RIGHT TELEMETRY BOX (hidden in Minimal HUD unless beat.showTelemetry === true) ----
-    if (!isMinimal || (beat && beat.showTelemetry === true)) {
-      ctx.save();
-      const boxW = 312;
-      const boxX = (SAFE_X + SAFE_W - 6) - boxW;
-      ctx.fillStyle = 'rgba(7,10,18,0.84)';
-      ctx.strokeStyle = clip.hudMode === 'police'
-        ? (Math.sin(globalTime * 12) > 0 ? '#38bdf8' : '#ef4444')
-        : 'rgba(239,68,68,0.72)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(boxX, 300, boxW, 92, 14);
-      ctx.fill();
-      ctx.stroke();
-
-      if (clip.hudMode === 'countdown') {
-        const rem = Math.max(0, (clip.hudStart ?? 60) - globalTime);
-        ctx.fillStyle = 'rgba(226,232,240,0.72)';
-        ctx.font = 'bold 18px monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText('TIME REMAINING', boxX + 20, 328);
-        ctx.fillStyle = accent;
-        ctx.font = '900 42px "Courier New", monospace';
-        ctx.fillText(`00:${rem.toFixed(1).padStart(4, '0')}s`, boxX + 20, 376);
-      } else if (clip.hudMode === 'police') {
-        const isBlue = Math.sin(globalTime * 12) > 0;
-        ctx.fillStyle = isBlue ? '#38bdf8' : '#ef4444';
-        ctx.font = '900 22px monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText((clip.hudCustomHeader || '999 DISPATCH').slice(0, 16), boxX + 20, 332);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 24px monospace';
-        ctx.fillText((clip.hudCustomLabel || 'ETA: 00:00').slice(0, 18), boxX + 20, 372);
-      } else {
-        // Live scrolling ECG heartbeat monitor!
-        const bpm = Math.round(liveBpm || beat.pulse || clip.hudStart || 105);
-        ctx.fillStyle = '#ef4444';
-        ctx.font = '900 40px "Courier New", monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText(`${bpm}`, boxX + boxW - 18, 355);
-        ctx.fillStyle = 'rgba(226,232,240,0.75)';
-        ctx.font = 'bold 18px monospace';
-        ctx.fillText('BPM', boxX + boxW - 18, 380);
-
-        // Scrolling ECG trace inside left half of telemetry box
+    if (!isVoteScreen) {
+      if (isMinimal) {
+        // Minimal viral HUD cleanly inside y=286..412 universal YT Shorts/TikTok safe zone!
         ctx.save();
+        const clockStr = formatClockMinimal(clip.clockStart, clipLocalTime);
+        const unitLbl = ((beat && beat.hudUnitLabel) || clip.hudUnitLabel || '').toUpperCase().slice(0, 14);
+        const baseH = unitLbl ? 72 : 52;
+        const counterRowsH = liveCounters ? (liveCounters.length * 28 + 8) : 0;
+        const pillH = baseH + counterRowsH;
+        const longestCounter = liveCounters
+          ? liveCounters.reduce((m, c) => Math.max(m, `${c.label || ''}: ${c.value || ''}`.length), 0)
+          : 0;
+        const pillW = Math.max(256, longestCounter > 10 ? 286 : 256);
+        const pillX = 52;
+        const pillY = 286;
+
+        ctx.fillStyle = 'rgba(5,7,14,0.90)';
+        ctx.strokeStyle = 'rgba(239,68,68,0.52)';
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.rect(boxX + 14, 310, 178, 72);
-        ctx.clip();
-        ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        const freq = bpm / 60;
-        for (let ix = 0; ix <= 178; ix += 3) {
-          const phase = ((ix / 90) - globalTime * freq) % 1;
-          const norm = phase < 0 ? phase + 1 : phase;
-          let ecg = 0;
-          if (norm > 0.12 && norm < 0.18) ecg = -8;
-          else if (norm >= 0.18 && norm < 0.22) ecg = 10;
-          else if (norm >= 0.22 && norm < 0.26) ecg = -30;
-          else if (norm >= 0.26 && norm < 0.30) ecg = 16;
-          else if (norm >= 0.36 && norm < 0.44) ecg = -7;
-          const px = boxX + 14 + ix;
-          const py = 352 + ecg;
-          if (ix === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
+        ctx.roundRect(pillX, pillY, pillW, pillH, 13);
+        ctx.fill();
         ctx.stroke();
+
+        // Subtle blinking REC LED dot
+        const recPulse = Math.sin(globalTime * 4.8) > -0.25 ? 0.95 : 0.30;
+        ctx.fillStyle = `rgba(239,68,68,${recPulse})`;
+        ctx.shadowColor = 'rgba(239,68,68,0.85)';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(pillX + 22, pillY + 25, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glowing red digital time centered cleanly at pillY + 26
+        ctx.fillStyle = '#ef4444';
+        ctx.font = '900 36px "Courier New", monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(clockStr, pillX + 40, pillY + 26);
+        ctx.shadowBlur = 0;
+
+        if (unitLbl) {
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '900 21px Consolas, "Courier New", monospace';
+          ctx.fillText(unitLbl, pillX + 40, pillY + 54);
+        }
+
+        // Optional live mystery counter rows (e.g., KEYS: 1 / VOICES: 2)
+        if (liveCounters) {
+          ctx.strokeStyle = 'rgba(148,163,184,0.26)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(pillX + 14, pillY + baseH + 1);
+          ctx.lineTo(pillX + pillW - 14, pillY + baseH + 1);
+          ctx.stroke();
+
+          liveCounters.forEach((ctr, ci) => {
+            const ry = pillY + baseH + 19 + ci * 28;
+            ctx.font = '800 19px Consolas, "Courier New", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillText(String(ctr.label || '').toUpperCase(), pillX + 16, ry);
+            ctx.textAlign = 'right';
+            const vCol = ctr.tone === 'danger' ? '#ff6b6b'
+              : (ctr.tone === 'warn' ? '#facc15' : (ctr.tone === 'ok' ? '#4ade80' : '#38bdf8'));
+            ctx.fillStyle = vCol;
+            ctx.font = '900 21px Consolas, "Courier New", monospace';
+            ctx.fillText(String(ctr.value ?? '').toUpperCase(), pillX + pillW - 16, ry);
+          });
+        }
+        ctx.restore();
+
+        // Optional compact top-right threat badge even in Minimal HUD mode (x: 604..878, y: 286..356)
+        if (liveRightBadge && !(beat && beat.showTelemetry === true)) {
+          const rbW = 264, rbH = 68, rbX = (SAFE_X + SAFE_W - 10) - rbW, rbY = 286;
+          const rbCol = liveRightBadge.tone === 'danger' ? '#ef4444'
+            : (liveRightBadge.tone === 'warn' ? '#facc15' : (liveRightBadge.tone === 'ok' ? '#22c55e' : '#38bdf8'));
+          ctx.save();
+          ctx.fillStyle = 'rgba(5,7,14,0.88)';
+          ctx.strokeStyle = rbCol;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.roundRect(rbX, rbY, rbW, rbH, 13);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = 'rgba(203,213,225,0.82)';
+          ctx.font = '800 16px Consolas, "Courier New", monospace';
+          ctx.fillText(String(liveRightBadge.top || '').toUpperCase(), rbX + rbW / 2, rbY + 21, rbW - 20);
+
+          const blink = liveRightBadge.tone === 'danger' ? (0.8 + 0.2 * Math.sin(globalTime * 9)) : 1;
+          ctx.globalAlpha = blink;
+          ctx.fillStyle = rbCol;
+          ctx.font = '900 24px "Montserrat", "Courier New", monospace';
+          ctx.fillText(String(liveRightBadge.value || '').toUpperCase(), rbX + rbW / 2, rbY + 47, rbW - 20);
+          ctx.restore();
+        }
+      } else {
+        // Classic boxed TOP-LEFT CLOCK + REC PILL (x: 56, y: 300)
+        ctx.save();
+        ctx.fillStyle = 'rgba(7,10,18,0.84)';
+        ctx.strokeStyle = 'rgba(239,68,68,0.72)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(56, 300, 344, 92, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        // Blinking REC dot
+        const recPulse = Math.sin(globalTime * 5.2) > -0.25 ? 1 : 0.25;
+        ctx.fillStyle = `rgba(239,68,68,${recPulse})`;
+        ctx.beginPath();
+        ctx.arc(86, 333, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Advancing red digital clock
+        const clockStr = formatClock(clip.clockStart, clipLocalTime);
+        ctx.fillStyle = accent;
+        ctx.font = '900 34px "Courier New", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(clockStr, 108, 345);
+
+        // Subtle unit badge (story-agnostic: uses beat.hudUnitLabel or clip.hudUnitLabel!)
+        const unitLbl = ((beat && beat.hudUnitLabel) || clip.hudUnitLabel || 'FLAT 4B').toUpperCase().slice(0, 12);
+        ctx.fillStyle = 'rgba(226,232,240,0.76)';
+        ctx.font = 'bold 20px monospace';
+        ctx.fillText(`${unitLbl}  ·  PART ${clip.episodeNumber || 1}  ·  C${clip.clipIndex || 1}/${clip.totalClips || 6}`, 80, 378);
         ctx.restore();
       }
-      ctx.restore();
+
+      // ---- 2. TOP-RIGHT TELEMETRY BOX (hidden in Minimal HUD unless beat.showTelemetry === true) ----
+      if (!isMinimal || (beat && beat.showTelemetry === true)) {
+        ctx.save();
+        const boxW = 312;
+        const boxX = (SAFE_X + SAFE_W - 6) - boxW;
+        ctx.fillStyle = 'rgba(7,10,18,0.84)';
+        ctx.strokeStyle = clip.hudMode === 'police'
+          ? (Math.sin(globalTime * 12) > 0 ? '#38bdf8' : '#ef4444')
+          : 'rgba(239,68,68,0.72)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(boxX, 300, boxW, 92, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        if (clip.hudMode === 'countdown') {
+          const rem = Math.max(0, (clip.hudStart ?? 60) - globalTime);
+          ctx.fillStyle = 'rgba(226,232,240,0.72)';
+          ctx.font = 'bold 18px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('TIME REMAINING', boxX + 20, 328);
+          ctx.fillStyle = accent;
+          ctx.font = '900 42px "Courier New", monospace';
+          ctx.fillText(`00:${rem.toFixed(1).padStart(4, '0')}s`, boxX + 20, 376);
+        } else if (clip.hudMode === 'police') {
+          const isBlue = Math.sin(globalTime * 12) > 0;
+          ctx.fillStyle = isBlue ? '#38bdf8' : '#ef4444';
+          ctx.font = '900 22px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText((clip.hudCustomHeader || '999 DISPATCH').slice(0, 16), boxX + 20, 332);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 24px monospace';
+          ctx.fillText((clip.hudCustomLabel || 'ETA: 00:00').slice(0, 18), boxX + 20, 372);
+        } else {
+          // Live scrolling ECG heartbeat monitor!
+          const bpm = Math.round(liveBpm || beat.pulse || clip.hudStart || 105);
+          ctx.fillStyle = '#ef4444';
+          ctx.font = '900 40px "Courier New", monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(`${bpm}`, boxX + boxW - 18, 355);
+          ctx.fillStyle = 'rgba(226,232,240,0.75)';
+          ctx.font = 'bold 18px monospace';
+          ctx.fillText('BPM', boxX + boxW - 18, 380);
+
+          // Scrolling ECG trace inside left half of telemetry box
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(boxX + 14, 310, 178, 72);
+          ctx.clip();
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          const freq = bpm / 60;
+          for (let ix = 0; ix <= 178; ix += 3) {
+            const phase = ((ix / 90) - globalTime * freq) % 1;
+            const norm = phase < 0 ? phase + 1 : phase;
+            let ecg = 0;
+            if (norm > 0.12 && norm < 0.18) ecg = -8;
+            else if (norm >= 0.18 && norm < 0.22) ecg = 10;
+            else if (norm >= 0.22 && norm < 0.26) ecg = -30;
+            else if (norm >= 0.26 && norm < 0.30) ecg = 16;
+            else if (norm >= 0.36 && norm < 0.44) ecg = -7;
+            const px = boxX + 14 + ix;
+            const py = 352 + ecg;
+            if (ix === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
     }
 
     // ---- 2b. BEAT-TRIGGERED CONTEXTUAL IN-SCENE OVERLAYS ----
@@ -772,22 +1343,23 @@
       ctx.restore();
     }
 
-    // ---- 4 & 5. SPEAKER TAG + KARAOKE CAPTIONS (suppressed cleanly on wordless climax beats!) ----
-    // Constrained strictly inside x: 64..824 (maxLineW=720, center=444 -> >=22% right-rail clearance!) & y: 1070..1234!
-    if (!isWordless) {
+    // ---- 4 & 5. SPEAKER TAG + KARAOKE CAPTIONS (suppressed cleanly on wordless climax & dilemma_countdown beats!) ----
+    // Constrained strictly inside x: 64..824 (maxLineW=720, center=444 -> >=22% right-rail clearance!) & y: 1065..1234!
+    if (!isWordless && !hasCountdownOverlay(beat)) {
+      const isPunch = (beat && beat.captionMode === 'punch') || (clip && clip.captionMode === 'punch');
       const CAPTION_CX = 444;
       const capP = typeof state.captionProgress === 'number' ? state.captionProgress : beatProgress;
       const weighted = splitWordsWeighted(beat.text);
-      const baseFontSize = isMinimal ? 64 : 68;
-      const captionFont = isMinimal
+      const baseFontSize = isPunch ? 70 : (isMinimal ? 64 : 68);
+      const captionFont = (isMinimal || isPunch)
         ? `900 ${baseFontSize}px "Montserrat", "Poppins", "Segoe UI Black", "Arial Black", sans-serif`
         : `900 ${baseFontSize}px Impact, "Arial Black", "Segoe UI Black", sans-serif`;
-      const spaceW = isMinimal ? 28 : 26;
+      const spaceW = isPunch ? 26 : (isMinimal ? 28 : 26);
 
       let activeWordIdx = -1;
       const lines = [];
       if (weighted.length) {
-        const chunks = groupWordChunks(weighted, 3);
+        const chunks = groupWordChunks(weighted, isPunch ? 2 : 3);
         let activeChunk = chunks[chunks.length - 1];
         activeWordIdx = weighted[weighted.length - 1].idx;
         for (const ch of chunks) {
@@ -825,9 +1397,9 @@
         ctx.restore();
       }
 
-      // ---- 4. SPEAKER TAG (lifted cleanly above captions: y=1038 for 1-line, y=1018 for 2-line) ----
+      // ---- 4. SPEAKER TAG (lifted cleanly above captions: y=1044 for 1-line, y=1020 for 2-line) ----
       if (beat.speakerTag) {
-        const speakerY = lines.length >= 2 ? 1018 : 1038;
+        const speakerY = lines.length >= 2 ? 1020 : 1044;
         ctx.save();
         const label = beat.speakerTag.toUpperCase().slice(0, 18);
         if (isMinimal) {
@@ -863,7 +1435,7 @@
         ctx.restore();
       }
 
-      // ---- 5. BOLD KARAOKE CAPTIONS (strictly inside x: 64..824, y: 1070..1234!) ----
+      // ---- 5. BOLD KARAOKE CAPTIONS (strictly inside x: 64..824, y: 1054..1212!) ----
       if (lines.length) {
         ctx.save();
         ctx.font = captionFont;
@@ -871,8 +1443,8 @@
         ctx.lineJoin = 'round';
         ctx.miterLimit = 2;
 
-        const startY = lines.length === 1 ? 1155 : 1110;
-        const lineH = 84;
+        const startY = lines.length === 1 ? 1144 : 1094;
+        const lineH = 74;
         const maxLineW = 720;
 
         lines.forEach((ln, li) => {
@@ -887,7 +1459,7 @@
           for (const w of ln.words) {
             const isActive = w.idx === activeWordIdx;
             const isPast = w.idx < activeWordIdx;
-            const popScale = isActive ? (isMinimal ? 1.05 : 1.07) : 1.0;
+            const popScale = isActive ? (isPunch ? 1.07 : (isMinimal ? 1.05 : 1.07)) : 1.0;
 
             ctx.save();
             ctx.translate(curX + w.width / 2, 0);
@@ -899,9 +1471,9 @@
             ctx.shadowBlur = isMinimal ? 12 : 14;
             ctx.shadowOffsetY = isMinimal ? 6 : 8;
 
-            // Thick black rounded stroke (tighter 11px in minimal mode)
+            // Thick black rounded stroke (14px punch, 11px minimal, 16px classic)
             ctx.strokeStyle = '#020617';
-            ctx.lineWidth = isMinimal ? 11 : 16;
+            ctx.lineWidth = isPunch ? 14 : (isMinimal ? 11 : 16);
             ctx.strokeText(w.upper, 0, 0);
 
             ctx.shadowBlur = 0;

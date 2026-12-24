@@ -1,0 +1,380 @@
+[
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b01",
+    "filename": "fd_b01.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Your partner bangs on your front door at 1:42 a.m.",
+    "text": "Your partner bangs on your front door at 1:42 a.m."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b02",
+    "filename": "fd_b02.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 2.7,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Right as they call you from the car.",
+    "text": "Right as they call you from the car."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b03",
+    "filename": "fd_b03.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 3.1,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "One brass key exists. You never made copies.",
+    "text": "One brass key exists. You never made copies."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b04",
+    "filename": "fd_b04.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.9,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Outside, storm rain hammers the streetlamp below.",
+    "text": "Outside, storm rain hammers the streetlamp below."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b05",
+    "filename": "fd_b05.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.0,
+    "speaker": "MAYA (DOOR)",
+    "voiceSlot": "stalker",
+    "voiceFilter": "door_muffle",
+    "elevenLabsPersona": "Trembling, slightly too polite partner pleading through a solid oak apartment door",
+    "elevenLabsSettings": {
+      "stability": 0.48,
+      "similarity_boost": 0.76,
+      "style": 0.22,
+      "speed": 0.96
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Let me in! My phone just died.",
+    "text": "Let me in! My phone just died."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b06",
+    "filename": "fd_b06.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.1,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Through the peephole, her coat looks bone-dry.",
+    "text": "Through the peephole, her coat looks bone-dry."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b07",
+    "filename": "fd_b07.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "You slide the chain on. Then answer your phone.",
+    "text": "You slide the chain on. Then answer your phone."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b08",
+    "filename": "fd_b08.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.3,
+    "speaker": "MAYA (PHONE)",
+    "voiceSlot": "caller",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Hushed, tense partner calling over car Bluetooth speaker in heavy rain; intimate whisper on final question",
+    "elevenLabsSettings": {
+      "stability": 0.5,
+      "similarity_boost": 0.76,
+      "style": 0.2,
+      "speed": 1.0
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Babe, don't unlock it. I'm three blocks away.",
+    "text": "Babe, don't unlock it. I'm three blocks away."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b09",
+    "filename": "fd_b09.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.3,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "So you ask both: what did we eat tonight?",
+    "text": "So you ask both: what did we eat tonight?"
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b10",
+    "filename": "fd_b10.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.0,
+    "speaker": "MAYA (DOOR)",
+    "voiceSlot": "stalker",
+    "voiceFilter": "door_muffle",
+    "elevenLabsPersona": "Trembling, slightly too polite partner pleading through a solid oak apartment door",
+    "elevenLabsSettings": {
+      "stability": 0.48,
+      "similarity_boost": 0.76,
+      "style": 0.22,
+      "speed": 0.96
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Your favorite. Please, I'm freezing.",
+    "text": "Your favorite. Please, I'm freezing."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b11",
+    "filename": "fd_b11.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 3.2,
+    "speaker": "MAYA (PHONE)",
+    "voiceSlot": "caller",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Hushed, tense partner calling over car Bluetooth speaker in heavy rain; intimate whisper on final question",
+    "elevenLabsSettings": {
+      "stability": 0.5,
+      "similarity_boost": 0.76,
+      "style": 0.2,
+      "speed": 1.0
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Thai takeout. Now step back from the door.",
+    "text": "Thai takeout. Now step back from the door."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b12",
+    "filename": "fd_b12.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.9,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Relief hits your chest. Then the hallway flickers.",
+    "text": "Relief hits your chest. Then the hallway flickers."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b13",
+    "filename": "fd_b13.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.4,
+    "speaker": "MAYA (PHONE)",
+    "voiceSlot": "caller",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Hushed, tense partner calling over car Bluetooth speaker in heavy rain; intimate whisper on final question",
+    "elevenLabsSettings": {
+      "stability": 0.5,
+      "similarity_boost": 0.76,
+      "style": 0.2,
+      "speed": 1.0
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Wait\u2014why did your hallway light just go out?",
+    "text": "Wait\u2014why did your hallway light just go out?"
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b14",
+    "filename": "fd_b14.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Three blocks away, she couldn't see that.",
+    "text": "Three blocks away, she couldn't see that."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b15",
+    "filename": "fd_b15.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.1,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Behind you, your bedroom closet clicks open.",
+    "text": "Behind you, your bedroom closet clicks open."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b16",
+    "filename": "fd_b16.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.1,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "At the peephole, Maya stops begging completely.",
+    "text": "At the peephole, Maya stops begging completely."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b17",
+    "filename": "fd_b17.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Her key slides in. The deadbolt starts turning.",
+    "text": "Her key slides in. The deadbolt starts turning."
+  },
+  {
+    "storyId": "frontdoor142",
+    "episodeNumber": 1,
+    "beatId": "fd_b18",
+    "filename": "fd_b18.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 5.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.04
+    },
+    "deliveryNote": "Crisp, urgent, zero dead air",
+    "elevenLabsPromptText": "Two seconds left. Do you open it or lock?",
+    "text": "Two seconds left. Do you open it or lock?"
+  }
+]

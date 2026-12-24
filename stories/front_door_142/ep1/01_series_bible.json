@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "frontdoor142",
+  "storyLabel": "THE FRONT DOOR (1:42 A.M.)",
+  "storySubtitle": "Behind The Latch v6.0 \u00b7 Standalone 50/50 Dilemma (~58s)",
+  "hudUnitLabel": "APT 4B",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "THE FRONT DOOR \u2014 OPEN IT OR LOCK IT?",
+  "title": "1:42 AM: Your Partner Calls Right As They Knock \ud83d\udd12",
+  "description": "1:42 a.m. Your partner is banging on the front door\u2014right as they call you from the car. Only ONE key exists. Would you unlatch & confront (A) or hold the chain & hide (B)? Comment below! #BehindTheLatch #horror #shortstory #survivalhorror #dilemma",
+  "mode": "cliffhanger",
+  "clockStart": [
+    1,
+    42,
+    0
+  ],
+  "look": {
+    "style": "2D Graphic-Novel Survival Horror (v6.0)",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.68,
+    "grainOpacity": 0.045
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudMode": "pulse",
+      "hudStart": 118,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: DRY COAT",
+      "hudMode": "pulse",
+      "hudStart": 124,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE DINNER TEST",
+      "hudMode": "pulse",
+      "hudStart": 132,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "DOUBLE-FLIP",
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "CHOOSE A OR B",
+      "hudMode": "pulse",
+      "hudStart": 176,
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

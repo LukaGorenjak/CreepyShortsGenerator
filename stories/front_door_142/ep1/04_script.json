@@ -1,0 +1,536 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "fd_b01",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Your partner bangs on your front door at 1:42 a.m.",
+          "visualNote": "2D frontdoor_apartment_door",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FRONT DOOR",
+            "value": "BANGING",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "fd_b02",
+          "dur": 2.7,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Right as they call you from the car.",
+          "visualNote": "2D frontdoor_phone_call",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CALLER",
+            "value": "MAYA",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "fd_b03",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "One brass key exists. You never made copies.",
+          "visualNote": "2D frontdoor_apartment_door",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "COPIES",
+            "value": "ZERO",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: DRY COAT",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "fd_b04",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Outside, storm rain hammers the streetlamp below.",
+          "visualNote": "2D frontdoor_rain_window",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "WEATHER",
+            "value": "STORM",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "fd_b05",
+          "dur": 3.0,
+          "speakerCharacterId": "door_partner",
+          "speakerTag": "MAYA (DOOR)",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Let me in! My phone just died.",
+          "visualNote": "2D frontdoor_peephole_maya",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOOR MAYA",
+            "value": "PLEADING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "fd_b06",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Through the peephole, her coat looks bone-dry.",
+          "visualNote": "2D frontdoor_peephole_maya",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CLUE 1",
+            "value": "INSPECT",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "fd_b07",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "You slide the chain on. Then answer your phone.",
+          "visualNote": "2D frontdoor_apartment_door",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CHAIN",
+            "value": "LOCKED",
+            "tone": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE DINNER TEST",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "fd_b08",
+          "dur": 3.3,
+          "speakerCharacterId": "phone_partner",
+          "speakerTag": "MAYA (PHONE)",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Babe, don't unlock it. I'm three blocks away.",
+          "visualNote": "2D frontdoor_phone_call",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PHONE MAYA",
+            "value": "3 BLOCKS",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "fd_b09",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "So you ask both: what did we eat tonight?",
+          "visualNote": "2D frontdoor_hallway_ots",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "TEST",
+              "value": "LIVE",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "TEST",
+            "value": "DINNER?",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "fd_b10",
+          "dur": 3.0,
+          "speakerCharacterId": "door_partner",
+          "speakerTag": "MAYA (DOOR)",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your favorite. Please, I'm freezing.",
+          "visualNote": "2D frontdoor_peephole_maya",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "TEST",
+              "value": "LIVE",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOOR TEST",
+            "value": "DODGED",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "fd_b11",
+          "dur": 3.2,
+          "speakerCharacterId": "phone_partner",
+          "speakerTag": "MAYA (PHONE)",
+          "rule": "",
+          "highlightColor": "#22C55E",
+          "text": "Thai takeout. Now step back from the door.",
+          "visualNote": "2D frontdoor_phone_call",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "TEST",
+              "value": "LIVE",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PHONE TEST",
+            "value": "PASSED",
+            "tone": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "DOUBLE-FLIP",
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "fd_b12",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Relief hits your chest. Then the hallway flickers.",
+          "visualNote": "2D frontdoor_hallway_ots",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "HALL LIGHT",
+            "value": "OUT",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "fd_b13",
+          "dur": 3.4,
+          "speakerCharacterId": "phone_partner",
+          "speakerTag": "MAYA (PHONE)",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Wait\u2014why did your hallway light just go out?",
+          "visualNote": "2D frontdoor_phone_call",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "SIGNAL",
+              "value": "LOCAL",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CLUE 2",
+            "value": "SAW LIGHT",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "fd_b14",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Three blocks away, she couldn't see that.",
+          "visualNote": "2D frontdoor_phone_call",
+          "hudCounters": [
+            {
+              "label": "KEYS",
+              "value": "1",
+              "tone": "warn"
+            },
+            {
+              "label": "SIGNAL",
+              "value": "LOCAL",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DISTANCE",
+            "value": "INSIDE",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "fd_b15",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Behind you, your bedroom closet clicks open.",
+          "visualNote": "2D frontdoor_closet_split",
+          "hudCounters": [
+            {
+              "label": "CLOSET",
+              "value": "OPEN",
+              "tone": "danger"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BEHIND YOU",
+            "value": "IN CLOSET",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "fd_b16",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "At the peephole, Maya stops begging completely.",
+          "visualNote": "2D frontdoor_peephole_maya",
+          "hudCounters": [
+            {
+              "label": "CLOSET",
+              "value": "OPEN",
+              "tone": "danger"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOOR MAYA",
+            "value": "SMILING",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "fd_b17",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Her key slides in. The deadbolt starts turning.",
+          "visualNote": "2D frontdoor_apartment_door",
+          "hudCounters": [
+            {
+              "label": "CLOSET",
+              "value": "OPEN",
+              "tone": "danger"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DEADBOLT",
+            "value": "TURNING",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "CHOOSE A OR B",
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "fd_b18",
+          "dur": 5.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Two seconds left. Do you open it or lock?",
+          "visualNote": "2D frontdoor_dilemma_backdrop",
+          "hudCounters": [
+            {
+              "label": "CLOSET",
+              "value": "OPEN",
+              "tone": "danger"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DECIDE",
+            "value": "NOW",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        }
+      ]
+    }
+  ]
+}

@@ -2642,7 +2642,8 @@
     const handledStorage = !!(global.HorrorStorageScenes && global.HorrorStorageScenes.drawStorageScene(ctx, scene, beat, clip, beatProgress, globalTime));
     const handledCarWash = !handledStorage && !!(global.HorrorCarWashScenes && global.HorrorCarWashScenes.drawCarWashScene(ctx, scene, beat, clip, beatProgress, globalTime));
     const handledFitting = !handledStorage && !handledCarWash && !!(global.HorrorFittingScenes && global.HorrorFittingScenes.drawFittingScene(ctx, scene, beat, clip, beatProgress, globalTime));
-    if (!handledStorage && !handledCarWash && !handledFitting) {
+    const handledFrontDoor = !handledStorage && !handledCarWash && !handledFitting && !!(global.HorrorFrontDoorScenes && global.HorrorFrontDoorScenes.drawFrontDoorScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    if (!handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor) {
       switch (scene) {
         case 'building_grid_counter':
           drawBuildingGridCounter(ctx, beat, clip, beatProgress, globalTime);

@@ -1,0 +1,523 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "frontdoor142",
+  "hudUnitLabel": "APT 4B",
+  "episodeNumber": 1,
+  "episodeTitle": "THE FRONT DOOR \u2014 OPEN IT OR LOCK IT?",
+  "clipIndex": 3,
+  "totalClips": 5,
+  "clipTitle": "THE DINNER TEST",
+  "title": "1:42 AM: Your Partner Calls Right As They Knock \ud83d\udd12",
+  "description": "1:42 a.m. Your partner is banging on the front door\u2014right as they call you from the car. Only ONE key exists. Would you unlatch & confront (A) or hold the chain & hide (B)? Comment below! #BehindTheLatch #horror #shortstory #survivalhorror #dilemma",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    18,
+    24
+  ],
+  "droneFreqHz": 40,
+  "look": {
+    "style": "2D Graphic-Novel Survival Horror (v6.0)",
+    "bgHex": "#070b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.68,
+    "grainOpacity": 0.045
+  },
+  "clockStart": [
+    1,
+    42,
+    21
+  ],
+  "hudMode": "pulse",
+  "hudStart": 132,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, urgent close-mic UK late-night thriller narrator; crisp short bursts, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.04
+      },
+      "appearance": null
+    },
+    {
+      "id": "door_partner",
+      "name": "MAYA (DOOR)",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Trembling, slightly too polite partner pleading through a solid oak apartment door",
+      "elevenLabsSettings": {
+        "stability": 0.48,
+        "similarity_boost": 0.76,
+        "style": 0.22,
+        "speed": 0.96
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "shoulder",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#7f1d1d",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "classic"
+      }
+    },
+    {
+      "id": "phone_partner",
+      "name": "MAYA (PHONE)",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Hushed, tense partner calling over car Bluetooth speaker in heavy rain; intimate whisper on final question",
+      "elevenLabsSettings": {
+        "stability": 0.5,
+        "similarity_boost": 0.76,
+        "style": 0.2,
+        "speed": 1.0
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "fd_b08",
+      "dur": 3.3,
+      "scene": "frontdoor_phone_call",
+      "schemaVersion": "4.0",
+      "visualNote": "2D frontdoor_phone_call",
+      "cast": [],
+      "speakerCharacterId": "phone_partner",
+      "speakerTag": "MAYA (PHONE)",
+      "rule": "",
+      "highlightColor": "#38BDF8",
+      "text": "Babe, don't unlock it. I'm three blocks away.",
+      "elevenLabsSettings": {
+        "stability": 0.5,
+        "similarity_boost": 0.76,
+        "style": 0.2,
+        "speed": 1.0
+      },
+      "elevenLabsPromptText": "Babe, don't unlock it. I'm three blocks away.",
+      "environment": {
+        "type": "small_room",
+        "label": "Entry Hallway \u2014 Smartphone POV"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 130,
+      "sceneProps": {
+        "state": "warning",
+        "caller": "MAYA",
+        "subtitle": "00:04 \u00b7 CAR AUDIO",
+        "angle": "ots_angled"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_phone_call",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sceneProps": {
+            "state": "warning",
+            "caller": "MAYA",
+            "subtitle": "00:04 \u00b7 CAR AUDIO",
+            "angle": "ots_angled"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.02,
+            1.09
+          ],
+          "speakerTag": "",
+          "sceneProps": {
+            "state": "listening",
+            "framing": "tight_eyes"
+          }
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "KEYS",
+          "value": "1",
+          "tone": "warn"
+        },
+        {
+          "label": "VOICES",
+          "value": "2",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "PHONE MAYA",
+        "value": "3 BLOCKS",
+        "tone": "info"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "fd_b09",
+      "dur": 3.3,
+      "scene": "frontdoor_hallway_ots",
+      "schemaVersion": "4.0",
+      "visualNote": "2D frontdoor_hallway_ots",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "So you ask both: what did we eat tonight?",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.04
+      },
+      "elevenLabsPromptText": "So you ask both: what did we eat tonight?",
+      "environment": {
+        "type": "corridor",
+        "label": "Entry Hallway \u2014 Between Door & Closet"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 136,
+      "sceneProps": {
+        "framing": "close_ots",
+        "chainState": "latched",
+        "phoneInRightHand": true,
+        "phoneUp": true
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_hallway_ots",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sceneProps": {
+            "framing": "close_ots",
+            "chainState": "latched",
+            "phoneInRightHand": true,
+            "phoneUp": true
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.02,
+            1.08
+          ],
+          "sceneProps": {
+            "state": "freeze",
+            "framing": "tight_eyes"
+          }
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "KEYS",
+          "value": "1",
+          "tone": "warn"
+        },
+        {
+          "label": "TEST",
+          "value": "LIVE",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "TEST",
+        "value": "DINNER?",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "fd_b10",
+      "dur": 3.0,
+      "scene": "frontdoor_peephole_maya",
+      "schemaVersion": "4.0",
+      "visualNote": "2D frontdoor_peephole_maya",
+      "cast": [],
+      "speakerCharacterId": "door_partner",
+      "speakerTag": "MAYA (DOOR)",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Your favorite. Please, I'm freezing.",
+      "elevenLabsSettings": {
+        "stability": 0.48,
+        "similarity_boost": 0.76,
+        "style": 0.22,
+        "speed": 0.96
+      },
+      "elevenLabsPromptText": "Your favorite. Please, I'm freezing.",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "Brass Peephole \u2014 Corridor Fisheye"
+      },
+      "cameraMove": "crouch_peek",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "stamp_slam",
+          "offsetSec": 1.3
+        }
+      ],
+      "pulse": 140,
+      "sceneProps": {
+        "state": "pleading_dodge",
+        "framing": "dutch_close",
+        "dutchDeg": 3.8
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sceneProps": {
+            "state": "pleading_dodge",
+            "framing": "dutch_close",
+            "dutchDeg": 3.8
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "frontdoor_peephole_maya",
+          "zoom": [
+            1.07,
+            1.14
+          ],
+          "sceneProps": {
+            "state": "pleading_dodge",
+            "framing": "dutch_close",
+            "dutchDeg": 3.8
+          }
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "KEYS",
+          "value": "1",
+          "tone": "warn"
+        },
+        {
+          "label": "TEST",
+          "value": "LIVE",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "DOOR TEST",
+        "value": "DODGED",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "fd_b11",
+      "dur": 3.2,
+      "scene": "frontdoor_phone_call",
+      "schemaVersion": "4.0",
+      "visualNote": "2D frontdoor_phone_call",
+      "cast": [],
+      "speakerCharacterId": "phone_partner",
+      "speakerTag": "MAYA (PHONE)",
+      "rule": "",
+      "highlightColor": "#22C55E",
+      "text": "Thai takeout. Now step back from the door.",
+      "elevenLabsSettings": {
+        "stability": 0.5,
+        "similarity_boost": 0.76,
+        "style": 0.2,
+        "speed": 1.0
+      },
+      "elevenLabsPromptText": "Thai takeout. Now step back from the door.",
+      "environment": {
+        "type": "small_room",
+        "label": "Entry Hallway \u2014 Smartphone POV"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "stamp_slam",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 120,
+      "sceneProps": {
+        "state": "thai",
+        "caller": "MAYA",
+        "subtitle": "00:12 \u00b7 CAR AUDIO",
+        "angle": "relief_green"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "frontdoor_phone_call",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sceneProps": {
+            "state": "thai",
+            "caller": "MAYA",
+            "subtitle": "00:12 \u00b7 CAR AUDIO",
+            "angle": "relief_green"
+          }
+        },
+        {
+          "at": 0.64,
+          "scene": "frontdoor_hallway_ots",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "speakerTag": "",
+          "sceneProps": {
+            "framing": "mid_shoulder",
+            "chainState": "latched",
+            "phoneInRightHand": true,
+            "stepBack": true
+          }
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "KEYS",
+          "value": "1",
+          "tone": "warn"
+        },
+        {
+          "label": "TEST",
+          "value": "LIVE",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "PHONE TEST",
+        "value": "PASSED",
+        "tone": "ok"
+      },
+      "captionMode": "punch"
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab"
+}

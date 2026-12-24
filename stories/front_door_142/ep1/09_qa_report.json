@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "schemaVersion": "4.0",
+  "clips": 5,
+  "beats": 18,
+  "totalDuration": 58.0,
+  "totalWords": 140,
+  "totalShots": 35,
+  "avgShotSec": 1.66,
+  "kineticBeats": 18,
+  "cutaways": 0,
+  "lightingPresetsUsed": [
+    "emergency_red",
+    "fluorescent_flicker",
+    "moonlit_fog",
+    "sodium_hall"
+  ],
+  "errors": []
+}

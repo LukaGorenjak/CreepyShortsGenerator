@@ -33,26 +33,27 @@ Follow [Recursive Learning Protocol](./references/recursive_learning_protocol.md
 3. **Spatial Countdown & Sequential Rules (`v1.25`):** Quantify shrinking distance/odds (`32 doors → Floor 5 / 2.7 m → door crack → chain`) using 2D blueprint/grid cutaways when helpful. Always introduce survival rules in **forward sequential order starting at Rule 1 in Episode 1** (`Rule 1` → `Rule 2` → `Rule 3` across a 3-part series; never start Episode 1 on Rule 3 or use reverse rule countdowns), paired with **2–3 stacked False Relief Dips**, **mundane tech betrayal**, and **silent visual breadcrumbs** planted 10–30s before payoff.
 4. **Zero Gore / Platform-Safe:** Rely on 8-Bit Ditherpunk uncanny faces, pale icy-cyan pinhole eyes, dynamic shadows, grounded everyday foley (`phone_vibrate`, `dtmf_dial`, `handle_turn`, `door_bash_chain`, `ui_tick_cascade`), props, and cliffhangers—never gore or self-harm.
 5. **Polite 1-Line Reveal & Wordless Hard-Cut Ending Contract:** Save antagonist speech for hushed, hyper-polite menace (≤6 words at peak proximity), optionally followed by a **4–5s wordless rapid-cut kinetic climax** (`wordless: true`, `rapidCuts[]`, `audioMode: "hard_cut_end"`). Episodes 1..N-1 end in `"cliffhanger"` (`seamOut: "black_snap"` on peak exposure); finales end in `"loop"`, grammatically and visually looping straight into Episode 1, Clip 1, Beat 1.
-6. **Natural Voice Timing Contract (`v1.17`):** Always play ElevenLabs voiceovers at native `playbackRate = 1.0` (never pitch-shift), auto-fit beat duration to voice length `+ 0.24s` breathing gap by default, and clamp voice playback strictly to beat end so consecutive lines never overlap.
-7. **Standalone ~1:30 (85–95s Voiced) Single-Video Default & Runtime Calibration (`v1.27`):** For future new stories, default to complete standalone `~1:30` (`85–95s` voiced) single-video stories (`~18–20` beats / `~175–195` spoken words at native `1.0x` ElevenLabs pace + `0.24s` Auto-Fit gaps) delivering a full hook → False Relief → twist → recontextualization payoff in one video, rather than stretching multi-part episodes to `90s` each. When intentionally targeting a strict `~60s` voiced clip, cap spoken script to `~115–125` words (`~13–14` spoken beats). Keep all existing finished series intact.
+6. **Natural Voice Timing Contract (`v1.17`):** Always play ElevenLabs voiceovers at native `playbackRate = 1.0` (never pitch-shift), clamp voice playback strictly to beat end so consecutive lines never overlap. On legacy `v2.0`/`v3.0` clips, auto-fit to `voiceDur + 0.24s`; on **`v4.0` (`pacingMode: "snappy"`)**, snap spoken beats tightly to `voiceDur + 0.09s` (floor `0.85s`) with zero dead-air padding!
+7. **Studio `v6.0` / Schema `v4.0` Modern Standalone Default (`45–75s`):** Default all new stories to `"schemaVersion": "4.0"`, `"pacingMode": "snappy"`, `"captionMode": "punch"`, and flexible `42–78s` total runtime (`100–175` total spoken words, `<= 11` words/beat, `0–3.5s` Cold Paradox hook gate, `<= 2.7s` average visual shot duration via `beat.shots[]`). Equip stories with diegetic HUD elements (`hudCounters`, `hudRightBadge`, `cold_open_hook`, `pip_action_card`, `evidence_stamp`, `speech_bubble`) and pick **Ending Engine A (`dilemma_ab` + `dilemma_countdown` split-screen)** or **Ending Engine B (`twist_sting`)**. Legacy `v2.0`/`v3.0` `6 × 10.0s` series remain 100% supported.
 
-## Standard Production Procedure (Schema v3.0 + 9-Director Room)
+## Standard Production Procedure (Schema v4.0 Standalone Default + Legacy v3.0)
 
 ### 1. Recall Learned Preferences & Run the 9-Director Pipeline
 - Read [Learned Preferences](./references/learned_preferences.md), [Schema v3.0 Action Spec](./references/schema_v3_action.md), and [9-Director Workflow](./references/directors_room_workflow.md).
-- Author the 8 modular JSON layers (`01_series_bible.json` .. `08_audio.json`) inside `stories/<story_id>/ep<N>/` using the prompt templates in `directors/`.
-- Enforce `6 clips × exact 10.0s`, **`≤ 14 words/beat`** (`wordless: true` exempt for kinetic climax beats), **`speakerTag ≤ 14 chars`**, and **zero unmotivated static/duplicate angles** (intentional `dreadHold` / `silence_vacuum` / `hush_drop` / `overlay` / `cutaway2d` / `rapidCuts` beats are explicitly sanctioned).
+- Author the 8 modular JSON layers (`01_series_bible.json` .. `08_audio.json`) inside `stories/<story_id>/ep<N>/`.
+- For **Schema `v4.0`**: flexible `4–7` thematic acts totaling `42–78s`, **`<= 11 words/beat`**, **`100–175` total words**, `0–3.5s` Beat 1 hook punch, `<= 2.7s` avg shot cadence via `shots[]`, and new SFX (`cold_open_boom`, `alert_siren`, `stamp_slam`, `countdown_tick`).
+- For **legacy Schema `v3.0`**: `6 clips × exact 10.0s`, **`<= 14 words/beat`** (`wordless: true` exempt), and **`speakerTag ≤ 14 chars`**.
 
 ### 2. Compile, Audit & Split Clips (`merge_directors.py` + `validate_bundle.py`)
-Compile any new Schema v3.0 story directly from its 9-Director layers:
+Compile any new Schema `v3.0` or `v4.0` story directly from its 9-Director layers:
 ```sh
-py merge_directors.py stories/<story_id>/ep1 --out episodes/<story_id>_ep1_bundle.json --split
+python3 merge_directors.py stories/<story_id>/ep1 --out episodes/<story_id>_ep1_bundle.json --split
 ```
-Or validate any Schema v2.0 or v3.0 bundle directly:
+Or validate any Schema `v2.0`, `v3.0`, or `v4.0` bundle directly:
 ```sh
-py "C:\Users\lukag\.gemini\config\skills\horror-shorts-producer\scripts\validate_bundle.py" episodes/<bundle>.json --split
+python3 .agents/skills/horror-shorts-producer/scripts/validate_bundle.py episodes/<bundle>.json
 ```
-Verify **0 violations** (exact `10.0s`/clip, `≤14` words/beat, valid enums, and Schema v3.0 kinetic action & anti-repetition audit).
+Verify **0 violations** (for `v4.0`: `42–78s`, `100–175` words, `<=11w/beat`, `0–3.5s` hook gate, `<=2.7s` avg shot cadence; for `v3.0`: exact `10.0s`/clip, `<=14w/beat`).
 
 ### 3. Build / Upgrade the Multi-Story Video Studio
 - Follow [Studio Renderer & QA Spec](./references/studio_renderer_spec.md) and [5-Part Illustrated Object Craft Standard](./references/object_craft_standard.md).

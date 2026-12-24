@@ -271,8 +271,10 @@
         }
       }
 
-      // 3. Motion / Anti-Stagnation Pixel Check across beat
-      if (maxMotionDelta < 3.2) {
+      // 3. Motion / Anti-Stagnation Pixel Check across beat (skip intentional dreadHold / dilemma_countdown beats!)
+      const ovArr = Array.isArray(beat.overlay) ? beat.overlay : (beat.overlay ? [beat.overlay] : []);
+      const isIntentionalHold = !!beat.dreadHold || ovArr.some(o => o && o.type === 'dilemma_countdown');
+      if (!isIntentionalHold && maxMotionDelta < 3.2) {
         pushFinding('WARN', 'LOW_MOTION', beat.id, item.globalStart + item.dur * 0.5, 'motion',
           `Beat ${beat.id} shows very low visual change across frames (delta=${maxMotionDelta.toFixed(1)}).`,
           'Increase cameraMove amplitude, add a kinetic action, or insert a mid-beat cutaway.');

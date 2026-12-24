@@ -36,11 +36,19 @@
     'fitting_mannequin_row',
     'fitting_cash_desk',
     'fitting_tag_macro',
-    'fitting_cctv_monitor'
+    'fitting_cctv_monitor',
+    'frontdoor_apartment_door',
+    'frontdoor_phone_call',
+    'frontdoor_peephole_maya',
+    'frontdoor_rain_window',
+    'frontdoor_hallway_ots',
+    'frontdoor_closet_split',
+    'frontdoor_dilemma_backdrop'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
   const STORY_DEFAULT_RENDER_MODE = {
+    frontdoor142: '2d',
     fittingroom6: '2d',
     carwashbay3: '2d',
     lockerbay14: '2d',
@@ -48,6 +56,7 @@
     nightbus: 'dither8'
   };
   const STORY_DEFAULT_STALKER_LOOK = {
+    frontdoor142: 'classic',
     fittingroom6: 'classic',
     carwashbay3: 'uncanny',
     lockerbay14: 'classic',
@@ -56,7 +65,7 @@
   };
 
   const state = {
-    activeStoryId: 'fittingroom6',
+    activeStoryId: 'frontdoor142',
     lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,
@@ -189,12 +198,22 @@
   let previewCanvas = null;
   let previewCtx = null;
 
+  function hasCountdownOverlay(beat) {
+    if (!beat || !beat.overlay) return false;
+    const arr = Array.isArray(beat.overlay) ? beat.overlay : [beat.overlay];
+    return arr.some(o => o && o.type === 'dilemma_countdown');
+  }
+
   function normalizeProjectJson(input) {
     if (!input || typeof input !== 'object') throw new Error('JSON must be an object.');
     if (Array.isArray(input.episodeBundle) && input.episodeBundle.length) {
       return {
         episodeTitle: input.episodeTitle || input.title || 'EPISODE',
         episodeNumber: input.episodeNumber || input.episodeBundle[0].episodeNumber || 1,
+        schemaVersion: input.schemaVersion || input.episodeBundle[0].schemaVersion || '3.0',
+        pacingMode: input.pacingMode || input.episodeBundle[0].pacingMode || null,
+        captionMode: input.captionMode || input.episodeBundle[0].captionMode || null,
+        endingType: input.endingType || input.episodeBundle[0].endingType || null,
         clips: input.episodeBundle
       };
     }
@@ -202,6 +221,10 @@
       return {
         episodeTitle: input.clipTitle || input.title || 'SINGLE CLIP',
         episodeNumber: input.episodeNumber || 1,
+        schemaVersion: input.schemaVersion || '3.0',
+        pacingMode: input.pacingMode || null,
+        captionMode: input.captionMode || null,
+        endingType: input.endingType || null,
         clips: [input]
       };
     }
@@ -219,17 +242,28 @@
       const charMap = {};
       (clip.characters || []).forEach(c => { charMap[c.id] = c; });
 
+      const isSnappy = (
+        clip.pacingMode === 'snappy'
+        || norm.pacingMode === 'snappy'
+        || String(clip.schemaVersion || norm.schemaVersion || '').startsWith('4.')
+      );
+
       let clipDur = 0;
       const clipBeats = [];
       (clip.beats || []).forEach((beat, bi) => {
         let dur = Number(beat.dur) || 3.0;
-        // Never pitch-shift voices: always play at native 1.0x rate in both modes
+        // Never pitch-shift voices: always play at native 1.0x rate in all modes
         const audioPlaybackRate = 1.0;
 
         const vBuf = state.voiceBuffers.get(beat.id);
         if (vBuf && !state.strictClipLock) {
-          // Auto-fit beat duration to actual voice length + crisp 0.24s breathing gap
-          dur = Math.max(Number(beat.dur) || 3.0, Number((vBuf.duration + 0.24).toFixed(2)));
+          if (isSnappy && !beat.dreadHold && !beat.wordless && !hasCountdownOverlay(beat)) {
+            const gap = typeof beat.voiceGapSec === 'number' ? beat.voiceGapSec : 0.09;
+            dur = Math.max(0.85, Number((vBuf.duration + gap).toFixed(2)));
+          } else {
+            // Legacy Auto-Fit: voice length + crisp 0.24s breathing gap
+            dur = Math.max(Number(beat.dur) || 3.0, Number((vBuf.duration + 0.24).toFixed(2)));
+          }
         }
 
         const item = {
@@ -263,6 +297,10 @@
     return {
       episodeTitle: norm.episodeTitle,
       episodeNumber: norm.episodeNumber,
+      schemaVersion: norm.schemaVersion,
+      pacingMode: norm.pacingMode,
+      captionMode: norm.captionMode,
+      endingType: norm.endingType,
       clips: norm.clips,
       clipsMeta,
       beats: beatsFlat,
@@ -299,16 +337,48 @@
     if (isFinalBeat && clip.seamOut === 'black_snap' && (tl.totalDuration - t) <= 0.22) {
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, W, H);
-      if (beat && beat.overlay && beat.overlay.type === 'cliffhanger_cta' && global.HorrorPostHUD && global.HorrorPostHUD.drawContextualOverlay) {
+      if (beat && beat.overlay && !Array.isArray(beat.overlay) && beat.overlay.type === 'cliffhanger_cta' && global.HorrorPostHUD && global.HorrorPostHUD.drawContextualOverlay) {
         global.HorrorPostHUD.drawContextualOverlay(ctx, { beat, clip, beatProgress: 1.0, globalTime: t, blackSnap: true });
       }
       return;
     }
 
-    // Optional climax rapidCuts sub-beat cycling (default 0.48s per sub-cut)
+    // Optional v6.0 sequential sub-beat shots[] (1.5-2.2s visual cuts inside one spoken line)
+    // or cyclic climax rapidCuts[] (default 0.48s per sub-cut)
     let activeBeat = beat;
     let renderBeatProgress = beatProgress;
-    if (Array.isArray(beat.rapidCuts) && beat.rapidCuts.length > 0) {
+    if (Array.isArray(beat.shots) && beat.shots.length > 0) {
+      const sorted = beat.shots.slice().sort((a, b) => (Number(a && a.at) || 0) - (Number(b && b.at) || 0));
+      let sIdx = 0;
+      for (let i = 0; i < sorted.length; i++) {
+        if (beatProgress >= (Number(sorted[i] && sorted[i].at) || 0)) sIdx = i;
+      }
+      const sub = sorted[sIdx] || {};
+      const sStart = Math.max(0, Math.min(0.98, Number(sub.at) || 0));
+      const nextSub = sIdx + 1 < sorted.length ? sorted[sIdx + 1] : null;
+      const sEnd = nextSub ? Math.max(sStart + 0.02, Math.min(1.0, Number(nextSub.at) || 1.0)) : 1.0;
+      renderBeatProgress = Math.max(0, Math.min(1, (beatProgress - sStart) / Math.max(0.02, sEnd - sStart)));
+      let mergedOverlay = beat.overlay;
+      if (sub.overlay !== undefined) {
+        const baseArr = Array.isArray(beat.overlay) ? beat.overlay : (beat.overlay ? [beat.overlay] : []);
+        const subArr = Array.isArray(sub.overlay) ? sub.overlay : (sub.overlay ? [sub.overlay] : []);
+        mergedOverlay = baseArr.concat(subArr);
+      }
+      activeBeat = Object.assign({}, beat, {
+        scene: sub.scene || beat.scene,
+        cutaway2d: sub.cutaway2d !== undefined ? sub.cutaway2d : beat.cutaway2d,
+        zoom: sub.zoom !== undefined ? sub.zoom : beat.zoom,
+        pan: sub.pan !== undefined ? sub.pan : beat.pan,
+        shake: sub.shake !== undefined ? sub.shake : beat.shake,
+        flash: sub.flash !== undefined ? sub.flash : (sIdx === 0 ? beat.flash : false),
+        rgbSplit: sub.rgbSplit !== undefined ? sub.rgbSplit : beat.rgbSplit,
+        speakerTag: sub.speakerTag !== undefined ? sub.speakerTag : beat.speakerTag,
+        overlay: mergedOverlay,
+        hudCounters: sub.hudCounters !== undefined ? sub.hudCounters : beat.hudCounters,
+        hudRightBadge: sub.hudRightBadge !== undefined ? sub.hudRightBadge : beat.hudRightBadge,
+        sceneProps: sub.sceneProps ? Object.assign({}, beat.sceneProps || {}, sub.sceneProps) : beat.sceneProps
+      });
+    } else if (Array.isArray(beat.rapidCuts) && beat.rapidCuts.length > 0) {
       const segDurs = beat.rapidCuts.map(rc => Math.max(0.08, Number(rc && rc.durSec) || 0.48));
       const cycleDur = segDurs.reduce((a, b) => a + b, 0);
       let rem = beatLocalT % cycleDur;
@@ -970,9 +1040,15 @@
     if (editor) editor.value = JSON.stringify(obj, null, 2);
     const story = getActiveStory();
     const totalEps = story && story.episodes ? story.episodes.length : 1;
+    const isStandalone = totalEps === 1 && (
+      String(state.timeline.schemaVersion || '').startsWith('4.')
+      || Boolean(state.timeline.endingType)
+    );
     const titleEl = document.getElementById('projectTitle');
     if (titleEl) {
-      titleEl.textContent = `PART ${state.timeline.episodeNumber}/${totalEps}: ${state.timeline.episodeTitle} (${state.timeline.clips.length} Clips · ${state.timeline.totalDuration.toFixed(1)}s)`;
+      titleEl.textContent = isStandalone
+        ? `STANDALONE · ${state.timeline.episodeTitle} (${state.timeline.totalDuration.toFixed(1)}s)`
+        : `PART ${state.timeline.episodeNumber}/${totalEps}: ${state.timeline.episodeTitle} (${state.timeline.clips.length} Clips · ${state.timeline.totalDuration.toFixed(1)}s)`;
     }
     rebuildStoryTabsUI();
     rebuildEpisodeTabsUI();
@@ -991,9 +1067,14 @@
     }
     const qaSum = document.getElementById('qaSummary');
     const qaList = document.getElementById('qaFindingsList');
-    if (qaSum) { qaSum.className = 'qa-summary'; qaSum.textContent = 'Click "Scan Full 60s Episode" to detect clipping, alignment, dark frames, or cropped faces — or export 18-beat PNG Critic Contact Sheets.'; }
+    if (qaSum) { qaSum.className = 'qa-summary'; qaSum.textContent = 'Click "Scan Full 60s Episode" to detect clipping, alignment, dark frames, or cropped faces — or export PNG Critic Contact Sheets.'; }
     if (qaList) qaList.innerHTML = '';
-    setStatus(`Loaded ${story ? story.label : 'Story'} Part ${state.timeline.episodeNumber}/${totalEps}: ${state.timeline.clips.length} clips (${state.timeline.beats.length} beats, ${state.timeline.totalDuration.toFixed(1)}s). Ready.`, 0);
+    setStatus(
+      isStandalone
+        ? `Loaded ${story ? story.label : 'Story'} (STANDALONE · ${state.timeline.beats.length} beats, ${state.timeline.totalDuration.toFixed(1)}s). Ready.`
+        : `Loaded ${story ? story.label : 'Story'} Part ${state.timeline.episodeNumber}/${totalEps}: ${state.timeline.clips.length} clips (${state.timeline.beats.length} beats, ${state.timeline.totalDuration.toFixed(1)}s). Ready.`,
+      0
+    );
   }
 
   function runAutoQAUI() {
