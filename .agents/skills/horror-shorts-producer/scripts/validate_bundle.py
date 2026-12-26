@@ -34,6 +34,11 @@ ALLOWED_SCENES = {
     "frontdoor_apartment_door", "frontdoor_phone_call", "frontdoor_peephole_maya",
     "frontdoor_rain_window", "frontdoor_hallway_ots", "frontdoor_closet_split",
     "frontdoor_dilemma_backdrop",
+    # v7.0 YOUR 3 A.M. SHIFT dual-reel roulette + photoreal cinema scenes
+    "shift_roulette_spin", "shift_watchtower_ext", "shift_cab_desk",
+    "shift_radio_macro", "shift_north_window", "shift_cab_door",
+    "shift_watchtower_stairs", "shift_door_breach", "shift_door_eyes",
+    "shift_dilemma_backdrop",
     # Spatial infographics
     "building_grid_counter", "wall_split_blueprint", "vertical_floor_distance",
     "under_door_shadows",
@@ -50,6 +55,7 @@ ALLOWED_SFX = {
     "rail_wheel_squeak", "hanger_clink", "store_chime", "latch_unlock",
     "eas_alarm", "fob_click",
     "alert_siren", "countdown_tick", "stamp_slam", "cold_open_boom",
+    "roulette_spin_lock", "radio_squelch",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",

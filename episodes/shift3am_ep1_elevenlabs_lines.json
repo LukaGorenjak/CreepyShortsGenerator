@@ -1,0 +1,338 @@
+[
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b01",
+    "filename": "sh_b01.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 1.9,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Your three a.m. shift: Fire Watchtower.",
+    "text": "Your three a.m. shift: Fire Watchtower."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b02",
+    "filename": "sh_b02.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 1.9,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "What goes wrong? The radio uses your voice.",
+    "text": "What goes wrong? The radio uses your voice."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b03",
+    "filename": "sh_b03.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "120 feet up. One iron ladder down.",
+    "text": "120 feet up. One iron ladder down."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b04",
+    "filename": "sh_b04.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.9,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Three a.m. Channel seven crackles open. Static.",
+    "text": "Three a.m. Channel seven crackles open. Static."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b05",
+    "filename": "sh_b05.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.7,
+    "speaker": "CH 07 (YOU?)",
+    "voiceSlot": "caller",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Calm, slightly flat VHF radio voice mimicking the lookout's own cadence through crackling static",
+    "elevenLabsSettings": {
+      "stability": 0.56,
+      "similarity_boost": 0.75,
+      "style": 0.16,
+      "speed": 0.96
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Don't look out the north window.",
+    "text": "Don't look out the north window."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b06",
+    "filename": "sh_b06.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "It's your own voice. Same breath. Calm.",
+    "text": "It's your own voice. Same breath. Calm."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b07",
+    "filename": "sh_b07.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "You scan the dark pines below. Empty.",
+    "text": "You scan the dark pines below. Empty."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b08",
+    "filename": "sh_b08.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "You press transmit. Who's on channel seven?",
+    "text": "You press transmit. Who's on channel seven?"
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b09",
+    "filename": "sh_b09.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.8,
+    "speaker": "CH 07 (YOU?)",
+    "voiceSlot": "caller",
+    "voiceFilter": "telephone",
+    "elevenLabsPersona": "Calm, slightly flat VHF radio voice mimicking the lookout's own cadence through crackling static",
+    "elevenLabsSettings": {
+      "stability": 0.56,
+      "similarity_boost": 0.75,
+      "style": 0.16,
+      "speed": 0.96
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "It's me. Stay inside. Bolt the door.",
+    "text": "It's me. Stay inside. Bolt the door."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b10",
+    "filename": "sh_b10.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "You slam the brass deadbolt shut. Breathe.",
+    "text": "You slam the brass deadbolt shut. Breathe."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b11",
+    "filename": "sh_b11.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Wait. Why is the signal maxed out?",
+    "text": "Wait. Why is the signal maxed out?"
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b12",
+    "filename": "sh_b12.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "That frequency only peaks within twenty feet.",
+    "text": "That frequency only peaks within twenty feet."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b13",
+    "filename": "sh_b13.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Three slow knocks hit the steel door.",
+    "text": "Three slow knocks hit the steel door."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b14a",
+    "filename": "sh_b14a.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 1.9,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "The deadbolt clicks open.",
+    "text": "The deadbolt clicks open."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b14b",
+    "filename": "sh_b14b.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 2.6,
+    "speaker": "OUTSIDE DOOR",
+    "voiceSlot": "stalker",
+    "voiceFilter": "door_muffle",
+    "elevenLabsPersona": "Hushed, uncomfortably calm voice right outside the steel watchtower door in howling night wind",
+    "elevenLabsSettings": {
+      "stability": 0.52,
+      "similarity_boost": 0.78,
+      "style": 0.2,
+      "speed": 0.88
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "I said stay inside. Not alone.",
+    "text": "I said stay inside. Not alone."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 1,
+    "beatId": "sh_b15",
+    "filename": "sh_b15.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 6.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Five seconds. Do you survive your shift?",
+    "text": "Five seconds. Do you survive your shift?"
+  }
+]

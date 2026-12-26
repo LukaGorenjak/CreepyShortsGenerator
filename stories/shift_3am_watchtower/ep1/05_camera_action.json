@@ -1,0 +1,408 @@
+{
+  "beats": {
+    "sh_b01": {
+      "scene": "shift_roulette_spin",
+      "environment": {
+        "ref": "roulette_lab"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "phase": "job",
+        "target": "fire_watchtower",
+        "headerText": "YOUR 3 A.M. SHIFT",
+        "lockText": "FIRE WATCHTOWER"
+      },
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    "sh_b02": {
+      "scene": "shift_roulette_spin",
+      "environment": {
+        "ref": "roulette_lab"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "phase": "event",
+        "target": "radio_voice",
+        "headerText": "WHAT GOES WRONG",
+        "lockText": "LOCKED IN.",
+        "comboLabel": "WATCHTOWER \u00d7 RADIO VOICE"
+      },
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    "sh_b03": {
+      "scene": "shift_watchtower_ext",
+      "environment": {
+        "ref": "tower_ext"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "preset": "wide_tower"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_watchtower_ext",
+          "sceneProps": {
+            "preset": "wide_tower"
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "shift_watchtower_ext",
+          "sceneProps": {
+            "preset": "cab_zoom"
+          }
+        }
+      ]
+    },
+    "sh_b04": {
+      "scene": "shift_cab_desk",
+      "environment": {
+        "ref": "cab_desk"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "preset": "wide_desk"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_cab_desk",
+          "sceneProps": {
+            "preset": "wide_desk"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "shift_radio_macro",
+          "sceneProps": {
+            "preset": "dial_extreme_macro"
+          }
+        }
+      ]
+    },
+    "sh_b05": {
+      "scene": "shift_radio_macro",
+      "environment": {
+        "ref": "cab_desk"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "preset": "dial_extreme_macro"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_radio_macro",
+          "sceneProps": {
+            "preset": "dial_extreme_macro"
+          }
+        },
+        {
+          "at": 0.58,
+          "scene": "shift_radio_macro",
+          "sceneProps": {
+            "preset": "dial_extreme_macro"
+          },
+          "zoom": [
+            1.06,
+            1.15
+          ]
+        }
+      ]
+    },
+    "sh_b06": {
+      "scene": "shift_cab_desk",
+      "environment": {
+        "ref": "cab_window"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "preset": "cab_window_dread"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_cab_desk",
+          "sceneProps": {
+            "preset": "cab_window_dread"
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "shift_cab_desk",
+          "sceneProps": {
+            "preset": "cab_window_dread"
+          },
+          "zoom": [
+            1.06,
+            1.16
+          ]
+        }
+      ]
+    },
+    "sh_b07": {
+      "scene": "shift_north_window",
+      "environment": {
+        "ref": "cab_window"
+      },
+      "cameraMove": "window_pan_reflection",
+      "actions": [],
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_north_window",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.55,
+          "scene": "shift_north_window",
+          "sceneProps": {},
+          "zoom": [
+            1.08,
+            1.18
+          ]
+        }
+      ]
+    },
+    "sh_b08": {
+      "scene": "shift_radio_macro",
+      "environment": {
+        "ref": "cab_desk"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "preset": "tx_cord_macro"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_radio_macro",
+          "sceneProps": {
+            "preset": "tx_cord_macro"
+          }
+        },
+        {
+          "at": 0.58,
+          "scene": "shift_radio_macro",
+          "sceneProps": {
+            "preset": "tx_cord_macro"
+          },
+          "zoom": [
+            1.08,
+            1.18
+          ]
+        }
+      ]
+    },
+    "sh_b09": {
+      "scene": "shift_radio_macro",
+      "environment": {
+        "ref": "cab_desk"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "preset": "rx_crimson_macro"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_radio_macro",
+          "sceneProps": {
+            "preset": "rx_crimson_macro"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "shift_cab_door",
+          "sceneProps": {}
+        }
+      ]
+    },
+    "sh_b10": {
+      "scene": "shift_cab_door",
+      "environment": {
+        "ref": "cab_door"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_cab_door",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.6,
+          "scene": "shift_cab_door",
+          "sceneProps": {},
+          "zoom": [
+            1.08,
+            1.18
+          ]
+        }
+      ]
+    },
+    "sh_b11": {
+      "scene": "shift_radio_macro",
+      "environment": {
+        "ref": "cab_desk"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "preset": "signal_max"
+      },
+      "dreadHold": true
+    },
+    "sh_b12": {
+      "scene": "shift_watchtower_stairs",
+      "environment": {
+        "ref": "ladder_cage"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_watchtower_stairs",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.56,
+          "scene": "shift_watchtower_stairs",
+          "sceneProps": {},
+          "zoom": [
+            1.08,
+            1.2
+          ]
+        }
+      ]
+    },
+    "sh_b13": {
+      "scene": "shift_door_breach",
+      "environment": {
+        "ref": "cab_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "preset": "wide_knock"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_door_breach",
+          "sceneProps": {
+            "preset": "wide_knock"
+          }
+        },
+        {
+          "at": 0.6,
+          "scene": "shift_door_breach",
+          "sceneProps": {
+            "preset": "deadbolt_rattle"
+          }
+        }
+      ]
+    },
+    "sh_b14a": {
+      "scene": "shift_door_eyes",
+      "environment": {
+        "ref": "cab_door"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "preset": "wide_reveal"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_door_eyes",
+          "sceneProps": {
+            "preset": "wide_reveal"
+          }
+        },
+        {
+          "at": 0.52,
+          "scene": "shift_door_eyes",
+          "sceneProps": {
+            "preset": "wide_reveal"
+          },
+          "zoom": [
+            1.06,
+            1.15
+          ]
+        }
+      ]
+    },
+    "sh_b14b": {
+      "scene": "shift_door_eyes",
+      "environment": {
+        "ref": "cab_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "preset": "snap_eyes"
+      },
+      "dreadHold": true
+    },
+    "sh_b15": {
+      "scene": "shift_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "DO YOU SURVIVE YOUR SHIFT?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "lock",
+            "title": "BARRICADE DOOR",
+            "riskLabel": "RISK:",
+            "badges": [
+              "NO BACK EXIT",
+              "BOLT IS OPEN"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "ladder",
+            "title": "HATCH \u2192 LADDER",
+            "riskLabel": "RISK:",
+            "badges": [
+              "120 FT WET IRON",
+              "IT HEARS YOU"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH \u00b7 SPIN NEXT SHIFT"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true
+    }
+  }
+}

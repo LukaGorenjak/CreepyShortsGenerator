@@ -1656,6 +1656,106 @@
         break;
       }
 
+      case 'roulette_spin_lock': {
+        // Synced quartic-decelerating metallic pod clicks across 0..0.72*beatDur + heavy lock-on sub-boom & latch chime!
+        const dur = Math.max(1.2, beatDur || 2.4);
+        const lockP = 0.72;
+        const clickCount = 11;
+        for (let ci = 0; ci < clickCount; ci++) {
+          const targetEased = (ci + 1) / (clickCount + 0.35);
+          // Inverse of easeOutQuart(u) = 1 - (1 - u)^4
+          const u = 1 - Math.pow(Math.max(0, 1 - targetEased), 0.25);
+          const ct = t + u * lockP * dur;
+          const hz = 1800 - (ci / clickCount) * 820;
+
+          const click = ctx.createBufferSource();
+          click.buffer = noiseBuf;
+          const cbp = ctx.createBiquadFilter();
+          cbp.type = 'bandpass'; cbp.frequency.value = hz; cbp.Q.value = 3.2;
+          const cg = ctx.createGain();
+          cg.gain.setValueAtTime(0.001, ct);
+          cg.gain.linearRampToValueAtTime(0.24 + (ci / clickCount) * 0.08, ct + 0.004);
+          cg.gain.exponentialRampToValueAtTime(0.001, ct + 0.036);
+          click.connect(cbp); cbp.connect(cg); cg.connect(dest);
+          click.start(ct); click.stop(ct + 0.042);
+
+          const ping = ctx.createOscillator();
+          const pg = ctx.createGain();
+          ping.type = 'triangle';
+          ping.frequency.setValueAtTime(680 + (1 - ci / clickCount) * 180, ct);
+          pg.gain.setValueAtTime(0.001, ct);
+          pg.gain.linearRampToValueAtTime(0.09, ct + 0.003);
+          pg.gain.exponentialRampToValueAtTime(0.001, ct + 0.028);
+          ping.connect(pg); pg.connect(dest);
+          ping.start(ct); ping.stop(ct + 0.034);
+        }
+
+        // Heavy crimson lock-on sub-bass boom + crisp metallic latch thud + dual-tone chime
+        const lt = t + Math.min(dur - 0.14, lockP * dur + 0.02);
+        const sub = ctx.createOscillator();
+        const subG = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(110, lt);
+        sub.frequency.exponentialRampToValueAtTime(28, lt + 0.44);
+        subG.gain.setValueAtTime(0.001, lt);
+        subG.gain.linearRampToValueAtTime(0.76, lt + 0.009);
+        subG.gain.exponentialRampToValueAtTime(0.001, lt + 0.52);
+        sub.connect(subG); subG.connect(dest);
+        sub.start(lt); sub.stop(lt + 0.56);
+
+        const thud = ctx.createBufferSource();
+        thud.buffer = noiseBuf;
+        const tLp = ctx.createBiquadFilter();
+        tLp.type = 'lowpass'; tLp.frequency.setValueAtTime(720, lt); tLp.frequency.exponentialRampToValueAtTime(160, lt + 0.18);
+        const tg = ctx.createGain();
+        tg.gain.setValueAtTime(0.45, lt);
+        tg.gain.exponentialRampToValueAtTime(0.001, lt + 0.19);
+        thud.connect(tLp); tLp.connect(tg); tg.connect(dest);
+        thud.start(lt); thud.stop(lt + 0.21);
+
+        for (const [freq, delay] of [[520, 0.0], [780, 0.04]]) {
+          const ch = ctx.createOscillator();
+          const chg = ctx.createGain();
+          ch.type = 'triangle';
+          ch.frequency.setValueAtTime(freq, lt + delay);
+          chg.gain.setValueAtTime(0.001, lt + delay);
+          chg.gain.linearRampToValueAtTime(0.14, lt + delay + 0.005);
+          chg.gain.exponentialRampToValueAtTime(0.001, lt + delay + 0.20);
+          ch.connect(chg); chg.connect(dest);
+          ch.start(lt + delay); ch.stop(lt + delay + 0.23);
+        }
+        break;
+      }
+
+      case 'radio_squelch': {
+        // Crisp VHF emergency radio static burst + squelch tail click
+        const stat = ctx.createBufferSource();
+        stat.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1400, t);
+        bp.Q.value = 2.2;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.22, t + 0.012);
+        sg.gain.setValueAtTime(0.18, t + 0.13);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.175);
+        stat.connect(bp); bp.connect(sg); sg.connect(dest);
+        stat.start(t); stat.stop(t + 0.19);
+
+        const tail = ctx.createOscillator();
+        const tg = ctx.createGain();
+        tail.type = 'sine';
+        tail.frequency.setValueAtTime(1180, t + 0.15);
+        tail.frequency.exponentialRampToValueAtTime(760, t + 0.19);
+        tg.gain.setValueAtTime(0.001, t + 0.15);
+        tg.gain.linearRampToValueAtTime(0.11, t + 0.156);
+        tg.gain.exponentialRampToValueAtTime(0.001, t + 0.195);
+        tail.connect(tg); tg.connect(dest);
+        tail.start(t + 0.15); tail.stop(t + 0.21);
+        break;
+      }
+
       case 'alert_siren': {
         // Realistic muffled late-night smartphone vibration + soft two-note warm chime (zero harsh synth buzz!)
         for (let k = 0; k < 2; k++) {
@@ -1945,6 +2045,33 @@
           ambRain.connect(ambLp); ambLp.connect(ambG); ambG.connect(droneBus);
           ambRain.start(ctxStart); ambRain.stop(ctxStart + duration + 0.05);
         }
+        // High-altitude sweeping pine-forest night wind bed for YOUR 3 A.M. SHIFT (Watchtower)
+        const isWatchtower = /shift3am|watchtower/.test(storyHint);
+        if (isWatchtower) {
+          const windSrc = ctx.createBufferSource();
+          windSrc.buffer = noiseBuf;
+          windSrc.loop = true;
+          const windBp = ctx.createBiquadFilter();
+          windBp.type = 'bandpass';
+          windBp.frequency.setValueAtTime(260, ctxStart);
+          windBp.frequency.linearRampToValueAtTime(420, ctxStart + duration * 0.5);
+          windBp.frequency.linearRampToValueAtTime(230, ctxStart + duration);
+          windBp.Q.value = 1.5;
+          const windG = ctx.createGain();
+          windG.gain.value = 0.056;
+          windSrc.connect(windBp); windBp.connect(windG); windG.connect(droneBus);
+          windSrc.start(ctxStart); windSrc.stop(ctxStart + duration + 0.05);
+
+          const wtRain = ctx.createBufferSource();
+          wtRain.buffer = noiseBuf;
+          wtRain.loop = true;
+          const wtRainBp = ctx.createBiquadFilter();
+          wtRainBp.type = 'bandpass'; wtRainBp.frequency.value = 1150; wtRainBp.Q.value = 0.9;
+          const wtRainG = ctx.createGain();
+          wtRainG.gain.value = 0.024;
+          wtRain.connect(wtRainBp); wtRainBp.connect(wtRainG); wtRainG.connect(droneBus);
+          wtRain.start(ctxStart); wtRain.stop(ctxStart + duration + 0.05);
+        }
       }
     }
 
@@ -2151,12 +2278,12 @@
           osc.start(s0); osc.stop(s0 + sDur + 0.04);
         }
 
-        // Sharp door-rattle / deadbolt slam on "0"
-        const slamAt = bEnd - 0.16;
+        // Sharp heavy blackout deadbolt slam right on "0"
+        const slamAt = bEnd - 0.22;
         if (slamAt > bStart && slamAt >= windowStartSec && slamAt < windowEndSec) {
           const slamT = ctxStart + (slamAt - windowStartSec);
           triggerSfx(ctx, sfxBus, noiseBuf, 'bang', slamT, 0.25);
-          triggerSfx(ctx, sfxBus, noiseBuf, 'clink', slamT + 0.02, 0.15);
+          triggerSfx(ctx, sfxBus, noiseBuf, 'sting', slamT + 0.01, 0.22);
         }
       }
 

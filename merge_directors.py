@@ -62,6 +62,8 @@ ALLOWED_SFX = {
     "eas_alarm", "fob_click",
     # v6.0 modern standalone / dilemma foley
     "alert_siren", "countdown_tick", "stamp_slam", "cold_open_boom",
+    # v7.0 dual-reel shift roulette & radio foley
+    "roulette_spin_lock", "radio_squelch",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}
@@ -444,6 +446,10 @@ def compile_directors(story_dir: pathlib.Path):
                 beat_out["hudRightBadge"] = hud_right_badge
             if caption_mode is not None:
                 beat_out["captionMode"] = caption_mode
+            if sb.get("hideCornerHud") or cb.get("hideCornerHud"):
+                beat_out["hideCornerHud"] = True
+            if sb.get("hideCaptions") or cb.get("hideCaptions"):
+                beat_out["hideCaptions"] = True
 
             if first_beat_out is None:
                 first_beat_out = beat_out

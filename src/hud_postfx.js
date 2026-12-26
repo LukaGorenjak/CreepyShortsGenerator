@@ -93,9 +93,9 @@
   }
 
   function formatClock(clockStart, elapsedSec) {
-    const baseH = (clockStart && clockStart[0]) || 3;
-    const baseM = (clockStart && clockStart[1]) || 7;
-    const baseS = (clockStart && clockStart[2]) || 0;
+    const baseH = (clockStart && clockStart[0] != null) ? clockStart[0] : 3;
+    const baseM = (clockStart && clockStart[1] != null) ? clockStart[1] : 7;
+    const baseS = (clockStart && clockStart[2] != null) ? clockStart[2] : 0;
     const totalSec = Math.floor(baseH * 3600 + baseM * 60 + baseS + elapsedSec);
     const hh = Math.floor(totalSec / 3600) % 24;
     const mm = Math.floor((totalSec % 3600) / 60);
@@ -104,9 +104,9 @@
   }
 
   function formatClockMinimal(clockStart, elapsedSec) {
-    const baseH = (clockStart && clockStart[0]) || 3;
-    const baseM = (clockStart && clockStart[1]) || 7;
-    const baseS = (clockStart && clockStart[2]) || 0;
+    const baseH = (clockStart && clockStart[0] != null) ? clockStart[0] : 3;
+    const baseM = (clockStart && clockStart[1] != null) ? clockStart[1] : 7;
+    const baseS = (clockStart && clockStart[2] != null) ? clockStart[2] : 0;
     const totalSec = Math.floor(baseH * 3600 + baseM * 60 + baseS + elapsedSec);
     const hh = Math.floor(totalSec / 3600) % 24;
     const mm = Math.floor((totalSec % 3600) / 60);
@@ -398,6 +398,20 @@
       ctx.beginPath(); ctx.arc(cx, cy - 12, 14, Math.PI, 0, false); ctx.stroke();
       ctx.beginPath(); ctx.roundRect(cx - 22, cy - 12, 44, 38, 6); ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy + 6, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (icon === 'ladder') {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(0.22);
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-16, -34); ctx.lineTo(-16, 34);
+      ctx.moveTo(16, -34); ctx.lineTo(16, 34);
+      for (const ry of [-22, -7, 8, 23]) {
+        ctx.moveTo(-16, ry); ctx.lineTo(16, ry);
+      }
+      ctx.stroke();
+      ctx.restore();
     } else if (icon === 'phone') {
       ctx.beginPath(); ctx.roundRect(cx - 18, cy - 32, 36, 64, 7); ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy + 22, 3, 0, Math.PI * 2); ctx.fill();
@@ -942,8 +956,27 @@
       ctx.fillStyle = 'rgba(3, 6, 12, 0.34)';
       ctx.fillRect(0, 0, W, H);
 
-      // 1. Top-center countdown ring (y: 316..428)
-      const rCy = 372, rR = 54;
+      // 1. Optional topLabel banner (e.g. "DO YOU SURVIVE YOUR SHIFT?") + countdown ring (strictly inside x: 52..834, y: 288..444!)
+      const hasTopLabel = !!cfg.topLabel;
+      if (hasTopLabel) {
+        const lblW = 736, lblH = 44;
+        ctx.save();
+        ctx.fillStyle = 'rgba(7, 11, 20, 0.94)';
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(centerX - lblW / 2, 286, lblW, lblH, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ff6b6b';
+        ctx.font = '900 24px "Montserrat", "Arial Black", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(cfg.topLabel).toUpperCase(), centerX, 309, lblW - 28);
+        ctx.restore();
+      }
+      const rCy = hasTopLabel ? 392 : 372;
+      const rR = hasTopLabel ? 46 : 54;
       ctx.save();
       ctx.translate(centerX, rCy);
       ctx.scale(tickPulse, tickPulse);
@@ -959,7 +992,7 @@
       ctx.arc(0, 0, rR - 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
       ctx.stroke();
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 54px "Montserrat", "Arial Black", sans-serif';
+      ctx.font = hasTopLabel ? '900 46px "Montserrat", "Arial Black", sans-serif' : '900 54px "Montserrat", "Arial Black", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(String(secsLeft), 0, 3);
@@ -1004,18 +1037,18 @@
         // Crisp unmistakable emblem icon (ajar door w/ keyhole vs padlock)
         drawDilemmaIcon(ctx, side.icon || (keyDef === 'A' ? 'door' : 'lock'), cx, y + 166, accent);
 
-        // Bold choice title
+        // Bold choice title (generous inner padding)
         ctx.fillStyle = '#f8fafc';
-        ctx.font = '900 35px "Montserrat", "Poppins", "Arial Black", sans-serif';
-        const titleLines = wrapHudLines(ctx, String(side.title || '').toUpperCase(), w - 34);
+        ctx.font = '900 31px "Montserrat", "Poppins", "Arial Black", sans-serif';
+        const titleLines = wrapHudLines(ctx, String(side.title || '').toUpperCase(), w - 52);
         titleLines.slice(0, 2).forEach((ln, li) => {
-          ctx.fillText(ln, cx, y + 252 + li * 40, w - 28);
+          ctx.fillText(ln, cx, y + 252 + li * 38, w - 48);
         });
 
         // High-contrast RISK label
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '900 22px Consolas, "Courier New", monospace';
-        ctx.fillText(String(side.riskLabel || 'RISK:').toUpperCase(), cx, y + 356, w - 40);
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = '900 23px Consolas, "Courier New", monospace';
+        ctx.fillText(String(side.riskLabel || 'RISK:').toUpperCase(), cx, y + 356, w - 44);
 
         // Crisp mobile-readable evidence pills
         const badges = Array.isArray(side.badges) ? side.badges.slice(0, 2) : [];
@@ -1093,12 +1126,13 @@
 
     // ---- 1. TOP-LEFT CLOCK + REC INDICATOR (+ optional v6.0 live hudCounters) ----
     const isVoteScreen = hasCountdownOverlay(beat);
+    const hideCornerHud = isVoteScreen || !!(beat && beat.hideCornerHud);
     const liveCounters = (beat && Array.isArray(beat.hudCounters) && beat.hudCounters.length)
       ? beat.hudCounters.slice(0, 2)
       : ((clip && Array.isArray(clip.hudCounters) && clip.hudCounters.length) ? clip.hudCounters.slice(0, 2) : null);
     const liveRightBadge = (beat && beat.hudRightBadge) || (clip && clip.hudRightBadge) || null;
 
-    if (!isVoteScreen) {
+    if (!hideCornerHud) {
       if (isMinimal) {
         // Minimal viral HUD cleanly inside y=286..412 universal YT Shorts/TikTok safe zone!
         ctx.save();
@@ -1156,15 +1190,15 @@
 
           liveCounters.forEach((ctr, ci) => {
             const ry = pillY + baseH + 19 + ci * 28;
-            ctx.font = '800 19px Consolas, "Courier New", monospace';
+            ctx.font = '800 21px Consolas, "Courier New", monospace';
             ctx.textAlign = 'left';
-            ctx.fillStyle = '#cbd5e1';
+            ctx.fillStyle = '#e2e8f0';
             ctx.fillText(String(ctr.label || '').toUpperCase(), pillX + 16, ry);
             ctx.textAlign = 'right';
             const vCol = ctr.tone === 'danger' ? '#ff6b6b'
               : (ctr.tone === 'warn' ? '#facc15' : (ctr.tone === 'ok' ? '#4ade80' : '#38bdf8'));
             ctx.fillStyle = vCol;
-            ctx.font = '900 21px Consolas, "Courier New", monospace';
+            ctx.font = '900 23px Consolas, "Courier New", monospace';
             ctx.fillText(String(ctr.value ?? '').toUpperCase(), pillX + pillW - 16, ry);
           });
         }
@@ -1186,8 +1220,8 @@
 
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = 'rgba(203,213,225,0.82)';
-          ctx.font = '800 16px Consolas, "Courier New", monospace';
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '800 18px Consolas, "Courier New", monospace';
           ctx.fillText(String(liveRightBadge.top || '').toUpperCase(), rbX + rbW / 2, rbY + 21, rbW - 20);
 
           const blink = liveRightBadge.tone === 'danger' ? (0.8 + 0.2 * Math.sin(globalTime * 9)) : 1;
@@ -1343,9 +1377,9 @@
       ctx.restore();
     }
 
-    // ---- 4 & 5. SPEAKER TAG + KARAOKE CAPTIONS (suppressed cleanly on wordless climax & dilemma_countdown beats!) ----
+    // ---- 4 & 5. SPEAKER TAG + KARAOKE CAPTIONS (suppressed cleanly on wordless climax, roulette & dilemma_countdown beats!) ----
     // Constrained strictly inside x: 64..824 (maxLineW=720, center=444 -> >=22% right-rail clearance!) & y: 1065..1234!
-    if (!isWordless && !hasCountdownOverlay(beat)) {
+    if (!isWordless && !hasCountdownOverlay(beat) && !(beat && beat.hideCaptions)) {
       const isPunch = (beat && beat.captionMode === 'punch') || (clip && clip.captionMode === 'punch');
       const CAPTION_CX = 444;
       const capP = typeof state.captionProgress === 'number' ? state.captionProgress : beatProgress;
@@ -1397,9 +1431,9 @@
         ctx.restore();
       }
 
-      // ---- 4. SPEAKER TAG (lifted cleanly above captions: y=1044 for 1-line, y=1020 for 2-line) ----
+      // ---- 4. SPEAKER TAG (lifted cleanly above captions: y=1030 for 1-line, y=1004 for 2-line) ----
       if (beat.speakerTag) {
-        const speakerY = lines.length >= 2 ? 1020 : 1044;
+        const speakerY = lines.length >= 2 ? 1004 : 1030;
         ctx.save();
         const label = beat.speakerTag.toUpperCase().slice(0, 18);
         if (isMinimal) {

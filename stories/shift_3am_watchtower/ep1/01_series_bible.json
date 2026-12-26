@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "storyLabel": "YOUR 3 A.M. SHIFT (WATCHTOWER)",
+  "storySubtitle": "v7.0 Dual-Reel Roulette \u00d7 Photoreal Hybrid (~45s)",
+  "hudUnitLabel": "TOWER 04",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "FIRE WATCHTOWER \u00d7 RADIO USES YOUR VOICE",
+  "title": "3 AM Shift: Fire Watchtower \u00d7 Radio Uses Your Voice",
+  "description": "YOUR 3 A.M. SHIFT spun: FIRE WATCHTOWER \u00d7 RADIO USES YOUR VOICE. 120 feet up, one iron ladder down\u2014and Channel 7 just peaked within 20 feet. A: Barricade Door or B: Hatch \u2192 Ladder? Spin next shift in the comments! #BehindTheLatch #horrortok #scarystories #analoghorror",
+  "mode": "cliffhanger",
+  "clockStart": [
+    3,
+    0,
+    0
+  ],
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+    "bgHex": "#05070e",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.6,
+    "grainOpacity": 0.035
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "DUAL-REEL ROULETTE",
+      "hudMode": "pulse",
+      "hudStart": 122,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CHANNEL 07",
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE TEST",
+      "hudMode": "pulse",
+      "hudStart": 120,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "RANGE TRAP",
+      "hudMode": "pulse",
+      "hudStart": 128,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "OUTSIDE & VOTE",
+      "hudMode": "pulse",
+      "hudStart": 138,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

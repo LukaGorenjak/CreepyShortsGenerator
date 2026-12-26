@@ -13,6 +13,8 @@ description: >-
 
 Turns a rough horror seed into a **razor-sharp, high-retention `45–75s` standalone vertical horror Short** built directly from our 5-video viral teardown ([Viral Modern Arc DNA](./references/viral_modern_arc_dna.md)). Every story stops the scroll in **`0–3.5s`** with a Cold Paradox or visual shock, chains micro-loops with `1.5–2.5s` visual cuts, tracks at most **2 crystal-clear visual clues**, and ends on either an **Impossible 50/50 A/B Countdown Dilemma (`dilemma_ab`)** or a **Complete Twist Sting (`twist_sting`)**.
 
+> **Alternate Viral Format (`v7.0` — Dual-Reel Roulette + Cinematic Plates):** For **`YOUR 3 A.M. SHIFT`** slot-machine combo Shorts (`@nullnuclear.de`-style `0–4.8s` dual-reel spin + dark photoreal animated plates), follow [Shift Roulette Playbook](./references/shift_roulette_playbook.md).
+>
 > **Optional Legacy / Sequel Mode:** If the user explicitly asks for a multi-part trilogy (or a winning `dilemma_ab` short warrants a Part 2 sequel), switch to [3-Part Serialized Cliffhanger Arc](./references/three_part_cliffhanger_arc.md).
 
 ## End-to-End Story Direction Workflow (`v6.0` Default — Standalone `45–75s`)

@@ -43,11 +43,22 @@
     'frontdoor_rain_window',
     'frontdoor_hallway_ots',
     'frontdoor_closet_split',
-    'frontdoor_dilemma_backdrop'
+    'frontdoor_dilemma_backdrop',
+    'shift_roulette_spin',
+    'shift_watchtower_ext',
+    'shift_cab_desk',
+    'shift_radio_macro',
+    'shift_north_window',
+    'shift_cab_door',
+    'shift_watchtower_stairs',
+    'shift_door_breach',
+    'shift_door_eyes',
+    'shift_dilemma_backdrop'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
   const STORY_DEFAULT_RENDER_MODE = {
+    shift3am: '2d',
     frontdoor142: '2d',
     fittingroom6: '2d',
     carwashbay3: '2d',
@@ -56,6 +67,7 @@
     nightbus: 'dither8'
   };
   const STORY_DEFAULT_STALKER_LOOK = {
+    shift3am: 'classic',
     frontdoor142: 'classic',
     fittingroom6: 'classic',
     carwashbay3: 'uncanny',
@@ -65,7 +77,7 @@
   };
 
   const state = {
-    activeStoryId: 'frontdoor142',
+    activeStoryId: 'shift3am',
     lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,
@@ -1401,7 +1413,7 @@
       });
     }
 
-    // Load default featured story (Schema v3.0 Night Bus if present, else FLAT 4B Ep 1)
+    // Load default featured story (Schema v4.0 YOUR 3 A.M. SHIFT if present, else FLAT 4B Ep 1)
     const stories = getStoriesCatalog();
     if (stories.length && stories[0].episodes.length) {
       state.activeStoryId = stories[0].id;
@@ -1410,6 +1422,9 @@
       loadProjectJSON(global.__EMBEDDED_SERIES_EPISODES__[0]);
     } else if (global.__EMBEDDED_EPISODE_JSON__) {
       loadProjectJSON(global.__EMBEDDED_EPISODE_JSON__);
+    }
+    if (global.HorrorShiftScenes && global.HorrorShiftScenes.whenReady) {
+      global.HorrorShiftScenes.whenReady().then(() => renderPreview());
     }
   }
 

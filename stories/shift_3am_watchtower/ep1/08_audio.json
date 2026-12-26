@@ -1,0 +1,117 @@
+{
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 42
+    },
+    "3": {
+      "droneFreqHz": 40
+    },
+    "4": {
+      "droneFreqHz": 38
+    },
+    "5": {
+      "droneFreqHz": 36
+    }
+  },
+  "beats": {
+    "sh_b01": {
+      "sfx": "roulette_spin_lock",
+      "actionSfx": [],
+      "pulse": 118
+    },
+    "sh_b02": {
+      "sfx": "roulette_spin_lock",
+      "actionSfx": [],
+      "pulse": 126
+    },
+    "sh_b03": {
+      "sfx": "cold_open_boom",
+      "actionSfx": [],
+      "pulse": 114
+    },
+    "sh_b04": {
+      "sfx": "radio_squelch",
+      "actionSfx": [
+        {
+          "sfx": "static_beep",
+          "offsetSec": 1.1
+        }
+      ],
+      "pulse": 118
+    },
+    "sh_b05": {
+      "sfx": "radio_squelch",
+      "actionSfx": [],
+      "pulse": 122
+    },
+    "sh_b06": {
+      "sfx": "heartbeat",
+      "actionSfx": [],
+      "pulse": 124
+    },
+    "sh_b07": {
+      "sfx": "creak",
+      "actionSfx": [],
+      "pulse": 120
+    },
+    "sh_b08": {
+      "sfx": "radio_squelch",
+      "actionSfx": [],
+      "pulse": 122
+    },
+    "sh_b09": {
+      "sfx": "whisper_burst",
+      "actionSfx": [],
+      "pulse": 124
+    },
+    "sh_b10": {
+      "sfx": "bolt_latch",
+      "actionSfx": [],
+      "pulse": 112
+    },
+    "sh_b11": {
+      "sfx": "cold_open_boom",
+      "actionSfx": [],
+      "pulse": 132,
+      "audioMode": "silence_vacuum"
+    },
+    "sh_b12": {
+      "sfx": "heavy_footsteps",
+      "actionSfx": [],
+      "pulse": 134
+    },
+    "sh_b13": {
+      "sfx": "bang",
+      "actionSfx": [
+        {
+          "sfx": "bang",
+          "offsetSec": 0.95
+        },
+        {
+          "sfx": "bang",
+          "offsetSec": 1.82
+        }
+      ],
+      "pulse": 138
+    },
+    "sh_b14a": {
+      "sfx": "latch_unlock",
+      "actionSfx": [],
+      "pulse": 140
+    },
+    "sh_b14b": {
+      "sfx": "sting",
+      "actionSfx": [],
+      "pulse": 142,
+      "audioMode": "hush_drop"
+    },
+    "sh_b15": {
+      "sfx": "countdown_tick",
+      "actionSfx": [],
+      "pulse": 136
+    }
+  }
+}

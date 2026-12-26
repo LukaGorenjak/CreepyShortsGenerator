@@ -76,6 +76,9 @@
 
   async function exportWebCodecsMp4(opts) {
     const { timeline, startSec, endSec, filename, renderFrameAt, voiceMap, audioOpts, onProgress } = opts;
+    if (global.HorrorShiftScenes && global.HorrorShiftScenes.whenReady) {
+      await global.HorrorShiftScenes.whenReady();
+    }
     const mod = await loadMp4Muxer();
     const videoCodec = await pickSupportedVideoCodec();
     if (!mod || !videoCodec) return null;

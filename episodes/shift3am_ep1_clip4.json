@@ -1,0 +1,435 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "hudUnitLabel": "TOWER 04",
+  "episodeNumber": 1,
+  "episodeTitle": "FIRE WATCHTOWER \u00d7 RADIO USES YOUR VOICE",
+  "clipIndex": 4,
+  "totalClips": 5,
+  "clipTitle": "RANGE TRAP",
+  "title": "3 AM Shift: Fire Watchtower \u00d7 Radio Uses Your Voice",
+  "description": "YOUR 3 A.M. SHIFT spun: FIRE WATCHTOWER \u00d7 RADIO USES YOUR VOICE. 120 feet up, one iron ladder down\u2014and Channel 7 just peaked within 20 feet. A: Barricade Door or B: Hatch \u2192 Ladder? Spin next shift in the comments! #BehindTheLatch #horrortok #scarystories #analoghorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    20,
+    28
+  ],
+  "droneFreqHz": 38,
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+    "bgHex": "#05070e",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.6,
+    "grainOpacity": 0.035
+  },
+  "clockStart": [
+    3,
+    0,
+    21
+  ],
+  "hudMode": "pulse",
+  "hudStart": 128,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "appearance": null
+    },
+    {
+      "id": "radio_you",
+      "name": "CH 07 (YOU?)",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Calm, slightly flat VHF radio voice mimicking the lookout's own cadence through crackling static",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.75,
+        "style": 0.16,
+        "speed": 0.96
+      },
+      "appearance": null
+    },
+    {
+      "id": "door_voice",
+      "name": "OUTSIDE DOOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Hushed, uncomfortably calm voice right outside the steel watchtower door in howling night wind",
+      "elevenLabsSettings": {
+        "stability": 0.52,
+        "similarity_boost": 0.78,
+        "style": 0.2,
+        "speed": 0.88
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#1e293b",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "classic"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "sh_b09",
+      "dur": 2.8,
+      "scene": "shift_radio_macro",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_radio_macro",
+      "cast": [],
+      "speakerCharacterId": "radio_you",
+      "speakerTag": "CH 07 (YOU?)",
+      "rule": "",
+      "highlightColor": "#38BDF8",
+      "text": "It's me. Stay inside. Bolt the door.",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.75,
+        "style": 0.16,
+        "speed": 0.96
+      },
+      "elevenLabsPromptText": "It's me. Stay inside. Bolt the door.",
+      "environment": {
+        "type": "small_room",
+        "label": "Lookout Cab \u2014 VHF Radio Desk"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "whisper_burst",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 124,
+      "sceneProps": {
+        "preset": "rx_crimson_macro"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_radio_macro",
+          "sceneProps": {
+            "preset": "rx_crimson_macro"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "shift_cab_door",
+          "sceneProps": {}
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "ALT",
+          "value": "120 FT",
+          "tone": "warn"
+        },
+        {
+          "label": "CH 07",
+          "value": "LIVE",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "ORDER",
+        "value": "BOLT DOOR",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "sh_b10",
+      "dur": 2.8,
+      "scene": "shift_cab_door",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_cab_door",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#4ADE80",
+      "text": "You slam the brass deadbolt shut. Breathe.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "You slam the brass deadbolt shut. Breathe.",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "Lookout Cab \u2014 Steel Catwalk Door"
+      },
+      "cameraMove": "crouch_peek",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "bolt_latch",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 112,
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_cab_door",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.6,
+          "scene": "shift_cab_door",
+          "sceneProps": {},
+          "zoom": [
+            1.08,
+            1.18
+          ]
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "ALT",
+          "value": "120 FT",
+          "tone": "warn"
+        },
+        {
+          "label": "DOOR",
+          "value": "BOLTED",
+          "tone": "ok"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "DEADBOLT",
+        "value": "LOCKED",
+        "tone": "ok"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "sh_b11",
+      "dur": 2.8,
+      "scene": "shift_radio_macro",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_radio_macro",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Wait. Why is the signal maxed out?",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "Wait. Why is the signal maxed out?",
+      "environment": {
+        "type": "small_room",
+        "label": "Lookout Cab \u2014 VHF Radio Desk"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "cold_open_boom",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 132,
+      "sceneProps": {
+        "preset": "signal_max"
+      },
+      "audioMode": "silence_vacuum",
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "SIGNAL",
+          "value": "5/5",
+          "tone": "danger"
+        },
+        {
+          "label": "RANGE",
+          "value": "<20 FT",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "CH 07",
+        "value": "PEAK",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "sh_b12",
+      "dur": 2.8,
+      "scene": "shift_watchtower_stairs",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_watchtower_stairs",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "That frequency only peaks within twenty feet.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "That frequency only peaks within twenty feet.",
+      "environment": {
+        "type": "stairwell",
+        "label": "Exterior Wet Iron Ladder Cage"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "heavy_footsteps",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 134,
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_watchtower_stairs",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.56,
+          "scene": "shift_watchtower_stairs",
+          "sceneProps": {},
+          "zoom": [
+            1.08,
+            1.2
+          ]
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "SIGNAL",
+          "value": "5/5",
+          "tone": "danger"
+        },
+        {
+          "label": "RANGE",
+          "value": "<20 FT",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "LADDER",
+        "value": "<20 FT",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab"
+}

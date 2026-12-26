@@ -302,6 +302,9 @@
   // Designed specifically for unbiased Dual Blind Critic multimodal inspection!
   async function exportCriticContactSheets(timeline, renderFrameAt, prefix) {
     ensureCanvas();
+    if (global.HorrorShiftScenes && global.HorrorShiftScenes.whenReady) {
+      await global.HorrorShiftScenes.whenReady();
+    }
     const beats = timeline.beats || [];
     const cols = 3, rows = 3;
     const perSheet = cols * rows;

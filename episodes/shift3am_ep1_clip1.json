@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "hudUnitLabel": "TOWER 04",
+  "episodeNumber": 1,
+  "episodeTitle": "FIRE WATCHTOWER \u00d7 RADIO USES YOUR VOICE",
+  "clipIndex": 1,
+  "totalClips": 5,
+  "clipTitle": "DUAL-REEL ROULETTE",
+  "title": "3 AM Shift: Fire Watchtower \u00d7 Radio Uses Your Voice",
+  "description": "YOUR 3 A.M. SHIFT spun: FIRE WATCHTOWER \u00d7 RADIO USES YOUR VOICE. 120 feet up, one iron ladder down\u2014and Channel 7 just peaked within 20 feet. A: Barricade Door or B: Hatch \u2192 Ladder? Spin next shift in the comments! #BehindTheLatch #horrortok #scarystories #analoghorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    5,
+    7
+  ],
+  "droneFreqHz": 44,
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+    "bgHex": "#05070e",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.6,
+    "grainOpacity": 0.035
+  },
+  "clockStart": [
+    3,
+    0,
+    0
+  ],
+  "hudMode": "pulse",
+  "hudStart": 122,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "appearance": null
+    },
+    {
+      "id": "radio_you",
+      "name": "CH 07 (YOU?)",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Calm, slightly flat VHF radio voice mimicking the lookout's own cadence through crackling static",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.75,
+        "style": 0.16,
+        "speed": 0.96
+      },
+      "appearance": null
+    },
+    {
+      "id": "door_voice",
+      "name": "OUTSIDE DOOR",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Hushed, uncomfortably calm voice right outside the steel watchtower door in howling night wind",
+      "elevenLabsSettings": {
+        "stability": 0.52,
+        "similarity_boost": 0.78,
+        "style": 0.2,
+        "speed": 0.88
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#1e293b",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "classic"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "sh_b01",
+      "dur": 1.9,
+      "scene": "shift_roulette_spin",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_roulette_spin",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Your three a.m. shift: Fire Watchtower.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "Your three a.m. shift: Fire Watchtower.",
+      "environment": {
+        "type": "corridor",
+        "label": "3 A.M. Shift Containment Reel Bay"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ],
+      "sfx": "roulette_spin_lock",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 118,
+      "sceneProps": {
+        "phase": "job",
+        "target": "fire_watchtower",
+        "headerText": "YOUR 3 A.M. SHIFT",
+        "lockText": "FIRE WATCHTOWER"
+      },
+      "dreadHold": true,
+      "captionMode": "punch",
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    {
+      "id": "sh_b02",
+      "dur": 1.9,
+      "scene": "shift_roulette_spin",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_roulette_spin",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "What goes wrong? The radio uses your voice.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "What goes wrong? The radio uses your voice.",
+      "environment": {
+        "type": "corridor",
+        "label": "3 A.M. Shift Containment Reel Bay"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ],
+      "sfx": "roulette_spin_lock",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 126,
+      "sceneProps": {
+        "phase": "event",
+        "target": "radio_voice",
+        "headerText": "WHAT GOES WRONG",
+        "lockText": "LOCKED IN.",
+        "comboLabel": "WATCHTOWER \u00d7 RADIO VOICE"
+      },
+      "dreadHold": true,
+      "captionMode": "punch",
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab"
+}

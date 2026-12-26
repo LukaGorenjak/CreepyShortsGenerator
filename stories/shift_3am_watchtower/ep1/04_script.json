@@ -1,0 +1,440 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "DUAL-REEL ROULETTE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "sh_b01",
+          "dur": 1.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Your three a.m. shift: Fire Watchtower.",
+          "visualNote": "v7.0 shift_roulette_spin",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        },
+        {
+          "id": "sh_b02",
+          "dur": 1.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "What goes wrong? The radio uses your voice.",
+          "visualNote": "v7.0 shift_roulette_spin",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CHANNEL 07",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "sh_b03",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "120 feet up. One iron ladder down.",
+          "visualNote": "v7.0 shift_watchtower_ext",
+          "hudCounters": [
+            {
+              "label": "ALT",
+              "value": "120 FT",
+              "tone": "warn"
+            },
+            {
+              "label": "CH 07",
+              "value": "LIVE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SHIFT",
+            "value": "3:00 A.M.",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "sh_b04",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Three a.m. Channel seven crackles open. Static.",
+          "visualNote": "v7.0 shift_cab_desk",
+          "hudCounters": [
+            {
+              "label": "ALT",
+              "value": "120 FT",
+              "tone": "warn"
+            },
+            {
+              "label": "CH 07",
+              "value": "LIVE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "RADIO",
+            "value": "STATIC",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "sh_b05",
+          "dur": 2.7,
+          "speakerCharacterId": "radio_you",
+          "speakerTag": "CH 07 (YOU?)",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Don't look out the north window.",
+          "visualNote": "v7.0 shift_radio_macro",
+          "hudCounters": [
+            {
+              "label": "ALT",
+              "value": "120 FT",
+              "tone": "warn"
+            },
+            {
+              "label": "CH 07",
+              "value": "LIVE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "RX SIGNAL",
+            "value": "UNKNOWN",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE TEST",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "sh_b06",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "It's your own voice. Same breath. Calm.",
+          "visualNote": "v7.0 shift_cab_desk",
+          "hudCounters": [
+            {
+              "label": "ALT",
+              "value": "120 FT",
+              "tone": "warn"
+            },
+            {
+              "label": "CH 07",
+              "value": "LIVE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "VOICE ID",
+            "value": "MATCH",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "sh_b07",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You scan the dark pines below. Empty.",
+          "visualNote": "v7.0 shift_north_window",
+          "hudCounters": [
+            {
+              "label": "ALT",
+              "value": "120 FT",
+              "tone": "warn"
+            },
+            {
+              "label": "CH 07",
+              "value": "LIVE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "NORTH LINE",
+            "value": "EMPTY",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "sh_b08",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You press transmit. Who's on channel seven?",
+          "visualNote": "v7.0 shift_radio_macro",
+          "hudCounters": [
+            {
+              "label": "ALT",
+              "value": "120 FT",
+              "tone": "warn"
+            },
+            {
+              "label": "CH 07",
+              "value": "LIVE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "TX MIC",
+            "value": "HOT",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "RANGE TRAP",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "sh_b09",
+          "dur": 2.8,
+          "speakerCharacterId": "radio_you",
+          "speakerTag": "CH 07 (YOU?)",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "It's me. Stay inside. Bolt the door.",
+          "visualNote": "v7.0 shift_radio_macro",
+          "hudCounters": [
+            {
+              "label": "ALT",
+              "value": "120 FT",
+              "tone": "warn"
+            },
+            {
+              "label": "CH 07",
+              "value": "LIVE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "ORDER",
+            "value": "BOLT DOOR",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "sh_b10",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#4ADE80",
+          "text": "You slam the brass deadbolt shut. Breathe.",
+          "visualNote": "v7.0 shift_cab_door",
+          "hudCounters": [
+            {
+              "label": "ALT",
+              "value": "120 FT",
+              "tone": "warn"
+            },
+            {
+              "label": "DOOR",
+              "value": "BOLTED",
+              "tone": "ok"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DEADBOLT",
+            "value": "LOCKED",
+            "tone": "ok"
+          }
+        },
+        {
+          "id": "sh_b11",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Wait. Why is the signal maxed out?",
+          "visualNote": "v7.0 shift_radio_macro",
+          "hudCounters": [
+            {
+              "label": "SIGNAL",
+              "value": "5/5",
+              "tone": "danger"
+            },
+            {
+              "label": "RANGE",
+              "value": "<20 FT",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CH 07",
+            "value": "PEAK",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "sh_b12",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "That frequency only peaks within twenty feet.",
+          "visualNote": "v7.0 shift_watchtower_stairs",
+          "hudCounters": [
+            {
+              "label": "SIGNAL",
+              "value": "5/5",
+              "tone": "danger"
+            },
+            {
+              "label": "RANGE",
+              "value": "<20 FT",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LADDER",
+            "value": "<20 FT",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "OUTSIDE & VOTE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "sh_b13",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Three slow knocks hit the steel door.",
+          "visualNote": "v7.0 shift_door_breach",
+          "hudCounters": [
+            {
+              "label": "DOOR",
+              "value": "RATTLING",
+              "tone": "danger"
+            },
+            {
+              "label": "RANGE",
+              "value": "OUTSIDE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CATWALK",
+            "value": "KNOCKING",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "sh_b14a",
+          "dur": 1.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "The deadbolt clicks open.",
+          "visualNote": "v7.0 shift_door_eyes",
+          "hudCounters": [
+            {
+              "label": "DOOR",
+              "value": "AJAR",
+              "tone": "danger"
+            },
+            {
+              "label": "RANGE",
+              "value": "AT DOOR",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LATCH",
+            "value": "OPEN",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "sh_b14b",
+          "dur": 2.6,
+          "speakerCharacterId": "door_voice",
+          "speakerTag": "OUTSIDE DOOR",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "I said stay inside. Not alone.",
+          "visualNote": "v7.0 shift_door_eyes",
+          "hudCounters": [
+            {
+              "label": "DOOR",
+              "value": "OPEN",
+              "tone": "danger"
+            },
+            {
+              "label": "RANGE",
+              "value": "AT DOOR",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOOR",
+            "value": "BREACHED",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "sh_b15",
+          "dur": 6.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. Do you survive your shift?",
+          "visualNote": "v7.0 shift_dilemma_backdrop",
+          "dreadHold": true,
+          "hideCornerHud": true
+        }
+      ]
+    }
+  ]
+}

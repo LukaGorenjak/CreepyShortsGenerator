@@ -15,6 +15,8 @@ JS_ORDER = [
     'art_scenes_carwash.js',
     'art_scenes_fitting.js',
     'art_scenes_frontdoor.js',
+    'art_images_shift.js',
+    'art_scenes_shift.js',
     'art_scenes.js',
     'three_textures_rig.js',
     'three_action_engine.js',
@@ -69,7 +71,7 @@ if series_eps:
         'episodes': series_eps,
     })
 
-STORY_PRIORITY = {'frontdoor142': 0, 'fittingroom6': 1, 'carwashbay3': 2, 'lockerbay14': 3, 'flat4b': 4, 'nightbus': 5}
+STORY_PRIORITY = {'shift3am': 0, 'frontdoor142': 1, 'fittingroom6': 2, 'carwashbay3': 3, 'lockerbay14': 4, 'flat4b': 5, 'nightbus': 6}
 stories_catalog.sort(key=lambda s: (STORY_PRIORITY.get(s['id'], 99), s['id']))
 
 stories_embedded = json.dumps(stories_catalog).replace('</', '<\\/')
@@ -85,7 +87,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEHIND THE LATCH — Horror Shorts Studio v6.0</title>
+  <title>BEHIND THE LATCH — Horror Shorts Studio v7.0</title>
   <style>
     :root {{
       --bg: #060911;

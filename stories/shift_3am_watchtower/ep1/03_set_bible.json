@@ -1,0 +1,32 @@
+{
+  "locations": {
+    "roulette_lab": {
+      "type": "corridor",
+      "label": "3 A.M. Shift Containment Reel Bay"
+    },
+    "tower_ext": {
+      "type": "alley_street",
+      "label": "Forestry Fire Watchtower \u2014 120 ft"
+    },
+    "cab_desk": {
+      "type": "small_room",
+      "label": "Lookout Cab \u2014 VHF Radio Desk"
+    },
+    "cab_window": {
+      "type": "small_room",
+      "label": "Lookout Cab \u2014 North Window"
+    },
+    "cab_door": {
+      "type": "threshold_peephole",
+      "label": "Lookout Cab \u2014 Steel Catwalk Door"
+    },
+    "ladder_cage": {
+      "type": "stairwell",
+      "label": "Exterior Wet Iron Ladder Cage"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split A/B Survival Dilemma Backdrop"
+    }
+  }
+}

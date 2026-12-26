@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "schemaVersion": "4.0",
+  "clips": 5,
+  "beats": 16,
+  "totalDuration": 45.1,
+  "totalWords": 107,
+  "totalShots": 27,
+  "avgShotSec": 1.67,
+  "kineticBeats": 16,
+  "cutaways": 0,
+  "lightingPresetsUsed": [
+    "bus_cabin_amber",
+    "emergency_red",
+    "moonlit_fog",
+    "sodium_hall"
+  ],
+  "errors": []
+}

@@ -2639,11 +2639,12 @@
 
   function drawScene(ctx, beat, clip, beatProgress, globalTime) {
     const scene = beat.cutaway2d || beat.scene || beat.fallbackScene || 'hallway_dark';
-    const handledStorage = !!(global.HorrorStorageScenes && global.HorrorStorageScenes.drawStorageScene(ctx, scene, beat, clip, beatProgress, globalTime));
-    const handledCarWash = !handledStorage && !!(global.HorrorCarWashScenes && global.HorrorCarWashScenes.drawCarWashScene(ctx, scene, beat, clip, beatProgress, globalTime));
-    const handledFitting = !handledStorage && !handledCarWash && !!(global.HorrorFittingScenes && global.HorrorFittingScenes.drawFittingScene(ctx, scene, beat, clip, beatProgress, globalTime));
-    const handledFrontDoor = !handledStorage && !handledCarWash && !handledFitting && !!(global.HorrorFrontDoorScenes && global.HorrorFrontDoorScenes.drawFrontDoorScene(ctx, scene, beat, clip, beatProgress, globalTime));
-    if (!handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor) {
+    const handledShift = !!(global.HorrorShiftScenes && global.HorrorShiftScenes.drawShiftScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    const handledStorage = !handledShift && !!(global.HorrorStorageScenes && global.HorrorStorageScenes.drawStorageScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    const handledCarWash = !handledShift && !handledStorage && !!(global.HorrorCarWashScenes && global.HorrorCarWashScenes.drawCarWashScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    const handledFitting = !handledShift && !handledStorage && !handledCarWash && !!(global.HorrorFittingScenes && global.HorrorFittingScenes.drawFittingScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    const handledFrontDoor = !handledShift && !handledStorage && !handledCarWash && !handledFitting && !!(global.HorrorFrontDoorScenes && global.HorrorFrontDoorScenes.drawFrontDoorScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    if (!handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor) {
       switch (scene) {
         case 'building_grid_counter':
           drawBuildingGridCounter(ctx, beat, clip, beatProgress, globalTime);
