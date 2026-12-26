@@ -1,0 +1,442 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "DUAL-REEL ROULETTE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "gs_b01",
+          "dur": 1.45,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Your three a.m. shift: a twenty-four-hour gas station.",
+          "visualNote": "v7.0 shift_roulette_spin",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        },
+        {
+          "id": "gs_b02",
+          "dur": 1.55,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "What goes wrong? Someone is already locked inside.",
+          "visualNote": "v7.0 shift_roulette_spin",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "NIGHT LOCK",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "gs_b03",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "It's three a.m. Front doors deadbolted.",
+          "visualNote": "v7.0 shift_gas_ext",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "STAFF",
+              "value": "1 SOLO",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SHIFT",
+            "value": "3:00 A.M.",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gs_b04",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Nobody's walked in for two hours.",
+          "visualNote": "v7.0 shift_gas_counter",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "STAFF",
+              "value": "1 SOLO",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STORE",
+            "value": "EMPTY",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "gs_b05",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "The door counter blinks: two inside.",
+          "visualNote": "v7.0 shift_gas_door_sensor",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "INSIDE",
+              "value": "2 ???",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SENSOR",
+            "value": "ALERT",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "AISLE CHECK",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "gs_b06",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Empty snack aisles. Nobody in sight.",
+          "visualNote": "v7.0 shift_gas_aisle",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "INSIDE",
+              "value": "2 ???",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "AISLE 3",
+            "value": "SCANNING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gs_b07",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#4ADE80",
+          "text": "Just buzzing fluorescents. Cold cooler hum.",
+          "visualNote": "v7.0 shift_gas_cooler_wall",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "AISLES",
+              "value": "EMPTY",
+              "tone": "ok"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "AISLES",
+            "value": "CLEAR",
+            "tone": "ok"
+          }
+        },
+        {
+          "id": "gs_b08",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "A motion chime rings behind you.",
+          "visualNote": "v7.0 shift_gas_counter",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "CAM 4",
+              "value": "MOTION",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CHIME",
+            "value": "TRIGGERED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "CAM FOUR",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "gs_b09",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Not front entry. Backroom Cam Four.",
+          "visualNote": "v7.0 shift_gas_cctv_monitor",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "CAM 4",
+              "value": "MOTION",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "ALERT",
+            "value": "CAM 4",
+            "tone": "danger"
+          },
+          "hideCornerHud": true
+        },
+        {
+          "id": "gs_b10",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "The stockroom has zero outside exits.",
+          "visualNote": "v7.0 shift_gas_staff_door",
+          "hudCounters": [
+            {
+              "label": "BACK EXIT",
+              "value": "NONE",
+              "tone": "danger"
+            },
+            {
+              "label": "CAM 4",
+              "value": "LIVE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BACK DOOR",
+            "value": "CLOSED",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gs_b11",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "He's staring straight into Cam Four.",
+          "visualNote": "v7.0 shift_gas_cam4_figure",
+          "hudCounters": [
+            {
+              "label": "BACK EXIT",
+              "value": "NONE",
+              "tone": "danger"
+            },
+            {
+              "label": "CAM 4",
+              "value": "LIVE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAM 4",
+            "value": "WATCHING",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "gs_b12",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Wet palm presses the cooler glass.",
+          "visualNote": "v7.0 shift_gas_cooler_hand",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "COOLER",
+              "value": "BREACHED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "COOLER",
+            "value": "INSIDE",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "LOCKED IN & VOTE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "gs_b13",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "He hid inside. Since one a.m.",
+          "visualNote": "v7.0 shift_gas_staff_door",
+          "hudCounters": [
+            {
+              "label": "SHIFT",
+              "value": "3 HRS",
+              "tone": "warn"
+            },
+            {
+              "label": "HANDLE",
+              "value": "TURNING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STOCKROOM",
+            "value": "TURNING",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "gs_b14a",
+          "dur": 2.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "The steel stockroom door creaks open.",
+          "visualNote": "v7.0 shift_gas_door_ajar",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "DOOR",
+              "value": "AJAR",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STOCKROOM",
+            "value": "CREAKING",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "gs_b14b",
+          "dur": 3.5,
+          "speakerCharacterId": "intruder",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Thanks for locking the front door.",
+          "visualNote": "v7.0 shift_gas_door_open",
+          "hudCounters": [
+            {
+              "label": "FRONT",
+              "value": "LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "DOOR",
+              "value": "OPEN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STOCKROOM",
+            "value": "OPEN",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "gs_b15",
+          "dur": 6.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. What do you do to survive?",
+          "visualNote": "v7.0 shift_gas_dilemma_backdrop",
+          "dreadHold": true,
+          "hideCornerHud": true
+        }
+      ]
+    }
+  ]
+}

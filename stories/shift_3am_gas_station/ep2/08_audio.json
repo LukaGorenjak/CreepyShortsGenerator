@@ -1,0 +1,121 @@
+{
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 42
+    },
+    "3": {
+      "droneFreqHz": 40
+    },
+    "4": {
+      "droneFreqHz": 38
+    },
+    "5": {
+      "droneFreqHz": 36
+    }
+  },
+  "beats": {
+    "gs_b01": {
+      "sfx": "roulette_spin_lock",
+      "actionSfx": [],
+      "pulse": 118
+    },
+    "gs_b02": {
+      "sfx": "roulette_spin_lock",
+      "actionSfx": [],
+      "pulse": 126
+    },
+    "gs_b03": {
+      "sfx": "cold_open_boom",
+      "actionSfx": [
+        {
+          "sfx": "bolt_latch",
+          "offsetSec": 0.95
+        }
+      ],
+      "pulse": 112
+    },
+    "gs_b04": {
+      "sfx": "buzz",
+      "actionSfx": [],
+      "pulse": 114
+    },
+    "gs_b05": {
+      "sfx": "static_beep",
+      "actionSfx": [],
+      "pulse": 122
+    },
+    "gs_b06": {
+      "sfx": "heavy_footsteps",
+      "actionSfx": [],
+      "pulse": 118
+    },
+    "gs_b07": {
+      "sfx": "creak",
+      "actionSfx": [],
+      "pulse": 110
+    },
+    "gs_b08": {
+      "sfx": "store_chime",
+      "actionSfx": [],
+      "pulse": 128
+    },
+    "gs_b09": {
+      "sfx": "crt_alert_buzz",
+      "actionSfx": [
+        {
+          "sfx": "cold_open_boom",
+          "offsetSec": 1.1
+        }
+      ],
+      "pulse": 130
+    },
+    "gs_b10": {
+      "sfx": "heartbeat",
+      "actionSfx": [],
+      "pulse": 126
+    },
+    "gs_b11": {
+      "sfx": "cold_open_boom",
+      "actionSfx": [],
+      "pulse": 134
+    },
+    "gs_b12": {
+      "sfx": "glass_thump",
+      "actionSfx": [],
+      "pulse": 136
+    },
+    "gs_b13": {
+      "sfx": "handle_turn",
+      "actionSfx": [
+        {
+          "sfx": "bolt_latch",
+          "offsetSec": 1.15
+        },
+        {
+          "sfx": "handle_turn",
+          "offsetSec": 1.95
+        }
+      ],
+      "pulse": 138
+    },
+    "gs_b14a": {
+      "sfx": "metal_hinge_creak",
+      "actionSfx": [],
+      "pulse": 140
+    },
+    "gs_b14b": {
+      "sfx": "sting",
+      "actionSfx": [],
+      "pulse": 142,
+      "audioMode": "hush_drop"
+    },
+    "gs_b15": {
+      "sfx": "countdown_tick",
+      "actionSfx": [],
+      "pulse": 136
+    }
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "hudUnitLabel": "HIGHWAY 19",
+  "episodeNumber": 2,
+  "episodeTitle": "24H GAS STATION \u00d7 SOMEONE ALREADY INSIDE",
+  "clipIndex": 3,
+  "totalClips": 5,
+  "clipTitle": "AISLE CHECK",
+  "title": "3 AM Shift: 24H Gas Station \u00d7 Someone Already Inside",
+  "description": "YOUR 3 A.M. SHIFT spun: 24H GAS STATION \u00d7 SOMEONE ALREADY INSIDE. You deadbolted the front doors at 3:00 a.m. \u2014 then the door counter blinked INSIDE: 2. A: Sprint to Front or B: Hit Panic Button? Spin next shift in the comments! #BehindTheLatch #3AMShift #AnalogHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    15,
+    21
+  ],
+  "droneFreqHz": 40,
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+    "bgHex": "#05070e",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.58,
+    "grainOpacity": 0.035
+  },
+  "clockStart": [
+    3,
+    0,
+    11
+  ],
+  "hudMode": "pulse",
+  "hudStart": 118,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "appearance": null
+    },
+    {
+      "id": "intruder",
+      "name": "STOCKROOM",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Calm, overly polite, unhurried hushed voice echoing softly from the tiled convenience-store backroom threshold",
+      "elevenLabsSettings": {
+        "stability": 0.54,
+        "similarity_boost": 0.8,
+        "style": 0.18,
+        "speed": 0.9
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#111827",
+        "expression": "grin",
+        "accessory": "hood",
+        "eyeBags": true,
+        "bloodshot": false,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "uncanny"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "gs_b06",
+      "dur": 2.6,
+      "scene": "shift_gas_aisle",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_aisle",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Empty snack aisles. Nobody in sight.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "Empty snack aisles. Nobody in sight.",
+      "environment": {
+        "type": "corridor",
+        "label": "24H Gas Station \u2014 Fluorescent Snack Aisle & Coolers"
+      },
+      "cameraMove": "handheld_walk",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "heavy_footsteps",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 118,
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_aisle",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.56,
+          "scene": "shift_gas_aisle",
+          "sceneProps": {},
+          "zoom": [
+            1.07,
+            1.16
+          ]
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "FRONT",
+          "value": "LOCKED",
+          "tone": "warn"
+        },
+        {
+          "label": "INSIDE",
+          "value": "2 ???",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "AISLE 3",
+        "value": "SCANNING",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gs_b07",
+      "dur": 2.5,
+      "scene": "shift_gas_cooler_wall",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_cooler_wall",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#4ADE80",
+      "text": "Just buzzing fluorescents. Cold cooler hum.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "Just buzzing fluorescents. Cold cooler hum.",
+      "environment": {
+        "type": "corridor",
+        "label": "24H Gas Station \u2014 Fluorescent Snack Aisle & Coolers"
+      },
+      "cameraMove": "window_pan_reflection",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "creak",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 110,
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_cooler_wall",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.55,
+          "scene": "shift_gas_cooler_wall",
+          "sceneProps": {},
+          "zoom": [
+            1.06,
+            1.13
+          ]
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "FRONT",
+          "value": "LOCKED",
+          "tone": "warn"
+        },
+        {
+          "label": "AISLES",
+          "value": "EMPTY",
+          "tone": "ok"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "AISLES",
+        "value": "CLEAR",
+        "tone": "ok"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gs_b08",
+      "dur": 2.5,
+      "scene": "shift_gas_counter",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_counter",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "A motion chime rings behind you.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "A motion chime rings behind you.",
+      "environment": {
+        "type": "corridor",
+        "label": "24H Gas Station \u2014 Fluorescent Snack Aisle & Coolers"
+      },
+      "cameraMove": "whip_pan_behind",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "store_chime",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 128,
+      "sceneProps": {
+        "preset": "chime_snap"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_counter",
+          "sceneProps": {
+            "preset": "chime_snap"
+          }
+        },
+        {
+          "at": 0.58,
+          "scene": "shift_gas_counter",
+          "sceneProps": {
+            "preset": "chime_snap"
+          },
+          "zoom": [
+            1.06,
+            1.15
+          ]
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "FRONT",
+          "value": "LOCKED",
+          "tone": "warn"
+        },
+        {
+          "label": "CAM 4",
+          "value": "MOTION",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "CHIME",
+        "value": "TRIGGERED",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab"
+}

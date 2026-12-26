@@ -59,7 +59,7 @@
   const EVENT_CARDS = [
     { id: 'door_unlocks', key: 'evt_door_unlocks', label: 'DOOR UNLOCKS', sub: 'FROM OUTSIDE' },
     { id: 'power_out', key: 'evt_power_out', label: 'POWER OUT', sub: 'ZERO BACKUP' },
-    { id: 'someone_inside', key: 'evt_someone_inside', label: 'SOMEONE INSIDE', sub: 'ALREADY WAITING' },
+    { id: 'someone_inside', key: 'evt_someone_inside', label: 'SOMEONE INSIDE', sub: 'UNACCOUNTED FOR' },
     { id: 'radio_voice', key: 'evt_radio_voice', label: 'RADIO VOICE', sub: 'USES YOUR VOICE' },
   ].filter(c => !!images[c.key]);
 
@@ -78,6 +78,8 @@
     const shakeY = o.shakeY ?? 0;
     const bright = o.brightness ?? 1.0;
     const flipY = !!o.flipY;
+    const flipX = !!o.flipX;
+    const rot = o.rotateRad ?? 0;
 
     if (!img || !img.complete || !img.naturalWidth) {
       const fg = ctx.createLinearGradient(0, 0, 0, H);
@@ -102,15 +104,21 @@
     dy = clamp(dy, H - drawH, 0);
 
     ctx.save();
+    if (rot) {
+      ctx.translate(W * 0.5, H * 0.5);
+      ctx.rotate(rot);
+      ctx.scale(1.10, 1.10);
+      ctx.translate(-W * 0.5, -H * 0.5);
+    }
     if (bright !== 1.0 || o.contrast || o.saturate !== undefined) {
       const ctr = o.contrast ?? 1.0;
       const sat = o.saturate ?? 1.0;
       ctx.filter = `brightness(${bright}) contrast(${ctr}) saturate(${sat})`;
     }
-    if (flipY) {
-      ctx.translate(0, H);
-      ctx.scale(1, -1);
-      ctx.drawImage(img, dx, H - (dy + drawH), drawW, drawH);
+    if (flipX || flipY) {
+      ctx.translate(flipX ? W : 0, flipY ? H : 0);
+      ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+      ctx.drawImage(img, flipX ? (W - (dx + drawW)) : dx, flipY ? (H - (dy + drawH)) : dy, drawW, drawH);
     } else {
       ctx.drawImage(img, dx, dy, drawW, drawH);
     }
@@ -118,7 +126,10 @@
     ctx.restore();
 
     return {
-      toCanvas: (u, v) => ({ x: dx + u * drawW, y: flipY ? (dy + (1 - v) * drawH) : (dy + v * drawH) }),
+      toCanvas: (u, v) => ({
+        x: flipX ? (dx + (1 - u) * drawW) : (dx + u * drawW),
+        y: flipY ? (dy + (1 - v) * drawH) : (dy + v * drawH),
+      }),
       drawW, drawH, dx, dy,
     };
   }
@@ -274,15 +285,15 @@
     }
     drawDriftingMist(ctx, gt, 1220, 200, 0.08, '220,38,38');
 
-    // 2. Pod bay slightly larger & lower so vertical balance feels lush
-    const railTopY = 406;
-    const railBotY = 1044;
-    const cardW = 416;
-    const cardH = 568;
+    // 2. Pod bay vertically balanced so locked banner + combo pill + footer all stay cleanly above y=1220!
+    const railTopY = 382;
+    const railBotY = 984;
+    const cardW = 412;
+    const cardH = 536;
     const gap = 30;
     const stride = cardW + gap;
     const bayCenterX = 540;
-    const cardY = 442;
+    const cardY = 414;
 
     const railG = ctx.createLinearGradient(0, railTopY - 8, 0, railTopY + 12);
     railG.addColorStop(0, '#090c14');
@@ -292,10 +303,10 @@
     ctx.fillRect(0, railTopY - 8, W, 18);
     ctx.fillRect(0, railBotY - 8, W, 18);
     ctx.fillStyle = 'rgba(239,68,68,0.18)';
-    ctx.fillRect(0, 400, W, 5);
-    ctx.fillRect(0, 1052, W, 5);
+    ctx.fillRect(0, railTopY - 12, W, 5);
+    ctx.fillRect(0, railBotY + 8, W, 5);
 
-    const lockP = 0.72;
+    const lockP = 0.62;
     const locked = p >= lockP;
     const u = clamp(p / lockP, 0, 1);
     const eased = easeOutQuart(u);
@@ -311,7 +322,7 @@
 
     const firstSlot = Math.floor(curSlot) - 2;
     const lastSlot = Math.ceil(curSlot) + 2;
-    const speedBlur = u < 0.50 ? (1 - u / 0.50) : 0;
+    const speedBlur = u < 0.48 ? (1 - u / 0.48) : 0;
 
     for (let si = firstSlot; si <= lastSlot; si++) {
       const idx = ((si % deck.length) + deck.length) % deck.length;
@@ -334,7 +345,7 @@
       ctx.fillStyle = '#0b0e15';
       ctx.strokeStyle = isCenterLocked
         ? `rgba(239,68,68,${0.90 + 0.10 * Math.sin(gt * 18)})`
-        : (centerFocus > 0.6 ? 'rgba(250,204,21,0.34)' : 'rgba(148,163,184,0.38)');
+        : (centerFocus > 0.6 ? 'rgba(250,204,21,0.38)' : 'rgba(148,163,184,0.34)');
       ctx.lineWidth = isCenterLocked ? 7 : 4;
       if (isCenterLocked) {
         ctx.shadowColor = 'rgba(239,68,68,0.88)';
@@ -350,75 +361,87 @@
       ctx.roundRect(rx + 6, cardY + 6, cardW - 12, cardH - 12, 10);
       ctx.clip();
 
-      const podAlpha = 0.66 + 0.34 * centerFocus;
+      // Dimmed flanking pod photography stays visibly textured inside glass without ever clipping mid-word text!
+      const podAlpha = 0.72 + 0.28 * centerFocus;
       drawImageCoverInRect(ctx, img, rx + 6, cardY + 6, cardW - 12, cardH - 12, podAlpha);
 
       if (centerFocus < 0.85) {
-        ctx.fillStyle = `rgba(4,6,12,${(1 - centerFocus) * 0.48})`;
+        ctx.fillStyle = `rgba(6,9,18,${(1 - centerFocus) * 0.46})`;
         ctx.fillRect(rx + 6, cardY + 6, cardW - 12, cardH - 12);
       }
 
       const sheenG = ctx.createLinearGradient(rx, cardY, rx + cardW * 0.7, cardY + cardH * 0.65);
-      sheenG.addColorStop(0, 'rgba(255,255,255,0.09)');
-      sheenG.addColorStop(0.32, 'rgba(255,255,255,0.015)');
+      sheenG.addColorStop(0, 'rgba(255,255,255,0.10)');
+      sheenG.addColorStop(0.32, 'rgba(255,255,255,0.02)');
       sheenG.addColorStop(0.36, 'rgba(255,255,255,0.0)');
       sheenG.addColorStop(1, 'rgba(255,255,255,0.0)');
       ctx.fillStyle = sheenG;
       ctx.fillRect(rx + 6, cardY + 6, cardW - 12, cardH - 12);
 
-      // Top dark containment header band inside pod — 100% unobstructed by any needle!
-      const hdrG = ctx.createLinearGradient(0, cardY + 6, 0, cardY + 118);
-      hdrG.addColorStop(0, 'rgba(3,5,10,0.95)');
-      hdrG.addColorStop(0.70, 'rgba(3,5,10,0.74)');
-      hdrG.addColorStop(1, 'rgba(3,5,10,0)');
-      ctx.fillStyle = hdrG;
-      ctx.fillRect(rx + 6, cardY + 6, cardW - 12, 118);
+      // Render card title ONLY when card sits safely inside viewport (eliminates clipped 'IGHTHOUSE' / 'RADIO VOIC'!)
+      const titleAlpha = clamp((centerFocus - 0.34) / 0.38, 0, 1);
+      if (titleAlpha > 0.02) {
+        const hdrG = ctx.createLinearGradient(0, cardY + 6, 0, cardY + 132);
+        hdrG.addColorStop(0, `rgba(3,5,10,${(0.95 * titleAlpha).toFixed(3)})`);
+        hdrG.addColorStop(0.72, `rgba(3,5,10,${(0.74 * titleAlpha).toFixed(3)})`);
+        hdrG.addColorStop(1, 'rgba(3,5,10,0)');
+        ctx.fillStyle = hdrG;
+        ctx.fillRect(rx + 6, cardY + 6, cardW - 12, 128);
 
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.shadowColor = isCenterLocked ? 'rgba(239,68,68,0.85)' : 'rgba(255,255,255,0.42)';
-      ctx.shadowBlur = isCenterLocked ? 14 : 8;
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 32px "Montserrat", "Poppins", "Arial Black", sans-serif';
-      ctx.fillText(card.label, cx, cardY + 46, cardW - 34);
-      ctx.shadowBlur = 0;
+        ctx.save();
+        ctx.globalAlpha = titleAlpha;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = isCenterLocked ? 'rgba(239,68,68,0.85)' : 'rgba(255,255,255,0.42)';
+        ctx.shadowBlur = isCenterLocked ? 14 : 8;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 32px "Montserrat", "Poppins", "Arial Black", sans-serif';
+        ctx.fillText(card.label, cx, cardY + 42, cardW - 30);
+        ctx.shadowBlur = 0;
 
-      if (card.sub) {
-        ctx.fillStyle = isCenterLocked ? '#fca5a5' : 'rgba(226,232,240,0.88)';
-        ctx.font = '800 18px Consolas, "Courier New", monospace';
-        ctx.fillText(card.sub, cx, cardY + 78, cardW - 34);
+        if (card.sub) {
+          ctx.shadowColor = 'rgba(0,0,0,0.92)';
+          ctx.shadowBlur = 6;
+          ctx.fillStyle = isCenterLocked ? '#fef08a' : '#f1f5f9';
+          ctx.font = '900 25px Consolas, "Courier New", monospace';
+          ctx.fillText(card.sub, cx, cardY + 84, cardW - 30);
+          ctx.shadowBlur = 0;
+        }
+        ctx.restore();
       }
 
-      const btmG = ctx.createLinearGradient(0, cardY + cardH - 90, 0, cardY + cardH);
+      const btmG = ctx.createLinearGradient(0, cardY + cardH - 86, 0, cardY + cardH);
       btmG.addColorStop(0, 'rgba(0,0,0,0)');
-      btmG.addColorStop(1, 'rgba(3,4,8,0.84)');
+      btmG.addColorStop(1, 'rgba(3,4,8,0.82)');
       ctx.fillStyle = btmG;
-      ctx.fillRect(rx + 6, cardY + cardH - 90, cardW - 12, 90);
+      ctx.fillRect(rx + 6, cardY + cardH - 86, cardW - 12, 86);
 
       ctx.fillStyle = isCenterLocked ? '#ef4444' : '#f59e0b';
       ctx.beginPath();
-      ctx.arc(cx, cardY + cardH - 26, isCenterLocked ? 7 : 5, 0, Math.PI * 2);
+      ctx.arc(cx, cardY + cardH - 24, isCenterLocked ? 7 : 5, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    // Wide smooth dark side vignettes (290px!) so peeking edge cards dissolve cleanly with ZERO harsh cut letters!
-    const leftEdge = ctx.createLinearGradient(0, 0, 290, 0);
+    // Smooth 240px horizontal edge fade masks so flanking pods dissolve naturally into dark containment bay
+    const leftEdge = ctx.createLinearGradient(0, 0, 240, 0);
     leftEdge.addColorStop(0, 'rgba(4,5,9,1.0)');
-    leftEdge.addColorStop(0.52, 'rgba(4,5,9,0.92)');
+    leftEdge.addColorStop(0.42, 'rgba(4,5,9,0.86)');
+    leftEdge.addColorStop(0.75, 'rgba(4,5,9,0.34)');
     leftEdge.addColorStop(1, 'rgba(4,5,9,0)');
     ctx.fillStyle = leftEdge;
-    ctx.fillRect(0, railTopY, 290, railBotY - railTopY);
+    ctx.fillRect(0, railTopY, 240, railBotY - railTopY);
 
-    const rightEdge = ctx.createLinearGradient(W - 290, 0, W, 0);
+    const rightEdge = ctx.createLinearGradient(W - 240, 0, W, 0);
     rightEdge.addColorStop(0, 'rgba(4,5,9,0)');
-    rightEdge.addColorStop(0.48, 'rgba(4,5,9,0.92)');
+    rightEdge.addColorStop(0.25, 'rgba(4,5,9,0.34)');
+    rightEdge.addColorStop(0.58, 'rgba(4,5,9,0.86)');
     rightEdge.addColorStop(1, 'rgba(4,5,9,1.0)');
     ctx.fillStyle = rightEdge;
-    ctx.fillRect(W - 290, railTopY, 290, railBotY - railTopY);
+    ctx.fillRect(W - 240, railTopY, 240, railBotY - railTopY);
     ctx.restore();
 
-    // 4. Crisp outer yellow L-shaped corner selector brackets + top/bottom triangle notches (ZERO line slicing art/text!)
+    // 4. Crisp outer yellow L-shaped corner selector brackets + top/bottom triangle notches
     const bx0 = bayCenterX - cardW * 0.5 - 10;
     const bx1 = bayCenterX + cardW * 0.5 + 10;
     const by0 = cardY - 8;
@@ -430,7 +453,6 @@
     ctx.shadowBlur = locked ? 20 : 14;
     ctx.lineWidth = 6;
     ctx.lineCap = 'square';
-    // Top-left, Top-right, Bottom-left, Bottom-right brackets
     ctx.beginPath();
     ctx.moveTo(bx0, by0 + blen); ctx.lineTo(bx0, by0); ctx.lineTo(bx0 + blen, by0);
     ctx.moveTo(bx1 - blen, by0); ctx.lineTo(bx1, by0); ctx.lineTo(bx1, by0 + blen);
@@ -438,20 +460,19 @@
     ctx.moveTo(bx1 - blen, by1); ctx.lineTo(bx1, by1); ctx.lineTo(bx1, by1 - blen);
     ctx.stroke();
 
-    // Solid inward-pointing yellow selector triangles terminating cleanly OUTSIDE card borders
     ctx.fillStyle = '#facc15';
     ctx.globalAlpha = locked ? (0.88 + 0.12 * Math.sin(gt * 18)) : 1.0;
     ctx.beginPath();
     ctx.moveTo(bayCenterX - 20, railTopY - 8);
     ctx.lineTo(bayCenterX + 20, railTopY - 8);
-    ctx.lineTo(bayCenterX, railTopY + 20);
+    ctx.lineTo(bayCenterX, railTopY + 18);
     ctx.closePath();
     ctx.fill();
 
     ctx.beginPath();
     ctx.moveTo(bayCenterX - 20, railBotY + 8);
     ctx.lineTo(bayCenterX + 20, railBotY + 8);
-    ctx.lineTo(bayCenterX, railBotY - 20);
+    ctx.lineTo(bayCenterX, railBotY - 18);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
@@ -466,7 +487,7 @@
       }
     }
 
-    // 6. Bold coral-red outlined headers + diegetic odds footer metadata
+    // 6. Bold coral-red outlined headers + unified safe-zone footer cleanly above y=1215!
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -476,24 +497,24 @@
     ctx.font = '900 58px "Montserrat", "Poppins", "Arial Black", sans-serif';
     ctx.lineWidth = 12;
     ctx.strokeStyle = '#030408';
-    ctx.strokeText(topText, bayCenterX, 342, 640);
+    ctx.strokeText(topText, bayCenterX, 326, 680);
     ctx.shadowColor = 'rgba(239,68,68,0.65)';
     ctx.shadowBlur = 18;
     ctx.fillStyle = '#ff4b4b';
-    ctx.fillText(topText, bayCenterX, 342, 640);
+    ctx.fillText(topText, bayCenterX, 326, 680);
     ctx.shadowBlur = 0;
 
     for (let pi = 0; pi < 2; pi++) {
       const px = bayCenterX + (pi === 0 ? -18 : 18);
       const on = (phase === 'job' && pi === 0) || phase === 'event';
       ctx.fillStyle = on ? '#ef4444' : 'rgba(148,163,184,0.35)';
-      ctx.beginPath(); ctx.arc(px, 384, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, 364, 6, 0, Math.PI * 2); ctx.fill();
     }
 
-    const botY = 1118;
+    const botY = 1054;
     if (!locked) {
-      const statusTxt = p >= 0.44 ? 'LOCKING IN...' : 'SPINNING...';
-      ctx.globalAlpha = 0.76 + 0.24 * Math.sin(gt * 18);
+      const statusTxt = p >= 0.38 ? 'LOCKING IN...' : 'SPINNING...';
+      ctx.globalAlpha = 0.78 + 0.22 * Math.sin(gt * 18);
       ctx.font = '900 44px Consolas, "Courier New", monospace';
       ctx.lineWidth = 9;
       ctx.strokeStyle = '#030408';
@@ -503,12 +524,12 @@
       ctx.globalAlpha = 1;
     } else {
       const slamP = clamp((p - lockP) / 0.14, 0, 1);
-      const sc = 1.32 - 0.32 * easeOutCubic(slamP);
+      const sc = 1.30 - 0.30 * easeOutCubic(slamP);
       const lockText = sp.lockText || (phase === 'event' ? 'LOCKED IN.' : deck[targetIdx].label);
       ctx.save();
       ctx.translate(bayCenterX, botY);
       ctx.scale(sc, sc);
-      ctx.font = '900 60px "Montserrat", "Poppins", "Arial Black", sans-serif';
+      ctx.font = '900 58px "Montserrat", "Poppins", "Arial Black", sans-serif';
       ctx.lineWidth = 13;
       ctx.strokeStyle = '#030408';
       ctx.strokeText(lockText, 0, 0, 620);
@@ -519,24 +540,25 @@
       ctx.restore();
 
       if (phase === 'event' && sp.comboLabel) {
-        const cw = 640;
+        const cw = 670;
         ctx.fillStyle = 'rgba(6,9,17,0.92)';
         ctx.strokeStyle = '#facc15';
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.roundRect(bayCenterX - cw / 2, 1164, cw, 54, 27);
+        ctx.roundRect(bayCenterX - cw / 2, 1096, cw, 52, 26);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#fef08a';
         ctx.font = '900 26px Consolas, "Courier New", monospace';
-        ctx.fillText(sp.comboLabel, bayCenterX, 1192, cw - 32);
+        ctx.fillText(sp.comboLabel, bayCenterX, 1123, cw - 32);
       }
     }
 
-    // Subtle diegetic monitoring metadata in dark lower area (fills bottom void purposefully)
-    ctx.fillStyle = 'rgba(203,213,225,0.48)';
-    ctx.font = '700 21px Consolas, "Courier New", monospace';
-    ctx.fillText(phase === 'event' ? 'ANOMALY DECK · @BEHINDTHELATCH' : 'SHIFT 04 · SURVIVAL ODDS: 12%', bayCenterX, 1244, 620);
+    // Unified crisp branded footer cleanly inside safe zone (y = 1190 = 62.0%, 58px above y=1248!)
+    const footerTxt = sp.footerText || '3 A.M. SHIFT ROULETTE · @BEHINDTHELATCH';
+    ctx.fillStyle = 'rgba(226,232,240,0.78)';
+    ctx.font = '800 26px Consolas, "Courier New", monospace';
+    ctx.fillText(footerTxt, bayCenterX, 1190, 740);
     ctx.restore();
   }
 
@@ -994,6 +1016,653 @@
     drawDarkVignette(ctx, 0.64, true);
   }
 
+  // --------------------------------------------------------------------------
+  // 5. EPISODE 2 — 24H GAS STATION × SOMEONE ALREADY INSIDE (11 BESPOKE PLATES)
+  // --------------------------------------------------------------------------
+  function drawGasExt(ctx, beat, p, gt) {
+    const preset = (beat.sceneProps && beat.sceneProps.preset) || 'wide_doors';
+    const isLock = preset === 'lock_close';
+    const zoom = isLock ? lerp(1.16, 1.26, p) : lerp(1.03, 1.12, p);
+    const proj = drawCoverPlate(ctx, 'gas_ext_rain', {
+      zoom,
+      focusX: isLock ? 0.52 : 0.49,
+      focusY: isLock ? 0.56 : 0.48,
+      panX: Math.sin(gt * 0.85) * 6,
+      brightness: 1.06,
+      contrast: 1.12,
+    });
+
+    // Subtle neon red forecourt glow pulsing on wet glass & asphalt
+    const neonPt = proj.toCanvas(0.24, 0.28);
+    const pulse = 0.78 + 0.22 * Math.sin(gt * 5.2);
+    const ng = ctx.createRadialGradient(neonPt.x, neonPt.y, 12, neonPt.x, neonPt.y, 340);
+    ng.addColorStop(0, `rgba(239,68,68,${(0.18 * pulse).toFixed(3)})`);
+    ng.addColorStop(1, 'rgba(239,68,68,0)');
+    ctx.fillStyle = ng;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle metallic lock sheen on center door latch during lock beat
+    if (isLock) {
+      const lp = proj.toCanvas(0.56, 0.58);
+      const glint = Math.max(0, Math.sin(clamp((p - 0.15) / 0.55, 0, 1) * Math.PI));
+      if (glint > 0.02) {
+        const lg = ctx.createRadialGradient(lp.x, lp.y, 4, lp.x, lp.y, 120);
+        lg.addColorStop(0, `rgba(250,204,21,${(0.32 * glint).toFixed(3)})`);
+        lg.addColorStop(1, 'rgba(250,204,21,0)');
+        ctx.fillStyle = lg;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    drawGlassRainStreaks(ctx, gt, 42, 0.22);
+    drawDarkVignette(ctx, 0.62, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawGasCounter(ctx, beat, p, gt) {
+    const preset = (beat.sceneProps && beat.sceneProps.preset) || 'wide_store';
+    const isChime = preset === 'chime_snap';
+    const flick = Math.sin(gt * 29) * Math.sin(gt * 7.3) > 0.86 ? 0.88 : 1.06;
+
+    if (isChime) {
+      // Grounded whip-turn look back toward dark rear corner / night windows & ceiling chime sensor (ZERO recycled aisle, ZERO flat 2D radar rings!)
+      const jolt = Math.max(0, 1 - p / 0.26);
+      const ballastDip = (p > 0.08 && p < 0.24) ? 0.80 : flick * 0.94;
+      const proj = drawCoverPlate(ctx, 'gas_counter_wide', {
+        zoom: lerp(1.94, 2.16, easeOutCubic(p)),
+        focusX: lerp(0.80, 0.74, easeOutCubic(p)),
+        focusY: lerp(0.35, 0.39, easeOutCubic(p)),
+        rotateRad: lerp(-0.048, -0.018, easeOutCubic(p)),
+        shakeX: Math.sin(gt * 72) * 14 * jolt,
+        shakeY: Math.cos(gt * 60) * 9 * jolt,
+        brightness: ballastDip,
+        contrast: 1.24,
+        saturate: 0.82,
+      });
+
+      // Subtle practical crimson overhead motion-sensor LED glow on the upper-right ceiling bulkhead (photoreal light spill only!)
+      const ledPt = proj.toCanvas(0.84, 0.26);
+      const ledPulse = 0.65 + 0.35 * Math.sin(gt * 18);
+      const lg = ctx.createRadialGradient(ledPt.x, ledPt.y, 2, ledPt.x, ledPt.y, 180);
+      lg.addColorStop(0, `rgba(255,95,95,${(0.75 * ledPulse).toFixed(3)})`);
+      lg.addColorStop(0.18, `rgba(239,68,68,${(0.34 * ledPulse).toFixed(3)})`);
+      lg.addColorStop(1, 'rgba(220,38,38,0)');
+      ctx.fillStyle = lg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle directional crimson edge tension from behind/right (reinforces "rings behind you")
+      const backSpill = ctx.createLinearGradient(W, 0, W * 0.38, H * 0.55);
+      backSpill.addColorStop(0, `rgba(185,28,28,${(0.24 + 0.14 * jolt).toFixed(3)})`);
+      backSpill.addColorStop(0.55, 'rgba(127,29,29,0.08)');
+      backSpill.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = backSpill;
+      ctx.fillRect(0, 0, W, H);
+
+      drawDarkVignette(ctx, 0.66, true);
+      drawCaptionScrim(ctx, 0.46);
+      return;
+    }
+
+    drawCoverPlate(ctx, 'gas_counter_wide', {
+      zoom: lerp(1.03, 1.12, p),
+      focusX: 0.48,
+      focusY: 0.50,
+      panX: Math.sin(gt * 0.75) * 6,
+      brightness: flick * 1.05,
+      contrast: 1.14,
+    });
+    drawDriftingMist(ctx, gt, H * 0.54, 140, 0.06, '186,230,253');
+    drawDarkVignette(ctx, 0.60, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawGasDoorSensor(ctx, beat, p, gt) {
+    // Optically centered over safe-zone caption axis (x~468) and shifted slightly lower to clear top HUD boxes cleanly
+    const zoom = lerp(1.13, 1.20, easeOutCubic(p));
+    const proj = drawCoverPlate(ctx, 'gas_door_sensor', {
+      zoom,
+      focusX: 0.545,
+      focusY: 0.425,
+      panX: Math.sin(gt * 0.9) * 3,
+      brightness: 1.08,
+      contrast: 1.14,
+    });
+
+    // Dead-straight frontal glass readout bounds measured directly from gas_door_sensor.jpg
+    const pTL = proj.toCanvas(0.288, 0.332);
+    const pBR = proj.toCanvas(0.718, 0.476);
+    const rx = pTL.x;
+    const ry = pTL.y;
+    const rw = Math.max(60, pBR.x - pTL.x);
+    const rh = Math.max(40, pBR.y - pTL.y);
+    const cx = rx + rw * 0.5;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, rw, rh, 6);
+    ctx.clip();
+
+    // Recessed dark glass interior & subtle crimson backlight bleed
+    ctx.fillStyle = 'rgba(6,5,8,0.68)';
+    ctx.fillRect(rx, ry, rw, rh);
+    const pulse = 0.80 + 0.20 * Math.sin(gt * 9.5);
+    const bgGlow = ctx.createRadialGradient(cx, ry + rh * 0.72, 10, cx, ry + rh * 0.65, rw * 0.55);
+    bgGlow.addColorStop(0, `rgba(220,38,38,${(0.24 * pulse).toFixed(3)})`);
+    bgGlow.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = bgGlow;
+    ctx.fillRect(rx, ry, rw, rh);
+
+    // Top row: IN:05  |  OUT:03 (ironclad math: solo clerk + 1 hidden intruder = INSIDE: 2!)
+    ctx.textBaseline = 'middle';
+    const topY = ry + rh * 0.28;
+    const topFs = Math.max(15, Math.round(rh * 0.165));
+    ctx.font = `900 ${topFs}px Consolas, "Courier New", monospace`;
+    ctx.shadowColor = 'rgba(251,191,36,0.55)';
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = '#fbbf24';
+    ctx.textAlign = 'left';
+    ctx.fillText('IN:05', rx + rw * 0.08, topY, rw * 0.36);
+    ctx.textAlign = 'right';
+    ctx.fillText('OUT:03', rx + rw * 0.92, topY, rw * 0.38);
+    ctx.shadowBlur = 0;
+
+    // Fine subtle vertical divider between IN and OUT + horizontal hairline separator
+    ctx.fillStyle = 'rgba(148,163,184,0.22)';
+    ctx.fillRect(cx - 1, ry + rh * 0.14, 2, rh * 0.26);
+    ctx.fillRect(rx + rw * 0.06, ry + rh * 0.47, rw * 0.88, 2);
+
+    // Bottom row: INSIDE: 2 (bright pulsing crimson LED)
+    const botY = ry + rh * 0.74;
+    const botFs = Math.max(24, Math.round(rh * 0.285));
+    ctx.font = `900 ${botFs}px Consolas, "Courier New", monospace`;
+    ctx.textAlign = 'center';
+    ctx.shadowColor = `rgba(239,68,68,${(0.90 * pulse).toFixed(3)})`;
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = pulse > 0.88 ? '#fecaca' : '#ff3b3b';
+    ctx.fillText('INSIDE: 2', cx, botY, rw * 0.84);
+    ctx.shadowBlur = 0;
+
+    // Fine horizontal LCD scanlines + inner bezel shadow + smudged glass specular sheen OVER digits!
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    for (let sy = ry; sy < ry + rh; sy += 4) ctx.fillRect(rx, sy, rw, 1);
+
+    const sheen = ctx.createLinearGradient(rx, ry, rx + rw * 0.8, ry + rh);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.14)');
+    sheen.addColorStop(0.28, 'rgba(255,255,255,0.03)');
+    sheen.addColorStop(0.55, 'rgba(255,255,255,0)');
+    sheen.addColorStop(0.85, 'rgba(186,230,253,0.05)');
+    sheen.addColorStop(1, 'rgba(255,255,255,0.10)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(rx, ry, rw, rh);
+
+    ctx.strokeStyle = 'rgba(0,0,0,0.68)';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(rx, ry, rw, rh);
+    ctx.restore();
+
+    // Pulse the real red power LED on left metal bezel (u=0.170, v=0.405)
+    const led = proj.toCanvas(0.170, 0.405);
+    const lg = ctx.createRadialGradient(led.x, led.y, 1, led.x, led.y, 26);
+    lg.addColorStop(0, `rgba(255,90,90,${(0.85 * pulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(239,68,68,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(led.x - 30, led.y - 30, 60, 60);
+
+    drawDarkVignette(ctx, 0.62, true);
+    drawCaptionScrim(ctx, 0.46);
+  }
+
+  function drawGasAisle(ctx, beat, p, gt) {
+    const flick = Math.sin(gt * 34) * Math.sin(gt * 11) > 0.88 ? 0.88 : 1.07;
+    const walkBob = Math.sin(gt * 4.8) * 6;
+    drawCoverPlate(ctx, 'gas_aisle_empty', {
+      zoom: lerp(1.03, 1.17, p),
+      focusX: 0.50,
+      focusY: 0.50,
+      panX: Math.sin(gt * 1.1) * 8,
+      panY: walkBob,
+      brightness: flick,
+      contrast: 1.14,
+    });
+    drawDriftingMist(ctx, gt, H * 0.55, 160, 0.06, '186,230,253');
+    drawDarkVignette(ctx, 0.64, false);
+    drawCaptionScrim(ctx, 0.46);
+  }
+
+  function drawGasCoolerWall(ctx, beat, p, gt) {
+    const zoom = lerp(1.04, 1.13, p);
+    drawCoverPlate(ctx, 'gas_cooler_wall', {
+      zoom,
+      focusX: lerp(0.46, 0.54, easeInOut(p)),
+      focusY: 0.48,
+      brightness: 1.08,
+      contrast: 1.12,
+    });
+    drawDriftingMist(ctx, gt, H * 0.70, 180, 0.11, '165,243,252');
+    drawDarkVignette(ctx, 0.56, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawGasCctvMonitor(ctx, beat, p, gt) {
+    const preset = (beat.sceneProps && beat.sceneProps.preset) || 'quad_alert';
+    const isAlert = preset === 'quad_alert';
+    const zoom = isAlert ? lerp(1.00, 1.04, easeOutCubic(p)) : lerp(1.00, 1.03, p);
+    const img = images['gas_cctv_monitor'];
+
+    // External HUD is hidden on gs_b09; shift CRT monitor cleanly up so screen glass sits strictly at y=375..1035
+    // leaving >= 25-75px dark lower bezel gap completely clear above captions (y >= 1060)!
+    ctx.fillStyle = '#05080d';
+    ctx.fillRect(0, 0, W, H);
+    let rx = 180, ry = 375, rw = 716, rh = 660;
+    if (img && img.complete && img.naturalWidth) {
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const sc = Math.max(W / iw, H / ih) * zoom;
+      const drawW = iw * sc;
+      const drawH = ih * sc;
+      const dx = W * 0.5 - 0.5 * drawW + Math.sin(gt * 0.8) * 3;
+      const dy = -270 - (drawH - H) * 0.35;
+      ctx.save();
+      ctx.filter = 'brightness(1.08) contrast(1.14)';
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+      ctx.filter = 'none';
+      ctx.restore();
+
+      // Seamless dark wooden counter shadow fill below bottom edge of shifted monitor plate
+      const botEdge = dy + drawH;
+      if (botEdge < H) {
+        const fillG = ctx.createLinearGradient(0, botEdge - 36, 0, H);
+        fillG.addColorStop(0, 'rgba(6,9,14,0)');
+        fillG.addColorStop(0.16, 'rgba(5,8,12,0.96)');
+        fillG.addColorStop(1, '#04060a');
+        ctx.fillStyle = fillG;
+        ctx.fillRect(0, botEdge - 36, W, H - botEdge + 36);
+      }
+      rx = dx + 0.168 * drawW;
+      ry = dy + 0.336 * drawH;
+      rw = (0.832 - 0.168) * drawW;
+      rh = (0.680 - 0.336) * drawH;
+    }
+    const qw = rw * 0.5;
+    const qh = rh * 0.5;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, rw, rh, 22);
+    ctx.clip();
+
+    ctx.fillStyle = '#060c0a';
+    ctx.fillRect(rx, ry, rw, rh);
+
+    // Logically & architecturally accurate 4-cam quad feeds:
+    // CAM 1 = Locked Front Doors, CAM 2 = High Store View, CAM 3 = Empty Snack Aisle,
+    // CAM 4 = EXACT high-angle overhead wire-shelf stockroom from #11 (gas_cam4_figure) with face obscured in shadow so room continuity is 100% intact without spoiling his pale stare!
+    const quads = [
+      { key: 'gas_ext_rain', x: rx, y: ry, lbl: 'CAM 1', status: 'LOCKED', alert: false, topCrop: true },
+      { key: 'gas_counter_wide', x: rx + qw, y: ry, lbl: 'CAM 2', status: 'CLEAR', alert: false, topCrop: true },
+      { key: 'gas_aisle_empty', x: rx, y: ry + qh, lbl: 'CAM 3', status: 'CLEAR', alert: false, topCrop: false },
+      { key: 'gas_cam4_figure', x: rx + qw, y: ry + qh, lbl: 'CAM 4', status: isAlert ? 'MOTION' : 'LIVE', alert: isAlert, topCrop: false, maskFace: true },
+    ];
+
+    quads.forEach((q) => {
+      const qImg = images[q.key];
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(q.x + 2, q.y + 2, qw - 4, qh - 4);
+      ctx.clip();
+
+      ctx.filter = q.alert
+        ? 'grayscale(1) contrast(1.42) brightness(0.66)'
+        : 'grayscale(1) contrast(1.18) brightness(0.84)';
+      if (q.topCrop && qImg && qImg.complete && qImg.naturalWidth) {
+        const sc = Math.max((qw - 4) / qImg.naturalWidth, (qh - 4) / (qImg.naturalHeight * 0.58));
+        const dw = qImg.naturalWidth * sc;
+        const dh = qImg.naturalHeight * sc;
+        ctx.drawImage(qImg, q.x + (qw - dw) * 0.5, q.y + 2, dw, dh);
+      } else {
+        drawImageCoverInRect(ctx, qImg, q.x + 2, q.y + 2, qw - 4, qh - 4, 0.94);
+      }
+      ctx.filter = 'none';
+
+      // On CAM 4: preserve exact overhead wire-rack stockroom geometry while cloaking the intruder's face in dark hood shadow + red motion brackets (no early face spoiler before #11!)
+      if (q.alert) {
+        ctx.fillStyle = 'rgba(220,38,38,0.14)';
+        ctx.fillRect(q.x + 2, q.y + 2, qw - 4, qh - 4);
+
+        if (q.maskFace) {
+          // Soft dark shadow hood veil strictly over center face region so silhouette stays eerie & unreadable on small quad
+          const fx = q.x + qw * 0.51;
+          const fy = q.y + qh * 0.44;
+          const veil = ctx.createRadialGradient(fx, fy, 4, fx, fy + 6, qw * 0.22);
+          veil.addColorStop(0, 'rgba(3,5,8,0.96)');
+          veil.addColorStop(0.52, 'rgba(4,6,10,0.82)');
+          veil.addColorStop(1, 'rgba(4,6,10,0)');
+          ctx.fillStyle = veil;
+          ctx.fillRect(q.x + 2, q.y + 2, qw - 4, qh - 4);
+        }
+
+        // Crisp subtle CCTV motion-detector corner brackets around the standing hooded figure between racks
+        const sx = q.x + qw * 0.51 + Math.sin(gt * 3.0) * 2;
+        const sy = q.y + qh * 0.54;
+        const bw = qw * 0.36, bh = qh * 0.50;
+        const bx0 = sx - bw * 0.5, by0 = sy - bh * 0.5, bx1 = sx + bw * 0.5, by1 = sy + bh * 0.5, cl = 14;
+        const aPulse = 0.62 + 0.38 * Math.sin(gt * 14);
+        ctx.strokeStyle = `rgba(255,82,82,${aPulse.toFixed(3)})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(bx0, by0 + cl); ctx.lineTo(bx0, by0); ctx.lineTo(bx0 + cl, by0);
+        ctx.moveTo(bx1 - cl, by0); ctx.lineTo(bx1, by0); ctx.lineTo(bx1, by0 + cl);
+        ctx.moveTo(bx0, by1 - cl); ctx.lineTo(bx0, by1); ctx.lineTo(bx0 + cl, by1);
+        ctx.moveTo(bx1 - cl, by1); ctx.lineTo(bx1, by1); ctx.lineTo(bx1, by1 - cl);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = 'rgba(134,239,172,0.07)';
+        ctx.fillRect(q.x + 2, q.y + 2, qw - 4, qh - 4);
+      }
+
+      // Unified monochrome/phosphor CRT quadrant OSD headers (rendered UNDER scanlines & glass vignette!)
+      const fs = Math.max(13, Math.round(qh * 0.084));
+      ctx.fillStyle = 'rgba(2,6,10,0.72)';
+      ctx.fillRect(q.x + 10, q.y + 10, qw - 20, fs + 10);
+      ctx.font = `800 ${fs}px Consolas, "Courier New", monospace`;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.shadowColor = q.alert ? 'rgba(255,90,90,0.55)' : 'rgba(134,239,172,0.35)';
+      ctx.shadowBlur = 5;
+      ctx.fillStyle = q.alert ? '#fca5a5' : '#cbd5e1';
+      ctx.fillText(q.lbl, q.x + 16, q.y + 15 + fs * 0.5, qw * 0.38);
+
+      ctx.textAlign = 'right';
+      const blink = !q.alert || Math.sin(gt * 14) > -0.25;
+      if (blink) {
+        ctx.fillStyle = q.alert ? '#ff6b6b' : '#a7f3d0';
+        ctx.fillText(q.status, q.x + qw - 16, q.y + 15 + fs * 0.5, qw * 0.42);
+      }
+      ctx.shadowBlur = 0;
+
+      // Subtle inset crimson alert frame inside CAM 4
+      if (q.alert) {
+        const aPulse = 0.55 + 0.45 * Math.sin(gt * 14);
+        ctx.strokeStyle = `rgba(239,68,68,${aPulse.toFixed(3)})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(q.x + 8, q.y + 8, qw - 20, qh - 20, 8);
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+
+    // CRT quad divider crosshairs, scanlines, snow grain, curved tube vignette & glass sheen OVER all labels
+    ctx.fillStyle = 'rgba(203,213,225,0.42)';
+    ctx.fillRect(rx + qw - 1, ry, 2, rh);
+    ctx.fillRect(rx, ry + qh - 1, rw, 2);
+
+    ctx.fillStyle = 'rgba(0,0,0,0.24)';
+    for (let sy = ry; sy < ry + rh; sy += 4) ctx.fillRect(rx, sy, rw, 1);
+
+    ctx.fillStyle = 'rgba(226,232,240,0.16)';
+    for (let i = 0; i < 30; i++) {
+      const sx = rx + hash(i * 17.3 + Math.floor(gt * 18)) * rw;
+      const sy = ry + hash(i * 31.1 + Math.floor(gt * 18)) * rh;
+      ctx.fillRect(sx, sy, 3, 2);
+    }
+
+    const crtVig = ctx.createRadialGradient(rx + rw * 0.5, ry + rh * 0.5, rw * 0.28, rx + rw * 0.5, ry + rh * 0.5, rw * 0.65);
+    crtVig.addColorStop(0, 'rgba(0,0,0,0)');
+    crtVig.addColorStop(0.78, 'rgba(0,0,0,0.28)');
+    crtVig.addColorStop(1, 'rgba(0,0,0,0.78)');
+    ctx.fillStyle = crtVig;
+    ctx.fillRect(rx, ry, rw, rh);
+
+    const glassRefl = ctx.createLinearGradient(rx, ry, rx + rw * 0.85, ry + rh * 0.75);
+    glassRefl.addColorStop(0, 'rgba(255,255,255,0.13)');
+    glassRefl.addColorStop(0.24, 'rgba(255,255,255,0.03)');
+    glassRefl.addColorStop(0.50, 'rgba(255,255,255,0)');
+    glassRefl.addColorStop(1, 'rgba(186,230,253,0.06)');
+    ctx.fillStyle = glassRefl;
+    ctx.fillRect(rx, ry, rw, rh);
+    ctx.restore();
+
+    drawDarkVignette(ctx, 0.54, isAlert);
+    drawCaptionScrim(ctx, 0.42);
+  }
+
+  function drawGasStaffDoor(ctx, beat, p, gt) {
+    const preset = (beat.sceneProps && beat.sceneProps.preset) || 'wide_closed';
+    const isRattle = preset === 'handle_rattle';
+    if (isRattle) {
+      // Restrained ominous slow-lever-depress & latch-click micro-jolts (consistent with door smoothly opening in #14!)
+      let turnJolt = 0;
+      for (const kt of [0.16, 0.46, 0.78]) {
+        const d = p - kt;
+        if (d >= 0 && d < 0.14) turnJolt = Math.max(turnJolt, (1 - d / 0.14) * 0.85);
+      }
+      const proj = drawCoverPlate(ctx, 'gas_staff_door_closed', {
+        zoom: lerp(2.10, 2.36, easeInOut(p)) + turnJolt * 0.03,
+        focusX: 0.67,
+        focusY: 0.535,
+        rotateRad: lerp(-0.055, -0.072, p) + Math.sin(gt * 48) * 0.008 * turnJolt,
+        shakeX: Math.sin(gt * 54) * 7 * turnJolt,
+        shakeY: Math.cos(gt * 46) * 5 * turnJolt,
+        brightness: 1.12 + turnJolt * 0.10,
+        contrast: 1.18,
+      });
+
+      // Red overhead spill glinting sharply across the silver lever handle as the latch clicks
+      const hp = proj.toCanvas(0.67, 0.545);
+      const rg = ctx.createRadialGradient(hp.x, hp.y - 120, 18, hp.x, hp.y, 400);
+      rg.addColorStop(0, `rgba(255,75,75,${(0.20 + 0.22 * turnJolt).toFixed(3)})`);
+      rg.addColorStop(1, 'rgba(220,38,38,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+
+      drawRisingEmbers(ctx, gt, 14, 0.32, '226,232,240');
+      drawDarkVignette(ctx, 0.62, true);
+      drawCaptionScrim(ctx, 0.44);
+      return;
+    }
+
+    // Wide establishing hallway view of the sealed blue-grey steel door, pipes, bulkhead & kickplate
+    const proj = drawCoverPlate(ctx, 'gas_staff_door_closed', {
+      zoom: lerp(1.00, 1.05, p),
+      focusX: 0.50,
+      focusY: 0.50,
+      brightness: 1.06,
+      contrast: 1.14,
+    });
+    const lamp = proj.toCanvas(0.50, 0.175);
+    const lPulse = 0.72 + 0.28 * Math.sin(gt * 4.5);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 12, lamp.x, lamp.y, 280);
+    lg.addColorStop(0, `rgba(255,70,70,${(0.26 * lPulse).toFixed(3)})`);
+    lg.addColorStop(0.5, `rgba(220,38,38,${(0.11 * lPulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDarkVignette(ctx, 0.56, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawGasCam4Figure(ctx, beat, p, gt) {
+    const zoom = lerp(1.02, 1.15, easeOutCubic(p));
+    drawCoverPlate(ctx, 'gas_cam4_figure', {
+      zoom,
+      focusX: 0.50,
+      focusY: lerp(0.49, 0.45, p),
+      shakeX: Math.sin(gt * 38) * 1.4,
+      brightness: 1.08,
+      contrast: 1.18,
+    });
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    for (let sy = 0; sy < H; sy += 6) ctx.fillRect(0, sy, W, 1.5);
+
+    ctx.fillStyle = 'rgba(220,252,231,0.12)';
+    for (let i = 0; i < 36; i++) {
+      const sx = hash(i * 13.7 + Math.floor(gt * 16)) * W;
+      const sy = hash(i * 29.3 + Math.floor(gt * 16)) * H;
+      ctx.fillRect(sx, sy, 4, 2);
+    }
+
+    ctx.strokeStyle = 'rgba(203,213,225,0.34)';
+    ctx.lineWidth = 3;
+    const x0 = 64, x1 = 872, y0 = 472, y1 = 1040, len = 26;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0 + len); ctx.lineTo(x0, y0); ctx.lineTo(x0 + len, y0);
+    ctx.moveTo(x1 - len, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, y0 + len);
+    ctx.moveTo(x0, y1 - len); ctx.lineTo(x0, y1); ctx.lineTo(x0 + len, y1);
+    ctx.moveTo(x1 - len, y1); ctx.lineTo(x1, y1); ctx.lineTo(x1, y1 - len);
+    ctx.stroke();
+    ctx.restore();
+
+    drawDarkVignette(ctx, 0.52, false);
+    drawCaptionScrim(ctx, 0.42);
+  }
+
+  function drawGasCoolerHand(ctx, beat, p, gt) {
+    // Shifted cleanly upward (focusY=0.65 at zoom 1.16..1.24 -> wrist ends ~y=963, 97px clear ABOVE captions!)
+    // plus kinetic palm-slap micro-shake on impact & blooming cold condensation halo around pressed hand!
+    const slapJolt = Math.max(0, 1 - p / 0.18);
+    const zoom = lerp(1.16, 1.24, p) + slapJolt * 0.025;
+    const proj = drawCoverPlate(ctx, 'gas_cooler_hand', {
+      zoom,
+      focusX: 0.50,
+      focusY: 0.65,
+      panX: Math.sin(gt * 1.1) * 4,
+      shakeX: Math.sin(gt * 68) * 10 * slapJolt,
+      shakeY: Math.cos(gt * 58) * 8 * slapJolt,
+      brightness: 1.12,
+      contrast: 1.18,
+    });
+
+    // Subtle expanding cold-frost condensation ring blooming around the wet palm after contact
+    const palmPt = proj.toCanvas(0.50, 0.50);
+    const frostP = clamp((p - 0.05) / 0.85, 0, 1);
+    const frostRad = 90 + easeOutCubic(frostP) * 140;
+    const frostG = ctx.createRadialGradient(palmPt.x, palmPt.y, 18, palmPt.x, palmPt.y, frostRad);
+    frostG.addColorStop(0, `rgba(224,242,254,${(0.14 * (1 - frostP * 0.4)).toFixed(3)})`);
+    frostG.addColorStop(0.55, `rgba(186,230,253,${(0.08 * frostP).toFixed(3)})`);
+    frostG.addColorStop(1, 'rgba(186,230,253,0)');
+    ctx.fillStyle = frostG;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle cold-cyan specular glint lifting the hooded shadow lurking behind the cans
+    const fig = proj.toCanvas(0.66, 0.43);
+    const fg = ctx.createRadialGradient(fig.x, fig.y, 12, fig.x, fig.y, 160);
+    fg.addColorStop(0, 'rgba(186,230,253,0.20)');
+    fg.addColorStop(1, 'rgba(186,230,253,0)');
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDriftingMist(ctx, gt, H * 0.64, 180, 0.12, '165,243,252');
+    drawGlassRainStreaks(ctx, gt, 20, 0.14);
+    drawDarkVignette(ctx, 0.56, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawGasDoorAjar(ctx, beat, p, gt) {
+    // Live multi-stage door-opening transition: starts sealed (gas_staff_door_closed) and smoothly creaks open
+    // into gas_staff_door_ajar (eliminating static freeze-frame feel while keeping fingers/handle 150px+ ABOVE captions!)
+    const openAlpha = clamp((p - 0.08) / 0.34, 0, 1);
+    const easedOpen = easeInOut(openAlpha);
+    const zoom = lerp(1.06, 1.18, easeOutCubic(p));
+    const camOpts = {
+      zoom,
+      focusX: 0.50,
+      focusY: 0.56,
+      panX: Math.sin(gt * 1.1) * 2.5,
+      shakeX: (openAlpha > 0 && openAlpha < 1) ? Math.sin(gt * 42) * 2.2 : 0,
+      brightness: 1.10,
+      contrast: 1.16,
+    };
+
+    let proj;
+    if (easedOpen < 0.995) {
+      proj = drawCoverPlate(ctx, 'gas_staff_door_closed', camOpts);
+    }
+    if (easedOpen > 0.005) {
+      ctx.save();
+      ctx.globalAlpha = easedOpen;
+      proj = drawCoverPlate(ctx, 'gas_staff_door_ajar', camOpts);
+      ctx.restore();
+    }
+    if (!proj) proj = drawCoverPlate(ctx, 'gas_staff_door_ajar', camOpts);
+
+    // Expanding crimson bulkhead spill as the gap widens
+    const lamp = proj.toCanvas(0.50, 0.175);
+    const pulse = 0.78 + 0.22 * Math.sin(gt * 8.0);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 10, lamp.x, lamp.y, 280 + easedOpen * 70);
+    lg.addColorStop(0, `rgba(255,65,65,${((0.20 + 0.08 * easedOpen) * pulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDarkVignette(ctx, 0.54, true);
+    drawCaptionScrim(ctx, 0.42);
+  }
+
+  function drawGasDoorOpen(ctx, beat, p, gt) {
+    // Dramatic imposing push-in on the wide-open threshold + crimson top-edge rim separation along glossy wet raincoat!
+    const zoom = lerp(1.22, 1.36, easeOutCubic(p));
+    const proj = drawCoverPlate(ctx, 'gas_staff_door_open', {
+      zoom,
+      focusX: 0.55,
+      focusY: 0.48,
+      shakeX: Math.sin(gt * 46) * 2.0,
+      brightness: 1.16,
+      contrast: 1.16,
+    });
+    const lamp = proj.toCanvas(0.50, 0.175);
+    const pulse = 0.80 + 0.20 * Math.sin(gt * 11.0);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 12, lamp.x, lamp.y, 380);
+    lg.addColorStop(0, `rgba(255,70,70,${(0.30 * pulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle crimson practical top-rim spill separating his wet hood, shoulders & slicker from the black doorway void
+    const hoodPt = proj.toCanvas(0.60, 0.40);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const rim = ctx.createRadialGradient(hoodPt.x, hoodPt.y, 20, hoodPt.x, hoodPt.y + 80, 310);
+    rim.addColorStop(0, `rgba(248,113,113,${(0.22 * pulse).toFixed(3)})`);
+    rim.addColorStop(0.55, 'rgba(185,28,28,0.10)');
+    rim.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rim;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    drawDarkVignette(ctx, 0.52, true);
+    drawCaptionScrim(ctx, 0.42);
+  }
+
+  function drawGasDilemmaBackdrop(ctx, beat, p, gt) {
+    // Rich atmospheric rain-lit forecourt & glowing red neon visible behind the crisp A/B cards (ZERO crushed mud!)
+    const proj = drawCoverPlate(ctx, 'gas_ext_rain', {
+      zoom: lerp(1.10, 1.20, p),
+      focusX: 0.50,
+      focusY: 0.44,
+      brightness: 1.16,
+      contrast: 1.14,
+    });
+    const neonPt = proj.toCanvas(0.28, 0.30);
+    const ng = ctx.createRadialGradient(neonPt.x, neonPt.y, 16, neonPt.x, neonPt.y, 480);
+    ng.addColorStop(0, 'rgba(239,68,68,0.28)');
+    ng.addColorStop(1, 'rgba(239,68,68,0)');
+    ctx.fillStyle = ng;
+    ctx.fillRect(0, 0, W, H);
+
+    const wash = ctx.createLinearGradient(0, 0, 0, H);
+    wash.addColorStop(0, 'rgba(6,10,18,0.34)');
+    wash.addColorStop(0.5, 'rgba(28,8,14,0.22)');
+    wash.addColorStop(1, 'rgba(4,7,14,0.42)');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, W, H);
+    drawGlassRainStreaks(ctx, gt, 36, 0.22);
+    drawDriftingMist(ctx, gt, H * 0.68, 220, 0.14, '148,163,184');
+    drawDarkVignette(ctx, 0.46, true);
+  }
+
   function drawShiftScene(ctx, scene, beat, clip, beatProgress, globalTime) {
     const p = clamp(beatProgress || 0, 0, 1);
     const gt = globalTime || 0;
@@ -1027,6 +1696,43 @@
         return true;
       case 'shift_dilemma_backdrop':
         drawDilemmaBackdrop(ctx, beat, p, gt);
+        return true;
+      // Episode 2: 24H Gas Station x Someone Already Inside
+      case 'shift_gas_ext':
+        drawGasExt(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_counter':
+        drawGasCounter(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_door_sensor':
+        drawGasDoorSensor(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_aisle':
+        drawGasAisle(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_cooler_wall':
+        drawGasCoolerWall(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_cctv_monitor':
+        drawGasCctvMonitor(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_staff_door':
+        drawGasStaffDoor(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_cam4_figure':
+        drawGasCam4Figure(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_cooler_hand':
+        drawGasCoolerHand(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_door_ajar':
+        drawGasDoorAjar(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_door_open':
+        drawGasDoorOpen(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_dilemma_backdrop':
+        drawGasDilemmaBackdrop(ctx, beat, p, gt);
         return true;
       default:
         return false;

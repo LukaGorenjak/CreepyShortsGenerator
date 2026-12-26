@@ -1657,9 +1657,9 @@
       }
 
       case 'roulette_spin_lock': {
-        // Synced quartic-decelerating metallic pod clicks across 0..0.72*beatDur + heavy lock-on sub-boom & latch chime!
+        // Synced quartic-decelerating metallic pod clicks across 0..0.62*beatDur + heavy lock-on sub-boom & latch chime!
         const dur = Math.max(1.2, beatDur || 2.4);
-        const lockP = 0.72;
+        const lockP = 0.62;
         const clickCount = 11;
         for (let ci = 0; ci < clickCount; ci++) {
           const targetEased = (ci + 1) / (clickCount + 0.35);
@@ -1691,7 +1691,7 @@
         }
 
         // Heavy crimson lock-on sub-bass boom + crisp metallic latch thud + dual-tone chime
-        const lt = t + Math.min(dur - 0.14, lockP * dur + 0.02);
+        const lt = t + Math.min(dur - 0.14, lockP * dur + 0.01);
         const sub = ctx.createOscillator();
         const subG = ctx.createGain();
         sub.type = 'sine';
@@ -1724,6 +1724,139 @@
           ch.connect(chg); chg.connect(dest);
           ch.start(lt + delay); ch.stop(lt + delay + 0.23);
         }
+        break;
+      }
+
+      case 'glass_thump': {
+        // Muffled wet palm slap against thick cold glass cooler door + hollow cooler cavity thud + damp skin-on-glass slide
+        const body = ctx.createOscillator();
+        const bg = ctx.createGain();
+        body.type = 'sine';
+        body.frequency.setValueAtTime(108, t);
+        body.frequency.exponentialRampToValueAtTime(48, t + 0.18);
+        bg.gain.setValueAtTime(0.001, t);
+        bg.gain.linearRampToValueAtTime(0.62, t + 0.008);
+        bg.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        body.connect(bg); bg.connect(dest);
+        body.start(t); body.stop(t + 0.27);
+
+        // Thick plate-glass resonant mid knock (380 Hz damped ring)
+        const pane = ctx.createOscillator();
+        const pg = ctx.createGain();
+        pane.type = 'triangle';
+        pane.frequency.setValueAtTime(390, t);
+        pane.frequency.exponentialRampToValueAtTime(260, t + 0.11);
+        pg.gain.setValueAtTime(0.001, t);
+        pg.gain.linearRampToValueAtTime(0.22, t + 0.005);
+        pg.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        pane.connect(pg); pg.connect(dest);
+        pane.start(t); pane.stop(t + 0.16);
+
+        // Wet palm contact slap noise
+        const slap = ctx.createBufferSource();
+        slap.buffer = noiseBuf;
+        const sbp = ctx.createBiquadFilter();
+        sbp.type = 'bandpass'; sbp.frequency.value = 680; sbp.Q.value = 1.6;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.38, t);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+        slap.connect(sbp); sbp.connect(sg); sg.connect(dest);
+        slap.start(t); slap.stop(t + 0.09);
+
+        // Subtle damp palm drag friction on foggy glass (t+0.16..0.72)
+        const drag = ctx.createBufferSource();
+        drag.buffer = noiseBuf;
+        const dbp = ctx.createBiquadFilter();
+        dbp.type = 'bandpass';
+        dbp.frequency.setValueAtTime(1120, t + 0.16);
+        dbp.frequency.linearRampToValueAtTime(760, t + 0.68);
+        dbp.Q.value = 7.5;
+        const dg = ctx.createGain();
+        dg.gain.setValueAtTime(0.001, t + 0.16);
+        dg.gain.linearRampToValueAtTime(0.085, t + 0.30);
+        dg.gain.exponentialRampToValueAtTime(0.001, t + 0.72);
+        drag.connect(dbp); dbp.connect(dg); dg.connect(dest);
+        drag.start(t + 0.16); drag.stop(t + 0.75);
+        break;
+      }
+
+      case 'crt_alert_buzz': {
+        // Distinct lower, harsher vintage CRT CCTV motion-detector warning pulse (440 Hz -> 310 Hz filtered square)
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 1350;
+        lp.connect(dest);
+        for (const [off, hz, len] of [[0.0, 440, 0.15], [0.22, 310, 0.24]]) {
+          const st = t + off;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(hz, st);
+          g.gain.setValueAtTime(0.001, st);
+          g.gain.linearRampToValueAtTime(0.18, st + 0.008);
+          g.gain.setValueAtTime(0.16, st + len - 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, st + len);
+          osc.connect(g); g.connect(lp);
+          osc.start(st); osc.stop(st + len + 0.02);
+        }
+        // Faint CRT static hiss burst
+        const stN = ctx.createBufferSource();
+        stN.buffer = noiseBuf;
+        const stBp = ctx.createBiquadFilter();
+        stBp.type = 'bandpass'; stBp.frequency.value = 2100; stBp.Q.value = 1.8;
+        const stG = ctx.createGain();
+        stG.gain.setValueAtTime(0.001, t);
+        stG.gain.linearRampToValueAtTime(0.11, t + 0.02);
+        stG.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+        stN.connect(stBp); stBp.connect(stG); stG.connect(dest);
+        stN.start(t); stN.stop(t + 0.40);
+        break;
+      }
+
+      case 'metal_hinge_creak': {
+        // Realistic slow rusty steel-door hinge creak (stick-slip modal pulses 620 -> 960 -> 710 Hz + hollow steel frame undertone)
+        const dur = Math.min(1.8, Math.max(0.9, (beatDur || 2.0) * 0.72));
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(640, t);
+        bp.frequency.linearRampToValueAtTime(980, t + dur * 0.48);
+        bp.frequency.linearRampToValueAtTime(710, t + dur);
+        bp.Q.value = 8.5;
+        bp.connect(dest);
+
+        // Stick-slip irregular impulse bursts exciting the resonant metal hinge band
+        const pulses = 16;
+        for (let i = 0; i < pulses; i++) {
+          const frac = i / pulses;
+          const pt = t + frac * dur * 0.92;
+          const rateHz = 610 + Math.sin(frac * Math.PI) * 340 + ((i % 3) - 1) * 45;
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(rateHz, pt);
+          osc.frequency.linearRampToValueAtTime(rateHz * 0.94, pt + 0.065);
+          const envAmp = 0.065 * Math.sin(Math.min(1, frac * 1.1) * Math.PI) * (0.7 + 0.3 * ((i * 7) % 3) / 2);
+          og.gain.setValueAtTime(0.001, pt);
+          og.gain.linearRampToValueAtTime(Math.max(0.015, envAmp), pt + 0.014);
+          og.gain.exponentialRampToValueAtTime(0.001, pt + 0.085);
+          osc.connect(og); og.connect(bp);
+          osc.start(pt); osc.stop(pt + 0.095);
+        }
+
+        // Subtle scraped metal noise bed + hollow door-frame weight
+        const n = ctx.createBufferSource();
+        n.buffer = noiseBuf;
+        const nbp = ctx.createBiquadFilter();
+        nbp.type = 'bandpass';
+        nbp.frequency.setValueAtTime(780, t);
+        nbp.frequency.linearRampToValueAtTime(1180, t + dur * 0.55);
+        nbp.frequency.linearRampToValueAtTime(680, t + dur);
+        nbp.Q.value = 5.5;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.001, t);
+        ng.gain.linearRampToValueAtTime(0.11, t + dur * 0.35);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        n.connect(nbp); nbp.connect(ng); ng.connect(dest);
+        n.start(t); n.stop(t + dur + 0.04);
         break;
       }
 
@@ -2045,9 +2178,34 @@
           ambRain.connect(ambLp); ambLp.connect(ambG); ambG.connect(droneBus);
           ambRain.start(ctxStart); ambRain.stop(ctxStart + duration + 0.05);
         }
-        // High-altitude sweeping pine-forest night wind bed for YOUR 3 A.M. SHIFT (Watchtower)
-        const isWatchtower = /shift3am|watchtower/.test(storyHint);
-        if (isWatchtower) {
+        // Location-specific ambience for YOUR 3 A.M. SHIFT episodes (cleanly isolated so SFX/ambience stay modular for later swaps!)
+        const hasGasScene = timeline.beats.some(it => String(it.beat?.cutaway2d || it.beat?.scene || '').startsWith('shift_gas_'));
+        const isGasStation = hasGasScene || /gas\s*station|highway\s*19|cooler/.test(storyHint);
+        const isWatchtower = !isGasStation && /shift3am|watchtower/.test(storyHint);
+
+        if (isGasStation) {
+          // 3 A.M. 24H Gas Station: faint 120Hz fluorescent ballast + low 58Hz walk-in cooler compressor hum + muffled exterior rain
+          for (const [hz, amp] of [[58, 0.042], [116, 0.022], [240, 0.008]]) {
+            const gOsc = ctx.createOscillator();
+            const gLp = ctx.createBiquadFilter();
+            const gGain = ctx.createGain();
+            gOsc.type = hz === 58 ? 'sine' : 'triangle';
+            gOsc.frequency.value = hz;
+            gLp.type = 'lowpass'; gLp.frequency.value = 320;
+            gGain.gain.value = amp;
+            gOsc.connect(gLp); gLp.connect(gGain); gGain.connect(droneBus);
+            gOsc.start(ctxStart); gOsc.stop(ctxStart + duration + 0.05);
+          }
+          const gsRain = ctx.createBufferSource();
+          gsRain.buffer = noiseBuf;
+          gsRain.loop = true;
+          const gsRainLp = ctx.createBiquadFilter();
+          gsRainLp.type = 'lowpass'; gsRainLp.frequency.value = 920; gsRainLp.Q.value = 0.75;
+          const gsRainG = ctx.createGain();
+          gsRainG.gain.value = 0.042;
+          gsRain.connect(gsRainLp); gsRainLp.connect(gsRainG); gsRainG.connect(droneBus);
+          gsRain.start(ctxStart); gsRain.stop(ctxStart + duration + 0.05);
+        } else if (isWatchtower) {
           const windSrc = ctx.createBufferSource();
           windSrc.buffer = noiseBuf;
           windSrc.loop = true;
@@ -2244,12 +2402,14 @@
         }
       }
 
-      // Auto-trigger urgent accelerating countdown ticks + rising low-end tension swell + deadbolt slam on dilemma_countdown beats!
+      // Auto-trigger exact 1.0s countdown ticks (5, 4, 3, 2, 1) + low tension swell + booming "0" slam with ~0.95s reverb tail!
       const ovList = Array.isArray(item.beat.overlay) ? item.beat.overlay : (item.beat.overlay ? [item.beat.overlay] : []);
-      if (ovList.some(o => o && o.type === 'dilemma_countdown')) {
-        const offsets = item.dur <= 5.2
-          ? [0.0, 1.0, 2.0, 2.5, 3.0, 3.5, 3.85]
-          : Array.from({ length: Math.max(1, Math.floor(item.dur) - 1) }, (_, idx) => idx * 1.0).concat([item.dur - 1.5, item.dur - 1.0, item.dur - 0.55]);
+      const cdOv = ovList.find(o => o && o.type === 'dilemma_countdown');
+      if (cdOv) {
+        const countSec = Number(cdOv.seconds || 5);
+        const offsets = [];
+        for (let k = (hasManualTick ? 1 : 0); k < countSec; k++) offsets.push(k * 1.0);
+        if (countSec >= 3) offsets.push(countSec - 0.5);
         offsets.forEach(off => {
           const atGlobal = bStart + off;
           if (off >= 0 && atGlobal < bEnd - 0.25 && atGlobal >= windowStartSec - 0.02 && atGlobal < windowEndSec) {
@@ -2257,9 +2417,10 @@
           }
         });
 
-        // Rising dark low-end tension swell (45 -> 88 Hz) over final 2.2s
-        const swellStartG = Math.max(bStart, bEnd - 2.2);
-        const swellEndG = Math.max(swellStartG + 0.2, bEnd - 0.16);
+        // Rising dark low-end tension swell leading cleanly into the "0" slam
+        const zeroAt = Math.min(bEnd - 0.25, bStart + countSec);
+        const swellStartG = Math.max(bStart, zeroAt - 2.0);
+        const swellEndG = Math.max(swellStartG + 0.2, zeroAt - 0.04);
         if (swellEndG > windowStartSec && swellStartG < windowEndSec) {
           const s0 = ctxStart + Math.max(0, swellStartG - windowStartSec);
           const s1 = ctxStart + Math.min(duration, swellEndG - windowStartSec);
@@ -2278,12 +2439,11 @@
           osc.start(s0); osc.stop(s0 + sDur + 0.04);
         }
 
-        // Sharp heavy blackout deadbolt slam right on "0"
-        const slamAt = bEnd - 0.22;
-        if (slamAt > bStart && slamAt >= windowStartSec && slamAt < windowEndSec) {
-          const slamT = ctxStart + (slamAt - windowStartSec);
-          triggerSfx(ctx, sfxBus, noiseBuf, 'bang', slamT, 0.25);
-          triggerSfx(ctx, sfxBus, noiseBuf, 'sting', slamT + 0.01, 0.22);
+        // Sharp heavy blackout slam right on "0" (leaving ~0.95s resonant tail before cut/loop!)
+        if (zeroAt > bStart && zeroAt >= windowStartSec && zeroAt < windowEndSec) {
+          const slamT = ctxStart + (zeroAt - windowStartSec);
+          triggerSfx(ctx, sfxBus, noiseBuf, 'bang', slamT, 0.45);
+          triggerSfx(ctx, sfxBus, noiseBuf, 'sting', slamT + 0.01, 0.90);
         }
       }
 

@@ -64,6 +64,7 @@ ALLOWED_SFX = {
     "alert_siren", "countdown_tick", "stamp_slam", "cold_open_boom",
     # v7.0 dual-reel shift roulette & radio foley
     "roulette_spin_lock", "radio_squelch",
+    "glass_thump", "crt_alert_buzz", "metal_hinge_creak",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}

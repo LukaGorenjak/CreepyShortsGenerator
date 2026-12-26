@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "hudUnitLabel": "HIGHWAY 19",
+  "episodeNumber": 2,
+  "episodeTitle": "24H GAS STATION \u00d7 SOMEONE ALREADY INSIDE",
+  "clipIndex": 2,
+  "totalClips": 5,
+  "clipTitle": "NIGHT LOCK",
+  "title": "3 AM Shift: 24H Gas Station \u00d7 Someone Already Inside",
+  "description": "YOUR 3 A.M. SHIFT spun: 24H GAS STATION \u00d7 SOMEONE ALREADY INSIDE. You deadbolted the front doors at 3:00 a.m. \u2014 then the door counter blinked INSIDE: 2. A: Sprint to Front or B: Hit Panic Button? Spin next shift in the comments! #BehindTheLatch #3AMShift #AnalogHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    10,
+    14
+  ],
+  "droneFreqHz": 42,
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+    "bgHex": "#05070e",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.58,
+    "grainOpacity": 0.035
+  },
+  "clockStart": [
+    3,
+    0,
+    3
+  ],
+  "hudMode": "pulse",
+  "hudStart": 112,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "appearance": null
+    },
+    {
+      "id": "intruder",
+      "name": "STOCKROOM",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Calm, overly polite, unhurried hushed voice echoing softly from the tiled convenience-store backroom threshold",
+      "elevenLabsSettings": {
+        "stability": 0.54,
+        "similarity_boost": 0.8,
+        "style": 0.18,
+        "speed": 0.9
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#111827",
+        "expression": "grin",
+        "accessory": "hood",
+        "eyeBags": true,
+        "bloodshot": false,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "uncanny"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "gs_b03",
+      "dur": 2.8,
+      "scene": "shift_gas_ext",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_ext",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "It's three a.m. Front doors deadbolted.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "It's three a.m. Front doors deadbolted.",
+      "environment": {
+        "type": "small_room",
+        "label": "24H Gas Station \u2014 Locked Glass Entrance"
+      },
+      "cameraMove": "look_up_reveal",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "cold_open_boom",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "bolt_latch",
+          "offsetSec": 0.95
+        }
+      ],
+      "pulse": 112,
+      "sceneProps": {
+        "preset": "wide_doors"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_ext",
+          "sceneProps": {
+            "preset": "wide_doors"
+          }
+        },
+        {
+          "at": 0.52,
+          "scene": "shift_gas_ext",
+          "sceneProps": {
+            "preset": "lock_close"
+          }
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "FRONT",
+          "value": "LOCKED",
+          "tone": "warn"
+        },
+        {
+          "label": "STAFF",
+          "value": "1 SOLO",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "SHIFT",
+        "value": "3:00 A.M.",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gs_b04",
+      "dur": 2.5,
+      "scene": "shift_gas_counter",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_counter",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Nobody's walked in for two hours.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "Nobody's walked in for two hours.",
+      "environment": {
+        "type": "small_room",
+        "label": "24H Gas Station \u2014 Checkout Counter & CRT"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "buzz",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 114,
+      "sceneProps": {
+        "preset": "wide_store"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_counter",
+          "sceneProps": {
+            "preset": "wide_store"
+          }
+        },
+        {
+          "at": 0.58,
+          "scene": "shift_gas_counter",
+          "sceneProps": {
+            "preset": "wide_store"
+          },
+          "zoom": [
+            1.06,
+            1.14
+          ]
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "FRONT",
+          "value": "LOCKED",
+          "tone": "warn"
+        },
+        {
+          "label": "STAFF",
+          "value": "1 SOLO",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "STORE",
+        "value": "EMPTY",
+        "tone": "info"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gs_b05",
+      "dur": 3.0,
+      "scene": "shift_gas_door_sensor",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_door_sensor",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "The door counter blinks: two inside.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "The door counter blinks: two inside.",
+      "environment": {
+        "type": "small_room",
+        "label": "24H Gas Station \u2014 Locked Glass Entrance"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "static_beep",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 122,
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_door_sensor",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.54,
+          "scene": "shift_gas_door_sensor",
+          "sceneProps": {},
+          "zoom": [
+            1.06,
+            1.15
+          ]
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "FRONT",
+          "value": "LOCKED",
+          "tone": "warn"
+        },
+        {
+          "label": "INSIDE",
+          "value": "2 ???",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "SENSOR",
+        "value": "ALERT",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab"
+}

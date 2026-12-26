@@ -22,23 +22,34 @@ OUT_JS = ROOT / "src" / "art_images_shift.js"
 
 # (assetKey, sourcePath, targetSize, jpegQuality)
 ASSETS = [
-    # 5 dual-use hero assets (used in both Roulette + Story Scenes)
+    # 5 dual-use hero assets (Ep 1 Watchtower + Roulette)
     ("job_fire_watchtower", ART_DIR / "shift_card_watchtower_1798221028949.jpg", (768, 1152), 84),
     ("job_cell_tower", ART_DIR / "shift_card_cell_tower_1798221069279.jpg", (768, 1152), 84),
     ("evt_radio_voice", ART_DIR / "shift_evt_radio_1798221077589.jpg", (768, 1152), 84),
     ("evt_door_unlocks", ART_DIR / "shift_evt_door_1798221067922.jpg", (768, 1152), 84),
     ("evt_someone_inside", ART_DIR / "shift_evt_inside_1798221075875.jpg", (768, 1152), 84),
-    # 4 roulette-only job cards
+    # 6 remaining roulette deck cards (completing full 7x4 = 28 combo deck!)
     ("job_gas_station", ART_DIR / "shift_card_gas_station_1798221031746.jpg", (480, 720), 80),
     ("job_lighthouse", ART_DIR / "shift_card_lighthouse_1798221031062.jpg", (480, 720), 80),
     ("job_night_morgue", ART_DIR / "shift_card_morgue_1798221032484.jpg", (480, 720), 80),
     ("job_hotel_desk", ART_DIR / "shift_card_hotel_desk_1798221033271.jpg", (480, 720), 80),
+    ("job_subway_cleaner", ART_DIR / "shift_card_subway_1798283589015.jpg", (480, 720), 80),
+    ("evt_power_out", ART_DIR / "shift_evt_power_out_1798283587383.jpg", (480, 720), 80),
+    # 11 bespoke native 9:16 (648x1152) continuity-locked plates for Ep 2: 24H GAS STATION x SOMEONE ALREADY INSIDE
+    ("gas_ext_rain", ART_DIR / "gas_ext_rain_1798283674934.jpg", (648, 1152), 82),
+    ("gas_counter_wide", ART_DIR / "gas_counter_wide_1798283590237.jpg", (648, 1152), 82),
+    ("gas_door_sensor", ART_DIR / "gas_door_sensor_1798283647589.jpg", (648, 1152), 82),
+    ("gas_aisle_empty", ART_DIR / "gas_aisle_empty_1798283675975.jpg", (648, 1152), 82),
+    ("gas_cooler_wall", ART_DIR / "gas_cooler_wall_1798283678236.jpg", (648, 1152), 82),
+    ("gas_cctv_monitor", ART_DIR / "gas_cctv_monitor_1798283680088.jpg", (648, 1152), 82),
+    ("gas_staff_door_closed", ART_DIR / "gas_staff_door_closed_1798283682205.jpg", (648, 1152), 82),
+    ("gas_cam4_figure", ART_DIR / "gas_cam4_figure_1798283719658.jpg", (648, 1152), 82),
+    ("gas_cooler_hand", ART_DIR / "gas_cooler_hand_1798283718136.jpg", (648, 1152), 82),
+    ("gas_staff_door_ajar", ART_DIR / "gas_staff_door_ajar_1798283710588.jpg", (648, 1152), 82),
+    ("gas_staff_door_open", ART_DIR / "gas_staff_door_open_1798283752630.jpg", (648, 1152), 82),
 ]
 
-OPTIONAL_DROPINS = [
-    ("job_subway_cleaner", OUT_ASSETS / "job_subway_cleaner_raw.jpg", (480, 720), 80),
-    ("evt_power_out", OUT_ASSETS / "evt_power_out_raw.jpg", (480, 720), 80),
-]
+OPTIONAL_DROPINS = []
 
 
 def fit_cover(im: Image.Image, target_size):

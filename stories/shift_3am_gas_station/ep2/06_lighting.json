@@ -1,0 +1,212 @@
+{
+  "clips": {
+    "1": {
+      "ceilingOffsetPx": [
+        5,
+        7
+      ]
+    },
+    "2": {
+      "ceilingOffsetPx": [
+        10,
+        14
+      ]
+    },
+    "3": {
+      "ceilingOffsetPx": [
+        15,
+        21
+      ]
+    },
+    "4": {
+      "ceilingOffsetPx": [
+        20,
+        28
+      ]
+    },
+    "5": {
+      "ceilingOffsetPx": [
+        25,
+        35
+      ]
+    }
+  },
+  "beats": {
+    "gs_b01": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "gs_b02": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "gs_b03": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b04": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b05": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b06": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b07": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b08": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b09": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b10": {
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b11": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b12": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b13": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b14a": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b14b": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ]
+    },
+    "gs_b15": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ]
+    }
+  }
+}

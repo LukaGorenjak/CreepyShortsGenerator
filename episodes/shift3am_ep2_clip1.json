@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "hudUnitLabel": "HIGHWAY 19",
+  "episodeNumber": 2,
+  "episodeTitle": "24H GAS STATION \u00d7 SOMEONE ALREADY INSIDE",
+  "clipIndex": 1,
+  "totalClips": 5,
+  "clipTitle": "DUAL-REEL ROULETTE",
+  "title": "3 AM Shift: 24H Gas Station \u00d7 Someone Already Inside",
+  "description": "YOUR 3 A.M. SHIFT spun: 24H GAS STATION \u00d7 SOMEONE ALREADY INSIDE. You deadbolted the front doors at 3:00 a.m. \u2014 then the door counter blinked INSIDE: 2. A: Sprint to Front or B: Hit Panic Button? Spin next shift in the comments! #BehindTheLatch #3AMShift #AnalogHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    5,
+    7
+  ],
+  "droneFreqHz": 44,
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+    "bgHex": "#05070e",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.58,
+    "grainOpacity": 0.035
+  },
+  "clockStart": [
+    3,
+    0,
+    0
+  ],
+  "hudMode": "pulse",
+  "hudStart": 122,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "appearance": null
+    },
+    {
+      "id": "intruder",
+      "name": "STOCKROOM",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Calm, overly polite, unhurried hushed voice echoing softly from the tiled convenience-store backroom threshold",
+      "elevenLabsSettings": {
+        "stability": 0.54,
+        "similarity_boost": 0.8,
+        "style": 0.18,
+        "speed": 0.9
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#111827",
+        "expression": "grin",
+        "accessory": "hood",
+        "eyeBags": true,
+        "bloodshot": false,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "uncanny"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "gs_b01",
+      "dur": 1.45,
+      "scene": "shift_roulette_spin",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_roulette_spin",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Your three a.m. shift: a twenty-four-hour gas station.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "Your three a.m. shift: a twenty-four-hour gas station.",
+      "environment": {
+        "type": "corridor",
+        "label": "3 A.M. Shift Containment Reel Bay"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ],
+      "sfx": "roulette_spin_lock",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 118,
+      "sceneProps": {
+        "phase": "job",
+        "target": "gas_station",
+        "headerText": "YOUR 3 A.M. SHIFT",
+        "lockText": "24H GAS STATION"
+      },
+      "dreadHold": true,
+      "captionMode": "punch",
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    {
+      "id": "gs_b02",
+      "dur": 1.55,
+      "scene": "shift_roulette_spin",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_roulette_spin",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "What goes wrong? Someone is already locked inside.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "What goes wrong? Someone is already locked inside.",
+      "environment": {
+        "type": "corridor",
+        "label": "3 A.M. Shift Containment Reel Bay"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ],
+      "sfx": "roulette_spin_lock",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 126,
+      "sceneProps": {
+        "phase": "event",
+        "target": "someone_inside",
+        "headerText": "WHAT GOES WRONG",
+        "lockText": "LOCKED IN.",
+        "comboLabel": "GAS STATION \u00d7 SOMEONE INSIDE"
+      },
+      "dreadHold": true,
+      "captionMode": "punch",
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab"
+}

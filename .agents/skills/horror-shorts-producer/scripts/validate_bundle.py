@@ -39,6 +39,10 @@ ALLOWED_SCENES = {
     "shift_radio_macro", "shift_north_window", "shift_cab_door",
     "shift_watchtower_stairs", "shift_door_breach", "shift_door_eyes",
     "shift_dilemma_backdrop",
+    "shift_gas_ext", "shift_gas_counter", "shift_gas_door_sensor",
+    "shift_gas_aisle", "shift_gas_cooler_wall", "shift_gas_cctv_monitor",
+    "shift_gas_staff_door", "shift_gas_cam4_figure", "shift_gas_cooler_hand",
+    "shift_gas_door_ajar", "shift_gas_door_open", "shift_gas_dilemma_backdrop",
     # Spatial infographics
     "building_grid_counter", "wall_split_blueprint", "vertical_floor_distance",
     "under_door_shadows",
@@ -56,6 +60,7 @@ ALLOWED_SFX = {
     "eas_alarm", "fob_click",
     "alert_siren", "countdown_tick", "stamp_slam", "cold_open_boom",
     "roulette_spin_lock", "radio_squelch",
+    "glass_thump", "crt_alert_buzz", "metal_hinge_creak",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",

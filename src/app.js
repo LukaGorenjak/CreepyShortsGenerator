@@ -53,7 +53,19 @@
     'shift_watchtower_stairs',
     'shift_door_breach',
     'shift_door_eyes',
-    'shift_dilemma_backdrop'
+    'shift_dilemma_backdrop',
+    'shift_gas_ext',
+    'shift_gas_counter',
+    'shift_gas_door_sensor',
+    'shift_gas_aisle',
+    'shift_gas_cooler_wall',
+    'shift_gas_cctv_monitor',
+    'shift_gas_staff_door',
+    'shift_gas_cam4_figure',
+    'shift_gas_cooler_hand',
+    'shift_gas_door_ajar',
+    'shift_gas_door_open',
+    'shift_gas_dilemma_backdrop'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];

@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "hudUnitLabel": "HIGHWAY 19",
+  "episodeNumber": 2,
+  "episodeTitle": "24H GAS STATION \u00d7 SOMEONE ALREADY INSIDE",
+  "clipIndex": 5,
+  "totalClips": 5,
+  "clipTitle": "LOCKED IN & VOTE",
+  "title": "3 AM Shift: 24H Gas Station \u00d7 Someone Already Inside",
+  "description": "YOUR 3 A.M. SHIFT spun: 24H GAS STATION \u00d7 SOMEONE ALREADY INSIDE. You deadbolted the front doors at 3:00 a.m. \u2014 then the door counter blinked INSIDE: 2. A: Sprint to Front or B: Hit Panic Button? Spin next shift in the comments! #BehindTheLatch #3AMShift #AnalogHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "dilemma_hold",
+  "ceilingOffsetPx": [
+    25,
+    35
+  ],
+  "droneFreqHz": 36,
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+    "bgHex": "#05070e",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.58,
+    "grainOpacity": 0.035
+  },
+  "clockStart": [
+    3,
+    0,
+    30
+  ],
+  "hudMode": "pulse",
+  "hudStart": 140,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "appearance": null
+    },
+    {
+      "id": "intruder",
+      "name": "STOCKROOM",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Calm, overly polite, unhurried hushed voice echoing softly from the tiled convenience-store backroom threshold",
+      "elevenLabsSettings": {
+        "stability": 0.54,
+        "similarity_boost": 0.8,
+        "style": 0.18,
+        "speed": 0.9
+      },
+      "appearance": {
+        "skinTone": "#9ca3af",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#111827",
+        "expression": "grin",
+        "accessory": "hood",
+        "eyeBags": true,
+        "bloodshot": false,
+        "irisHex": "#8EB4B2",
+        "stalkerLook": "uncanny"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "gs_b13",
+      "dur": 2.8,
+      "scene": "shift_gas_staff_door",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_staff_door",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "He hid inside. Since one a.m.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "He hid inside. Since one a.m.",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "24H Gas Station \u2014 Steel Stockroom Door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "handle_turn",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [
+        {
+          "sfx": "bolt_latch",
+          "offsetSec": 1.15
+        },
+        {
+          "sfx": "handle_turn",
+          "offsetSec": 1.95
+        }
+      ],
+      "pulse": 138,
+      "sceneProps": {
+        "preset": "handle_rattle"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_staff_door",
+          "sceneProps": {
+            "preset": "handle_rattle"
+          }
+        },
+        {
+          "at": 0.58,
+          "scene": "shift_gas_staff_door",
+          "sceneProps": {
+            "preset": "handle_rattle"
+          },
+          "zoom": [
+            1.06,
+            1.14
+          ]
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "SHIFT",
+          "value": "3 HRS",
+          "tone": "warn"
+        },
+        {
+          "label": "HANDLE",
+          "value": "TURNING",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "STOCKROOM",
+        "value": "TURNING",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gs_b14a",
+      "dur": 2.4,
+      "scene": "shift_gas_door_ajar",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_door_ajar",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "The steel stockroom door creaks open.",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "The steel stockroom door creaks open.",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "24H Gas Station \u2014 Steel Stockroom Door"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "metal_hinge_creak",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 140,
+      "sceneProps": {},
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "FRONT",
+          "value": "LOCKED",
+          "tone": "warn"
+        },
+        {
+          "label": "DOOR",
+          "value": "AJAR",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "STOCKROOM",
+        "value": "CREAKING",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gs_b14b",
+      "dur": 3.5,
+      "scene": "shift_gas_door_open",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_door_open",
+      "cast": [],
+      "speakerCharacterId": "intruder",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Thanks for locking the front door.",
+      "elevenLabsSettings": {
+        "stability": 0.54,
+        "similarity_boost": 0.8,
+        "style": 0.18,
+        "speed": 0.9
+      },
+      "elevenLabsPromptText": "Thanks for locking the front door.",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "24H Gas Station \u2014 Steel Stockroom Door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.07
+      ],
+      "sfx": "sting",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 142,
+      "sceneProps": {},
+      "audioMode": "hush_drop",
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "FRONT",
+          "value": "LOCKED",
+          "tone": "warn"
+        },
+        {
+          "label": "DOOR",
+          "value": "OPEN",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "STOCKROOM",
+        "value": "OPEN",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gs_b15",
+      "dur": 6.0,
+      "scene": "shift_gas_dilemma_backdrop",
+      "schemaVersion": "4.0",
+      "visualNote": "v7.0 shift_gas_dilemma_backdrop",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Five seconds. What do you do to survive?",
+      "elevenLabsSettings": {
+        "stability": 0.44,
+        "similarity_boost": 0.78,
+        "style": 0.24,
+        "speed": 1.05
+      },
+      "elevenLabsPromptText": "Five seconds. What do you do to survive?",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "Split A/B Survival Dilemma Backdrop"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "countdown_tick",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 136,
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "DO YOU SURVIVE YOUR SHIFT?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "door",
+            "title": "SPRINT TO FRONT",
+            "riskLabel": "RISK:",
+            "badges": [
+              "DEADBOLT KEYED",
+              "KEY AT REGISTER"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "alarm",
+            "title": "HIT PANIC BUTTON",
+            "riskLabel": "RISK:",
+            "badges": [
+              "POLICE: 18 MIN",
+              "NO LOCK ON DESK"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH \u00b7 SPIN NEXT SHIFT"
+        }
+      ],
+      "dreadHold": true,
+      "captionMode": "punch",
+      "hideCornerHud": true
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab"
+}

@@ -1,0 +1,32 @@
+{
+  "locations": {
+    "roulette_lab": {
+      "type": "corridor",
+      "label": "3 A.M. Shift Containment Reel Bay"
+    },
+    "gas_front": {
+      "type": "small_room",
+      "label": "24H Gas Station \u2014 Locked Glass Entrance"
+    },
+    "gas_counter": {
+      "type": "small_room",
+      "label": "24H Gas Station \u2014 Checkout Counter & CRT"
+    },
+    "gas_aisle": {
+      "type": "corridor",
+      "label": "24H Gas Station \u2014 Fluorescent Snack Aisle & Coolers"
+    },
+    "gas_stockroom": {
+      "type": "threshold_peephole",
+      "label": "24H Gas Station \u2014 Steel Stockroom Door"
+    },
+    "gas_cooler_cam": {
+      "type": "small_room",
+      "label": "Walk-In Beverage Cooler \u2014 Overhead Cam 4"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split A/B Survival Dilemma Backdrop"
+    }
+  }
+}

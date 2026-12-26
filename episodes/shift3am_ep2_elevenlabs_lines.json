@@ -1,0 +1,338 @@
+[
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b01",
+    "filename": "gs_b01.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 1.45,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Your three a.m. shift: a twenty-four-hour gas station.",
+    "text": "Your three a.m. shift: a twenty-four-hour gas station."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b02",
+    "filename": "gs_b02.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 1.55,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "What goes wrong? Someone is already locked inside.",
+    "text": "What goes wrong? Someone is already locked inside."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b03",
+    "filename": "gs_b03.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "It's three a.m. Front doors deadbolted.",
+    "text": "It's three a.m. Front doors deadbolted."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b04",
+    "filename": "gs_b04.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Nobody's walked in for two hours.",
+    "text": "Nobody's walked in for two hours."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b05",
+    "filename": "gs_b05.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "The door counter blinks: two inside.",
+    "text": "The door counter blinks: two inside."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b06",
+    "filename": "gs_b06.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.6,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Empty snack aisles. Nobody in sight.",
+    "text": "Empty snack aisles. Nobody in sight."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b07",
+    "filename": "gs_b07.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Just buzzing fluorescents. Cold cooler hum.",
+    "text": "Just buzzing fluorescents. Cold cooler hum."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b08",
+    "filename": "gs_b08.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "A motion chime rings behind you.",
+    "text": "A motion chime rings behind you."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b09",
+    "filename": "gs_b09.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Not front entry. Backroom Cam Four.",
+    "text": "Not front entry. Backroom Cam Four."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b10",
+    "filename": "gs_b10.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.6,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "The stockroom has zero outside exits.",
+    "text": "The stockroom has zero outside exits."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b11",
+    "filename": "gs_b11.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.9,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "He's staring straight into Cam Four.",
+    "text": "He's staring straight into Cam Four."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b12",
+    "filename": "gs_b12.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.9,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Wet palm presses the cooler glass.",
+    "text": "Wet palm presses the cooler glass."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b13",
+    "filename": "gs_b13.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "He hid inside. Since one a.m.",
+    "text": "He hid inside. Since one a.m."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b14a",
+    "filename": "gs_b14a.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 2.4,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "The steel stockroom door creaks open.",
+    "text": "The steel stockroom door creaks open."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b14b",
+    "filename": "gs_b14b.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.5,
+    "speaker": "STOCKROOM",
+    "voiceSlot": "stalker",
+    "voiceFilter": "letterbox_hush",
+    "elevenLabsPersona": "Calm, overly polite, unhurried hushed voice echoing softly from the tiled convenience-store backroom threshold",
+    "elevenLabsSettings": {
+      "stability": 0.54,
+      "similarity_boost": 0.8,
+      "style": 0.18,
+      "speed": 0.9
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Thanks for locking the front door.",
+    "text": "Thanks for locking the front door."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 2,
+    "beatId": "gs_b15",
+    "filename": "gs_b15.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 6.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsSettings": {
+      "stability": 0.44,
+      "similarity_boost": 0.78,
+      "style": 0.24,
+      "speed": 1.05
+    },
+    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "elevenLabsPromptText": "Five seconds. What do you do to survive?",
+    "text": "Five seconds. What do you do to survive?"
+  }
+]

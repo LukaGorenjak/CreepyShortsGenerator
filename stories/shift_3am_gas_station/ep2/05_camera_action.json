@@ -1,0 +1,392 @@
+{
+  "beats": {
+    "gs_b01": {
+      "scene": "shift_roulette_spin",
+      "environment": {
+        "ref": "roulette_lab"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "phase": "job",
+        "target": "gas_station",
+        "headerText": "YOUR 3 A.M. SHIFT",
+        "lockText": "24H GAS STATION"
+      },
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    "gs_b02": {
+      "scene": "shift_roulette_spin",
+      "environment": {
+        "ref": "roulette_lab"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "phase": "event",
+        "target": "someone_inside",
+        "headerText": "WHAT GOES WRONG",
+        "lockText": "LOCKED IN.",
+        "comboLabel": "GAS STATION \u00d7 SOMEONE INSIDE"
+      },
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    "gs_b03": {
+      "scene": "shift_gas_ext",
+      "environment": {
+        "ref": "gas_front"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "preset": "wide_doors"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_ext",
+          "sceneProps": {
+            "preset": "wide_doors"
+          }
+        },
+        {
+          "at": 0.52,
+          "scene": "shift_gas_ext",
+          "sceneProps": {
+            "preset": "lock_close"
+          }
+        }
+      ]
+    },
+    "gs_b04": {
+      "scene": "shift_gas_counter",
+      "environment": {
+        "ref": "gas_counter"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "preset": "wide_store"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_counter",
+          "sceneProps": {
+            "preset": "wide_store"
+          }
+        },
+        {
+          "at": 0.58,
+          "scene": "shift_gas_counter",
+          "sceneProps": {
+            "preset": "wide_store"
+          },
+          "zoom": [
+            1.06,
+            1.14
+          ]
+        }
+      ]
+    },
+    "gs_b05": {
+      "scene": "shift_gas_door_sensor",
+      "environment": {
+        "ref": "gas_front"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_door_sensor",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.54,
+          "scene": "shift_gas_door_sensor",
+          "sceneProps": {},
+          "zoom": [
+            1.06,
+            1.15
+          ]
+        }
+      ]
+    },
+    "gs_b06": {
+      "scene": "shift_gas_aisle",
+      "environment": {
+        "ref": "gas_aisle"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_aisle",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.56,
+          "scene": "shift_gas_aisle",
+          "sceneProps": {},
+          "zoom": [
+            1.07,
+            1.16
+          ]
+        }
+      ]
+    },
+    "gs_b07": {
+      "scene": "shift_gas_cooler_wall",
+      "environment": {
+        "ref": "gas_aisle"
+      },
+      "cameraMove": "window_pan_reflection",
+      "actions": [],
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_cooler_wall",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.55,
+          "scene": "shift_gas_cooler_wall",
+          "sceneProps": {},
+          "zoom": [
+            1.06,
+            1.13
+          ]
+        }
+      ]
+    },
+    "gs_b08": {
+      "scene": "shift_gas_counter",
+      "environment": {
+        "ref": "gas_aisle"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "preset": "chime_snap"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_counter",
+          "sceneProps": {
+            "preset": "chime_snap"
+          }
+        },
+        {
+          "at": 0.58,
+          "scene": "shift_gas_counter",
+          "sceneProps": {
+            "preset": "chime_snap"
+          },
+          "zoom": [
+            1.06,
+            1.15
+          ]
+        }
+      ]
+    },
+    "gs_b09": {
+      "scene": "shift_gas_cctv_monitor",
+      "environment": {
+        "ref": "gas_counter"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "preset": "quad_alert"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_cctv_monitor",
+          "sceneProps": {
+            "preset": "quad_alert"
+          }
+        },
+        {
+          "at": 0.58,
+          "scene": "shift_gas_cctv_monitor",
+          "sceneProps": {
+            "preset": "quad_alert"
+          },
+          "zoom": [
+            1.03,
+            1.07
+          ]
+        }
+      ],
+      "hideCornerHud": true
+    },
+    "gs_b10": {
+      "scene": "shift_gas_staff_door",
+      "environment": {
+        "ref": "gas_stockroom"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "preset": "wide_closed"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_staff_door",
+          "sceneProps": {
+            "preset": "wide_closed"
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "shift_gas_staff_door",
+          "sceneProps": {
+            "preset": "wide_closed"
+          },
+          "zoom": [
+            1.04,
+            1.1
+          ]
+        }
+      ]
+    },
+    "gs_b11": {
+      "scene": "shift_gas_cam4_figure",
+      "environment": {
+        "ref": "gas_cooler_cam"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {},
+      "dreadHold": true
+    },
+    "gs_b12": {
+      "scene": "shift_gas_cooler_hand",
+      "environment": {
+        "ref": "gas_aisle"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {},
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_cooler_hand",
+          "sceneProps": {}
+        },
+        {
+          "at": 0.55,
+          "scene": "shift_gas_cooler_hand",
+          "sceneProps": {},
+          "zoom": [
+            1.06,
+            1.14
+          ]
+        }
+      ]
+    },
+    "gs_b13": {
+      "scene": "shift_gas_staff_door",
+      "environment": {
+        "ref": "gas_stockroom"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "preset": "handle_rattle"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "shift_gas_staff_door",
+          "sceneProps": {
+            "preset": "handle_rattle"
+          }
+        },
+        {
+          "at": 0.58,
+          "scene": "shift_gas_staff_door",
+          "sceneProps": {
+            "preset": "handle_rattle"
+          },
+          "zoom": [
+            1.06,
+            1.14
+          ]
+        }
+      ]
+    },
+    "gs_b14a": {
+      "scene": "shift_gas_door_ajar",
+      "environment": {
+        "ref": "gas_stockroom"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {},
+      "dreadHold": true
+    },
+    "gs_b14b": {
+      "scene": "shift_gas_door_open",
+      "environment": {
+        "ref": "gas_stockroom"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {},
+      "dreadHold": true
+    },
+    "gs_b15": {
+      "scene": "shift_gas_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "DO YOU SURVIVE YOUR SHIFT?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "door",
+            "title": "SPRINT TO FRONT",
+            "riskLabel": "RISK:",
+            "badges": [
+              "DEADBOLT KEYED",
+              "KEY AT REGISTER"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "alarm",
+            "title": "HIT PANIC BUTTON",
+            "riskLabel": "RISK:",
+            "badges": [
+              "POLICE: 18 MIN",
+              "NO LOCK ON DESK"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH \u00b7 SPIN NEXT SHIFT"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true
+    }
+  }
+}

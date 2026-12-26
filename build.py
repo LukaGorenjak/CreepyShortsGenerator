@@ -56,10 +56,12 @@ for p in sorted(EP_DIR.glob('*_ep*_bundle.json')):
 for sid, eps in extra_by_story.items():
     eps.sort(key=lambda e: int(e.get('episodeNumber', 1)))
     first = eps[0]
+    slabel = 'YOUR 3 A.M. SHIFT' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storyLabel') or sid.upper())
+    ssub = f'v7.0 Dual-Reel Roulette × Photoreal Hybrid ({len(eps)} Shifts)' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)')
     stories_catalog.append({
         'id': sid,
-        'label': first.get('storyLabel') or sid.upper(),
-        'subtitle': first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)',
+        'label': slabel,
+        'subtitle': ssub,
         'episodes': eps,
     })
 
@@ -87,6 +89,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>BEHIND THE LATCH — Horror Shorts Studio v7.0</title>
   <style>
     :root {{
