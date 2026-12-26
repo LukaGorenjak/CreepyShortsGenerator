@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "8.0",
+  "cues": [
+    {
+      "id": "sfx_gs_b01_roulette_job",
+      "beatId": "gs_b01",
+      "offsetSec": 0.0,
+      "durationSec": 1.45,
+      "gain": 0.82,
+      "fallbackSfx": "roulette_spin_lock",
+      "motivation": "Mechanical job roulette wheel spinning and locking onto 24H GAS STATION card",
+      "soundPrompt": "Fast heavy mechanical steel roulette wheel spinning and decelerating cleanly into a solid industrial lock clunk and low sub thump, crisp foley, no music, no chimes"
+    },
+    {
+      "id": "sfx_gs_b02_roulette_event",
+      "beatId": "gs_b02",
+      "offsetSec": 0.0,
+      "durationSec": 1.55,
+      "gain": 0.84,
+      "fallbackSfx": "roulette_spin_lock",
+      "motivation": "Second roulette wheel locking onto SOMEONE ALREADY INSIDE",
+      "soundPrompt": "Mechanical steel slot reel spinning rapidly and snapping shut into a heavy locked metal latch with deep ominous bass thump, crisp foley, no music, no chimes"
+    },
+    {
+      "id": "sfx_gs_b03_deadbolt",
+      "beatId": "gs_b03",
+      "offsetSec": 0.95,
+      "durationSec": 1.2,
+      "gain": 0.86,
+      "fallbackSfx": "bolt_latch",
+      "motivation": "Close-up of front aluminum glass entrance deadbolt throwing shut",
+      "soundPrompt": "Close-up realistic commercial glass store door heavy metal deadbolt locking shut with crisp key turn and solid steel bolt clunk, dry foley"
+    },
+    {
+      "id": "sfx_gs_b05_counter_tick",
+      "beatId": "gs_b05",
+      "offsetSec": 0.25,
+      "durationSec": 1.1,
+      "gain": 0.74,
+      "fallbackSfx": "static_beep",
+      "motivation": "Doorway infrared LED occupancy counter clicking and blinking red 02 inside",
+      "soundPrompt": "Subtle realistic electronic infrared retail door counter relay click followed by two quiet muted low-volume LED status pips synced to blinking counter, realistic hardware"
+    },
+    {
+      "id": "sfx_gs_b05_dread_drop",
+      "beatId": "gs_b05",
+      "offsetSec": 1.05,
+      "durationSec": 1.6,
+      "gain": 0.84,
+      "fallbackSfx": "dread_sub_drop",
+      "motivation": "Realization gut-drop when door sensor blinks TWO INSIDE while doors are deadbolted",
+      "soundPrompt": "Restrained A24 dark sub-bass realization drop sinking slowly from 65Hz to 28Hz under quiet convenience store room air, eerie dread, no screech"
+    },
+    {
+      "id": "sfx_gs_b07_fluorescent_buzz",
+      "beatId": "gs_b07",
+      "offsetSec": 0.15,
+      "durationSec": 2.0,
+      "gain": 0.76,
+      "fallbackSfx": "fluorescent_flicker",
+      "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
+      "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler"
+    },
+    {
+      "id": "sfx_gs_b08_motion_chime",
+      "beatId": "gs_b08",
+      "offsetSec": 0.12,
+      "durationSec": 1.6,
+      "gain": 0.85,
+      "fallbackSfx": "store_chime",
+      "motivation": "Overhead motion sensor triggering the convenience store two-tone chime behind you",
+      "soundPrompt": "Realistic convenience store automatic entrance two-tone electronic ding-dong chime echoing subtly inside an empty tiled gas station at night"
+    },
+    {
+      "id": "sfx_gs_b09_crt_switch",
+      "beatId": "gs_b09",
+      "offsetSec": 0.1,
+      "durationSec": 1.8,
+      "gain": 0.84,
+      "fallbackSfx": "crt_alert_buzz",
+      "motivation": "Security desk CRT monitor switching to Backroom Cam 4 motion alert feed with first sighting of hooded figure",
+      "soundPrompt": "Old analog CCTV CRT security monitor channel switch mechanical click with crisp tape static burst and sudden eerie dark low-end surveillance tension swell"
+    },
+    {
+      "id": "sfx_gs_b11_cam4_dread",
+      "beatId": "gs_b11",
+      "offsetSec": 0.0,
+      "durationSec": 2.4,
+      "gain": 0.88,
+      "fallbackSfx": "cam4_dread_drop",
+      "motivation": "Sudden close-up reveal of hooded intruder staring straight up into Backroom Cam 4 lens",
+      "soundPrompt": "Restrained chilling A24 horror reveal low sub-bass drop with faint eerie bowed-metal dissonant shimmer swelling quietly under cold room tone, no screech, cinematic dread"
+    },
+    {
+      "id": "sfx_gs_b12_cooler_palm",
+      "beatId": "gs_b12",
+      "offsetSec": 0.25,
+      "durationSec": 1.5,
+      "gain": 0.9,
+      "fallbackSfx": "glass_thump",
+      "motivation": "Wet human palm pressing heavily against cold walk-in beverage cooler glass from inside",
+      "soundPrompt": "Heavy dull thump of a wet human palm pressing flat against thick cold refrigerated glass door followed by slow damp skin squeak on condensation, close realistic foley"
+    },
+    {
+      "id": "sfx_gs_b13_handle_turn",
+      "beatId": "gs_b13",
+      "offsetSec": 0.72,
+      "durationSec": 1.8,
+      "gain": 0.9,
+      "fallbackSfx": "handle_turn",
+      "motivation": "Brushed-steel stockroom door lever visibly rotating 35 degrees downward and unlatching",
+      "soundPrompt": "Slow tense metallic commercial steel door lever handle turning downward with strained spring click and heavy latch unbolt release, close realistic foley"
+    },
+    {
+      "id": "sfx_gs_b14a_hinge_creak",
+      "beatId": "gs_b14a",
+      "offsetSec": 0.1,
+      "durationSec": 1.85,
+      "gain": 0.92,
+      "fallbackSfx": "metal_hinge_creak",
+      "motivation": "Heavy steel stockroom door slowly creaking ajar into the cinderblock corridor before a brief breathless pause",
+      "soundPrompt": "Sharp chilling stick-slip rusty steel backroom door hinge creaking open inside a concrete convenience store corridor, clear tactile metallic squeal and low iron groan, realistic horror foley"
+    },
+    {
+      "id": "sfx_gs_b14b_reveal_sting",
+      "beatId": "gs_b14b",
+      "offsetSec": 0.08,
+      "durationSec": 2.2,
+      "gain": 0.9,
+      "fallbackSfx": "sting",
+      "motivation": "Split-second silence drop snapped by steel stockroom door swinging open to reveal the hooded intruder",
+      "soundPrompt": "Restrained dark A24 cinematic low sub-bass dread slam and hollow steel door reveal impact, ominous horror sting, not cheesy, no screech"
+    },
+    {
+      "id": "sfx_gs_b15_countdown",
+      "beatId": "gs_b15",
+      "offsetSec": 0.0,
+      "durationSec": 5.8,
+      "gain": 0.84,
+      "fallbackSfx": "countdown_tick",
+      "motivation": "On-screen 5-second A/B survival vote countdown ticking from 5 down to 0",
+      "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building subtle low bass tension and ending on a deep heavy cinematic bass hit at five seconds"
+    }
+  ]
+}

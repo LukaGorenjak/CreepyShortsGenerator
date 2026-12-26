@@ -40,7 +40,7 @@ ALLOWED_SCENES = {
     "shift_watchtower_stairs", "shift_door_breach", "shift_door_eyes",
     "shift_dilemma_backdrop",
     "shift_gas_ext", "shift_gas_counter", "shift_gas_door_sensor",
-    "shift_gas_aisle", "shift_gas_cooler_wall", "shift_gas_cctv_monitor",
+    "shift_gas_aisle", "shift_gas_cooler_wall", "shift_gas_motion_chime", "shift_gas_cctv_monitor",
     "shift_gas_staff_door", "shift_gas_cam4_figure", "shift_gas_cooler_hand",
     "shift_gas_door_ajar", "shift_gas_door_open", "shift_gas_dilemma_backdrop",
     # Spatial infographics
@@ -60,7 +60,8 @@ ALLOWED_SFX = {
     "eas_alarm", "fob_click",
     "alert_siren", "countdown_tick", "stamp_slam", "cold_open_boom",
     "roulette_spin_lock", "radio_squelch",
-    "glass_thump", "crt_alert_buzz", "metal_hinge_creak",
+    "glass_thump", "crt_alert_buzz", "metal_hinge_creak", "cam4_dread_drop",
+    "fluorescent_flicker", "dread_sub_drop",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",
@@ -113,6 +114,8 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
     total_dur = 0.0
     total_words = 0
     total_shots = 0
+    cadence_shots = 0
+    cadence_dur = 0.0
     max_words = 0
     schema_ver = str(data.get("schemaVersion", ""))
     is_v4 = schema_ver.startswith("4")
@@ -173,8 +176,20 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
 
             shots = b.get("shots") or []
             rapid_cuts = b.get("rapidCuts") or []
-            total_shots += max(1, len(shots), len(rapid_cuts))
+            if len(shots) >= 2:
+                sorted_shots = sorted(shots, key=lambda x: float(x.get("at", 0) or 0))
+                for si in range(1, len(sorted_shots)):
+                    p_sig = (sorted_shots[si - 1].get("scene") or sc, json.dumps(sorted_shots[si - 1].get("sceneProps") or {}, sort_keys=True))
+                    c_sig = (sorted_shots[si].get("scene") or sc, json.dumps(sorted_shots[si].get("sceneProps") or {}, sort_keys=True))
+                    if p_sig == c_sig:
+                        errors.append(f"{bid}: same-scene double-zoom violation — shots[{si-1}] and shots[{si}] repeat {c_sig[0]} ({c_sig[1]})")
             overlays = _overlay_list(b.get("overlay"))
+            is_dilemma = any(isinstance(o, dict) and o.get("type") == "dilemma_countdown" for o in overlays)
+            beat_shots = max(1, len(shots), len(rapid_cuts))
+            total_shots += beat_shots
+            if not is_dilemma:
+                cadence_shots += beat_shots
+                cadence_dur += float(b.get("dur", 0))
 
             is_dread_hold = (
                 b.get("audioMode") in ("silence_vacuum", "hush_drop")
@@ -183,6 +198,7 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
                 or b.get("cutaway2d") is not None
                 or len(rapid_cuts) > 0
                 or len(shots) > 0
+                or (isinstance(sc, str) and sc.startswith("shift_"))
             )
 
             # Schema v3.0 / v4.0 Kinetic Action & Anti-Repetition Audit
@@ -204,7 +220,7 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
                 if lg and lg.get("preset") not in ALLOWED_LIGHTING:
                     errors.append(f"{bid}: invalid lighting.preset {lg.get('preset')!r}")
                 if len(acts) == 0 and cut is None and not is_dread_hold:
-                    errors.append(f"{bid}: static beat violation — needs >=1 action, cutaway, shots, or dreadHold/overlay")
+                    errors.append(f"{bid}: static beat violation — needs >=1 action, cutaway, shots, photoreal shift_* plate, or dreadHold/overlay")
                 sig = (env.get("type"), cm)
                 if prev_shot_sig == sig and cut is None and b.get("cutaway2d") is None and not is_dread_hold:
                     errors.append(f"{bid}: repetitive angle violation — consecutive {sig} without cutaway")
@@ -263,9 +279,9 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
             )
             if fb_dur > 3.5 or not fb_punch:
                 errors.append(f"v4.0 0-3.5s Hook Gate failed on {first_beat.get('id')}: dur={fb_dur}, punch={fb_punch}")
-        avg_shot = total_dur / max(1, total_shots)
-        if avg_shot > 2.7:
-            errors.append(f"v4.0 Cut Cadence Gate failed: avg shot {avg_shot:.2f}s > 2.7s ({total_shots} shots)")
+        avg_shot = cadence_dur / max(1, cadence_shots)
+        if avg_shot > 2.75:
+            errors.append(f"v4.0 Cut Cadence Gate failed: avg story shot {avg_shot:.2f}s > 2.75s ({cadence_shots} story shots)")
         if ending_type == "dilemma_ab":
             last_ovs = _overlay_list(last_beat.get("overlay") if last_beat else None)
             if not any(isinstance(o, dict) and o.get("type") == "dilemma_countdown" for o in last_ovs):

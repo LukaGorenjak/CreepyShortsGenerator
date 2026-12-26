@@ -285,28 +285,31 @@
     }
     drawDriftingMist(ctx, gt, 1220, 200, 0.08, '220,38,38');
 
-    // 2. Pod bay vertically balanced so locked banner + combo pill + footer all stay cleanly above y=1220!
-    const railTopY = 382;
-    const railBotY = 984;
-    const cardW = 412;
-    const cardH = 536;
-    const gap = 30;
+    // 2. Pod bay centered inside universal safe zone (x: 48..888, center 468) with generous vertical clearance!
+    const safeLeft = 48;
+    const safeRight = 888;
+    const safeW = safeRight - safeLeft;
+    const bayCenterX = 468;
+    const railTopY = 366;
+    const railBotY = 930;
+    const cardW = 392;
+    const cardH = 508;
+    const gap = 26;
     const stride = cardW + gap;
-    const bayCenterX = 540;
-    const cardY = 414;
+    const cardY = 394;
 
     const railG = ctx.createLinearGradient(0, railTopY - 8, 0, railTopY + 12);
     railG.addColorStop(0, '#090c14');
     railG.addColorStop(0.5, '#475569');
     railG.addColorStop(1, '#0b0e16');
     ctx.fillStyle = railG;
-    ctx.fillRect(0, railTopY - 8, W, 18);
-    ctx.fillRect(0, railBotY - 8, W, 18);
+    ctx.fillRect(safeLeft, railTopY - 8, safeW, 18);
+    ctx.fillRect(safeLeft, railBotY - 8, safeW, 18);
     ctx.fillStyle = 'rgba(239,68,68,0.18)';
-    ctx.fillRect(0, railTopY - 12, W, 5);
-    ctx.fillRect(0, railBotY + 8, W, 5);
+    ctx.fillRect(safeLeft, railTopY - 12, safeW, 5);
+    ctx.fillRect(safeLeft, railBotY + 8, safeW, 5);
 
-    const lockP = 0.62;
+    const lockP = 0.56;
     const locked = p >= lockP;
     const u = clamp(p / lockP, 0, 1);
     const eased = easeOutQuart(u);
@@ -314,10 +317,10 @@
     const startOffset = targetIdx - totalStrides;
     const curSlot = startOffset + totalStrides * eased;
 
-    // 3. Draw scrolling containment glass pods
+    // 3. Draw scrolling containment glass pods strictly clipped inside x: 48..888 (ZERO right-rail crossing!)
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, railTopY + 10, W, railBotY - railTopY - 18);
+    ctx.rect(safeLeft, railTopY + 10, safeW, railBotY - railTopY - 18);
     ctx.clip();
 
     const firstSlot = Math.floor(curSlot) - 2;
@@ -329,7 +332,7 @@
       const card = deck[idx];
       const cx = bayCenterX + (si - curSlot) * stride;
       const rx = cx - cardW * 0.5;
-      if (rx > W + 40 || rx + cardW < -40) continue;
+      if (rx > safeRight + 40 || rx + cardW < safeLeft - 40) continue;
 
       const distFromNeedle = Math.abs(cx - bayCenterX);
       const isCenterLocked = locked && distFromNeedle < 18;
@@ -361,7 +364,6 @@
       ctx.roundRect(rx + 6, cardY + 6, cardW - 12, cardH - 12, 10);
       ctx.clip();
 
-      // Dimmed flanking pod photography stays visibly textured inside glass without ever clipping mid-word text!
       const podAlpha = 0.72 + 0.28 * centerFocus;
       drawImageCoverInRect(ctx, img, rx + 6, cardY + 6, cardW - 12, cardH - 12, podAlpha);
 
@@ -378,12 +380,11 @@
       ctx.fillStyle = sheenG;
       ctx.fillRect(rx + 6, cardY + 6, cardW - 12, cardH - 12);
 
-      // Render card title ONLY when card sits safely inside viewport (eliminates clipped 'IGHTHOUSE' / 'RADIO VOIC'!)
       const titleAlpha = clamp((centerFocus - 0.34) / 0.38, 0, 1);
       if (titleAlpha > 0.02) {
         const hdrG = ctx.createLinearGradient(0, cardY + 6, 0, cardY + 132);
-        hdrG.addColorStop(0, `rgba(3,5,10,${(0.95 * titleAlpha).toFixed(3)})`);
-        hdrG.addColorStop(0.72, `rgba(3,5,10,${(0.74 * titleAlpha).toFixed(3)})`);
+        hdrG.addColorStop(0, `rgba(3,5,10,${(0.96 * titleAlpha).toFixed(3)})`);
+        hdrG.addColorStop(0.74, `rgba(3,5,10,${(0.78 * titleAlpha).toFixed(3)})`);
         hdrG.addColorStop(1, 'rgba(3,5,10,0)');
         ctx.fillStyle = hdrG;
         ctx.fillRect(rx + 6, cardY + 6, cardW - 12, 128);
@@ -396,49 +397,49 @@
         ctx.shadowBlur = isCenterLocked ? 14 : 8;
         ctx.fillStyle = '#ffffff';
         ctx.font = '900 32px "Montserrat", "Poppins", "Arial Black", sans-serif';
-        ctx.fillText(card.label, cx, cardY + 42, cardW - 30);
+        ctx.fillText(card.label, cx, cardY + 40, cardW - 28);
         ctx.shadowBlur = 0;
 
         if (card.sub) {
-          ctx.shadowColor = 'rgba(0,0,0,0.92)';
+          ctx.shadowColor = 'rgba(0,0,0,0.94)';
           ctx.shadowBlur = 6;
           ctx.fillStyle = isCenterLocked ? '#fef08a' : '#f1f5f9';
-          ctx.font = '900 25px Consolas, "Courier New", monospace';
-          ctx.fillText(card.sub, cx, cardY + 84, cardW - 30);
+          ctx.font = '900 27px Consolas, "Courier New", monospace';
+          ctx.fillText(card.sub, cx, cardY + 84, cardW - 28);
           ctx.shadowBlur = 0;
         }
         ctx.restore();
       }
 
-      const btmG = ctx.createLinearGradient(0, cardY + cardH - 86, 0, cardY + cardH);
+      const btmG = ctx.createLinearGradient(0, cardY + cardH - 82, 0, cardY + cardH);
       btmG.addColorStop(0, 'rgba(0,0,0,0)');
       btmG.addColorStop(1, 'rgba(3,4,8,0.82)');
       ctx.fillStyle = btmG;
-      ctx.fillRect(rx + 6, cardY + cardH - 86, cardW - 12, 86);
+      ctx.fillRect(rx + 6, cardY + cardH - 82, cardW - 12, 82);
 
       ctx.fillStyle = isCenterLocked ? '#ef4444' : '#f59e0b';
       ctx.beginPath();
-      ctx.arc(cx, cardY + cardH - 24, isCenterLocked ? 7 : 5, 0, Math.PI * 2);
+      ctx.arc(cx, cardY + cardH - 22, isCenterLocked ? 7 : 5, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    // Smooth 240px horizontal edge fade masks so flanking pods dissolve naturally into dark containment bay
-    const leftEdge = ctx.createLinearGradient(0, 0, 240, 0);
-    leftEdge.addColorStop(0, 'rgba(4,5,9,1.0)');
-    leftEdge.addColorStop(0.42, 'rgba(4,5,9,0.86)');
-    leftEdge.addColorStop(0.75, 'rgba(4,5,9,0.34)');
-    leftEdge.addColorStop(1, 'rgba(4,5,9,0)');
+    // Smooth 170px horizontal edge fade masks strictly inside safeLeft..safeRight
+    const leftEdge = ctx.createLinearGradient(safeLeft, 0, safeLeft + 170, 0);
+    leftEdge.addColorStop(0, 'rgba(13,9,16,1.0)');
+    leftEdge.addColorStop(0.42, 'rgba(13,9,16,0.82)');
+    leftEdge.addColorStop(0.78, 'rgba(13,9,16,0.28)');
+    leftEdge.addColorStop(1, 'rgba(13,9,16,0)');
     ctx.fillStyle = leftEdge;
-    ctx.fillRect(0, railTopY, 240, railBotY - railTopY);
+    ctx.fillRect(safeLeft, railTopY, 170, railBotY - railTopY);
 
-    const rightEdge = ctx.createLinearGradient(W - 240, 0, W, 0);
-    rightEdge.addColorStop(0, 'rgba(4,5,9,0)');
-    rightEdge.addColorStop(0.25, 'rgba(4,5,9,0.34)');
-    rightEdge.addColorStop(0.58, 'rgba(4,5,9,0.86)');
-    rightEdge.addColorStop(1, 'rgba(4,5,9,1.0)');
+    const rightEdge = ctx.createLinearGradient(safeRight - 170, 0, safeRight, 0);
+    rightEdge.addColorStop(0, 'rgba(13,9,16,0)');
+    rightEdge.addColorStop(0.22, 'rgba(13,9,16,0.28)');
+    rightEdge.addColorStop(0.58, 'rgba(13,9,16,0.82)');
+    rightEdge.addColorStop(1, 'rgba(13,9,16,1.0)');
     ctx.fillStyle = rightEdge;
-    ctx.fillRect(W - 240, railTopY, 240, railBotY - railTopY);
+    ctx.fillRect(safeRight - 170, railTopY, 170, railBotY - railTopY);
     ctx.restore();
 
     // 4. Crisp outer yellow L-shaped corner selector brackets + top/bottom triangle notches
@@ -446,7 +447,7 @@
     const bx1 = bayCenterX + cardW * 0.5 + 10;
     const by0 = cardY - 8;
     const by1 = cardY + cardH + 8;
-    const blen = 42;
+    const blen = 40;
     ctx.save();
     ctx.strokeStyle = locked ? '#ef4444' : '#facc15';
     ctx.shadowColor = locked ? '#ef4444' : '#facc15';
@@ -463,16 +464,16 @@
     ctx.fillStyle = '#facc15';
     ctx.globalAlpha = locked ? (0.88 + 0.12 * Math.sin(gt * 18)) : 1.0;
     ctx.beginPath();
-    ctx.moveTo(bayCenterX - 20, railTopY - 8);
-    ctx.lineTo(bayCenterX + 20, railTopY - 8);
-    ctx.lineTo(bayCenterX, railTopY + 18);
+    ctx.moveTo(bayCenterX - 18, railTopY - 8);
+    ctx.lineTo(bayCenterX + 18, railTopY - 8);
+    ctx.lineTo(bayCenterX, railTopY + 16);
     ctx.closePath();
     ctx.fill();
 
     ctx.beginPath();
-    ctx.moveTo(bayCenterX - 20, railBotY + 8);
-    ctx.lineTo(bayCenterX + 20, railBotY + 8);
-    ctx.lineTo(bayCenterX, railBotY - 18);
+    ctx.moveTo(bayCenterX - 18, railBotY + 8);
+    ctx.lineTo(bayCenterX + 18, railBotY + 8);
+    ctx.lineTo(bayCenterX, railBotY - 16);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
@@ -487,78 +488,79 @@
       }
     }
 
-    // 6. Bold coral-red outlined headers + unified safe-zone footer cleanly above y=1215!
+    // 6. Bold coral-red outlined headers + generously spaced combo pill & footer cleanly inside safe zone!
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
 
     const topText = sp.headerText || (phase === 'event' ? 'WHAT GOES WRONG' : 'YOUR 3 A.M. SHIFT');
-    ctx.font = '900 58px "Montserrat", "Poppins", "Arial Black", sans-serif';
+    ctx.font = '900 56px "Montserrat", "Poppins", "Arial Black", sans-serif';
     ctx.lineWidth = 12;
     ctx.strokeStyle = '#030408';
-    ctx.strokeText(topText, bayCenterX, 326, 680);
+    ctx.strokeText(topText, bayCenterX, 314, 720);
     ctx.shadowColor = 'rgba(239,68,68,0.65)';
     ctx.shadowBlur = 18;
     ctx.fillStyle = '#ff4b4b';
-    ctx.fillText(topText, bayCenterX, 326, 680);
+    ctx.fillText(topText, bayCenterX, 314, 720);
     ctx.shadowBlur = 0;
 
     for (let pi = 0; pi < 2; pi++) {
       const px = bayCenterX + (pi === 0 ? -18 : 18);
       const on = (phase === 'job' && pi === 0) || phase === 'event';
       ctx.fillStyle = on ? '#ef4444' : 'rgba(148,163,184,0.35)';
-      ctx.beginPath(); ctx.arc(px, 364, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, 349, 6, 0, Math.PI * 2); ctx.fill();
     }
 
-    const botY = 1054;
+    const botY = 1004;
     if (!locked) {
       const statusTxt = p >= 0.38 ? 'LOCKING IN...' : 'SPINNING...';
       ctx.globalAlpha = 0.78 + 0.22 * Math.sin(gt * 18);
       ctx.font = '900 44px Consolas, "Courier New", monospace';
       ctx.lineWidth = 9;
       ctx.strokeStyle = '#030408';
-      ctx.strokeText(statusTxt, bayCenterX, botY, 600);
+      ctx.strokeText(statusTxt, bayCenterX, botY, 640);
       ctx.fillStyle = '#facc15';
-      ctx.fillText(statusTxt, bayCenterX, botY, 600);
+      ctx.fillText(statusTxt, bayCenterX, botY, 640);
       ctx.globalAlpha = 1;
     } else {
       const slamP = clamp((p - lockP) / 0.14, 0, 1);
-      const sc = 1.30 - 0.30 * easeOutCubic(slamP);
+      const sc = 1.26 - 0.26 * easeOutCubic(slamP);
       const lockText = sp.lockText || (phase === 'event' ? 'LOCKED IN.' : deck[targetIdx].label);
       ctx.save();
       ctx.translate(bayCenterX, botY);
       ctx.scale(sc, sc);
-      ctx.font = '900 58px "Montserrat", "Poppins", "Arial Black", sans-serif';
+      ctx.font = '900 56px "Montserrat", "Poppins", "Arial Black", sans-serif';
       ctx.lineWidth = 13;
       ctx.strokeStyle = '#030408';
-      ctx.strokeText(lockText, 0, 0, 620);
+      ctx.strokeText(lockText, 0, 0, 680);
       ctx.shadowColor = 'rgba(239,68,68,0.85)';
       ctx.shadowBlur = 22;
       ctx.fillStyle = '#ff4b4b';
-      ctx.fillText(lockText, 0, 0, 620);
+      ctx.fillText(lockText, 0, 0, 680);
       ctx.restore();
 
       if (phase === 'event' && sp.comboLabel) {
-        const cw = 670;
-        ctx.fillStyle = 'rgba(6,9,17,0.92)';
+        const cw = 720;
+        const pillY = 1068;
+        ctx.fillStyle = 'rgba(6,9,17,0.94)';
         ctx.strokeStyle = '#facc15';
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.roundRect(bayCenterX - cw / 2, 1096, cw, 52, 26);
+        ctx.roundRect(bayCenterX - cw / 2, pillY, cw, 54, 27);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#fef08a';
-        ctx.font = '900 26px Consolas, "Courier New", monospace';
-        ctx.fillText(sp.comboLabel, bayCenterX, 1123, cw - 32);
+        ctx.font = '900 27px Consolas, "Courier New", monospace';
+        ctx.fillText(sp.comboLabel, bayCenterX, pillY + 28, cw - 36);
       }
     }
 
-    // Unified crisp branded footer cleanly inside safe zone (y = 1190 = 62.0%, 58px above y=1248!)
+    // Unified crisp branded footer cleanly inside safe zone (y = 1172 = 61.0%, 76px above y=1248!)
     const footerTxt = sp.footerText || '3 A.M. SHIFT ROULETTE · @BEHINDTHELATCH';
-    ctx.fillStyle = 'rgba(226,232,240,0.78)';
+    ctx.fillStyle = 'rgba(226,232,240,0.82)';
     ctx.font = '800 26px Consolas, "Courier New", monospace';
-    ctx.fillText(footerTxt, bayCenterX, 1190, 740);
+    ctx.fillText(footerTxt, bayCenterX, 1172, 760);
     ctx.restore();
   }
 
@@ -568,15 +570,15 @@
   function drawWatchtowerExt(ctx, beat, p, gt) {
     const preset = (beat.sceneProps && beat.sceneProps.preset) || 'wide_tower';
     const isCab = preset === 'cab_zoom';
-    // Even tighter unobstructed framing focused cleanly on summit lookout cab & steel legs
-    const zoom = isCab ? lerp(2.05, 2.26, p) : lerp(1.78, 1.94, p);
-    const focusY = isCab ? lerp(0.21, 0.18, p) : lerp(0.27, 0.23, p);
+    // Calm unobstructed framing focused cleanly on summit lookout cab & steel legs
+    const zoom = isCab ? lerp(2.08, 2.15, p) : lerp(1.80, 1.87, p);
+    const focusY = isCab ? lerp(0.20, 0.185, p) : lerp(0.26, 0.24, p);
     const proj = drawCoverPlate(ctx, 'job_fire_watchtower', {
       zoom,
       focusX: 0.50,
       focusY,
-      panX: Math.sin(gt * 0.9) * 8,
-      panY: Math.cos(gt * 0.7) * 5,
+      panX: Math.sin(gt * 0.7) * 5,
+      panY: Math.cos(gt * 0.55) * 3,
       brightness: isCab ? 1.18 : 1.12,
       contrast: 1.16,
     });
@@ -701,10 +703,10 @@
     if (preset === 'cab_window_dread') {
       // Warm amber/crimson interior console reflection across wet lookout glass (clearly distinct from cool blue #07!)
       drawCoverPlate(ctx, 'job_fire_watchtower', {
-        zoom: lerp(1.94, 2.12, p),
+        zoom: lerp(1.96, 2.03, p),
         focusX: 0.72,
         focusY: 0.60,
-        panX: Math.sin(gt * 0.8) * 12,
+        panX: Math.sin(gt * 0.65) * 6,
         brightness: 1.04,
         contrast: 1.24,
         saturate: 0.82,
@@ -722,13 +724,13 @@
       return;
     }
 
-    const zoom = lerp(1.02, 1.12, p);
+    const zoom = lerp(1.03, 1.07, p);
     const proj = drawCoverPlate(ctx, 'evt_radio_voice', {
       zoom,
       focusX: 0.46,
       focusY: 0.52,
-      panX: Math.sin(gt * 1.0) * 8,
-      panY: Math.cos(gt * 0.75) * 5,
+      panX: Math.sin(gt * 0.7) * 5,
+      panY: Math.cos(gt * 0.55) * 3,
       brightness: 1.08,
       contrast: 1.14,
     });
@@ -742,23 +744,22 @@
     const preset = (beat.sceneProps && beat.sceneProps.preset) || 'dial_extreme_macro';
     let zoom, fx, fy, mode = 'rx', shakeX = 0, redTint = false;
     if (preset === 'tx_cord_macro') {
-      // Reframed up & right onto metal toggle switches, dial knobs & warm glowing TX panel (NOT just dangling cable!)
-      zoom = lerp(1.48, 1.64, p);
+      zoom = lerp(1.50, 1.56, p);
       fx = 0.44; fy = 0.49;
       mode = 'tx';
     } else if (preset === 'signal_max') {
-      zoom = lerp(1.78, 1.98, p);
+      zoom = lerp(1.82, 1.89, p);
       fx = 0.635; fy = 0.435;
       mode = 'signal_max';
-      shakeX = Math.sin(gt * 52) * 3.5;
+      shakeX = Math.sin(gt * 48) * 2.5;
       redTint = true;
     } else if (preset === 'rx_crimson_macro') {
-      zoom = lerp(1.46, 1.64, p);
+      zoom = lerp(1.48, 1.54, p);
       fx = 0.60; fy = 0.44;
       mode = 'rx';
       redTint = true;
     } else {
-      zoom = lerp(1.94, 2.12, p);
+      zoom = lerp(1.96, 2.02, p);
       fx = 0.635; fy = 0.435;
       mode = 'rx';
     }
@@ -767,7 +768,7 @@
       zoom,
       focusX: fx,
       focusY: fy,
-      panX: Math.sin(gt * 1.2) * 6,
+      panX: Math.sin(gt * 0.8) * 4,
       shakeX,
       brightness: preset === 'tx_cord_macro' ? 1.16 : 1.14,
       contrast: 1.18,
@@ -784,13 +785,13 @@
   }
 
   function drawNorthWindow(ctx, beat, p, gt) {
-    // Pure misty moonlit dark pine canopy — ZERO flat black sine hills, ZERO floating dot orbs, ZERO second cabin!
-    const zoom = lerp(2.05, 2.26, p);
+    // Pure misty moonlit dark pine canopy — calm slow horizontal drift
+    const zoom = lerp(2.08, 2.14, p);
     drawCoverPlate(ctx, 'job_fire_watchtower', {
       zoom,
-      focusX: 0.28,
-      focusY: lerp(0.70, 0.74, p),
-      panX: Math.sin(gt * 0.65) * 14,
+      focusX: lerp(0.27, 0.30, p),
+      focusY: 0.72,
+      panX: Math.sin(gt * 0.55) * 6,
       brightness: 1.18,
       contrast: 1.24,
       saturate: 0.70,
@@ -827,13 +828,13 @@
   }
 
   function drawCabDoor(ctx, beat, p, gt) {
-    // Calm cool-amber False Relief deadbolt lock beat — REAL brass cylinder only (ZERO flat yellow bar!)
-    const zoom = lerp(1.06, 1.22, p);
+    // Calm cool-amber False Relief deadbolt lock beat — tripod steady
+    const zoom = lerp(1.08, 1.13, p);
     const proj = drawCoverPlate(ctx, 'evt_door_unlocks', {
       zoom,
       focusX: 0.56,
       focusY: 0.48,
-      panX: Math.sin(gt * 0.8) * 5,
+      panX: Math.sin(gt * 0.65) * 3,
       brightness: 1.08,
       contrast: 1.14,
     });
@@ -871,14 +872,14 @@
   }
 
   function drawWatchtowerStairs(ctx, beat, p, gt) {
-    // FLIPPED DOWNWARD POV down wet iron watchtower ladder cage — NO floating red center orb!
-    const zoom = lerp(1.48, 1.74, easeInOut(p));
+    // FLIPPED DOWNWARD POV down wet iron watchtower ladder cage — subtle vertical tilt
+    const zoom = lerp(1.52, 1.60, easeInOut(p));
     drawCoverPlate(ctx, 'job_cell_tower', {
       zoom,
       focusX: 0.50,
-      focusY: lerp(0.58, 0.46, p),
-      panX: Math.sin(gt * 1.4) * 9,
-      shakeY: Math.sin(gt * 28) * 2.5,
+      focusY: lerp(0.56, 0.49, p),
+      panX: Math.sin(gt * 1.0) * 5,
+      shakeY: Math.sin(gt * 24) * 2.0,
       brightness: 1.08,
       contrast: 1.24,
       saturate: 0.58,
@@ -914,10 +915,10 @@
         jolt = Math.max(jolt, (1 - d / 0.15) * (0.72 + kt * 0.35));
       }
     }
-    const sx = Math.sin(gt * 72) * 20 * jolt;
-    const sy = Math.cos(gt * 64) * 14 * jolt;
+    const sx = Math.sin(gt * 72) * 18 * jolt;
+    const sy = Math.cos(gt * 64) * 12 * jolt;
     const isRattle = preset === 'deadbolt_rattle';
-    const zoom = (isRattle ? lerp(1.38, 1.56, p) : lerp(1.12, 1.28, p)) + jolt * 0.05;
+    const zoom = (isRattle ? lerp(1.40, 1.46, p) : lerp(1.14, 1.19, p)) + jolt * 0.03;
 
     const proj = drawCoverPlate(ctx, 'evt_door_unlocks', {
       zoom,
@@ -959,11 +960,10 @@
 
   function drawDoorEyes(ctx, beat, p, gt) {
     // 100% REAL photoreal A24 ajar door + shadowed figure + leather-gloved hand!
-    // ZERO cartoon white vector eyes, ZERO stray orange smudge circles!
     const preset = (beat.sceneProps && beat.sceneProps.preset) || 'wide_reveal';
     const isSnap = preset === 'snap_eyes';
-    const zoom = isSnap ? lerp(1.36, 1.50, easeOutCubic(p)) : lerp(1.22, 1.34, p);
-    const jitterX = isSnap ? Math.sin(gt * 48) * 2.5 : 0;
+    const zoom = isSnap ? lerp(1.38, 1.44, easeOutCubic(p)) : lerp(1.23, 1.28, p);
+    const jitterX = isSnap ? Math.sin(gt * 48) * 2.0 : 0;
 
     const proj = drawCoverPlate(ctx, 'evt_someone_inside', {
       zoom,
@@ -999,7 +999,7 @@
 
   function drawDilemmaBackdrop(ctx, beat, p, gt) {
     drawCoverPlate(ctx, 'job_fire_watchtower', {
-      zoom: lerp(1.56, 1.66, p),
+      zoom: lerp(1.58, 1.62, p),
       focusX: 0.50,
       focusY: 0.28,
       brightness: 0.88,
@@ -1022,12 +1022,12 @@
   function drawGasExt(ctx, beat, p, gt) {
     const preset = (beat.sceneProps && beat.sceneProps.preset) || 'wide_doors';
     const isLock = preset === 'lock_close';
-    const zoom = isLock ? lerp(1.16, 1.26, p) : lerp(1.03, 1.12, p);
+    const zoom = isLock ? lerp(1.14, 1.19, p) : lerp(1.02, 1.06, p);
     const proj = drawCoverPlate(ctx, 'gas_ext_rain', {
       zoom,
       focusX: isLock ? 0.52 : 0.49,
       focusY: isLock ? 0.56 : 0.48,
-      panX: Math.sin(gt * 0.85) * 6,
+      panX: Math.sin(gt * 0.65) * 4,
       brightness: 1.06,
       contrast: 1.12,
     });
@@ -1065,22 +1065,21 @@
     const flick = Math.sin(gt * 29) * Math.sin(gt * 7.3) > 0.86 ? 0.88 : 1.06;
 
     if (isChime) {
-      // Grounded whip-turn look back toward dark rear corner / night windows & ceiling chime sensor (ZERO recycled aisle, ZERO flat 2D radar rings!)
+      // Grounded whip-turn look back toward dark rear corner / night windows & ceiling chime sensor (single smooth camera whip!)
       const jolt = Math.max(0, 1 - p / 0.26);
       const ballastDip = (p > 0.08 && p < 0.24) ? 0.80 : flick * 0.94;
       const proj = drawCoverPlate(ctx, 'gas_counter_wide', {
-        zoom: lerp(1.94, 2.16, easeOutCubic(p)),
-        focusX: lerp(0.80, 0.74, easeOutCubic(p)),
-        focusY: lerp(0.35, 0.39, easeOutCubic(p)),
-        rotateRad: lerp(-0.048, -0.018, easeOutCubic(p)),
-        shakeX: Math.sin(gt * 72) * 14 * jolt,
-        shakeY: Math.cos(gt * 60) * 9 * jolt,
+        zoom: lerp(1.94, 2.04, easeOutCubic(p)),
+        focusX: lerp(0.80, 0.75, easeOutCubic(p)),
+        focusY: lerp(0.35, 0.38, easeOutCubic(p)),
+        rotateRad: lerp(-0.044, -0.016, easeOutCubic(p)),
+        shakeX: Math.sin(gt * 72) * 12 * jolt,
+        shakeY: Math.cos(gt * 60) * 7 * jolt,
         brightness: ballastDip,
         contrast: 1.24,
         saturate: 0.82,
       });
 
-      // Subtle practical crimson overhead motion-sensor LED glow on the upper-right ceiling bulkhead (photoreal light spill only!)
       const ledPt = proj.toCanvas(0.84, 0.26);
       const ledPulse = 0.65 + 0.35 * Math.sin(gt * 18);
       const lg = ctx.createRadialGradient(ledPt.x, ledPt.y, 2, ledPt.x, ledPt.y, 180);
@@ -1090,7 +1089,6 @@
       ctx.fillStyle = lg;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle directional crimson edge tension from behind/right (reinforces "rings behind you")
       const backSpill = ctx.createLinearGradient(W, 0, W * 0.38, H * 0.55);
       backSpill.addColorStop(0, `rgba(185,28,28,${(0.24 + 0.14 * jolt).toFixed(3)})`);
       backSpill.addColorStop(0.55, 'rgba(127,29,29,0.08)');
@@ -1104,10 +1102,10 @@
     }
 
     drawCoverPlate(ctx, 'gas_counter_wide', {
-      zoom: lerp(1.03, 1.12, p),
+      zoom: lerp(1.02, 1.055, p),
       focusX: 0.48,
       focusY: 0.50,
-      panX: Math.sin(gt * 0.75) * 6,
+      panX: Math.sin(gt * 0.65) * 4,
       brightness: flick * 1.05,
       contrast: 1.14,
     });
@@ -1116,19 +1114,63 @@
     drawCaptionScrim(ctx, 0.44);
   }
 
+  // Helper: authentic hardware 7-segment LED digit renderer (with unlit ghost segments!)
+  const SEVEN_SEG_MAP = {
+    '0': [1, 1, 1, 1, 1, 1, 0],
+    '1': [0, 1, 1, 0, 0, 0, 0],
+    '2': [1, 1, 0, 1, 1, 0, 1],
+    '3': [1, 1, 1, 1, 0, 0, 1],
+    '4': [0, 1, 1, 0, 0, 1, 1],
+    '5': [1, 0, 1, 1, 0, 1, 1],
+    '6': [1, 0, 1, 1, 1, 1, 1],
+    '7': [1, 1, 1, 0, 0, 0, 0],
+    '8': [1, 1, 1, 1, 1, 1, 1],
+    '9': [1, 1, 1, 1, 0, 1, 1],
+  };
+
+  function drawSevenSegDigit(ctx, ch, x, y, dw, dh, litCol, ghostCol, glowCol) {
+    const segs = SEVEN_SEG_MAP[ch] || [0, 0, 0, 0, 0, 0, 0];
+    const t = Math.max(3, Math.round(dw * 0.19));
+    const g = Math.max(1.5, t * 0.28);
+    const half = dh * 0.5;
+    // 7 segments: [a:top, b:tr, c:br, d:bot, e:bl, f:tl, g:mid]
+    const rects = [
+      [x + t * 0.65, y, dw - t * 1.3, t],
+      [x + dw - t, y + t * 0.7, t, half - t * 1.0 - g],
+      [x + dw - t, y + half + g, t, half - t * 1.0 - g],
+      [x + t * 0.65, y + dh - t, dw - t * 1.3, t],
+      [x, y + half + g, t, half - t * 1.0 - g],
+      [x, y + t * 0.7, t, half - t * 1.0 - g],
+      [x + t * 0.7, y + half - t * 0.5, dw - t * 1.4, t],
+    ];
+    ctx.save();
+    for (let i = 0; i < 7; i++) {
+      const [rx, ry, rw, rh] = rects[i];
+      ctx.fillStyle = ghostCol;
+      ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, t * 0.35); ctx.fill();
+      if (segs[i]) {
+        ctx.fillStyle = litCol;
+        ctx.shadowColor = glowCol;
+        ctx.shadowBlur = Math.max(6, t * 2.2);
+        ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, t * 0.35); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
   function drawGasDoorSensor(ctx, beat, p, gt) {
-    // Optically centered over safe-zone caption axis (x~468) and shifted slightly lower to clear top HUD boxes cleanly
-    const zoom = lerp(1.13, 1.20, easeOutCubic(p));
+    // Shifted cleanly upward (focusY=0.53) so entire metal box clears captions below AND top HUD above!
+    const zoom = lerp(1.16, 1.185, easeOutCubic(p));
     const proj = drawCoverPlate(ctx, 'gas_door_sensor', {
       zoom,
       focusX: 0.545,
-      focusY: 0.425,
-      panX: Math.sin(gt * 0.9) * 3,
+      focusY: 0.53,
+      panX: Math.sin(gt * 0.7) * 2,
       brightness: 1.08,
       contrast: 1.14,
     });
 
-    // Dead-straight frontal glass readout bounds measured directly from gas_door_sensor.jpg
     const pTL = proj.toCanvas(0.288, 0.332);
     const pBR = proj.toCanvas(0.718, 0.476);
     const rx = pTL.x;
@@ -1142,212 +1184,272 @@
     ctx.roundRect(rx, ry, rw, rh, 6);
     ctx.clip();
 
-    // Recessed dark glass interior & subtle crimson backlight bleed
-    ctx.fillStyle = 'rgba(6,5,8,0.68)';
+    // Recessed matte dark-smoked acrylic LED filter backing
+    ctx.fillStyle = '#080507';
     ctx.fillRect(rx, ry, rw, rh);
     const pulse = 0.80 + 0.20 * Math.sin(gt * 9.5);
-    const bgGlow = ctx.createRadialGradient(cx, ry + rh * 0.72, 10, cx, ry + rh * 0.65, rw * 0.55);
-    bgGlow.addColorStop(0, `rgba(220,38,38,${(0.24 * pulse).toFixed(3)})`);
+    const bgGlow = ctx.createRadialGradient(cx, ry + rh * 0.70, 12, cx, ry + rh * 0.64, rw * 0.56);
+    bgGlow.addColorStop(0, `rgba(220,38,38,${(0.26 * pulse).toFixed(3)})`);
     bgGlow.addColorStop(1, 'rgba(220,38,38,0)');
     ctx.fillStyle = bgGlow;
     ctx.fillRect(rx, ry, rw, rh);
 
-    // Top row: IN:05  |  OUT:03 (ironclad math: solo clerk + 1 hidden intruder = INSIDE: 2!)
+    // Printed silk-screen hardware legends on the dark acrylic faceplate
     ctx.textBaseline = 'middle';
-    const topY = ry + rh * 0.28;
-    const topFs = Math.max(15, Math.round(rh * 0.165));
-    ctx.font = `900 ${topFs}px Consolas, "Courier New", monospace`;
-    ctx.shadowColor = 'rgba(251,191,36,0.55)';
-    ctx.shadowBlur = 8;
-    ctx.fillStyle = '#fbbf24';
+    const lblFs = Math.max(12, Math.round(rh * 0.088));
+    ctx.font = `800 ${lblFs}px Consolas, "Courier New", monospace`;
+    ctx.fillStyle = 'rgba(203,213,225,0.62)';
     ctx.textAlign = 'left';
-    ctx.fillText('IN:05', rx + rw * 0.08, topY, rw * 0.36);
+    ctx.fillText('IN', rx + rw * 0.09, ry + rh * 0.14);
     ctx.textAlign = 'right';
-    ctx.fillText('OUT:03', rx + rw * 0.92, topY, rw * 0.38);
-    ctx.shadowBlur = 0;
+    ctx.fillText('OUT', rx + rw * 0.91, ry + rh * 0.14);
 
-    // Fine subtle vertical divider between IN and OUT + horizontal hairline separator
-    ctx.fillStyle = 'rgba(148,163,184,0.22)';
-    ctx.fillRect(cx - 1, ry + rh * 0.14, 2, rh * 0.26);
-    ctx.fillRect(rx + rw * 0.06, ry + rh * 0.47, rw * 0.88, 2);
+    // Top row authentic 7-segment amber LED counters: [0][5] and [0][3]
+    const smW = rw * 0.085, smH = rh * 0.24, smGap = rw * 0.022;
+    const smY = ry + rh * 0.21;
+    drawSevenSegDigit(ctx, '0', rx + rw * 0.11, smY, smW, smH, '#f59e0b', 'rgba(245,158,11,0.11)', 'rgba(251,191,36,0.65)');
+    drawSevenSegDigit(ctx, '5', rx + rw * 0.11 + smW + smGap, smY, smW, smH, '#f59e0b', 'rgba(245,158,11,0.11)', 'rgba(251,191,36,0.65)');
 
-    // Bottom row: INSIDE: 2 (bright pulsing crimson LED)
-    const botY = ry + rh * 0.74;
-    const botFs = Math.max(24, Math.round(rh * 0.285));
-    ctx.font = `900 ${botFs}px Consolas, "Courier New", monospace`;
-    ctx.textAlign = 'center';
-    ctx.shadowColor = `rgba(239,68,68,${(0.90 * pulse).toFixed(3)})`;
-    ctx.shadowBlur = 16;
-    ctx.fillStyle = pulse > 0.88 ? '#fecaca' : '#ff3b3b';
-    ctx.fillText('INSIDE: 2', cx, botY, rw * 0.84);
-    ctx.shadowBlur = 0;
+    const outX0 = rx + rw * 0.89 - (smW * 2 + smGap);
+    drawSevenSegDigit(ctx, '0', outX0, smY, smW, smH, '#f59e0b', 'rgba(245,158,11,0.11)', 'rgba(251,191,36,0.65)');
+    drawSevenSegDigit(ctx, '3', outX0 + smW + smGap, smY, smW, smH, '#f59e0b', 'rgba(245,158,11,0.11)', 'rgba(251,191,36,0.65)');
 
-    // Fine horizontal LCD scanlines + inner bezel shadow + smudged glass specular sheen OVER digits!
+    // Subtle etched faceplate divider
+    ctx.fillStyle = 'rgba(148,163,184,0.18)';
+    ctx.fillRect(cx - 1, ry + rh * 0.10, 2, rh * 0.36);
+    ctx.fillRect(rx + rw * 0.07, ry + rh * 0.50, rw * 0.86, 2);
+
+    // Bottom row: silk-screen "INSIDE" legend + unmistakably BLINKING red 7-segment "02" (OFF/ON synced with relay beeps!)
+    ctx.font = `900 ${Math.max(15, Math.round(rh * 0.125))}px Consolas, "Courier New", monospace`;
+    ctx.fillStyle = 'rgba(248,113,113,0.78)';
+    ctx.textAlign = 'left';
+    ctx.fillText('INSIDE', rx + rw * 0.10, ry + rh * 0.74);
+
+    // Distinct blink cycle (OFF -> ON -> OFF -> ON -> LOCKED ON) so viewer literally sees '02' blink!
+    const blinkOn = p < 0.08 ? true
+      : (p < 0.20 ? false
+        : (p < 0.36 ? true
+          : (p < 0.48 ? false : true)));
+    const lgW = rw * 0.125, lgH = rh * 0.34, lgGap = rw * 0.032;
+    const lgY = ry + rh * 0.57;
+    const lgX0 = rx + rw * 0.54;
+    const redLit = blinkOn ? (pulse > 0.86 ? '#ff7b7b' : '#ef233c') : 'rgba(239,68,68,0.12)';
+    const redGlow = blinkOn ? `rgba(239,68,68,${(0.92 * pulse).toFixed(3)})` : 'rgba(239,68,68,0)';
+    drawSevenSegDigit(ctx, '0', lgX0, lgY, lgW, lgH, redLit, 'rgba(239,68,68,0.12)', redGlow);
+    drawSevenSegDigit(ctx, '2', lgX0 + lgW + lgGap, lgY, lgW, lgH, redLit, 'rgba(239,68,68,0.12)', redGlow);
+
+    // Fine smoked-acrylic dot matrix scanlines & micro-scratches + dust specks
     ctx.fillStyle = 'rgba(0,0,0,0.22)';
-    for (let sy = ry; sy < ry + rh; sy += 4) ctx.fillRect(rx, sy, rw, 1);
+    for (let sy = ry; sy < ry + rh; sy += 3) ctx.fillRect(rx, sy, rw, 1);
 
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(rx + rw * 0.14, ry + rh * 0.12); ctx.lineTo(rx + rw * 0.36, ry + rh * 0.44);
+    ctx.moveTo(rx + rw * 0.68, ry + rh * 0.58); ctx.lineTo(rx + rw * 0.84, ry + rh * 0.82);
+    ctx.stroke();
+
+    // Diagonal glass reflection + deep recessed inner-bezel drop shadow
     const sheen = ctx.createLinearGradient(rx, ry, rx + rw * 0.8, ry + rh);
     sheen.addColorStop(0, 'rgba(255,255,255,0.14)');
-    sheen.addColorStop(0.28, 'rgba(255,255,255,0.03)');
+    sheen.addColorStop(0.26, 'rgba(255,255,255,0.03)');
     sheen.addColorStop(0.55, 'rgba(255,255,255,0)');
-    sheen.addColorStop(0.85, 'rgba(186,230,253,0.05)');
-    sheen.addColorStop(1, 'rgba(255,255,255,0.10)');
+    sheen.addColorStop(1, 'rgba(186,230,253,0.06)');
     ctx.fillStyle = sheen;
     ctx.fillRect(rx, ry, rw, rh);
 
-    ctx.strokeStyle = 'rgba(0,0,0,0.68)';
-    ctx.lineWidth = 10;
+    const topBezel = ctx.createLinearGradient(0, ry, 0, ry + 26);
+    topBezel.addColorStop(0, 'rgba(0,0,0,0.85)');
+    topBezel.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = topBezel;
+    ctx.fillRect(rx, ry, rw, 26);
+
+    ctx.strokeStyle = 'rgba(0,0,0,0.78)';
+    ctx.lineWidth = 12;
     ctx.strokeRect(rx, ry, rw, rh);
     ctx.restore();
 
-    // Pulse the real red power LED on left metal bezel (u=0.170, v=0.405)
     const led = proj.toCanvas(0.170, 0.405);
     const lg = ctx.createRadialGradient(led.x, led.y, 1, led.x, led.y, 26);
-    lg.addColorStop(0, `rgba(255,90,90,${(0.85 * pulse).toFixed(3)})`);
+    lg.addColorStop(0, `rgba(255,90,90,${(blinkOn ? 0.90 * pulse : 0.15).toFixed(3)})`);
     lg.addColorStop(1, 'rgba(239,68,68,0)');
     ctx.fillStyle = lg;
     ctx.fillRect(led.x - 30, led.y - 30, 60, 60);
 
-    drawDarkVignette(ctx, 0.62, true);
-    drawCaptionScrim(ctx, 0.46);
+    drawDarkVignette(ctx, 0.60, true);
+    drawCaptionScrim(ctx, 0.42);
   }
 
   function drawGasAisle(ctx, beat, p, gt) {
-    const flick = Math.sin(gt * 34) * Math.sin(gt * 11) > 0.88 ? 0.88 : 1.07;
-    const walkBob = Math.sin(gt * 4.8) * 6;
+    // Authentic overhead fluorescent ballast flicker dip (p=0.40..0.62) breaks mid-beat lull with subtle unease!
+    const ballastDip = (p > 0.42 && p < 0.47) || (p > 0.51 && p < 0.54) || (p > 0.58 && p < 0.61) ? 0.62 : 1.07;
+    const walkBob = Math.sin(gt * 4.4) * 4.5;
     drawCoverPlate(ctx, 'gas_aisle_empty', {
-      zoom: lerp(1.03, 1.17, p),
+      zoom: lerp(1.02, 1.08, p),
       focusX: 0.50,
       focusY: 0.50,
-      panX: Math.sin(gt * 1.1) * 8,
+      panX: Math.sin(gt * 0.9) * 5,
       panY: walkBob,
-      brightness: flick,
-      contrast: 1.14,
+      brightness: ballastDip,
+      contrast: ballastDip < 0.9 ? 1.24 : 1.14,
     });
+    if (ballastDip < 0.9) {
+      ctx.fillStyle = 'rgba(8,14,26,0.22)';
+      ctx.fillRect(0, 0, W, H);
+    }
     drawDriftingMist(ctx, gt, H * 0.55, 160, 0.06, '186,230,253');
     drawDarkVignette(ctx, 0.64, false);
     drawCaptionScrim(ctx, 0.46);
   }
 
   function drawGasCoolerWall(ctx, beat, p, gt) {
-    const zoom = lerp(1.04, 1.13, p);
+    // Calm horizontal gaze pan across beverage cooler doors + subtle fluorescent stutter & eerie shadow drift behind frosted glass!
+    const tubeDip = (p > 0.18 && p < 0.22) || (p > 0.25 && p < 0.28) || (p > 0.52 && p < 0.56) ? 0.72 : 1.08;
     drawCoverPlate(ctx, 'gas_cooler_wall', {
-      zoom,
-      focusX: lerp(0.46, 0.54, easeInOut(p)),
+      zoom: 1.06,
+      focusX: lerp(0.45, 0.55, easeInOut(p)),
       focusY: 0.48,
-      brightness: 1.08,
-      contrast: 1.12,
+      brightness: tubeDip,
+      contrast: tubeDip < 0.9 ? 1.22 : 1.12,
     });
-    drawDriftingMist(ctx, gt, H * 0.70, 180, 0.11, '165,243,252');
+    // Subtle fleeting dark silhouette movement drifting behind the far-right frosted beverage cooler glass (p=0.45..0.88)
+    if (p > 0.42 && p < 0.92) {
+      const sp = clamp((p - 0.42) / 0.50, 0, 1);
+      const sAlpha = Math.sin(sp * Math.PI) * 0.26;
+      const sx = lerp(820, 690, sp);
+      const sg = ctx.createRadialGradient(sx, 780, 18, sx, 820, 190);
+      sg.addColorStop(0, `rgba(3,6,12,${sAlpha.toFixed(3)})`);
+      sg.addColorStop(0.6, `rgba(5,10,18,${(sAlpha * 0.55).toFixed(3)})`);
+      sg.addColorStop(1, 'rgba(3,6,12,0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(460, 520, 480, 560);
+    }
+    drawDriftingMist(ctx, gt, H * 0.70, 180, 0.12, '165,243,252');
     drawDarkVignette(ctx, 0.56, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawGasMotionChime(ctx, beat, p, gt) {
+    // Bespoke over-the-shoulder glance back down empty aisle toward wall-mounted motion-sensor chime box above dark back corridor!
+    const jolt = Math.max(0, 1 - p / 0.24);
+    const proj = drawCoverPlate(ctx, 'gas_motion_chime', {
+      zoom: lerp(1.03, 1.08, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.46,
+      panX: Math.sin(gt * 0.8) * 3,
+      shakeX: Math.sin(gt * 62) * 9 * jolt,
+      shakeY: Math.cos(gt * 52) * 5 * jolt,
+      brightness: 1.06,
+      contrast: 1.16,
+    });
+
+    // Subtle dark upper ceiling scrim so top HUD pills stay super sharp
+    const topDim = ctx.createLinearGradient(0, 0, 0, 480);
+    topDim.addColorStop(0, 'rgba(3,5,10,0.45)');
+    topDim.addColorStop(0.7, 'rgba(3,5,10,0.18)');
+    topDim.addColorStop(1, 'rgba(3,5,10,0)');
+    ctx.fillStyle = topDim;
+    ctx.fillRect(0, 0, W, 480);
+
+    // Pulsing red trigger LED physically anchored inside the plastic wall sensor lens (u=0.501, v=0.312)
+    const led = proj.toCanvas(0.501, 0.312);
+    const ledPulse = 0.62 + 0.38 * Math.sin(gt * 18);
+    const lg = ctx.createRadialGradient(led.x, led.y, 2, led.x, led.y, 130);
+    lg.addColorStop(0, `rgba(255,95,95,${(0.72 * ledPulse).toFixed(3)})`);
+    lg.addColorStop(0.24, `rgba(239,68,68,${(0.30 * ledPulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDarkVignette(ctx, 0.58, true);
     drawCaptionScrim(ctx, 0.44);
   }
 
   function drawGasCctvMonitor(ctx, beat, p, gt) {
     const preset = (beat.sceneProps && beat.sceneProps.preset) || 'quad_alert';
     const isAlert = preset === 'quad_alert';
-    const zoom = isAlert ? lerp(1.00, 1.04, easeOutCubic(p)) : lerp(1.00, 1.03, p);
-    const img = images['gas_cctv_monitor'];
 
-    // External HUD is hidden on gs_b09; shift CRT monitor cleanly up so screen glass sits strictly at y=375..1035
-    // leaving >= 25-75px dark lower bezel gap completely clear above captions (y >= 1060)!
-    ctx.fillStyle = '#05080d';
-    ctx.fillRect(0, 0, W, H);
-    let rx = 180, ry = 375, rw = 716, rh = 660;
-    if (img && img.complete && img.naturalWidth) {
-      const iw = img.naturalWidth, ih = img.naturalHeight;
-      const sc = Math.max(W / iw, H / ih) * zoom;
-      const drawW = iw * sc;
-      const drawH = ih * sc;
-      const dx = W * 0.5 - 0.5 * drawW + Math.sin(gt * 0.8) * 3;
-      const dy = -270 - (drawH - H) * 0.35;
-      ctx.save();
-      ctx.filter = 'brightness(1.08) contrast(1.14)';
-      ctx.drawImage(img, dx, dy, drawW, drawH);
-      ctx.filter = 'none';
-      ctx.restore();
+    // Lifted cleanly (zoom 1.08->1.11, focusY=0.60) so entire 4-cam CRT sits cleanly between top HUD (y<=468) and shifted captions (y>=1086)!
+    const proj = drawCoverPlate(ctx, 'gas_cctv_monitor', {
+      zoom: lerp(1.08, 1.11, p),
+      focusX: 0.53,
+      focusY: 0.60,
+      panX: Math.sin(gt * 0.55) * 2,
+      brightness: 1.06,
+      contrast: 1.14,
+    });
 
-      // Seamless dark wooden counter shadow fill below bottom edge of shifted monitor plate
-      const botEdge = dy + drawH;
-      if (botEdge < H) {
-        const fillG = ctx.createLinearGradient(0, botEdge - 36, 0, H);
-        fillG.addColorStop(0, 'rgba(6,9,14,0)');
-        fillG.addColorStop(0.16, 'rgba(5,8,12,0.96)');
-        fillG.addColorStop(1, '#04060a');
-        ctx.fillStyle = fillG;
-        ctx.fillRect(0, botEdge - 36, W, H - botEdge + 36);
-      }
-      rx = dx + 0.168 * drawW;
-      ry = dy + 0.336 * drawH;
-      rw = (0.832 - 0.168) * drawW;
-      rh = (0.680 - 0.336) * drawH;
-    }
+    // Exact 4 inner glass corners measured from gas_cctv_desk_full_1798303223756.jpg
+    const tl = proj.toCanvas(0.295, 0.335);
+    const tr = proj.toCanvas(0.778, 0.322);
+    const br = proj.toCanvas(0.766, 0.533);
+    const bl = proj.toCanvas(0.305, 0.567);
+
+    // Barrel-curved CRT glass clip path following the real molded plastic bezel
+    const bulge = 10;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(tl.x, tl.y);
+    ctx.quadraticCurveTo((tl.x + tr.x) * 0.5, (tl.y + tr.y) * 0.5 - bulge, tr.x, tr.y);
+    ctx.quadraticCurveTo((tr.x + br.x) * 0.5 + bulge * 0.8, (tr.y + br.y) * 0.5, br.x, br.y);
+    ctx.quadraticCurveTo((br.x + bl.x) * 0.5, (br.y + bl.y) * 0.5 + bulge, bl.x, bl.y);
+    ctx.quadraticCurveTo((bl.x + tl.x) * 0.5 - bulge * 0.8, (bl.y + tl.y) * 0.5, tl.x, tl.y);
+    ctx.closePath();
+    ctx.clip();
+
+    // Map local [0..W_LOC, 0..H_LOC] onto the perspective-tilted CRT glass plane via affine transform
+    const rw = Math.hypot(tr.x - tl.x, tr.y - tl.y);
+    const rh = Math.hypot(bl.x - tl.x, bl.y - tl.y);
+    const a = (tr.x - tl.x) / rw;
+    const b = (tr.y - tl.y) / rw;
+    const c = (bl.x - tl.x) / rh;
+    const d = (bl.y - tl.y) / rh;
+    ctx.transform(a, b, c, d, tl.x, tl.y);
+
     const qw = rw * 0.5;
     const qh = rh * 0.5;
 
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(rx, ry, rw, rh, 22);
-    ctx.clip();
-
     ctx.fillStyle = '#060c0a';
-    ctx.fillRect(rx, ry, rw, rh);
+    ctx.fillRect(-16, -16, rw + 32, rh + 32);
 
-    // Logically & architecturally accurate 4-cam quad feeds:
-    // CAM 1 = Locked Front Doors, CAM 2 = High Store View, CAM 3 = Empty Snack Aisle,
-    // CAM 4 = EXACT high-angle overhead wire-shelf stockroom from #11 (gas_cam4_figure) with face obscured in shadow so room continuity is 100% intact without spoiling his pale stare!
     const quads = [
-      { key: 'gas_ext_rain', x: rx, y: ry, lbl: 'CAM 1', status: 'LOCKED', alert: false, topCrop: true },
-      { key: 'gas_counter_wide', x: rx + qw, y: ry, lbl: 'CAM 2', status: 'CLEAR', alert: false, topCrop: true },
-      { key: 'gas_aisle_empty', x: rx, y: ry + qh, lbl: 'CAM 3', status: 'CLEAR', alert: false, topCrop: false },
-      { key: 'gas_cam4_figure', x: rx + qw, y: ry + qh, lbl: 'CAM 4', status: isAlert ? 'MOTION' : 'LIVE', alert: isAlert, topCrop: false, maskFace: true },
+      { key: 'gas_ext_rain', x: 0, y: 0, lbl: 'CAM 1', status: 'LOCK', alert: false, topCrop: true },
+      { key: 'gas_counter_wide', x: qw, y: 0, lbl: 'CAM 2', status: 'OK', alert: false, topCrop: true },
+      { key: 'gas_aisle_empty', x: 0, y: qh, lbl: 'CAM 3', status: 'OK', alert: false, topCrop: false },
+      { key: 'gas_cam4_figure', x: qw, y: qh, lbl: 'CAM 4', status: isAlert ? 'ALERT' : 'LIVE', alert: isAlert, topCrop: false },
     ];
 
     quads.forEach((q) => {
       const qImg = images[q.key];
       ctx.save();
       ctx.beginPath();
-      ctx.rect(q.x + 2, q.y + 2, qw - 4, qh - 4);
+      ctx.rect(q.x + 3, q.y + 3, qw - 6, qh - 6);
       ctx.clip();
 
       ctx.filter = q.alert
-        ? 'grayscale(1) contrast(1.42) brightness(0.66)'
-        : 'grayscale(1) contrast(1.18) brightness(0.84)';
+        ? 'grayscale(1) contrast(1.26) brightness(1.08)'
+        : 'grayscale(1) contrast(1.16) brightness(0.86)';
       if (q.topCrop && qImg && qImg.complete && qImg.naturalWidth) {
-        const sc = Math.max((qw - 4) / qImg.naturalWidth, (qh - 4) / (qImg.naturalHeight * 0.58));
+        const sc = Math.max((qw - 6) / qImg.naturalWidth, (qh - 6) / (qImg.naturalHeight * 0.58));
         const dw = qImg.naturalWidth * sc;
         const dh = qImg.naturalHeight * sc;
-        ctx.drawImage(qImg, q.x + (qw - dw) * 0.5, q.y + 2, dw, dh);
+        ctx.drawImage(qImg, q.x + (qw - dw) * 0.5, q.y + 3, dw, dh);
       } else {
-        drawImageCoverInRect(ctx, qImg, q.x + 2, q.y + 2, qw - 4, qh - 4, 0.94);
+        drawImageCoverInRect(ctx, qImg, q.x + 3, q.y + 3, qw - 6, qh - 6, 0.96);
       }
       ctx.filter = 'none';
 
-      // On CAM 4: preserve exact overhead wire-rack stockroom geometry while cloaking the intruder's face in dark hood shadow + red motion brackets (no early face spoiler before #11!)
       if (q.alert) {
-        ctx.fillStyle = 'rgba(220,38,38,0.14)';
-        ctx.fillRect(q.x + 2, q.y + 2, qw - 4, qh - 4);
+        ctx.fillStyle = 'rgba(220,38,38,0.12)';
+        ctx.fillRect(q.x + 3, q.y + 3, qw - 6, qh - 6);
 
-        if (q.maskFace) {
-          // Soft dark shadow hood veil strictly over center face region so silhouette stays eerie & unreadable on small quad
-          const fx = q.x + qw * 0.51;
-          const fy = q.y + qh * 0.44;
-          const veil = ctx.createRadialGradient(fx, fy, 4, fx, fy + 6, qw * 0.22);
-          veil.addColorStop(0, 'rgba(3,5,8,0.96)');
-          veil.addColorStop(0.52, 'rgba(4,6,10,0.82)');
-          veil.addColorStop(1, 'rgba(4,6,10,0)');
-          ctx.fillStyle = veil;
-          ctx.fillRect(q.x + 2, q.y + 2, qw - 4, qh - 4);
-        }
-
-        // Crisp subtle CCTV motion-detector corner brackets around the standing hooded figure between racks
-        const sx = q.x + qw * 0.51 + Math.sin(gt * 3.0) * 2;
-        const sy = q.y + qh * 0.54;
-        const bw = qw * 0.36, bh = qh * 0.50;
+        const sx = q.x + qw * 0.51 + Math.sin(gt * 3.0) * 1.5;
+        const sy = q.y + qh * 0.50;
+        const bw = qw * 0.42, bh = qh * 0.56;
         const bx0 = sx - bw * 0.5, by0 = sy - bh * 0.5, bx1 = sx + bw * 0.5, by1 = sy + bh * 0.5, cl = 14;
-        const aPulse = 0.62 + 0.38 * Math.sin(gt * 14);
-        ctx.strokeStyle = `rgba(255,82,82,${aPulse.toFixed(3)})`;
-        ctx.lineWidth = 2.5;
+        const aPulse = 0.70 + 0.30 * Math.sin(gt * 14);
+        ctx.strokeStyle = `rgba(255,90,90,${aPulse.toFixed(3)})`;
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
         ctx.moveTo(bx0, by0 + cl); ctx.lineTo(bx0, by0); ctx.lineTo(bx0 + cl, by0);
         ctx.moveTo(bx1 - cl, by0); ctx.lineTo(bx1, by0); ctx.lineTo(bx1, by0 + cl);
@@ -1355,125 +1457,189 @@
         ctx.moveTo(bx1 - cl, by1); ctx.lineTo(bx1, by1); ctx.lineTo(bx1, by1 - cl);
         ctx.stroke();
       } else {
-        ctx.fillStyle = 'rgba(134,239,172,0.07)';
-        ctx.fillRect(q.x + 2, q.y + 2, qw - 4, qh - 4);
+        ctx.fillStyle = 'rgba(134,239,172,0.06)';
+        ctx.fillRect(q.x + 3, q.y + 3, qw - 6, qh - 6);
       }
 
-      // Unified monochrome/phosphor CRT quadrant OSD headers (rendered UNDER scanlines & glass vignette!)
-      const fs = Math.max(13, Math.round(qh * 0.084));
-      ctx.fillStyle = 'rgba(2,6,10,0.72)';
-      ctx.fillRect(q.x + 10, q.y + 10, qw - 20, fs + 10);
-      ctx.font = `800 ${fs}px Consolas, "Courier New", monospace`;
+      // Generously padded bold CRT OSD headers — guaranteed wide clearance from center vertical divider!
+      const fs = Math.max(14, Math.round(qh * 0.092));
+      const padX = 20;
+      ctx.fillStyle = 'rgba(2,6,10,0.84)';
+      ctx.fillRect(q.x + padX - 4, q.y + 12, qw - (padX - 4) * 2, fs + 12);
+      ctx.font = `900 ${fs}px Consolas, "Courier New", monospace`;
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
       ctx.shadowColor = q.alert ? 'rgba(255,90,90,0.55)' : 'rgba(134,239,172,0.35)';
       ctx.shadowBlur = 5;
-      ctx.fillStyle = q.alert ? '#fca5a5' : '#cbd5e1';
-      ctx.fillText(q.lbl, q.x + 16, q.y + 15 + fs * 0.5, qw * 0.38);
+      ctx.fillStyle = q.alert ? '#fecaca' : '#e2e8f0';
+      ctx.fillText(q.lbl, q.x + padX + 4, q.y + 18 + fs * 0.5, qw * 0.38);
 
       ctx.textAlign = 'right';
-      const blink = !q.alert || Math.sin(gt * 14) > -0.25;
-      if (blink) {
-        ctx.fillStyle = q.alert ? '#ff6b6b' : '#a7f3d0';
-        ctx.fillText(q.status, q.x + qw - 16, q.y + 15 + fs * 0.5, qw * 0.42);
-      }
+      const statusAlpha = q.alert ? (0.76 + 0.24 * Math.sin(gt * 12)) : 1.0;
+      ctx.save();
+      ctx.globalAlpha = statusAlpha;
+      ctx.fillStyle = q.alert ? '#ff6b6b' : '#a7f3d0';
+      ctx.fillText(q.status, q.x + qw - padX - 4, q.y + 18 + fs * 0.5, qw * 0.34);
+      ctx.restore();
       ctx.shadowBlur = 0;
 
-      // Subtle inset crimson alert frame inside CAM 4
       if (q.alert) {
-        const aPulse = 0.55 + 0.45 * Math.sin(gt * 14);
+        const aPulse = 0.62 + 0.38 * Math.sin(gt * 14);
         ctx.strokeStyle = `rgba(239,68,68,${aPulse.toFixed(3)})`;
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 3.2;
         ctx.beginPath();
-        ctx.roundRect(q.x + 8, q.y + 8, qw - 20, qh - 20, 8);
+        ctx.roundRect(q.x + 8, q.y + 8, qw - 16, qh - 16, 6);
         ctx.stroke();
       }
       ctx.restore();
     });
 
-    // CRT quad divider crosshairs, scanlines, snow grain, curved tube vignette & glass sheen OVER all labels
-    ctx.fillStyle = 'rgba(203,213,225,0.42)';
-    ctx.fillRect(rx + qw - 1, ry, 2, rh);
-    ctx.fillRect(rx, ry + qh - 1, rw, 2);
+    // Soft phosphor CRT quad crosshairs
+    ctx.strokeStyle = 'rgba(203,213,225,0.34)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(qw, -12); ctx.quadraticCurveTo(qw + 4, qh, qw, rh + 12);
+    ctx.moveTo(-12, qh); ctx.quadraticCurveTo(qw, qh - 3, rw + 12, qh);
+    ctx.stroke();
 
-    ctx.fillStyle = 'rgba(0,0,0,0.24)';
-    for (let sy = ry; sy < ry + rh; sy += 4) ctx.fillRect(rx, sy, rw, 1);
+    // Fine CRT horizontal phosphor scanlines & analog grain
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    for (let sy = -10; sy < rh + 10; sy += 4) ctx.fillRect(-12, sy, rw + 24, 1.3);
 
-    ctx.fillStyle = 'rgba(226,232,240,0.16)';
-    for (let i = 0; i < 30; i++) {
-      const sx = rx + hash(i * 17.3 + Math.floor(gt * 18)) * rw;
-      const sy = ry + hash(i * 31.1 + Math.floor(gt * 18)) * rh;
+    ctx.fillStyle = 'rgba(226,232,240,0.14)';
+    for (let i = 0; i < 28; i++) {
+      const sx = hash(i * 17.3 + Math.floor(gt * 18)) * rw;
+      const sy = hash(i * 31.1 + Math.floor(gt * 18)) * rh;
       ctx.fillRect(sx, sy, 3, 2);
     }
 
-    const crtVig = ctx.createRadialGradient(rx + rw * 0.5, ry + rh * 0.5, rw * 0.28, rx + rw * 0.5, ry + rh * 0.5, rw * 0.65);
+    // Curved CRT tube inner bezel shadow + soft diagonal glass specular reflection
+    const crtVig = ctx.createRadialGradient(qw, qh, rw * 0.24, qw, qh, rw * 0.64);
     crtVig.addColorStop(0, 'rgba(0,0,0,0)');
-    crtVig.addColorStop(0.78, 'rgba(0,0,0,0.28)');
-    crtVig.addColorStop(1, 'rgba(0,0,0,0.78)');
+    crtVig.addColorStop(0.74, 'rgba(0,0,0,0.32)');
+    crtVig.addColorStop(1, 'rgba(0,0,0,0.86)');
     ctx.fillStyle = crtVig;
-    ctx.fillRect(rx, ry, rw, rh);
+    ctx.fillRect(-16, -16, rw + 32, rh + 32);
 
-    const glassRefl = ctx.createLinearGradient(rx, ry, rx + rw * 0.85, ry + rh * 0.75);
-    glassRefl.addColorStop(0, 'rgba(255,255,255,0.13)');
-    glassRefl.addColorStop(0.24, 'rgba(255,255,255,0.03)');
-    glassRefl.addColorStop(0.50, 'rgba(255,255,255,0)');
+    const glassRefl = ctx.createLinearGradient(0, 0, rw * 0.85, rh * 0.72);
+    glassRefl.addColorStop(0, 'rgba(255,255,255,0.16)');
+    glassRefl.addColorStop(0.22, 'rgba(255,255,255,0.04)');
+    glassRefl.addColorStop(0.48, 'rgba(255,255,255,0)');
     glassRefl.addColorStop(1, 'rgba(186,230,253,0.06)');
     ctx.fillStyle = glassRefl;
-    ctx.fillRect(rx, ry, rw, rh);
+    ctx.fillRect(-16, -16, rw + 32, rh + 32);
     ctx.restore();
 
-    drawDarkVignette(ctx, 0.54, isAlert);
-    drawCaptionScrim(ctx, 0.42);
+    // Subtle green-red CRT glow spill bouncing onto desk keyboard directly beneath monitor
+    const deskBounce = proj.toCanvas(0.54, 0.64);
+    const dbG = ctx.createRadialGradient(deskBounce.x, deskBounce.y, 18, deskBounce.x, deskBounce.y + 80, 320);
+    dbG.addColorStop(0, isAlert ? 'rgba(220,38,38,0.14)' : 'rgba(134,239,172,0.10)');
+    dbG.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = dbG;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDarkVignette(ctx, 0.50, isAlert);
+    // Shifted lower dark scrim cleanly behind y=1086..1240 caption band (ZERO darkening over CRT screen!)
+    const capG = ctx.createLinearGradient(0, 1050, 0, 1300);
+    capG.addColorStop(0, 'rgba(3,5,10,0)');
+    capG.addColorStop(0.35, 'rgba(3,5,10,0.58)');
+    capG.addColorStop(0.82, 'rgba(3,5,10,0.58)');
+    capG.addColorStop(1, 'rgba(3,5,10,0)');
+    ctx.fillStyle = capG;
+    ctx.fillRect(0, 1050, W, 250);
   }
 
   function drawGasStaffDoor(ctx, beat, p, gt) {
     const preset = (beat.sceneProps && beat.sceneProps.preset) || 'wide_closed';
     const isRattle = preset === 'handle_rattle';
     if (isRattle) {
-      // Restrained ominous slow-lever-depress & latch-click micro-jolts (consistent with door smoothly opening in #14!)
+      // Single unbroken continuity-locked dark slate-blue steel door close-up (ZERO mid-beat image teleport!)
+      // Deadbolt sits cleanly centered below HUD gap (~y=420px, x=553px) and rotating brushed-steel lever sits strictly above captions (~y=790..955px)!
+      let turnDeg = 0;
+      if (p < 0.16) {
+        turnDeg = 0;
+      } else if (p < 0.28) {
+        // Slow tense creep downward (-10 deg)
+        turnDeg = lerp(0, -10, easeInOut((p - 0.16) / 0.12));
+      } else if (p < 0.48) {
+        // Decisive mechanical lever turn (-10 -> -36 deg) synced dead-on to latch click SFX at 0.72s (p=0.26..0.48)!
+        turnDeg = lerp(-10, -36, easeOutCubic((p - 0.28) / 0.20));
+      } else {
+        // Held fully depressed under torque with subtle metal tension tremor
+        turnDeg = -36 + Math.sin(gt * 38) * 1.4;
+      }
+
       let turnJolt = 0;
-      for (const kt of [0.16, 0.46, 0.78]) {
+      for (const kt of [0.27, 0.47]) {
         const d = p - kt;
         if (d >= 0 && d < 0.14) turnJolt = Math.max(turnJolt, (1 - d / 0.14) * 0.85);
       }
-      const proj = drawCoverPlate(ctx, 'gas_staff_door_closed', {
-        zoom: lerp(2.10, 2.36, easeInOut(p)) + turnJolt * 0.03,
-        focusX: 0.67,
-        focusY: 0.535,
-        rotateRad: lerp(-0.055, -0.072, p) + Math.sin(gt * 48) * 0.008 * turnJolt,
-        shakeX: Math.sin(gt * 54) * 7 * turnJolt,
-        shakeY: Math.cos(gt * 46) * 5 * turnJolt,
-        brightness: 1.12 + turnJolt * 0.10,
-        contrast: 1.18,
+
+      const proj = drawCoverPlate(ctx, 'gas_handle_turning', {
+        zoom: lerp(1.22, 1.25, easeOutCubic(p)),
+        focusX: 0.68,
+        focusY: 0.555,
+        shakeX: Math.sin(gt * 58) * 5.0 * turnJolt,
+        shakeY: Math.cos(gt * 48) * 3.5 * turnJolt,
+        brightness: 1.08 + turnJolt * 0.05,
+        contrast: 1.15,
       });
 
-      // Red overhead spill glinting sharply across the silver lever handle as the latch clicks
-      const hp = proj.toCanvas(0.67, 0.545);
-      const rg = ctx.createRadialGradient(hp.x, hp.y - 120, 18, hp.x, hp.y, 400);
-      rg.addColorStop(0, `rgba(255,75,75,${(0.20 + 0.22 * turnJolt).toFixed(3)})`);
-      rg.addColorStop(1, 'rgba(220,38,38,0)');
-      ctx.fillStyle = rg;
-      ctx.fillRect(0, 0, W, H);
+      // Composite REAL photoreal brushed-steel lever PNG rotating cleanly around exact circular rosette pivot (u=0.62169, v=0.50818)!
+      const leverImg = images['gas_handle_lever'];
+      if (leverImg && leverImg.complete && leverImg.naturalWidth) {
+        const piv = proj.toCanvas(0.62169, 0.50818);
+        const lvW = proj.drawW * 0.25397;
+        const lvH = proj.drawH * 0.04464;
+        const pivOffX = lvW * 0.85417;
+        const pivOffY = lvH * 0.48333;
+        const canvasRad = (turnDeg) * Math.PI / 180; // Left-pointing lever rotated CCW (-36 deg) depresses cleanly DOWNWARD!
 
-      drawRisingEmbers(ctx, gt, 14, 0.32, '226,232,240');
-      drawDarkVignette(ctx, 0.62, true);
+        // Dynamic soft overhead-lit cast shadow rotating on the matte dark blue steel door beneath the lever
+        ctx.save();
+        ctx.translate(piv.x + 5, piv.y + 22);
+        ctx.rotate(canvasRad);
+        ctx.fillStyle = 'rgba(2,5,10,0.52)';
+        ctx.shadowColor = 'rgba(0,0,0,0.85)';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.roundRect(-pivOffX + 4, -pivOffY + 6, lvW - 14, lvH * 0.72, 12);
+        ctx.fill();
+        ctx.restore();
+
+        // Crisp photographic brushed-steel lever rotated cleanly around circular hub center
+        ctx.save();
+        ctx.translate(piv.x, piv.y);
+        ctx.rotate(canvasRad);
+        ctx.drawImage(leverImg, -pivOffX, -pivOffY, lvW, lvH);
+        ctx.restore();
+      }
+
+      // Natural subtle overhead crimson corridor falloff
+      const topRed = ctx.createLinearGradient(0, 0, 0, H * 0.42);
+      topRed.addColorStop(0, `rgba(185,28,28,${(0.16 + 0.07 * turnJolt).toFixed(3)})`);
+      topRed.addColorStop(1, 'rgba(185,28,28,0)');
+      ctx.fillStyle = topRed;
+      ctx.fillRect(0, 0, W, H * 0.42);
+
+      drawDarkVignette(ctx, 0.56, true);
       drawCaptionScrim(ctx, 0.44);
       return;
     }
 
-    // Wide establishing hallway view of the sealed blue-grey steel door, pipes, bulkhead & kickplate
+    // gs_b10 wide_closed: framed cleanly so the centered red caged bulkhead lamp sits safely between the top HUD boxes!
     const proj = drawCoverPlate(ctx, 'gas_staff_door_closed', {
-      zoom: lerp(1.00, 1.05, p),
-      focusX: 0.50,
-      focusY: 0.50,
+      zoom: lerp(1.12, 1.15, p),
+      focusX: 0.52,
+      focusY: 0.54,
       brightness: 1.06,
       contrast: 1.14,
     });
     const lamp = proj.toCanvas(0.50, 0.175);
-    const lPulse = 0.72 + 0.28 * Math.sin(gt * 4.5);
-    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 12, lamp.x, lamp.y, 280);
-    lg.addColorStop(0, `rgba(255,70,70,${(0.26 * lPulse).toFixed(3)})`);
-    lg.addColorStop(0.5, `rgba(220,38,38,${(0.11 * lPulse).toFixed(3)})`);
+    const lPulse = 0.74 + 0.26 * Math.sin(gt * 4.5);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 12, lamp.x, lamp.y, 260);
+    lg.addColorStop(0, `rgba(255,70,70,${(0.24 * lPulse).toFixed(3)})`);
+    lg.addColorStop(0.5, `rgba(220,38,38,${(0.10 * lPulse).toFixed(3)})`);
     lg.addColorStop(1, 'rgba(220,38,38,0)');
     ctx.fillStyle = lg;
     ctx.fillRect(0, 0, W, H);
@@ -1483,12 +1649,13 @@
   }
 
   function drawGasCam4Figure(ctx, beat, p, gt) {
-    const zoom = lerp(1.02, 1.15, easeOutCubic(p));
+    // Locked ceiling surveillance camera — ultra-subtle creep (1.00->1.03) feels genuinely like fixed CCTV!
+    const zoom = lerp(1.00, 1.03, p);
     drawCoverPlate(ctx, 'gas_cam4_figure', {
       zoom,
       focusX: 0.50,
-      focusY: lerp(0.49, 0.45, p),
-      shakeX: Math.sin(gt * 38) * 1.4,
+      focusY: lerp(0.49, 0.47, p),
+      shakeX: Math.sin(gt * 38) * 1.0,
       brightness: 1.08,
       contrast: 1.18,
     });
@@ -1520,22 +1687,20 @@
   }
 
   function drawGasCoolerHand(ctx, beat, p, gt) {
-    // Shifted cleanly upward (focusY=0.65 at zoom 1.16..1.24 -> wrist ends ~y=963, 97px clear ABOVE captions!)
-    // plus kinetic palm-slap micro-shake on impact & blooming cold condensation halo around pressed hand!
+    // Single calm framing (1.16->1.20) keeping wrist clear above captions + initial impact shake & frost bloom
     const slapJolt = Math.max(0, 1 - p / 0.18);
-    const zoom = lerp(1.16, 1.24, p) + slapJolt * 0.025;
+    const zoom = lerp(1.16, 1.20, p);
     const proj = drawCoverPlate(ctx, 'gas_cooler_hand', {
       zoom,
       focusX: 0.50,
       focusY: 0.65,
-      panX: Math.sin(gt * 1.1) * 4,
+      panX: Math.sin(gt * 0.9) * 3,
       shakeX: Math.sin(gt * 68) * 10 * slapJolt,
       shakeY: Math.cos(gt * 58) * 8 * slapJolt,
       brightness: 1.12,
       contrast: 1.18,
     });
 
-    // Subtle expanding cold-frost condensation ring blooming around the wet palm after contact
     const palmPt = proj.toCanvas(0.50, 0.50);
     const frostP = clamp((p - 0.05) / 0.85, 0, 1);
     const frostRad = 90 + easeOutCubic(frostP) * 140;
@@ -1546,7 +1711,6 @@
     ctx.fillStyle = frostG;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle cold-cyan specular glint lifting the hooded shadow lurking behind the cans
     const fig = proj.toCanvas(0.66, 0.43);
     const fg = ctx.createRadialGradient(fig.x, fig.y, 12, fig.x, fig.y, 160);
     fg.addColorStop(0, 'rgba(186,230,253,0.20)');
@@ -1561,38 +1725,22 @@
   }
 
   function drawGasDoorAjar(ctx, beat, p, gt) {
-    // Live multi-stage door-opening transition: starts sealed (gas_staff_door_closed) and smoothly creaks open
-    // into gas_staff_door_ajar (eliminating static freeze-frame feel while keeping fingers/handle 150px+ ABOVE captions!)
-    const openAlpha = clamp((p - 0.08) / 0.34, 0, 1);
-    const easedOpen = easeInOut(openAlpha);
-    const zoom = lerp(1.06, 1.18, easeOutCubic(p));
-    const camOpts = {
-      zoom,
-      focusX: 0.50,
-      focusY: 0.56,
-      panX: Math.sin(gt * 1.1) * 2.5,
-      shakeX: (openAlpha > 0 && openAlpha < 1) ? Math.sin(gt * 42) * 2.2 : 0,
-      brightness: 1.10,
-      contrast: 1.16,
-    };
+    // Pixel-locked v3 olive-gray cinderblock hallway matching gs_b10 & gs_b14b identically — grounded flat linoleum floor + wet black vinyl raincoat cuff gripping ajar steel door!
+    const creakTremor = Math.max(0, 1 - p / 0.40);
+    const proj = drawCoverPlate(ctx, 'gas_staff_door_ajar', {
+      zoom: lerp(1.13, 1.17, easeOutCubic(p)),
+      focusX: 0.52,
+      focusY: 0.54,
+      panX: Math.sin(gt * 0.8) * 2.0,
+      shakeX: Math.sin(gt * 42) * 2.2 * creakTremor,
+      brightness: 1.07,
+      contrast: 1.15,
+    });
 
-    let proj;
-    if (easedOpen < 0.995) {
-      proj = drawCoverPlate(ctx, 'gas_staff_door_closed', camOpts);
-    }
-    if (easedOpen > 0.005) {
-      ctx.save();
-      ctx.globalAlpha = easedOpen;
-      proj = drawCoverPlate(ctx, 'gas_staff_door_ajar', camOpts);
-      ctx.restore();
-    }
-    if (!proj) proj = drawCoverPlate(ctx, 'gas_staff_door_ajar', camOpts);
-
-    // Expanding crimson bulkhead spill as the gap widens
     const lamp = proj.toCanvas(0.50, 0.175);
     const pulse = 0.78 + 0.22 * Math.sin(gt * 8.0);
-    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 10, lamp.x, lamp.y, 280 + easedOpen * 70);
-    lg.addColorStop(0, `rgba(255,65,65,${((0.20 + 0.08 * easedOpen) * pulse).toFixed(3)})`);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 10, lamp.x, lamp.y, 260);
+    lg.addColorStop(0, `rgba(255,65,65,${(0.24 * pulse).toFixed(3)})`);
     lg.addColorStop(1, 'rgba(220,38,38,0)');
     ctx.fillStyle = lg;
     ctx.fillRect(0, 0, W, H);
@@ -1602,65 +1750,51 @@
   }
 
   function drawGasDoorOpen(ctx, beat, p, gt) {
-    // Dramatic imposing push-in on the wide-open threshold + crimson top-edge rim separation along glossy wet raincoat!
-    const zoom = lerp(1.22, 1.36, easeOutCubic(p));
+    // Pixel-locked v3 olive-gray cinderblock hallway matching gs_b10 & gs_b14a identically — centered overhead red caged lamp + hooded vinyl raincoat intruder stepping across grounded linoleum threshold!
+    const hitJolt = Math.max(0, 1 - p / 0.16);
     const proj = drawCoverPlate(ctx, 'gas_staff_door_open', {
-      zoom,
-      focusX: 0.55,
-      focusY: 0.48,
-      shakeX: Math.sin(gt * 46) * 2.0,
-      brightness: 1.16,
-      contrast: 1.16,
+      zoom: lerp(1.14, 1.19, easeOutCubic(p)),
+      focusX: 0.52,
+      focusY: 0.54,
+      shakeX: Math.sin(gt * 52) * 6 * hitJolt,
+      shakeY: Math.cos(gt * 44) * 3 * hitJolt,
+      brightness: 1.08,
+      contrast: 1.15,
     });
     const lamp = proj.toCanvas(0.50, 0.175);
     const pulse = 0.80 + 0.20 * Math.sin(gt * 11.0);
-    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 12, lamp.x, lamp.y, 380);
-    lg.addColorStop(0, `rgba(255,70,70,${(0.30 * pulse).toFixed(3)})`);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 12, lamp.x, lamp.y, 290);
+    lg.addColorStop(0, `rgba(255,70,70,${(0.25 * pulse).toFixed(3)})`);
     lg.addColorStop(1, 'rgba(220,38,38,0)');
     ctx.fillStyle = lg;
     ctx.fillRect(0, 0, W, H);
-
-    // Subtle crimson practical top-rim spill separating his wet hood, shoulders & slicker from the black doorway void
-    const hoodPt = proj.toCanvas(0.60, 0.40);
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    const rim = ctx.createRadialGradient(hoodPt.x, hoodPt.y, 20, hoodPt.x, hoodPt.y + 80, 310);
-    rim.addColorStop(0, `rgba(248,113,113,${(0.22 * pulse).toFixed(3)})`);
-    rim.addColorStop(0.55, 'rgba(185,28,28,0.10)');
-    rim.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = rim;
-    ctx.fillRect(0, 0, W, H);
-    ctx.restore();
 
     drawDarkVignette(ctx, 0.52, true);
     drawCaptionScrim(ctx, 0.42);
   }
 
   function drawGasDilemmaBackdrop(ctx, beat, p, gt) {
-    // Rich atmospheric rain-lit forecourt & glowing red neon visible behind the crisp A/B cards (ZERO crushed mud!)
-    const proj = drawCoverPlate(ctx, 'gas_ext_rain', {
-      zoom: lerp(1.10, 1.20, p),
-      focusX: 0.50,
-      focusY: 0.44,
-      brightness: 1.16,
-      contrast: 1.14,
+    // Tension-graded gas station interior register & locked exit perspective (NOT recycling gs_b03!)
+    drawCoverPlate(ctx, 'gas_counter_wide', {
+      zoom: lerp(1.08, 1.12, p),
+      focusX: 0.44,
+      focusY: 0.52,
+      brightness: 0.84,
+      contrast: 1.20,
+      saturate: 0.78,
     });
-    const neonPt = proj.toCanvas(0.28, 0.30);
-    const ng = ctx.createRadialGradient(neonPt.x, neonPt.y, 16, neonPt.x, neonPt.y, 480);
-    ng.addColorStop(0, 'rgba(239,68,68,0.28)');
-    ng.addColorStop(1, 'rgba(239,68,68,0)');
-    ctx.fillStyle = ng;
+
+    // Split cold-blue (Option A: Front Door) vs crimson (Option B: Counter Panic Button) tension wash
+    const split = ctx.createLinearGradient(0, 0, W, 0);
+    split.addColorStop(0, 'rgba(14,116,144,0.28)');
+    split.addColorStop(0.5, 'rgba(6,9,18,0.44)');
+    split.addColorStop(1, 'rgba(153,27,27,0.34)');
+    ctx.fillStyle = split;
     ctx.fillRect(0, 0, W, H);
 
-    const wash = ctx.createLinearGradient(0, 0, 0, H);
-    wash.addColorStop(0, 'rgba(6,10,18,0.34)');
-    wash.addColorStop(0.5, 'rgba(28,8,14,0.22)');
-    wash.addColorStop(1, 'rgba(4,7,14,0.42)');
-    ctx.fillStyle = wash;
-    ctx.fillRect(0, 0, W, H);
-    drawGlassRainStreaks(ctx, gt, 36, 0.22);
-    drawDriftingMist(ctx, gt, H * 0.68, 220, 0.14, '148,163,184');
-    drawDarkVignette(ctx, 0.46, true);
+    drawDriftingMist(ctx, gt, H * 0.68, 220, 0.12, '148,163,184');
+    drawRisingEmbers(ctx, gt, 20, 0.45, '248,113,113');
+    drawDarkVignette(ctx, 0.58, true);
   }
 
   function drawShiftScene(ctx, scene, beat, clip, beatProgress, globalTime) {
@@ -1712,6 +1846,9 @@
         return true;
       case 'shift_gas_cooler_wall':
         drawGasCoolerWall(ctx, beat, p, gt);
+        return true;
+      case 'shift_gas_motion_chime':
+        drawGasMotionChime(ctx, beat, p, gt);
         return true;
       case 'shift_gas_cctv_monitor':
         drawGasCctvMonitor(ctx, beat, p, gt);

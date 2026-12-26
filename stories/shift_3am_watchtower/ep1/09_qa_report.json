@@ -5,8 +5,8 @@
   "beats": 16,
   "totalDuration": 45.1,
   "totalWords": 107,
-  "totalShots": 27,
-  "avgShotSec": 1.67,
+  "totalShots": 20,
+  "avgShotSec": 2.06,
   "kineticBeats": 16,
   "cutaways": 0,
   "lightingPresetsUsed": [
@@ -15,5 +15,7 @@
     "moonlit_fog",
     "sodium_hall"
   ],
+  "soundDesignBeds": 3,
+  "soundDesignFoleyCues": 11,
   "errors": []
 }

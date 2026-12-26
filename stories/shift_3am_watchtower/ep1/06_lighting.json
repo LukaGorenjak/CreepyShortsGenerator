@@ -62,62 +62,62 @@
       "flash": false,
       "zoom": [
         1.0,
-        1.08
+        1.0
       ]
     },
     "sh_b04": {
       "lighting": {
         "preset": "bus_cabin_amber"
       },
-      "shake": 3,
+      "shake": 2,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "sh_b05": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 2,
+      "shake": 1,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "sh_b06": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 3,
+      "shake": 2,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "sh_b07": {
       "lighting": {
         "preset": "moonlit_fog"
       },
-      "shake": 2,
+      "shake": 1,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "sh_b08": {
       "lighting": {
         "preset": "bus_cabin_amber"
       },
-      "shake": 2,
+      "shake": 1,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "sh_b09": {
@@ -128,65 +128,43 @@
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "sh_b10": {
       "lighting": {
         "preset": "sodium_hall"
       },
-      "shake": 3,
+      "shake": 2,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "sh_b11": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 5,
+      "shake": 3,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "sh_b12": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 4,
+      "shake": 3,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "sh_b13": {
-      "lighting": {
-        "preset": "emergency_red"
-      },
-      "shake": 10,
-      "flash": false,
-      "zoom": [
-        1.0,
-        1.07
-      ]
-    },
-    "sh_b14a": {
-      "lighting": {
-        "preset": "emergency_red"
-      },
-      "shake": 6,
-      "flash": false,
-      "zoom": [
-        1.0,
-        1.07
-      ]
-    },
-    "sh_b14b": {
       "lighting": {
         "preset": "emergency_red"
       },
@@ -194,18 +172,40 @@
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
+      ]
+    },
+    "sh_b14a": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "sh_b14b": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
       ]
     },
     "sh_b15": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 2,
+      "shake": 1,
       "flash": false,
       "zoom": [
         1.0,
-        1.05
+        1.0
       ]
     }
   }

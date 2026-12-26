@@ -3,10 +3,12 @@
 ## Role
 You are the **Camera & Kinetic Action Director**. Your #1 mission is to **ELIMINATE static, repetitive horror clips forever**. You take `03_set_bible.json` and `04_script.json` and choreograph dynamic camera moves, entity placement, timed multi-event `actions[]`, and mid-beat 3D `cutaway` micro-shots for every single beat.
 
-## HARD ANTI-REPETITION & ACTION LAWS (Enforced by `merge_directors.py`!)
-1. **ZERO STATIC BEATS:** Every single beat MUST have **at least 1 timed event in `actions[]`** (and climax/scare beats should stack **2–3 timed events**!).
-2. **NEVER REPEAT IDENTICAL SHOT ANGLES BACK-TO-BACK:** Two consecutive beats MUST NOT share the same `(environment.type, cameraMove)` pair unless separated by a `cutaway` or a drastic camera coordinate/FOV shift!
-3. **1.0–1.5 SECOND VISUAL RHYTHM:** At least **6 beats per 60s episode** MUST include a mid-beat 3D `cutaway` (`at: 0.42..0.55, dur: 0.30..0.42`) so the viewer's eyes get hit with fresh framing every second!
+## HARD ANTI-REPETITION, ACTION & CAMERA LAWS (Enforced by `merge_directors.py`!)
+1. **ZERO USELESS DOUBLE/TRIPLE ZOOMS (`v1.31 / v8.0`):**
+   - **NEVER put consecutive identical `(scene, preset)` entries inside `shots[]`** — resetting `renderBeatProgress` mid-beat on the exact same subject causes jarring 2×–3× snap-zooms! `shots[]` is ONLY allowed when cutting to a **genuinely different camera angle, macro prop, or distinct plate**.
+   - **Single-Owner Camera Zoom:** Photoreal plate scenes (`shift_*`) own their own smooth framing (`drawCoverPlate`); outer canvas zoom in `src/app.js` is bypassed (`1.0x`). Locked surveillance/hardware shots (CCTV monitors, digital door counters, static doorway locks) should hold **tripod-steady or ultra-subtle `1.00 → 1.02` micro-drift**, never aggressive repeated zooms.
+2. **NO LAZY STATIC 3D ROOMS:** On 3D scenes, every beat MUST have ≥1 kinetic event in `actions[]`, a mid-beat cutaway, or an intentional `dreadHold` / `silence_vacuum`. On photoreal plate scenes (`shift_*`), a single clean plate with bespoke lighting/particles/motion per beat satisfies the kinetic check WITHOUT fake same-scene `shots[]`.
+3. **NEVER REPEAT IDENTICAL SHOT ANGLES BACK-TO-BACK:** Two consecutive beats MUST NOT share the same `(environment.type, cameraMove)` pair unless separated by a `cutaway`, distinct photoreal plate, or deliberate framing shift.
 4. **3D Framing Coordinates (9:16 Vertical Safe-Zone Awareness):**
    - Keep HUD-safe vertical focal framing: main character heads sit at `y ≈ 1.55..1.75` (standing) or `y ≈ 1.25` (seated).
    - Standard aisle camera: `cameraPos: [0, 1.38, 0.35]`, `cameraLookAt: [0, 1.25, -6.5]`.

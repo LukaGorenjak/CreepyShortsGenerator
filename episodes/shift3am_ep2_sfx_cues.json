@@ -1,219 +1,222 @@
 {
-  "episode": "YOUR 3 A.M. SHIFT \u2014 Episode 2 (24H GAS STATION x SOMEONE ALREADY INSIDE)",
-  "ambienceBed": "3 AM convenience-store 120Hz fluorescent ballast + 58Hz walk-in cooler compressor + muffled highway rain (src/audio.js isGasStation)",
+  "episode": "YOUR 3 A.M. SHIFT \u2014 Episode 2 (24H GAS STATION \u00d7 SOMEONE ALREADY INSIDE)",
   "totalUnvoicedSec": 44.8,
-  "notes": "All SFX cues are cleanly modular per beat so you can swap individual sounds in src/audio.js or mute SFX/ambience in index.html when mixing external SFX + ElevenLabs voices.",
-  "cues": [
-    {
-      "beatId": "gs_b01",
-      "startSec": 0.0,
-      "endSec": 1.45,
-      "durSec": 1.45,
-      "speaker": "narrator",
-      "text": "Your three a.m. shift: a twenty-four-hour gas station.",
-      "primarySfx": "roulette_spin_lock",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Fast mechanical roulette spin ticks decelerating into heavy lock boom at 0.62 (Spin 1: Job)"
-    },
-    {
-      "beatId": "gs_b02",
-      "startSec": 1.45,
-      "endSec": 3.0,
-      "durSec": 1.55,
-      "speaker": "narrator",
-      "text": "What goes wrong? Someone is already locked inside.",
-      "primarySfx": "roulette_spin_lock",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Fast mechanical roulette spin ticks into crimson lock boom \u2014 live world hits right at 3.0s"
-    },
-    {
-      "beatId": "gs_b03",
-      "startSec": 3.0,
-      "endSec": 5.8,
-      "durSec": 2.8,
-      "speaker": "narrator",
-      "text": "It's three a.m. Front doors deadbolted.",
-      "primarySfx": "cold_open_boom",
-      "actionSfx": [
-        {
-          "sfx": "bolt_latch",
-          "offsetSec": 0.95
-        }
-      ],
-      "audioMode": "normal",
-      "swapNote": "Sub-boom open + crisp metallic deadbolt lock throw at 0.95s + exterior highway rain"
-    },
-    {
-      "beatId": "gs_b04",
-      "startSec": 5.8,
-      "endSec": 8.3,
-      "durSec": 2.5,
-      "speaker": "narrator",
-      "text": "Nobody's walked in for two hours.",
-      "primarySfx": "buzz",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Quiet 3 AM fluorescent ceiling ballast hum"
-    },
-    {
-      "beatId": "gs_b05",
-      "startSec": 8.3,
-      "endSec": 11.3,
-      "durSec": 3.0,
-      "speaker": "narrator",
-      "text": "The door counter blinks: two inside.",
-      "primarySfx": "static_beep",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "High electronic door-counter double-beep (IN:05 / OUT:03 -> INSIDE: 2)"
-    },
-    {
-      "beatId": "gs_b06",
-      "startSec": 11.3,
-      "endSec": 13.9,
-      "durSec": 2.6,
-      "speaker": "narrator",
-      "text": "Empty snack aisles. Nobody in sight.",
-      "primarySfx": "heavy_footsteps",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Slow footsteps on wet linoleum + fluorescent flicker"
-    },
-    {
-      "beatId": "gs_b07",
-      "startSec": 13.9,
-      "endSec": 16.4,
-      "durSec": 2.5,
-      "speaker": "narrator",
-      "text": "Just buzzing fluorescents. Cold cooler hum.",
-      "primarySfx": "creak",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "False relief calm walk-in cooler compressor hum"
-    },
-    {
-      "beatId": "gs_b08",
-      "startSec": 16.4,
-      "endSec": 18.9,
-      "durSec": 2.5,
-      "speaker": "narrator",
-      "text": "A motion chime rings behind you.",
-      "primarySfx": "store_chime",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Convenience store 2-tone DING-DONG motion chime + reverse whip-turn toward ceiling sensor"
-    },
-    {
-      "beatId": "gs_b09",
-      "startSec": 18.9,
-      "endSec": 21.7,
-      "durSec": 2.8,
-      "speaker": "narrator",
-      "text": "Not front entry. Backroom Cam Four.",
-      "primarySfx": "crt_alert_buzz",
-      "actionSfx": [
-        {
-          "sfx": "cold_open_boom",
-          "offsetSec": 1.1
-        }
-      ],
-      "audioMode": "normal",
-      "swapNote": "Distinct low/harsh CRT monitor alert buzz + sub-boom on shadowed wire-shelf CAM 4 quad (external HUD hidden)"
-    },
-    {
-      "beatId": "gs_b10",
-      "startSec": 21.7,
-      "endSec": 24.3,
-      "durSec": 2.6,
-      "speaker": "narrator",
-      "text": "The stockroom has zero outside exits.",
-      "primarySfx": "heartbeat",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Heavy muted heartbeat under buzzing red bulkhead light"
-    },
-    {
-      "beatId": "gs_b11",
-      "startSec": 24.3,
-      "endSec": 27.2,
-      "durSec": 2.9,
-      "speaker": "narrator",
-      "text": "He's staring straight into Cam Four.",
-      "primarySfx": "cold_open_boom",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Low sub-boom over eerie cooler hum on first full-screen face reveal"
-    },
-    {
-      "beatId": "gs_b12",
-      "startSec": 27.2,
-      "endSec": 30.1,
-      "durSec": 2.9,
-      "speaker": "narrator",
-      "text": "Wet palm presses the cooler glass.",
-      "primarySfx": "glass_thump",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Tactile wet palm-on-cold-glass thump + damp suction slide"
-    },
-    {
-      "beatId": "gs_b13",
-      "startSec": 30.1,
-      "endSec": 32.9,
-      "durSec": 2.8,
-      "speaker": "narrator",
-      "text": "He hid inside. Since one a.m.",
-      "primarySfx": "handle_turn",
-      "actionSfx": [
-        {
-          "sfx": "bolt_latch",
-          "offsetSec": 1.15
-        },
-        {
-          "sfx": "handle_turn",
-          "offsetSec": 1.95
-        }
-      ],
-      "audioMode": "normal",
-      "swapNote": "Restrained ominous steel lever depress + heavy deadbolt unlatch click (sets up smooth door open)"
-    },
-    {
-      "beatId": "gs_b14a",
-      "startSec": 32.9,
-      "endSec": 35.3,
-      "durSec": 2.4,
-      "speaker": "narrator",
-      "text": "The steel stockroom door creaks open.",
-      "primarySfx": "metal_hinge_creak",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Realistic stick-slip rusty steel hinge creak synced to live closed-to-ajar opening transition"
-    },
-    {
-      "beatId": "gs_b14b",
-      "startSec": 35.3,
-      "endSec": 38.8,
-      "durSec": 3.5,
-      "speaker": "intruder",
-      "text": "Thanks for locking the front door.",
-      "primarySfx": "sting",
-      "actionSfx": [],
-      "audioMode": "hush_drop",
-      "swapNote": "Exclusive climax hush drop (-16 dB) + dark industrial sub-slam sting with full 3.5s readable twist hold"
-    },
-    {
-      "beatId": "gs_b15",
-      "startSec": 38.8,
-      "endSec": 44.8,
-      "durSec": 6.0,
-      "speaker": "narrator",
-      "text": "Five seconds. What do you do to survive?",
-      "primarySfx": "countdown_tick",
-      "actionSfx": [],
-      "audioMode": "normal",
-      "swapNote": "Exact 1.0s countdown ticks (5..1) + low swell + heavy 0 slam with ~0.95s reverb tail"
-    }
-  ]
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.16,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_gas_roulette",
+        "fromBeat": "gs_b01",
+        "toBeat": "gs_b02",
+        "gain": 0.28,
+        "fadeInSec": 0.12,
+        "fadeOutSec": 0.25,
+        "loop": true,
+        "fallbackPreset": "room_air",
+        "soundPrompt": "Dark industrial containment bay low air hum and quiet mechanical room tone at 3 AM, eerie thriller atmosphere, no music, no voices",
+        "startSec": 0.0,
+        "endSec": 3.0
+      },
+      {
+        "id": "amb_gas_ext_rain",
+        "fromBeat": "gs_b03",
+        "toBeat": "gs_b03",
+        "tailOverlapSec": 0.95,
+        "gain": 0.4,
+        "fadeInSec": 0.25,
+        "fadeOutSec": 1.05,
+        "loop": true,
+        "fallbackPreset": "rain_exterior",
+        "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music",
+        "startSec": 3.0,
+        "endSec": 5.8
+      },
+      {
+        "id": "amb_gas_interior_3am",
+        "fromBeat": "gs_b04",
+        "toBeat": "gs_b14b",
+        "leadInSec": 0.35,
+        "gain": 0.44,
+        "fadeInSec": 0.75,
+        "fadeOutSec": 0.7,
+        "loop": true,
+        "fallbackPreset": "gas_station_interior",
+        "soundPrompt": "3 AM empty 24-hour gas station convenience store interior ambience, steady low walk-in beverage cooler compressor hum, distinct overhead 60Hz fluorescent tube hum, soft muffled rain on front glass windows, realistic field recording, no voices, no music",
+        "startSec": 5.8,
+        "endSec": 38.8
+      },
+      {
+        "id": "amb_gas_dilemma_rain",
+        "fromBeat": "gs_b15",
+        "toBeat": "gs_b15",
+        "gain": 0.38,
+        "fadeInSec": 0.65,
+        "fadeOutSec": 0.4,
+        "loop": true,
+        "fallbackPreset": "gas_station_interior",
+        "soundPrompt": "Tense 3 AM rain muffled through locked gas station glass doors over deep subtle thriller room pressure and low cooler hum, no music, no voices",
+        "startSec": 38.8,
+        "endSec": 44.8
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_gs_b01_roulette_job",
+        "beatId": "gs_b01",
+        "offsetSec": 0.0,
+        "durationSec": 1.45,
+        "gain": 0.82,
+        "fallbackSfx": "roulette_spin_lock",
+        "motivation": "Mechanical job roulette wheel spinning and locking onto 24H GAS STATION card",
+        "soundPrompt": "Fast heavy mechanical steel roulette wheel spinning and decelerating cleanly into a solid industrial lock clunk and low sub thump, crisp foley, no music, no chimes",
+        "startSec": 0.0
+      },
+      {
+        "id": "sfx_gs_b02_roulette_event",
+        "beatId": "gs_b02",
+        "offsetSec": 0.0,
+        "durationSec": 1.55,
+        "gain": 0.84,
+        "fallbackSfx": "roulette_spin_lock",
+        "motivation": "Second roulette wheel locking onto SOMEONE ALREADY INSIDE",
+        "soundPrompt": "Mechanical steel slot reel spinning rapidly and snapping shut into a heavy locked metal latch with deep ominous bass thump, crisp foley, no music, no chimes",
+        "startSec": 1.45
+      },
+      {
+        "id": "sfx_gs_b03_deadbolt",
+        "beatId": "gs_b03",
+        "offsetSec": 0.95,
+        "durationSec": 1.2,
+        "gain": 0.86,
+        "fallbackSfx": "bolt_latch",
+        "motivation": "Close-up of front aluminum glass entrance deadbolt throwing shut",
+        "soundPrompt": "Close-up realistic commercial glass store door heavy metal deadbolt locking shut with crisp key turn and solid steel bolt clunk, dry foley",
+        "startSec": 3.95
+      },
+      {
+        "id": "sfx_gs_b05_counter_tick",
+        "beatId": "gs_b05",
+        "offsetSec": 0.25,
+        "durationSec": 1.1,
+        "gain": 0.74,
+        "fallbackSfx": "static_beep",
+        "motivation": "Doorway infrared LED occupancy counter clicking and blinking red 02 inside",
+        "soundPrompt": "Subtle realistic electronic infrared retail door counter relay click followed by two quiet muted low-volume LED status pips synced to blinking counter, realistic hardware",
+        "startSec": 8.55
+      },
+      {
+        "id": "sfx_gs_b05_dread_drop",
+        "beatId": "gs_b05",
+        "offsetSec": 1.05,
+        "durationSec": 1.6,
+        "gain": 0.84,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Realization gut-drop when door sensor blinks TWO INSIDE while doors are deadbolted",
+        "soundPrompt": "Restrained A24 dark sub-bass realization drop sinking slowly from 65Hz to 28Hz under quiet convenience store room air, eerie dread, no screech",
+        "startSec": 9.35
+      },
+      {
+        "id": "sfx_gs_b07_fluorescent_buzz",
+        "beatId": "gs_b07",
+        "offsetSec": 0.15,
+        "durationSec": 2.0,
+        "gain": 0.76,
+        "fallbackSfx": "fluorescent_flicker",
+        "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
+        "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler",
+        "startSec": 14.05
+      },
+      {
+        "id": "sfx_gs_b08_motion_chime",
+        "beatId": "gs_b08",
+        "offsetSec": 0.12,
+        "durationSec": 1.6,
+        "gain": 0.85,
+        "fallbackSfx": "store_chime",
+        "motivation": "Overhead motion sensor triggering the convenience store two-tone chime behind you",
+        "soundPrompt": "Realistic convenience store automatic entrance two-tone electronic ding-dong chime echoing subtly inside an empty tiled gas station at night",
+        "startSec": 16.52
+      },
+      {
+        "id": "sfx_gs_b09_crt_switch",
+        "beatId": "gs_b09",
+        "offsetSec": 0.1,
+        "durationSec": 1.8,
+        "gain": 0.84,
+        "fallbackSfx": "crt_alert_buzz",
+        "motivation": "Security desk CRT monitor switching to Backroom Cam 4 motion alert feed with first sighting of hooded figure",
+        "soundPrompt": "Old analog CCTV CRT security monitor channel switch mechanical click with crisp tape static burst and sudden eerie dark low-end surveillance tension swell",
+        "startSec": 19.0
+      },
+      {
+        "id": "sfx_gs_b11_cam4_dread",
+        "beatId": "gs_b11",
+        "offsetSec": 0.0,
+        "durationSec": 2.4,
+        "gain": 0.88,
+        "fallbackSfx": "cam4_dread_drop",
+        "motivation": "Sudden close-up reveal of hooded intruder staring straight up into Backroom Cam 4 lens",
+        "soundPrompt": "Restrained chilling A24 horror reveal low sub-bass drop with faint eerie bowed-metal dissonant shimmer swelling quietly under cold room tone, no screech, cinematic dread",
+        "startSec": 24.3
+      },
+      {
+        "id": "sfx_gs_b12_cooler_palm",
+        "beatId": "gs_b12",
+        "offsetSec": 0.25,
+        "durationSec": 1.5,
+        "gain": 0.9,
+        "fallbackSfx": "glass_thump",
+        "motivation": "Wet human palm pressing heavily against cold walk-in beverage cooler glass from inside",
+        "soundPrompt": "Heavy dull thump of a wet human palm pressing flat against thick cold refrigerated glass door followed by slow damp skin squeak on condensation, close realistic foley",
+        "startSec": 27.45
+      },
+      {
+        "id": "sfx_gs_b13_handle_turn",
+        "beatId": "gs_b13",
+        "offsetSec": 0.72,
+        "durationSec": 1.8,
+        "gain": 0.9,
+        "fallbackSfx": "handle_turn",
+        "motivation": "Brushed-steel stockroom door lever visibly rotating 35 degrees downward and unlatching",
+        "soundPrompt": "Slow tense metallic commercial steel door lever handle turning downward with strained spring click and heavy latch unbolt release, close realistic foley",
+        "startSec": 30.82
+      },
+      {
+        "id": "sfx_gs_b14a_hinge_creak",
+        "beatId": "gs_b14a",
+        "offsetSec": 0.1,
+        "durationSec": 1.85,
+        "gain": 0.92,
+        "fallbackSfx": "metal_hinge_creak",
+        "motivation": "Heavy steel stockroom door slowly creaking ajar into the cinderblock corridor before a brief breathless pause",
+        "soundPrompt": "Sharp chilling stick-slip rusty steel backroom door hinge creaking open inside a concrete convenience store corridor, clear tactile metallic squeal and low iron groan, realistic horror foley",
+        "startSec": 33.0
+      },
+      {
+        "id": "sfx_gs_b14b_reveal_sting",
+        "beatId": "gs_b14b",
+        "offsetSec": 0.08,
+        "durationSec": 2.2,
+        "gain": 0.9,
+        "fallbackSfx": "sting",
+        "motivation": "Split-second silence drop snapped by steel stockroom door swinging open to reveal the hooded intruder",
+        "soundPrompt": "Restrained dark A24 cinematic low sub-bass dread slam and hollow steel door reveal impact, ominous horror sting, not cheesy, no screech",
+        "startSec": 35.38
+      },
+      {
+        "id": "sfx_gs_b15_countdown",
+        "beatId": "gs_b15",
+        "offsetSec": 0.0,
+        "durationSec": 5.8,
+        "gain": 0.84,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "On-screen 5-second A/B survival vote countdown ticking from 5 down to 0",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building subtle low bass tension and ending on a deep heavy cinematic bass hit at five seconds",
+        "startSec": 38.8
+      }
+    ]
+  }
 }

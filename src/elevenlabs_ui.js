@@ -47,6 +47,9 @@
     roleVoiceMap: {},
     isGenerating: false,
     abortRequested: false,
+    isGeneratingSfx: false,
+    abortSfxRequested: false,
+    customSfxPrompts: new Map(),
     previewAudio: null,
     dbPromise: null
   };
@@ -139,6 +142,18 @@
         resolve(false);
       }
     });
+  }
+
+  async function cachePutSoundStem(storyId, stemId, filename, arrayBuffer) {
+    return cachePutClip(`stem::${storyId}`, stemId, filename, arrayBuffer);
+  }
+
+  async function cacheGetSoundStem(storyId, stemId) {
+    return cacheGetClip(`stem::${storyId}`, stemId);
+  }
+
+  async function cacheDeleteSoundStem(storyId, stemId) {
+    return cacheDeleteClip(`stem::${storyId}`, stemId);
   }
 
   // ---- ZERO-DEPENDENCY UNCOMPRESSED ZIP BUILDER (STORE / METHOD 0) ----
@@ -347,6 +362,32 @@
       });
     }
 
+    if (!resp.ok) {
+      let detail = '';
+      try { detail = await resp.text(); } catch (_) {}
+      throw new Error(`HTTP ${resp.status}${detail ? ': ' + detail.slice(0, 180) : ''}`);
+    }
+    return await resp.arrayBuffer();
+  }
+
+  async function synthesizeSoundEffectMP3(apiKey, promptText, durationSec, promptInfluence) {
+    const cleanPrompt = String(promptText || '').trim();
+    if (!cleanPrompt) throw new Error('Sound prompt cannot be empty.');
+    const dur = Math.max(0.5, Math.min(22.0, Number(durationSec) || 2.5));
+    const body = {
+      text: cleanPrompt,
+      duration_seconds: Number(dur.toFixed(2)),
+      prompt_influence: typeof promptInfluence === 'number' ? promptInfluence : 0.45
+    };
+    const resp = await fetch(`${API_BASE}/sound-generation`, {
+      method: 'POST',
+      headers: {
+        'xi-api-key': apiKey,
+        'Content-Type': 'application/json',
+        'Accept': 'audio/mpeg'
+      },
+      body: JSON.stringify(body)
+    });
     if (!resp.ok) {
       let detail = '';
       try { detail = await resp.text(); } catch (_) {}
@@ -686,6 +727,435 @@
     return restored;
   }
 
+  // ---- v8.0 AMBIENCE & MOTIVATED FOLEY STUDIO (DIRECTORS 08A + 08B) ----
+  function setSfxStatus(msg, tone) {
+    const el = document.getElementById('sfxStatus');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'el-status' + (tone ? ` ${tone}` : '');
+  }
+
+  function setSfxProgress(pct) {
+    const fill = document.getElementById('sfxProgressFill');
+    if (fill) fill.style.width = `${Math.max(0, Math.min(100, Math.round(pct * 100)))}%`;
+  }
+
+  function updateSfxButtonsState() {
+    const genBtn = document.getElementById('btnSfxGenAll');
+    const cancelBtn = document.getElementById('btnSfxCancel');
+    if (genBtn) genBtn.disabled = elState.isGeneratingSfx;
+    if (cancelBtn) cancelBtn.style.display = elState.isGeneratingSfx ? 'inline-block' : 'none';
+  }
+
+  function getSoundDesignEntries(timeline) {
+    const sd = timeline && timeline.soundDesign;
+    if (!sd) return { hasDesign: false, ostinatoEnabled: true, beds: [], foleyCues: [], all: [] };
+    const beatMap = new Map();
+    (timeline.beats || []).forEach(it => beatMap.set(it.beat.id, it));
+
+    const beds = (Array.isArray(sd.beds) ? sd.beds : []).map(b => {
+      let s = typeof b.startSec === 'number' ? b.startSec : 0;
+      let e = typeof b.endSec === 'number' ? b.endSec : timeline.totalDuration;
+      if (b.fromBeat && b.fromBeat !== 'all' && beatMap.has(b.fromBeat)) s = beatMap.get(b.fromBeat).globalStart;
+      if (b.toBeat && b.toBeat !== 'all' && beatMap.has(b.toBeat)) e = beatMap.get(b.toBeat).globalEnd;
+      if (b.fromBeat === 'all') { s = 0; e = timeline.totalDuration; }
+      const span = Math.max(2.0, e - s);
+      // ElevenLabs sound-generation max is 22s; loopable beds generate cleanly at 10-20s
+      const genDurSec = Math.max(6.0, Math.min(20.0, Number(b.durationSec) || Math.ceil(span)));
+      return Object.assign({}, b, {
+        _kind: 'bed',
+        _startSec: s,
+        _endSec: e,
+        _genDurSec: genDurSec,
+        _promptInfluence: 0.35
+      });
+    });
+
+    const foleyCues = (Array.isArray(sd.foleyCues) ? sd.foleyCues : []).map(c => {
+      const bItem = c.beatId ? beatMap.get(c.beatId) : null;
+      const hitSec = bItem
+        ? bItem.globalStart + (Number(c.offsetSec) || 0)
+        : (Number(c.globalStartSec) || 0);
+      const genDurSec = Math.max(0.6, Math.min(12.0, Number(c.durationSec) || 1.8));
+      return Object.assign({}, c, {
+        _kind: 'foley',
+        _hitSec: hitSec,
+        _genDurSec: genDurSec,
+        _promptInfluence: 0.50
+      });
+    });
+
+    return {
+      hasDesign: beds.length > 0 || foleyCues.length > 0,
+      ostinatoEnabled: sd.ostinatoEnabled === true,
+      beds,
+      foleyCues,
+      all: beds.concat(foleyCues)
+    };
+  }
+
+  function getResolvedStemPrompt(storyId, stemObj) {
+    const k = `${storyId}::${stemObj.id}`;
+    if (elState.customSfxPrompts.has(k)) return elState.customSfxPrompts.get(k);
+    return String(stemObj.soundPrompt || '').trim();
+  }
+
+  function updateSfxKeyHint() {
+    const hint = document.getElementById('sfxApiHint');
+    if (!hint) return;
+    const hasKey = !!getApiKeyFromUI();
+    if (hasKey) {
+      hint.innerHTML = `<span class="audio-ok">🔑 Using ElevenLabs API key from Voices tab</span>`;
+    } else {
+      hint.innerHTML = `<span class="audio-none">No API key yet — </span><button type="button" class="mini-btn" id="btnSfxGotoKey" style="padding:2px 7px;font-size:10.5px;">Paste key in Voices tab</button><span class="audio-none"> or upload your own .mp3/.wav below</span>`;
+      const goBtn = hint.querySelector('#btnSfxGotoKey');
+      if (goBtn && boundHost && boundHost.switchToTab) {
+        goBtn.onclick = () => {
+          boundHost.switchToTab('voices');
+          setTimeout(() => document.getElementById('elApiKey')?.focus(), 60);
+        };
+      }
+    }
+  }
+
+  function renderSoundDesignPanel(host) {
+    const sumEl = document.getElementById('sfxSummary');
+    const bedsWrap = document.getElementById('sfxBedsList');
+    const cuesWrap = document.getElementById('sfxCuesList');
+    const btnGen = document.getElementById('btnSfxGenAll');
+    if (!bedsWrap || !cuesWrap || !host || !host.getTimeline) return;
+
+    updateSfxKeyHint();
+    const tl = host.getTimeline();
+    const storyId = host.getStoryId ? host.getStoryId() : 'default';
+    if (!tl) return;
+
+    const info = getSoundDesignEntries(tl);
+    if (!info.hasDesign) {
+      if (sumEl) sumEl.textContent = `Legacy audio (08_audio.json) — no 08A/08B stems`;
+      if (btnGen && !elState.isGeneratingSfx) {
+        btnGen.textContent = '✨ Generate Missing Ambience & SFX';
+        btnGen.disabled = true;
+      }
+      bedsWrap.innerHTML = `<div class="el-empty">This legacy episode uses built-in procedural Web Audio (<code>08_audio.json</code>). Switch to <strong>YOUR 3 A.M. SHIFT</strong> (or compile a story with Directors <code>08A</code> + <code>08B</code>) to generate or drop real ambience beds and motivated foley stems.</div>`;
+      cuesWrap.innerHTML = '';
+      return;
+    }
+
+    const totalStems = info.all.length;
+    const loadedCount = info.all.filter(s => host.hasSoundStem && host.hasSoundStem(s.id)).length;
+    const missingCount = totalStems - loadedCount;
+    const quietBeats = tl.beats.filter(b => !Array.isArray(b.beat.foleyCues) || b.beat.foleyCues.length === 0).length;
+
+    if (sumEl) {
+      sumEl.textContent = `${info.beds.length} Beds · ${info.foleyCues.length} Foley Cues (${quietBeats} quiet beats) · ${loadedCount}/${totalStems} Real · Ostinato ${info.ostinatoEnabled ? 'ON' : 'OFF'}`;
+    }
+    if (btnGen && !elState.isGeneratingSfx) {
+      const overwrite = !!document.getElementById('chkSfxOverwrite')?.checked;
+      const toGen = overwrite ? totalStems : missingCount;
+      btnGen.disabled = false;
+      btnGen.textContent = toGen === 0
+        ? `✅ All ${totalStems} Stems Ready (Check Overwrite to Redo)`
+        : `✨ Generate ${toGen} Real Ambience & SFX Stem${toGen === 1 ? '' : 's'}`;
+    }
+
+    const buildStemCard = (entry) => {
+      const loaded = !!(host.hasSoundStem && host.hasSoundStem(entry.id));
+      const fname = loaded && host.getSoundStemFilename ? host.getSoundStemFilename(entry.id) : '';
+      const durLoaded = loaded && host.getSoundStemDuration ? host.getSoundStemDuration(entry.id) : null;
+      const promptVal = getResolvedStemPrompt(storyId, entry);
+
+      const row = document.createElement('div');
+      row.className = 'sfx-row' + (loaded ? ' loaded' : '');
+      row.dataset.stemId = entry.id;
+
+      const isBed = entry._kind === 'bed';
+      const timeLabel = isBed
+        ? `${entry._startSec.toFixed(1)}s → ${entry._endSec.toFixed(1)}s (${entry.fromBeat || 'all'}${entry.toBeat && entry.toBeat !== entry.fromBeat ? ' → ' + entry.toBeat : ''})${entry.loop !== false ? ' · LOOP' : ''}`
+        : `${entry.beatId || ''} @ t=${entry._hitSec.toFixed(2)}s · ${entry._genDurSec.toFixed(1)}s`;
+      const fallbackLabel = isBed
+        ? `Fallback: ${entry.fallbackPreset || 'room_air'}`
+        : `Fallback: ${entry.fallbackSfx || 'none'}`;
+      const statusBadge = loaded
+        ? `<span class="audio-ok">✅ ${escapeHtml(fname)}${durLoaded ? ` (${durLoaded.toFixed(1)}s)` : ''}</span>`
+        : `<span class="sfx-chip">${escapeHtml(fallbackLabel)}</span>`;
+      const hearBtn = loaded ? `<button type="button" class="mini-btn sfx-hear-btn" title="Audition loaded audio stem">▶ Hear</button>` : '';
+      const clearBtn = loaded ? `<button type="button" class="mini-btn sfx-clear-btn" title="Remove this stem and revert to fallback">✕</button>` : '';
+      const jumpSec = isBed ? entry._startSec + 0.05 : entry._hitSec;
+      const motiveHtml = entry.motivation
+        ? `<div class="sfx-motivation">👁 <strong>Visible Trigger:</strong> ${escapeHtml(entry.motivation)}</div>`
+        : '';
+
+      row.innerHTML = `
+        <div class="beat-top">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="beat-jump sfx-jump-btn" title="Jump stage preview to this cue">${escapeHtml(entry.id)}</button>
+            <span class="beat-meta">${escapeHtml(timeLabel)}</span>
+          </div>
+          ${statusBadge}
+        </div>
+        ${motiveHtml}
+        <input type="text" class="sfx-prompt-input" value="${escapeHtml(promptVal)}" placeholder="ElevenLabs Sound Effects prompt..." />
+        <div class="beat-actions">
+          <span class="beat-meta">Gain ${Number(entry.gain ?? (isBed ? 0.42 : 0.85)).toFixed(2)} · Gen ${entry._genDurSec.toFixed(1)}s</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            ${hearBtn}
+            <button type="button" class="mini-btn sfx-gen-btn" title="Generate with ElevenLabs Sound Effects API (POST /v1/sound-generation)">✨ Gen</button>
+            <label class="mini-btn" title="Upload your own local .mp3 or .wav file for this stem">📂 Upload<input type="file" accept="audio/*" style="display:none"></label>
+            ${clearBtn}
+          </div>
+        </div>
+      `;
+
+      const promptInp = row.querySelector('.sfx-prompt-input');
+      if (promptInp) {
+        promptInp.oninput = () => {
+          elState.customSfxPrompts.set(`${storyId}::${entry.id}`, promptInp.value);
+        };
+      }
+      const jumpBtn = row.querySelector('.sfx-jump-btn');
+      if (jumpBtn && host.seekToSec) {
+        jumpBtn.onclick = () => host.seekToSec(jumpSec);
+      }
+      const hearEl = row.querySelector('.sfx-hear-btn');
+      if (hearEl && host.playSingleSoundStem) {
+        hearEl.onclick = () => host.playSingleSoundStem(entry.id);
+      }
+      const genEl = row.querySelector('.sfx-gen-btn');
+      if (genEl) {
+        genEl.onclick = () => generateSingleSoundStem(entry.id);
+      }
+      const upInp = row.querySelector('input[type="file"]');
+      if (upInp && host.assignSingleSoundStem) {
+        upInp.onchange = async (e) => {
+          if (e.target.files && e.target.files[0]) {
+            await host.assignSingleSoundStem(entry.id, e.target.files[0]);
+            setSfxStatus(`✅ Uploaded real audio stem for ${entry.id}.`, 'ok');
+          }
+        };
+      }
+      const clrEl = row.querySelector('.sfx-clear-btn');
+      if (clrEl && host.clearSoundStem) {
+        clrEl.onclick = async () => {
+          await host.clearSoundStem(entry.id, true);
+          setSfxStatus(`Cleared stem ${entry.id} (reverted to clean fallback).`, '');
+        };
+      }
+      return row;
+    };
+
+    bedsWrap.innerHTML = '';
+    info.beds.forEach(b => bedsWrap.appendChild(buildStemCard(b)));
+    cuesWrap.innerHTML = '';
+    info.foleyCues.forEach(c => cuesWrap.appendChild(buildStemCard(c)));
+  }
+
+  async function generateSingleSoundStem(stemId) {
+    if (!boundHost) return;
+    if (elState.isGeneratingSfx) {
+      setSfxStatus('Wait for the current SFX batch to finish or click Cancel.', 'warn');
+      return;
+    }
+    const apiKey = getApiKeyFromUI();
+    if (!apiKey) {
+      setSfxStatus('Paste your ElevenLabs API key in the Voices tab first (same key works for Sound Effects)!', 'err');
+      if (boundHost.switchToTab) boundHost.switchToTab('voices');
+      setTimeout(() => document.getElementById('elApiKey')?.focus(), 60);
+      return;
+    }
+    const tl = boundHost.getTimeline();
+    const storyId = boundHost.getStoryId();
+    const info = getSoundDesignEntries(tl);
+    const entry = info.all.find(s => s.id === stemId);
+    if (!entry) return;
+
+    const promptText = getResolvedStemPrompt(storyId, entry);
+    elState.isGeneratingSfx = true;
+    elState.abortSfxRequested = false;
+    updateSfxButtonsState();
+    setSfxProgress(0.25);
+    setSfxStatus(`✨ Generating real ${entry._kind === 'bed' ? 'ambience bed' : 'foley SFX'}: ${entry.id} (${entry._genDurSec.toFixed(1)}s)...`, '');
+
+    try {
+      const mp3Bytes = await synthesizeSoundEffectMP3(apiKey, promptText, entry._genDurSec, entry._promptInfluence);
+      const fname = `${entry.id}.mp3`;
+      await boundHost.attachSoundStemBytes(entry.id, fname, mp3Bytes, true);
+      setSfxProgress(1);
+      setSfxStatus(`✅ Generated & cached real audio stem ${fname}! Click ▶ Hear or Play Full Episode.`, 'ok');
+    } catch (err) {
+      console.error(err);
+      setSfxProgress(0);
+      setSfxStatus(`❌ Failed on ${entry.id}: ${err.message}`, 'err');
+    } finally {
+      elState.isGeneratingSfx = false;
+      updateSfxButtonsState();
+      renderSoundDesignPanel(boundHost);
+    }
+  }
+
+  async function generateAllSoundStems() {
+    if (!boundHost || elState.isGeneratingSfx) return;
+    const apiKey = getApiKeyFromUI();
+    if (!apiKey) {
+      setSfxStatus('Paste your ElevenLabs API key in the Voices tab first (same key powers Sound Effects)!', 'err');
+      if (boundHost.switchToTab) boundHost.switchToTab('voices');
+      setTimeout(() => document.getElementById('elApiKey')?.focus(), 60);
+      return;
+    }
+    const tl = boundHost.getTimeline();
+    const storyId = boundHost.getStoryId();
+    const info = getSoundDesignEntries(tl);
+    if (!info.hasDesign) return;
+
+    const overwrite = !!document.getElementById('chkSfxOverwrite')?.checked;
+    const queue = info.all.filter(entry => overwrite || !(boundHost.hasSoundStem && boundHost.hasSoundStem(entry.id)));
+    if (!queue.length) {
+      setSfxStatus('All Ambience & Foley stems are already loaded! Check "Overwrite" to regenerate.', 'ok');
+      return;
+    }
+
+    elState.isGeneratingSfx = true;
+    elState.abortSfxRequested = false;
+    updateSfxButtonsState();
+    setSfxProgress(0.02);
+
+    let done = 0;
+    try {
+      for (const entry of queue) {
+        if (elState.abortSfxRequested) {
+          setSfxStatus(`⏹ Cancelled after ${done}/${queue.length} stem(s). Generated stems are saved!`, 'warn');
+          break;
+        }
+        const promptText = getResolvedStemPrompt(storyId, entry);
+        setSfxStatus(`✨ Generating ${done + 1}/${queue.length}: ${entry.id} (${entry._genDurSec.toFixed(1)}s)...`, '');
+        const mp3Bytes = await synthesizeSoundEffectMP3(apiKey, promptText, entry._genDurSec, entry._promptInfluence);
+        await boundHost.attachSoundStemBytes(entry.id, `${entry.id}.mp3`, mp3Bytes, true);
+        done++;
+        setSfxProgress(done / queue.length);
+        if (done < queue.length && !elState.abortSfxRequested) {
+          await new Promise(r => setTimeout(r, 300));
+        }
+      }
+      if (!elState.abortSfxRequested) {
+        setSfxStatus(`✅ Done! Generated & cached ${done} real Ambience & Foley stem(s) — press Play or Export MP4 to hear the cinematic mix!`, 'ok');
+      }
+    } catch (err) {
+      console.error(err);
+      setSfxStatus(`❌ Error after ${done}/${queue.length}: ${err.message}`, 'err');
+    } finally {
+      elState.isGeneratingSfx = false;
+      elState.abortSfxRequested = false;
+      updateSfxButtonsState();
+      renderSoundDesignPanel(boundHost);
+    }
+  }
+
+  async function downloadSoundStemsZip() {
+    if (!boundHost) return;
+    const tl = boundHost.getTimeline();
+    if (!tl) return;
+    const info = getSoundDesignEntries(tl);
+    const entries = [];
+    for (const s of info.all) {
+      const raw = boundHost.getSoundStemRawBytes && boundHost.getSoundStemRawBytes(s.id);
+      if (raw && raw.byteLength > 0) {
+        const fname = (boundHost.getSoundStemFilename && boundHost.getSoundStemFilename(s.id)) || `${s.id}.mp3`;
+        entries.push({ name: fname, bytes: new Uint8Array(raw) });
+      }
+    }
+    if (!entries.length) {
+      setSfxStatus('No real Ambience or Foley stems loaded for this episode yet.', 'warn');
+      return;
+    }
+    const zipBlob = buildZipBlob(entries);
+    const outName = `${boundHost.getExportPrefix()}_ep${tl.episodeNumber}_sfx_stems.zip`;
+    global.HorrorExporter.downloadBlob(zipBlob, outName);
+    setSfxStatus(`💾 Downloaded ${outName} (${entries.length} audio stem files).`, 'ok');
+  }
+
+  function downloadSfxCueSheet() {
+    if (!boundHost) return;
+    const tl = boundHost.getTimeline();
+    const storyId = boundHost.getStoryId();
+    const info = getSoundDesignEntries(tl);
+    if (!info.hasDesign) {
+      setSfxStatus('No Director 08A/08B soundDesign defined on this episode.', 'warn');
+      return;
+    }
+    const payload = {
+      storyId,
+      episodeNumber: tl.episodeNumber,
+      episodeTitle: tl.episodeTitle,
+      ostinatoEnabled: info.ostinatoEnabled,
+      beds: info.beds.map(b => ({
+        id: b.id,
+        filename: `${b.id}.mp3`,
+        fromBeat: b.fromBeat,
+        toBeat: b.toBeat,
+        startSec: Number(b._startSec.toFixed(2)),
+        endSec: Number(b._endSec.toFixed(2)),
+        genDurationSec: b._genDurSec,
+        gain: b.gain,
+        fallbackPreset: b.fallbackPreset,
+        soundPrompt: getResolvedStemPrompt(storyId, b)
+      })),
+      foleyCues: info.foleyCues.map(c => ({
+        id: c.id,
+        filename: `${c.id}.mp3`,
+        beatId: c.beatId,
+        hitSec: Number(c._hitSec.toFixed(2)),
+        durationSec: c._genDurSec,
+        gain: c.gain,
+        fallbackSfx: c.fallbackSfx,
+        motivation: c.motivation || '',
+        soundPrompt: getResolvedStemPrompt(storyId, c)
+      }))
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    global.HorrorExporter.downloadBlob(blob, `${boundHost.getExportPrefix()}_ep${tl.episodeNumber}_sfx_cues.json`);
+    setSfxStatus('⬇ Downloaded Director 08A + 08B SFX cue prompts JSON.', 'ok');
+  }
+
+  async function clearEpisodeSoundStems() {
+    if (!boundHost) return;
+    const tl = boundHost.getTimeline();
+    if (!tl) return;
+    const storyId = boundHost.getStoryId();
+    const info = getSoundDesignEntries(tl);
+    for (const s of info.all) {
+      await cacheDeleteSoundStem(storyId, s.id);
+    }
+    if (boundHost.clearCurrentEpisodeSoundStems) boundHost.clearCurrentEpisodeSoundStems();
+    renderSoundDesignPanel(boundHost);
+    setSfxProgress(0);
+    setSfxStatus(`🗑 Cleared cached Ambience & Foley stems for Episode ${tl.episodeNumber}.`, '');
+  }
+
+  async function restoreSoundStemsCache(storyId, timeline) {
+    if (!boundHost || !timeline) return 0;
+    const info = getSoundDesignEntries(timeline);
+    if (!info.hasDesign) {
+      renderSoundDesignPanel(boundHost);
+      return 0;
+    }
+    let restored = 0;
+    for (const s of info.all) {
+      if (boundHost.hasSoundStem && boundHost.hasSoundStem(s.id)) continue;
+      const rec = await cacheGetSoundStem(storyId, s.id);
+      if (rec && rec.bytes) {
+        try {
+          await boundHost.attachSoundStemBytes(s.id, rec.filename || `${s.id}.mp3`, rec.bytes, false);
+          restored++;
+        } catch (_) {}
+      }
+    }
+    renderSoundDesignPanel(boundHost);
+    if (restored > 0) {
+      setSfxStatus(`💾 Auto-restored ${restored}/${info.all.length} saved Ambience & Foley stem(s) from browser cache.`, 'ok');
+    }
+    return restored;
+  }
+
   function init(host) {
     boundHost = host;
 
@@ -710,6 +1180,13 @@
     const btnClear = document.getElementById('btnElClearEp');
     const chkOverwrite = document.getElementById('chkElOverwrite');
 
+    const btnSfxGenAll = document.getElementById('btnSfxGenAll');
+    const btnSfxCancel = document.getElementById('btnSfxCancel');
+    const btnSfxZip = document.getElementById('btnSfxDownloadZip');
+    const btnSfxSheet = document.getElementById('btnSfxSheet');
+    const btnSfxClear = document.getElementById('btnSfxClearEp');
+    const chkSfxOverwrite = document.getElementById('chkSfxOverwrite');
+
     const rememberOn = lsGet(LS_REMEMBER, '1') !== '0';
     if (chkRemember) chkRemember.checked = rememberOn;
     if (keyInput && rememberOn) {
@@ -723,6 +1200,7 @@
     if (keyInput) {
       keyInput.oninput = () => {
         if (chkRemember && chkRemember.checked) lsSet(LS_KEY, keyInput.value.trim());
+        updateSfxKeyHint();
       };
     }
     if (chkRemember) {
@@ -774,15 +1252,37 @@
     if (btnClear) btnClear.onclick = clearEpisodeVoices;
     if (chkOverwrite) chkOverwrite.onchange = () => renderRoleRows(boundHost);
 
+    if (btnSfxGenAll) btnSfxGenAll.onclick = generateAllSoundStems;
+    if (btnSfxCancel) {
+      btnSfxCancel.onclick = () => {
+        elState.abortSfxRequested = true;
+        setSfxStatus('Stopping after current sound stem finishes...', 'warn');
+      };
+    }
+    if (btnSfxZip) btnSfxZip.onclick = downloadSoundStemsZip;
+    if (btnSfxSheet) btnSfxSheet.onclick = downloadSfxCueSheet;
+    if (btnSfxClear) btnSfxClear.onclick = clearEpisodeSoundStems;
+    if (chkSfxOverwrite) chkSfxOverwrite.onchange = () => renderSoundDesignPanel(boundHost);
+
     renderRoleRows(boundHost);
+    renderSoundDesignPanel(boundHost);
   }
 
   global.HorrorElevenLabs = {
     init,
-    refreshUI: () => renderRoleRows(boundHost),
+    refreshUI: () => {
+      renderRoleRows(boundHost);
+      renderSoundDesignPanel(boundHost);
+    },
     generateSingleBeat,
+    generateSingleSoundStem,
+    generateAllSoundStems,
     cachePutClip,
     cacheDeleteClip,
-    restoreEpisodeCache
+    restoreEpisodeCache,
+    cachePutSoundStem,
+    cacheGetSoundStem,
+    cacheDeleteSoundStem,
+    restoreSoundStemsCache
   };
 })(window);

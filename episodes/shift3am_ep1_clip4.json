@@ -18,7 +18,7 @@
   ],
   "droneFreqHz": 38,
   "look": {
-    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v8.0)",
     "bgHex": "#05070e",
     "accentHex": "#ef4444",
     "captionColor": "#FFFFFF",
@@ -100,7 +100,7 @@
       "dur": 2.8,
       "scene": "shift_radio_macro",
       "schemaVersion": "4.0",
-      "visualNote": "v7.0 shift_radio_macro",
+      "visualNote": "v8.0 shift_radio_macro",
       "cast": [],
       "speakerCharacterId": "radio_you",
       "speakerTag": "CH 07 (YOU?)",
@@ -139,12 +139,12 @@
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ],
-      "sfx": "whisper_burst",
+      "sfx": "none",
       "sfxOffsetSec": 0.0,
       "actionSfx": [],
-      "pulse": 124,
+      "pulse": 128,
       "sceneProps": {
         "preset": "rx_crimson_macro"
       },
@@ -186,7 +186,7 @@
       "dur": 2.8,
       "scene": "shift_cab_door",
       "schemaVersion": "4.0",
-      "visualNote": "v7.0 shift_cab_door",
+      "visualNote": "v8.0 shift_cab_door",
       "cast": [],
       "speakerCharacterId": "narrator",
       "speakerTag": "",
@@ -221,31 +221,27 @@
       "lighting": {
         "preset": "sodium_hall"
       },
-      "shake": 3,
+      "shake": 2,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ],
       "sfx": "bolt_latch",
-      "sfxOffsetSec": 0.0,
+      "sfxOffsetSec": 0.25,
       "actionSfx": [],
-      "pulse": 112,
+      "pulse": 128,
       "sceneProps": {},
-      "shots": [
+      "foleyCues": [
         {
-          "at": 0.0,
-          "scene": "shift_cab_door",
-          "sceneProps": {}
-        },
-        {
-          "at": 0.6,
-          "scene": "shift_cab_door",
-          "sceneProps": {},
-          "zoom": [
-            1.08,
-            1.18
-          ]
+          "id": "sfx_sh_b10_deadbolt_slam",
+          "beatId": "sh_b10",
+          "offsetSec": 0.25,
+          "durationSec": 1.2,
+          "gain": 0.88,
+          "fallbackSfx": "bolt_latch",
+          "motivation": "Brass deadbolt thrown shut across steel watchtower cab door",
+          "soundPrompt": "Heavy brass deadbolt sliding firmly into steel door jamb with solid metallic lock clunk, realistic close foley"
         }
       ],
       "hudCounters": [
@@ -272,7 +268,7 @@
       "dur": 2.8,
       "scene": "shift_radio_macro",
       "schemaVersion": "4.0",
-      "visualNote": "v7.0 shift_radio_macro",
+      "visualNote": "v8.0 shift_radio_macro",
       "cast": [],
       "speakerCharacterId": "narrator",
       "speakerTag": "",
@@ -307,16 +303,16 @@
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 5,
+      "shake": 3,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ],
-      "sfx": "cold_open_boom",
+      "sfx": "none",
       "sfxOffsetSec": 0.0,
       "actionSfx": [],
-      "pulse": 132,
+      "pulse": 128,
       "sceneProps": {
         "preset": "signal_max"
       },
@@ -346,7 +342,7 @@
       "dur": 2.8,
       "scene": "shift_watchtower_stairs",
       "schemaVersion": "4.0",
-      "visualNote": "v7.0 shift_watchtower_stairs",
+      "visualNote": "v8.0 shift_watchtower_stairs",
       "cast": [],
       "speakerCharacterId": "narrator",
       "speakerTag": "",
@@ -381,31 +377,27 @@
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 4,
+      "shake": 3,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ],
       "sfx": "heavy_footsteps",
-      "sfxOffsetSec": 0.0,
+      "sfxOffsetSec": 0.2,
       "actionSfx": [],
-      "pulse": 134,
+      "pulse": 128,
       "sceneProps": {},
-      "shots": [
+      "foleyCues": [
         {
-          "at": 0.0,
-          "scene": "shift_watchtower_stairs",
-          "sceneProps": {}
-        },
-        {
-          "at": 0.56,
-          "scene": "shift_watchtower_stairs",
-          "sceneProps": {},
-          "zoom": [
-            1.08,
-            1.2
-          ]
+          "id": "sfx_sh_b12_ladder_steps",
+          "beatId": "sh_b12",
+          "offsetSec": 0.2,
+          "durationSec": 2.2,
+          "gain": 0.82,
+          "fallbackSfx": "heavy_footsteps",
+          "motivation": "Slow heavy footsteps climbing wet exterior iron watchtower ladder rungs",
+          "soundPrompt": "Three slow heavy wet boot steps clanging up cold exterior iron fire-tower ladder rungs in mountain night wind, realistic eerie foley"
         }
       ],
       "hudCounters": [
@@ -431,5 +423,175 @@
   "hudStyle": "minimal",
   "pacingMode": "snappy",
   "captionMode": "punch",
-  "endingType": "dilemma_ab"
+  "endingType": "dilemma_ab",
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.14,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_wt_roulette",
+        "fromBeat": "sh_b01",
+        "toBeat": "sh_b02",
+        "gain": 0.28,
+        "fadeInSec": 0.12,
+        "fadeOutSec": 0.25,
+        "loop": true,
+        "fallbackPreset": "room_air",
+        "soundPrompt": "Dark industrial containment room air and quiet low electrical hum at 3 AM, moody thriller tone, no music, no voices",
+        "startSec": 0.0,
+        "endSec": 3.8
+      },
+      {
+        "id": "amb_wt_tower_wind",
+        "fromBeat": "sh_b03",
+        "toBeat": "sh_b14b",
+        "gain": 0.44,
+        "fadeInSec": 0.3,
+        "fadeOutSec": 0.45,
+        "loop": true,
+        "fallbackPreset": "watchtower_wind",
+        "soundPrompt": "3 AM isolated forestry fire watchtower cabin interior during mountain windstorm, steady howling pine wind outside glass windows, light rain tapping tin roof, subtle wooden cabin groan, realistic field recording, no music, no voices",
+        "startSec": 3.8,
+        "endSec": 39.1
+      },
+      {
+        "id": "amb_wt_dilemma_wind",
+        "fromBeat": "sh_b15",
+        "toBeat": "sh_b15",
+        "gain": 0.38,
+        "fadeInSec": 0.25,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "watchtower_wind",
+        "soundPrompt": "Cold howling mountain night wind rushing past high iron watchtower with deep subtle thriller tension air, no music, no voices",
+        "startSec": 39.1,
+        "endSec": 45.1
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_sh_b01_roulette_job",
+        "beatId": "sh_b01",
+        "offsetSec": 0.0,
+        "durationSec": 1.8,
+        "gain": 0.82,
+        "fallbackSfx": "roulette_spin_lock",
+        "motivation": "Mechanical job roulette wheel spinning and locking onto FIRE WATCHTOWER",
+        "soundPrompt": "Fast heavy mechanical steel roulette wheel spinning and decelerating into a solid industrial lock clunk and low bass thump, crisp foley, no music",
+        "startSec": 0.0
+      },
+      {
+        "id": "sfx_sh_b02_roulette_event",
+        "beatId": "sh_b02",
+        "offsetSec": 0.0,
+        "durationSec": 1.8,
+        "gain": 0.84,
+        "fallbackSfx": "roulette_spin_lock",
+        "motivation": "Second roulette wheel locking onto THE RADIO USES YOUR VOICE",
+        "soundPrompt": "Mechanical metal roulette reel spinning rapidly and snapping into a heavy locked latch with deep ominous bass thump, crisp foley, no music",
+        "startSec": 1.9
+      },
+      {
+        "id": "sfx_sh_b04_radio_crackle",
+        "beatId": "sh_b04",
+        "offsetSec": 0.25,
+        "durationSec": 1.5,
+        "gain": 0.78,
+        "fallbackSfx": "radio_squelch",
+        "motivation": "Desktop VHF forestry radio speaker breaking squelch on channel 7",
+        "soundPrompt": "Vintage forestry VHF desktop radio breaking squelch with crisp short analog white-noise static burst and soft speaker pop, realistic hardware",
+        "startSec": 6.85
+      },
+      {
+        "id": "sfx_sh_b05_radio_rx",
+        "beatId": "sh_b05",
+        "offsetSec": 0.05,
+        "durationSec": 0.9,
+        "gain": 0.72,
+        "fallbackSfx": "radio_squelch",
+        "motivation": "Incoming channel 7 radio carrier click opening before mimic voice speaks",
+        "soundPrompt": "Short muted two-way VHF radio receive click and soft carrier hiss, realistic forestry transceiver foley",
+        "startSec": 9.55
+      },
+      {
+        "id": "sfx_sh_b08_tx_click",
+        "beatId": "sh_b08",
+        "offsetSec": 0.15,
+        "durationSec": 0.9,
+        "gain": 0.8,
+        "fallbackSfx": "radio_squelch",
+        "motivation": "Lookout pressing handset push-to-talk transmit button",
+        "soundPrompt": "Close-up heavy plastic radio handset push-to-talk button mechanical click with brief VHF transmit squelch snap, dry foley",
+        "startSec": 17.95
+      },
+      {
+        "id": "sfx_sh_b10_deadbolt_slam",
+        "beatId": "sh_b10",
+        "offsetSec": 0.25,
+        "durationSec": 1.2,
+        "gain": 0.88,
+        "fallbackSfx": "bolt_latch",
+        "motivation": "Brass deadbolt thrown shut across steel watchtower cab door",
+        "soundPrompt": "Heavy brass deadbolt sliding firmly into steel door jamb with solid metallic lock clunk, realistic close foley",
+        "startSec": 23.65
+      },
+      {
+        "id": "sfx_sh_b12_ladder_steps",
+        "beatId": "sh_b12",
+        "offsetSec": 0.2,
+        "durationSec": 2.2,
+        "gain": 0.82,
+        "fallbackSfx": "heavy_footsteps",
+        "motivation": "Slow heavy footsteps climbing wet exterior iron watchtower ladder rungs",
+        "soundPrompt": "Three slow heavy wet boot steps clanging up cold exterior iron fire-tower ladder rungs in mountain night wind, realistic eerie foley",
+        "startSec": 29.2
+      },
+      {
+        "id": "sfx_sh_b13_three_knocks",
+        "beatId": "sh_b13",
+        "offsetSec": 0.1,
+        "durationSec": 2.4,
+        "gain": 0.9,
+        "fallbackSfx": "knock",
+        "motivation": "Three slow heavy knocks hitting the steel watchtower catwalk door",
+        "soundPrompt": "Three slow deliberate heavy knuckle knocks against a hollow cold steel exterior door with slight wind outside, realistic tense horror foley",
+        "startSec": 31.9
+      },
+      {
+        "id": "sfx_sh_b14a_bolt_unlock",
+        "beatId": "sh_b14a",
+        "offsetSec": 0.2,
+        "durationSec": 1.4,
+        "gain": 0.88,
+        "fallbackSfx": "latch_unlock",
+        "motivation": "Steel watchtower deadbolt turning and clicking unlocked from outside",
+        "soundPrompt": "Heavy brass and steel door deadbolt turning slowly and snapping unlocked with cold metallic latch release, close realistic foley",
+        "startSec": 34.8
+      },
+      {
+        "id": "sfx_sh_b14b_reveal_sting",
+        "beatId": "sh_b14b",
+        "offsetSec": 0.05,
+        "durationSec": 2.1,
+        "gain": 0.86,
+        "fallbackSfx": "sting",
+        "motivation": "Steel cab door stands breached with shadowed figure at threshold",
+        "soundPrompt": "Restrained dark A24 low sub-bass dread swell and muted hollow door impact resonance, ominous horror reveal, not cheesy, no screech",
+        "startSec": 36.55
+      },
+      {
+        "id": "sfx_sh_b15_countdown",
+        "beatId": "sh_b15",
+        "offsetSec": 0.0,
+        "durationSec": 5.8,
+        "gain": 0.84,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "On-screen 5-second A/B survival countdown ticking 5..1 into final 0 slam",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building subtle low bass tension into a deep heavy cinematic bass hit at five seconds",
+        "startSec": 39.1
+      }
+    ]
+  }
 }

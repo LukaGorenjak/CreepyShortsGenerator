@@ -59,6 +59,7 @@
     'shift_gas_door_sensor',
     'shift_gas_aisle',
     'shift_gas_cooler_wall',
+    'shift_gas_motion_chime',
     'shift_gas_cctv_monitor',
     'shift_gas_staff_door',
     'shift_gas_cam4_figure',
@@ -103,6 +104,10 @@
     voiceBuffers: new Map(), // beatId -> AudioBuffer
     voiceNames: new Map(),   // beatId -> filename
     voiceRawBytes: new Map(), // beatId -> ArrayBuffer (for ZIP export & cache)
+    soundStemBuffers: new Map(), // stemId -> AudioBuffer (Director 08A beds + 08B foley)
+    soundStemNames: new Map(),   // stemId -> filename
+    soundStemRawBytes: new Map(), // stemId -> ArrayBuffer (for ZIP export & cache)
+    muteSynthFallback: false,
     singleAuditionCtx: null,
     strictClipLock: false,
     showSafeZoneGuide: false,
@@ -185,6 +190,23 @@
       voiceEl.textContent = `${voiced}/${totalB} VOICED`;
       voiceEl.className = 'stage-chip' + (voiced === totalB && totalB > 0 ? ' green' : '');
     }
+    const sfxEl = document.getElementById('stageSfxBadge');
+    if (sfxEl && state.timeline) {
+      const sd = state.timeline.soundDesign;
+      const beds = (sd && Array.isArray(sd.beds)) ? sd.beds : [];
+      const cues = (sd && Array.isArray(sd.foleyCues)) ? sd.foleyCues : [];
+      const totalStems = beds.length + cues.length;
+      if (totalStems > 0) {
+        let loaded = 0;
+        beds.forEach(b => { if (state.soundStemBuffers.has(b.id)) loaded++; });
+        cues.forEach(c => { if (state.soundStemBuffers.has(c.id)) loaded++; });
+        sfxEl.style.display = 'inline-flex';
+        sfxEl.textContent = `${loaded}/${totalStems} STEMS`;
+        sfxEl.className = 'stage-chip' + (loaded === totalStems ? ' green' : '');
+      } else {
+        sfxEl.style.display = 'none';
+      }
+    }
   }
 
   function rebuildScrubTicks() {
@@ -238,6 +260,7 @@
         pacingMode: input.pacingMode || input.episodeBundle[0].pacingMode || null,
         captionMode: input.captionMode || input.episodeBundle[0].captionMode || null,
         endingType: input.endingType || input.episodeBundle[0].endingType || null,
+        soundDesign: input.soundDesign || input.episodeBundle[0].soundDesign || null,
         clips: input.episodeBundle
       };
     }
@@ -249,6 +272,7 @@
         pacingMode: input.pacingMode || null,
         captionMode: input.captionMode || null,
         endingType: input.endingType || null,
+        soundDesign: input.soundDesign || null,
         clips: [input]
       };
     }
@@ -325,6 +349,7 @@
       pacingMode: norm.pacingMode,
       captionMode: norm.captionMode,
       endingType: norm.endingType,
+      soundDesign: norm.soundDesign || null,
       clips: norm.clips,
       clipsMeta,
       beats: beatsFlat,
@@ -455,10 +480,11 @@
     ctx.fillStyle = clip.look?.bgHex || '#090d18';
     ctx.fillRect(0, 0, W, H);
     ctx.translate(W / 2 + sx + panX, H / 2 + sy + panY);
+    const isSelfFramedShift = typeof activeBeat.scene === 'string' && activeBeat.scene.startsWith('shift_');
     const use3D = !force2DCutaway
       && (state.renderMode === 'dither8' || state.renderMode === '3d')
       && global.HorrorThreeEngine && global.HorrorThreeEngine.isAvailable();
-    const effectiveZoom = use3D ? (1 + (zoom - 1) * 0.35) : zoom;
+    const effectiveZoom = isSelfFramedShift ? 1.0 : (use3D ? (1 + (zoom - 1) * 0.35) : zoom);
     ctx.scale(effectiveZoom, effectiveZoom);
     ctx.translate(-W / 2, -H / 2);
 
@@ -547,7 +573,9 @@
         proMix: state.proMix,
         droneVolume: state.droneVolume,
         sfxVolume: state.sfxVolume,
-        voiceVolume: state.voiceVolume
+        voiceVolume: state.voiceVolume,
+        soundStemMap: state.soundStemBuffers,
+        muteSynthFallback: state.muteSynthFallback
       });
     } catch (e) {
       console.warn('Live audio could not start:', e);
@@ -715,6 +743,97 @@
     setStatus(`Attached ${file.name} (${buf.duration.toFixed(2)}s) to ${beatId}.`, 0);
   }
 
+  // ---- v8.0 REAL AMBIENCE & FOLEY STEM HELPERS (DIRECTORS 08A + 08B) ----
+  function getActiveSoundStemDefs() {
+    const sd = state.timeline && state.timeline.soundDesign;
+    const beds = (sd && Array.isArray(sd.beds)) ? sd.beds : [];
+    const foleyCues = (sd && Array.isArray(sd.foleyCues)) ? sd.foleyCues : [];
+    return { beds, foleyCues, all: beds.concat(foleyCues) };
+  }
+
+  async function attachSoundStemBytes(stemId, filename, arrayBuffer, persistToCache) {
+    const copy = arrayBuffer.slice(0);
+    const buf = await decodeAudioArrayBuffer(copy);
+    state.soundStemBuffers.set(stemId, buf);
+    state.soundStemNames.set(stemId, filename);
+    state.soundStemRawBytes.set(stemId, copy);
+    if (persistToCache && global.HorrorElevenLabs && global.HorrorElevenLabs.cachePutSoundStem) {
+      await global.HorrorElevenLabs.cachePutSoundStem(state.activeStoryId, stemId, filename, copy);
+    }
+    updateStageBadges();
+    if (global.HorrorElevenLabs) global.HorrorElevenLabs.refreshUI();
+    return buf;
+  }
+
+  async function clearSoundStem(stemId, deleteFromCache) {
+    state.soundStemBuffers.delete(stemId);
+    state.soundStemNames.delete(stemId);
+    state.soundStemRawBytes.delete(stemId);
+    if (deleteFromCache && global.HorrorElevenLabs && global.HorrorElevenLabs.cacheDeleteSoundStem) {
+      await global.HorrorElevenLabs.cacheDeleteSoundStem(state.activeStoryId, stemId);
+    }
+    updateStageBadges();
+    if (global.HorrorElevenLabs) global.HorrorElevenLabs.refreshUI();
+  }
+
+  function playSingleSoundStem(stemId) {
+    const buf = state.soundStemBuffers.get(stemId);
+    if (!buf) return;
+    if (state.singleAuditionCtx) {
+      state.singleAuditionCtx.close().catch(() => {});
+      state.singleAuditionCtx = null;
+    }
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      state.singleAuditionCtx = ctx;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.onended = () => {
+        if (state.singleAuditionCtx === ctx) {
+          ctx.close().catch(() => {});
+          state.singleAuditionCtx = null;
+        }
+      };
+      src.start(0);
+    } catch (e) {
+      console.warn('Sound stem audition failed:', e);
+    }
+  }
+
+  async function assignSingleSoundStem(stemId, file) {
+    const ab = await file.arrayBuffer();
+    const buf = await attachSoundStemBytes(stemId, file.name, ab, true);
+    setStatus(`Attached real stem ${file.name} (${buf.duration.toFixed(2)}s) to ${stemId}.`, 0);
+  }
+
+  async function mapSoundStemFiles(fileList) {
+    if (!state.timeline) return;
+    const { all } = getActiveSoundStemDefs();
+    if (!all.length) {
+      setStatus('This episode has no Director 08A/08B soundDesign stems defined.', 0);
+      return;
+    }
+    const files = Array.from(fileList || []);
+    let matched = 0;
+    for (const file of files) {
+      const cleanStem = file.name.replace(/\.[^.]+$/, '').toLowerCase();
+      let target = all.find(d => d && d.id && d.id.toLowerCase() === cleanStem);
+      if (!target) {
+        target = all.find(d => d && d.id && cleanStem.includes(d.id.toLowerCase()));
+      }
+      if (!target) {
+        target = all.find(d => d && d.id && d.id.toLowerCase().includes(cleanStem));
+      }
+      if (target) {
+        const ab = await file.arrayBuffer();
+        await attachSoundStemBytes(target.id, file.name, ab, true);
+        matched++;
+      }
+    }
+    setStatus(`Mapped ${matched}/${files.length} ambience/foley stem file(s) automatically (saved in browser cache).`, 0);
+  }
+
   // ---- UI BUILDERS ----
   function rebuildClipTabsUI() {
     const wrap = document.getElementById('clipTabs');
@@ -828,7 +947,9 @@
           proMix: state.proMix,
           droneVolume: state.droneVolume,
           sfxVolume: state.sfxVolume,
-          voiceVolume: state.voiceVolume
+          voiceVolume: state.voiceVolume,
+          soundStemMap: state.soundStemBuffers,
+          muteSynthFallback: state.muteSynthFallback
         },
         onProgress: (p, txt) => {
           if (typeof progressMapper === 'function') progressMapper(p, txt);
@@ -865,10 +986,15 @@
         if (state.seriesExportCancelled) break;
         const ep = episodes[i];
         const epNum = ep.episodeNumber || (i + 1);
-        setStatus(`Series Export (${i + 1}/${total}): Loading ${story.label} Part ${epNum} & restoring cached voices...`, i / total);
+        setStatus(`Series Export (${i + 1}/${total}): Loading ${story.label} Part ${epNum} & restoring cached voices/stems...`, i / total);
         loadProjectJSON(ep, { skipAsyncRestore: true });
-        if (global.HorrorElevenLabs && global.HorrorElevenLabs.restoreEpisodeCache) {
-          await global.HorrorElevenLabs.restoreEpisodeCache(state.activeStoryId, state.timeline);
+        if (global.HorrorElevenLabs) {
+          if (global.HorrorElevenLabs.restoreEpisodeCache) {
+            await global.HorrorElevenLabs.restoreEpisodeCache(state.activeStoryId, state.timeline);
+          }
+          if (global.HorrorElevenLabs.restoreSoundStemsCache) {
+            await global.HorrorElevenLabs.restoreSoundStemsCache(state.activeStoryId, state.timeline);
+          }
         }
         updateStageBadges();
         if (state.seriesExportCancelled) break;
@@ -1084,7 +1210,12 @@
     if (global.HorrorElevenLabs) {
       global.HorrorElevenLabs.refreshUI();
       if (!(opts && opts.skipAsyncRestore)) {
-        Promise.resolve(global.HorrorElevenLabs.restoreEpisodeCache(state.activeStoryId, state.timeline))
+        Promise.all([
+          Promise.resolve(global.HorrorElevenLabs.restoreEpisodeCache(state.activeStoryId, state.timeline)),
+          global.HorrorElevenLabs.restoreSoundStemsCache
+            ? Promise.resolve(global.HorrorElevenLabs.restoreSoundStemsCache(state.activeStoryId, state.timeline))
+            : Promise.resolve(0)
+        ])
           .then(() => updateStageBadges())
           .catch(() => {});
       }
@@ -1358,6 +1489,20 @@
       };
     }
 
+    const chkMuteSynth = document.getElementById('chkMuteSynthFallback');
+    if (chkMuteSynth) {
+      chkMuteSynth.checked = state.muteSynthFallback;
+      chkMuteSynth.onchange = (e) => {
+        state.muteSynthFallback = e.target.checked;
+        setStatus(
+          state.muteSynthFallback
+            ? 'Real Stems Only ON — built-in Web Audio synth fallbacks muted.'
+            : 'Real Stems Only OFF — missing stems use clean built-in fallbacks.',
+          0
+        );
+      };
+    }
+
     const chkMinimalHud = document.getElementById('chkMinimalHud');
     if (chkMinimalHud) {
       chkMinimalHud.checked = state.minimalHud;
@@ -1388,20 +1533,37 @@
       }
     };
 
-    // Bulk ElevenLabs drop zone
+    // Bulk ElevenLabs voice drop zone
     const dropZone = document.getElementById('voiceDropZone');
     const bulkInput = document.getElementById('bulkVoiceInput');
-    dropZone.onclick = () => bulkInput.click();
-    bulkInput.onchange = (e) => mapVoiceFiles(e.target.files);
-    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
-    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
-    dropZone.ondrop = (e) => {
-      e.preventDefault();
-      dropZone.classList.remove('dragover');
-      if (e.dataTransfer && e.dataTransfer.files) mapVoiceFiles(e.dataTransfer.files);
-    };
+    if (dropZone && bulkInput) {
+      dropZone.onclick = () => bulkInput.click();
+      bulkInput.onchange = (e) => mapVoiceFiles(e.target.files);
+      dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+      dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+      dropZone.ondrop = (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files) mapVoiceFiles(e.dataTransfer.files);
+      };
+    }
 
-    // Initialize built-in ElevenLabs Browser Voice Studio (zero PowerShell needed!)
+    // Bulk Ambience & Foley stem drop zone (Directors 08A + 08B)
+    const sfxDropZone = document.getElementById('sfxDropZone');
+    const bulkSfxInput = document.getElementById('bulkSfxInput');
+    if (sfxDropZone && bulkSfxInput) {
+      sfxDropZone.onclick = () => bulkSfxInput.click();
+      bulkSfxInput.onchange = (e) => mapSoundStemFiles(e.target.files);
+      sfxDropZone.ondragover = (e) => { e.preventDefault(); sfxDropZone.classList.add('dragover'); };
+      sfxDropZone.ondragleave = () => sfxDropZone.classList.remove('dragover');
+      sfxDropZone.ondrop = (e) => {
+        e.preventDefault();
+        sfxDropZone.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files) mapSoundStemFiles(e.dataTransfer.files);
+      };
+    }
+
+    // Initialize built-in ElevenLabs Browser Voice + Sound Effects Studio (zero PowerShell needed!)
     if (global.HorrorElevenLabs) {
       global.HorrorElevenLabs.init({
         getTimeline: () => state.timeline,
@@ -1421,6 +1583,38 @@
           state.timeline = buildTimeline(state.rawJson);
           rebuildBeatListUI();
           renderPreview();
+          updateStageBadges();
+        },
+        hasSoundStem: (stemId) => state.soundStemBuffers.has(stemId),
+        getSoundStemRawBytes: (stemId) => state.soundStemRawBytes.get(stemId) || null,
+        getSoundStemFilename: (stemId) => state.soundStemNames.get(stemId) || `${stemId}.mp3`,
+        getSoundStemDuration: (stemId) => {
+          const b = state.soundStemBuffers.get(stemId);
+          return b ? b.duration : null;
+        },
+        attachSoundStemBytes,
+        assignSingleSoundStem,
+        clearSoundStem,
+        playSingleSoundStem,
+        seekToSec: (sec) => {
+          if (!state.timeline) return;
+          stopPlayback();
+          state.currentTime = Math.max(0, Math.min(state.timeline.totalDuration - 0.02, Number(sec) || 0));
+          renderPreview();
+        },
+        switchToTab: (tabName) => {
+          const tabBtn = document.querySelector(`.ws-tab[data-tab="${tabName}"]`);
+          if (tabBtn) tabBtn.click();
+        },
+        clearCurrentEpisodeSoundStems: () => {
+          const { all } = getActiveSoundStemDefs();
+          all.forEach(d => {
+            if (!d || !d.id) return;
+            state.soundStemBuffers.delete(d.id);
+            state.soundStemNames.delete(d.id);
+            state.soundStemRawBytes.delete(d.id);
+          });
+          updateStageBadges();
         }
       });
     }
@@ -1479,6 +1673,12 @@
       renderPreview();
       return state.minimalHud;
     },
+    setMuteSynthFallback: (flag) => {
+      state.muteSynthFallback = !!flag;
+      const chk = document.getElementById('chkMuteSynthFallback');
+      if (chk) chk.checked = state.muteSynthFallback;
+      return state.muteSynthFallback;
+    },
     setRenderMode: (mode) => {
       state.renderMode = ['dither8', '3d', '2d'].includes(mode) ? mode : 'dither8';
       const sel = document.getElementById('selRenderMode');
@@ -1490,6 +1690,9 @@
     setStalkerLook: (look) => applyStalkerLook(look, false, false),
     setBeatAudio: async (beatId, arrayBuffer) => {
       await attachBeatAudioBytes(beatId, `${beatId}.mp3`, arrayBuffer, true);
+    },
+    setSoundStem: async (stemId, arrayBuffer) => {
+      await attachSoundStemBytes(stemId, `${stemId}.mp3`, arrayBuffer, true);
     },
     exportClip: async (clipIdxZeroBased) => {
       const cm = state.timeline.clipsMeta[clipIdxZeroBased];
@@ -1512,16 +1715,26 @@
       renderPreview();
       return res;
     },
-    getStateSummary: () => ({
-      storyId: state.activeStoryId,
-      episodeNumber: state.timeline?.episodeNumber,
-      clips: state.timeline?.clips.length,
-      beats: state.timeline?.beats.length,
-      totalDuration: state.timeline?.totalDuration,
-      currentTime: state.currentTime,
-      minimalHud: state.minimalHud,
-      stalkerLook: state.stalkerLook
-    })
+    getStateSummary: () => {
+      const { beds, foleyCues, all } = getActiveSoundStemDefs();
+      let loadedStems = 0;
+      all.forEach(d => { if (d && d.id && state.soundStemBuffers.has(d.id)) loadedStems++; });
+      return {
+        storyId: state.activeStoryId,
+        episodeNumber: state.timeline?.episodeNumber,
+        clips: state.timeline?.clips.length,
+        beats: state.timeline?.beats.length,
+        totalDuration: state.timeline?.totalDuration,
+        currentTime: state.currentTime,
+        minimalHud: state.minimalHud,
+        stalkerLook: state.stalkerLook,
+        muteSynthFallback: state.muteSynthFallback,
+        hasSoundDesign: !!(state.timeline && state.timeline.soundDesign),
+        soundBeds: beds.length,
+        soundFoleyCues: foleyCues.length,
+        soundStemsLoaded: loadedStems
+      };
+    }
   };
 
   window.addEventListener('DOMContentLoaded', bindUI);

@@ -57,7 +57,7 @@ for sid, eps in extra_by_story.items():
     eps.sort(key=lambda e: int(e.get('episodeNumber', 1)))
     first = eps[0]
     slabel = 'YOUR 3 A.M. SHIFT' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storyLabel') or sid.upper())
-    ssub = f'v7.0 Dual-Reel Roulette × Photoreal Hybrid ({len(eps)} Shifts)' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)')
+    ssub = f'v8.0 Dual-Reel Roulette × Photoreal + Audio Directors ({len(eps)} Shifts)' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)')
     stories_catalog.append({
         'id': sid,
         'label': slabel,
@@ -90,7 +90,7 @@ HTML = f"""<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>BEHIND THE LATCH — Horror Shorts Studio v7.0</title>
+  <title>BEHIND THE LATCH — Horror Shorts Studio v8.0</title>
   <style>
     :root {{
       --bg: #060911;
@@ -610,6 +610,37 @@ HTML = f"""<!DOCTYPE html>
     }}
     .mini-btn:hover {{ background: #213052; color: #fff; border-color: var(--border-hi); }}
 
+    .sfx-section-title {{
+      font-size: 11px; font-family: Consolas, monospace; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.8px; color: #93c5fd;
+      margin-top: 4px; display: flex; align-items: center; justify-content: space-between;
+    }}
+    .sfx-list {{
+      display: flex; flex-direction: column; gap: 7px; max-height: 290px; overflow-y: auto; padding-right: 4px;
+    }}
+    .sfx-row {{
+      background: #090e1b; border: 1px solid rgba(148,163,184,0.16); border-radius: 9px;
+      padding: 9px 11px; display: flex; flex-direction: column; gap: 6px;
+    }}
+    .sfx-row.loaded {{
+      border-color: rgba(34,197,94,0.42);
+      background: linear-gradient(135deg, rgba(16,185,129,0.08), #090e1b);
+    }}
+    .sfx-motivation {{
+      font-size: 11.5px; color: #cbd5e1; line-height: 1.3;
+    }}
+    .sfx-prompt-input {{
+      width: 100%; background: #04070f; color: #e2e8f0;
+      border: 1px solid #243352; border-radius: 6px; padding: 6px 8px;
+      font-family: Consolas, monospace; font-size: 11px;
+    }}
+    .sfx-prompt-input:focus {{ outline: none; border-color: var(--amber); }}
+    .sfx-chip {{
+      font-size: 10.5px; font-family: Consolas, monospace; color: var(--muted);
+      background: rgba(148,163,184,0.1); border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 99px; padding: 2px 7px;
+    }}
+
     .qa-summary {{
       font-size: 12px; font-family: Consolas, monospace; padding: 9px 11px; border-radius: 9px;
       background: #080d19; border: 1px solid var(--border); color: var(--muted);
@@ -650,9 +681,10 @@ HTML = f"""<!DOCTYPE html>
     <!-- LEFT: 9:16 CINEMA PREVIEW STAGE -->
     <section class="stage-col">
       <div class="stage-badges">
-        <span id="stagePartBadge" class="stage-chip"><span class="live-dot"></span>LOCKER BAY 14 · PART 1/3</span>
+        <span id="stagePartBadge" class="stage-chip"><span class="live-dot"></span>YOUR 3 A.M. SHIFT · PART 1/2</span>
         <span id="stageEngineBadge" class="stage-chip amber">2D VECTOR</span>
         <span id="stageVoiceBadge" class="stage-chip">0/18 VOICED</span>
+        <span id="stageSfxBadge" class="stage-chip" style="display:none;">0/0 STEMS</span>
       </div>
 
       <div class="canvas-shell">
@@ -690,7 +722,7 @@ HTML = f"""<!DOCTYPE html>
         <div class="brand">
           <div class="brand-icon">🔒</div>
           <div>
-            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v5.4</span></h1>
+            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v8.0</span></h1>
             <div id="projectTitle" class="sub">Loading story bundle...</div>
           </div>
         </div>
@@ -706,6 +738,7 @@ HTML = f"""<!DOCTYPE html>
           </select>
           <label class="toggle-pill"><input id="chkMinimalHud" type="checkbox" checked /> Minimal HUD</label>
           <label class="toggle-pill"><input id="chkProMix" type="checkbox" checked /> Pro Audio</label>
+          <label class="toggle-pill" title="Mute all built-in Web Audio synth fallbacks so only your real Voices, Ambience &amp; Foley stems play"><input id="chkMuteSynthFallback" type="checkbox" /> Real Stems Only</label>
           <label class="toggle-pill"><input id="chkScanlines" type="checkbox" checked /> VHS</label>
           <label class="toggle-pill"><input id="chkSafeZone" type="checkbox" /> Safe Zone</label>
           <label class="toggle-pill" title="Keep clips locked to exact 10.0s without auto-fitting long voice lines"><input id="chkStrictLock" type="checkbox" /> 10s Lock</label>
@@ -726,9 +759,9 @@ HTML = f"""<!DOCTYPE html>
               <div class="series-trigger-left">
                 <span class="series-kicker">● ACTIVE SERIES — CLICK TO SWITCH</span>
                 <div class="series-name-row">
-                  <span id="seriesPickerName" class="series-name">LOCKER BAY 14 (2:47 A.M.)</span>
+                  <span id="seriesPickerName" class="series-name">YOUR 3 A.M. SHIFT</span>
                   <span class="series-meta-pills">
-                    <span id="seriesPickerParts" class="meta-tag parts">3 PARTS</span>
+                    <span id="seriesPickerParts" class="meta-tag parts">2 PARTS</span>
                     <span id="seriesPickerMode" class="meta-tag mode">2D VECTOR</span>
                   </span>
                 </div>
@@ -769,12 +802,13 @@ HTML = f"""<!DOCTYPE html>
           <button id="btnBatchClips" class="btn">⬇ All 6 × 10s Clips</button>
         </div>
         <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-        <div id="exportStatus" class="status-line">Ready. Pick a series above, voice your beats, or download all parts.</div>
+        <div id="exportStatus" class="status-line">Ready. Pick a series above, voice your beats, generate real Ambience &amp; SFX stems, or export MP4.</div>
       </div>
 
       <!-- ORGANIZED STUDIO WORKSPACE TABS -->
       <div class="workspace-tabs" role="tablist">
         <button type="button" class="ws-tab active" data-tab="voices">🎙 Voices &amp; Beats</button>
+        <button type="button" class="ws-tab" data-tab="sfx">🔊 Ambience &amp; SFX</button>
         <button type="button" class="ws-tab" data-tab="qa">🔍 Auto-QA &amp; Critic</button>
         <button type="button" class="ws-tab" data-tab="json">⚙ Storyboard JSON</button>
       </div>
@@ -824,6 +858,47 @@ HTML = f"""<!DOCTYPE html>
             <input id="bulkVoiceInput" type="file" accept="audio/*" multiple style="display:none" />
           </div>
           <div id="beatList" class="beat-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: AMBIENCE & MOTIVATED FOLEY STUDIO (DIRECTORS 08A + 08B) -->
+      <div id="wsPanel-sfx" class="ws-panel">
+        <div class="card">
+          <div class="card-head">
+            <h2>🔊 Ambience &amp; Motivated Foley Studio (Directors 08A + 08B)</h2>
+            <button id="btnSfxSheet" type="button" class="mini-btn">⬇ SFX Prompts JSON</button>
+          </div>
+          <div class="el-studio">
+            <div class="el-row">
+              <div id="sfxApiHint" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+              <span id="sfxSummary" class="el-cost">Loading sound design...</span>
+            </div>
+            <div class="el-row">
+              <button id="btnSfxGenAll" type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;">✨ Generate Real Ambience &amp; SFX</button>
+              <button id="btnSfxCancel" type="button" class="btn" style="display:none;padding:7px 10px;font-size:12px;">⏹ Cancel</button>
+              <button id="btnSfxDownloadZip" type="button" class="btn" style="padding:7px 10px;font-size:12px;">💾 Download Stems (.zip)</button>
+              <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;cursor:pointer;">
+                <input id="chkSfxOverwrite" type="checkbox" /> Overwrite
+              </label>
+              <button id="btnSfxClearEp" type="button" class="mini-btn" style="margin-left:auto;">🗑 Clear Stems</button>
+            </div>
+            <div class="progress-track"><div id="sfxProgressFill" class="progress-fill"></div></div>
+            <div id="sfxStatus" class="el-status">Ready. Uses your ElevenLabs key for Sound Effects (POST /v1/sound-generation) — or upload your own .mp3/.wav stems below!</div>
+          </div>
+          <div id="sfxDropZone" class="drop-zone">
+            Drop real <code>.mp3</code> / <code>.wav</code> ambience or foley files here (click to browse) — auto-maps by stem ID (e.g. <code>amb_gas_interior_3am.mp3</code>, <code>sfx_b12_cooler_palm.mp3</code>).
+            <input id="bulkSfxInput" type="file" accept="audio/*" multiple style="display:none" />
+          </div>
+          <div class="sfx-section-title">
+            <span>🌫 Director 08A — Continuous Ambience Beds</span>
+            <span style="color:var(--muted);font-weight:400;">Crossfaded per location · auto-ducks under narration</span>
+          </div>
+          <div id="sfxBedsList" class="sfx-list"></div>
+          <div class="sfx-section-title">
+            <span>🎬 Director 08B — Motivated Physical Foley Cues</span>
+            <span style="color:var(--muted);font-weight:400;">No Sight, No Sound · quiet beats stay genuinely quiet</span>
+          </div>
+          <div id="sfxCuesList" class="sfx-list"></div>
         </div>
       </div>
 

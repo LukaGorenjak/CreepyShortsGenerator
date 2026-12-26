@@ -15,7 +15,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Your three a.m. shift: Fire Watchtower.",
-          "visualNote": "v7.0 shift_roulette_spin",
+          "visualNote": "v8.0 shift_roulette_spin",
           "dreadHold": true,
           "hideCornerHud": true,
           "hideCaptions": true
@@ -28,7 +28,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "What goes wrong? The radio uses your voice.",
-          "visualNote": "v7.0 shift_roulette_spin",
+          "visualNote": "v8.0 shift_roulette_spin",
           "dreadHold": true,
           "hideCornerHud": true,
           "hideCaptions": true
@@ -50,7 +50,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "120 feet up. One iron ladder down.",
-          "visualNote": "v7.0 shift_watchtower_ext",
+          "visualNote": "v8.0 shift_watchtower_ext",
           "hudCounters": [
             {
               "label": "ALT",
@@ -77,7 +77,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Three a.m. Channel seven crackles open. Static.",
-          "visualNote": "v7.0 shift_cab_desk",
+          "visualNote": "v8.0 shift_cab_desk",
           "hudCounters": [
             {
               "label": "ALT",
@@ -104,7 +104,7 @@
           "rule": "",
           "highlightColor": "#38BDF8",
           "text": "Don't look out the north window.",
-          "visualNote": "v7.0 shift_radio_macro",
+          "visualNote": "v8.0 shift_radio_macro",
           "hudCounters": [
             {
               "label": "ALT",
@@ -140,7 +140,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "It's your own voice. Same breath. Calm.",
-          "visualNote": "v7.0 shift_cab_desk",
+          "visualNote": "v8.0 shift_cab_desk",
           "hudCounters": [
             {
               "label": "ALT",
@@ -167,7 +167,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "You scan the dark pines below. Empty.",
-          "visualNote": "v7.0 shift_north_window",
+          "visualNote": "v8.0 shift_north_window",
           "hudCounters": [
             {
               "label": "ALT",
@@ -194,7 +194,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "You press transmit. Who's on channel seven?",
-          "visualNote": "v7.0 shift_radio_macro",
+          "visualNote": "v8.0 shift_radio_macro",
           "hudCounters": [
             {
               "label": "ALT",
@@ -230,7 +230,7 @@
           "rule": "",
           "highlightColor": "#38BDF8",
           "text": "It's me. Stay inside. Bolt the door.",
-          "visualNote": "v7.0 shift_radio_macro",
+          "visualNote": "v8.0 shift_radio_macro",
           "hudCounters": [
             {
               "label": "ALT",
@@ -257,7 +257,7 @@
           "rule": "",
           "highlightColor": "#4ADE80",
           "text": "You slam the brass deadbolt shut. Breathe.",
-          "visualNote": "v7.0 shift_cab_door",
+          "visualNote": "v8.0 shift_cab_door",
           "hudCounters": [
             {
               "label": "ALT",
@@ -284,7 +284,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Wait. Why is the signal maxed out?",
-          "visualNote": "v7.0 shift_radio_macro",
+          "visualNote": "v8.0 shift_radio_macro",
           "hudCounters": [
             {
               "label": "SIGNAL",
@@ -312,7 +312,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "That frequency only peaks within twenty feet.",
-          "visualNote": "v7.0 shift_watchtower_stairs",
+          "visualNote": "v8.0 shift_watchtower_stairs",
           "hudCounters": [
             {
               "label": "SIGNAL",
@@ -348,7 +348,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Three slow knocks hit the steel door.",
-          "visualNote": "v7.0 shift_door_breach",
+          "visualNote": "v8.0 shift_door_breach",
           "hudCounters": [
             {
               "label": "DOOR",
@@ -375,7 +375,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "The deadbolt clicks open.",
-          "visualNote": "v7.0 shift_door_eyes",
+          "visualNote": "v8.0 shift_door_eyes",
           "hudCounters": [
             {
               "label": "DOOR",
@@ -402,7 +402,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "I said stay inside. Not alone.",
-          "visualNote": "v7.0 shift_door_eyes",
+          "visualNote": "v8.0 shift_door_eyes",
           "hudCounters": [
             {
               "label": "DOOR",
@@ -430,7 +430,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Five seconds. Do you survive your shift?",
-          "visualNote": "v7.0 shift_dilemma_backdrop",
+          "visualNote": "v8.0 shift_dilemma_backdrop",
           "dreadHold": true,
           "hideCornerHud": true
         }

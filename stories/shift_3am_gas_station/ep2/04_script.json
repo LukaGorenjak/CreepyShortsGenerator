@@ -15,7 +15,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Your three a.m. shift: a twenty-four-hour gas station.",
-          "visualNote": "v7.0 shift_roulette_spin",
+          "visualNote": "v8.0 shift_roulette_spin",
           "dreadHold": true,
           "hideCornerHud": true,
           "hideCaptions": true
@@ -28,7 +28,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "What goes wrong? Someone is already locked inside.",
-          "visualNote": "v7.0 shift_roulette_spin",
+          "visualNote": "v8.0 shift_roulette_spin",
           "dreadHold": true,
           "hideCornerHud": true,
           "hideCaptions": true
@@ -50,7 +50,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "It's three a.m. Front doors deadbolted.",
-          "visualNote": "v7.0 shift_gas_ext",
+          "visualNote": "v8.0 shift_gas_ext",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -77,7 +77,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Nobody's walked in for two hours.",
-          "visualNote": "v7.0 shift_gas_counter",
+          "visualNote": "v8.0 shift_gas_counter",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -104,7 +104,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "The door counter blinks: two inside.",
-          "visualNote": "v7.0 shift_gas_door_sensor",
+          "visualNote": "v8.0 shift_gas_door_sensor",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -140,7 +140,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Empty snack aisles. Nobody in sight.",
-          "visualNote": "v7.0 shift_gas_aisle",
+          "visualNote": "v8.0 shift_gas_aisle",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -165,9 +165,9 @@
           "speakerCharacterId": "narrator",
           "speakerTag": "",
           "rule": "",
-          "highlightColor": "#4ADE80",
+          "highlightColor": "#FACC15",
           "text": "Just buzzing fluorescents. Cold cooler hum.",
-          "visualNote": "v7.0 shift_gas_cooler_wall",
+          "visualNote": "v8.0 shift_gas_cooler_wall",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -175,9 +175,9 @@
               "tone": "warn"
             },
             {
-              "label": "AISLES",
-              "value": "EMPTY",
-              "tone": "ok"
+              "label": "INSIDE",
+              "value": "2 ???",
+              "tone": "danger"
             }
           ],
           "hudRightBadge": {
@@ -194,7 +194,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "A motion chime rings behind you.",
-          "visualNote": "v7.0 shift_gas_counter",
+          "visualNote": "v8.0 shift_gas_motion_chime",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -230,7 +230,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Not front entry. Backroom Cam Four.",
-          "visualNote": "v7.0 shift_gas_cctv_monitor",
+          "visualNote": "v8.0 shift_gas_cctv_monitor",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -247,8 +247,7 @@
             "top": "ALERT",
             "value": "CAM 4",
             "tone": "danger"
-          },
-          "hideCornerHud": true
+          }
         },
         {
           "id": "gs_b10",
@@ -258,7 +257,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "The stockroom has zero outside exits.",
-          "visualNote": "v7.0 shift_gas_staff_door",
+          "visualNote": "v8.0 shift_gas_staff_door",
           "hudCounters": [
             {
               "label": "BACK EXIT",
@@ -285,7 +284,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "He's staring straight into Cam Four.",
-          "visualNote": "v7.0 shift_gas_cam4_figure",
+          "visualNote": "v8.0 shift_gas_cam4_figure",
           "hudCounters": [
             {
               "label": "BACK EXIT",
@@ -313,7 +312,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Wet palm presses the cooler glass.",
-          "visualNote": "v7.0 shift_gas_cooler_hand",
+          "visualNote": "v8.0 shift_gas_cooler_hand",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -349,7 +348,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "He hid inside. Since one a.m.",
-          "visualNote": "v7.0 shift_gas_staff_door",
+          "visualNote": "v8.0 shift_gas_staff_door",
           "hudCounters": [
             {
               "label": "SHIFT",
@@ -376,7 +375,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "The steel stockroom door creaks open.",
-          "visualNote": "v7.0 shift_gas_door_ajar",
+          "visualNote": "v8.0 shift_gas_door_ajar",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -404,7 +403,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Thanks for locking the front door.",
-          "visualNote": "v7.0 shift_gas_door_open",
+          "visualNote": "v8.0 shift_gas_door_open",
           "hudCounters": [
             {
               "label": "FRONT",
@@ -432,7 +431,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Five seconds. What do you do to survive?",
-          "visualNote": "v7.0 shift_gas_dilemma_backdrop",
+          "visualNote": "v8.0 shift_gas_dilemma_backdrop",
           "dreadHold": true,
           "hideCornerHud": true
         }

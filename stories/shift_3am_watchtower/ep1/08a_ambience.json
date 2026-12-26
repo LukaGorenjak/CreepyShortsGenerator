@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.14,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 42
+    },
+    "3": {
+      "droneFreqHz": 40
+    },
+    "4": {
+      "droneFreqHz": 38
+    },
+    "5": {
+      "droneFreqHz": 34
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_wt_roulette",
+      "fromBeat": "sh_b01",
+      "toBeat": "sh_b02",
+      "gain": 0.28,
+      "fadeInSec": 0.12,
+      "fadeOutSec": 0.25,
+      "loop": true,
+      "fallbackPreset": "room_air",
+      "soundPrompt": "Dark industrial containment room air and quiet low electrical hum at 3 AM, moody thriller tone, no music, no voices"
+    },
+    {
+      "id": "amb_wt_tower_wind",
+      "fromBeat": "sh_b03",
+      "toBeat": "sh_b14b",
+      "gain": 0.44,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.45,
+      "loop": true,
+      "fallbackPreset": "watchtower_wind",
+      "soundPrompt": "3 AM isolated forestry fire watchtower cabin interior during mountain windstorm, steady howling pine wind outside glass windows, light rain tapping tin roof, subtle wooden cabin groan, realistic field recording, no music, no voices"
+    },
+    {
+      "id": "amb_wt_dilemma_wind",
+      "fromBeat": "sh_b15",
+      "toBeat": "sh_b15",
+      "gain": 0.38,
+      "fadeInSec": 0.25,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "watchtower_wind",
+      "soundPrompt": "Cold howling mountain night wind rushing past high iron watchtower with deep subtle thriller tension air, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "sh_b11": {
+      "audioMode": "silence_vacuum"
+    },
+    "sh_b14b": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

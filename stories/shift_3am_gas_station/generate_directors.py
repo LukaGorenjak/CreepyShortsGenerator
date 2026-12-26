@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-9-Director Generator for Behind The Latch v7.0 — Episode 2:
+10-Director Generator for Behind The Latch v8.0 — Episode 2:
   YOUR 3 A.M. SHIFT — 24H GAS STATION x SOMEONE ALREADY INSIDE
-Generates stories/shift_3am_gas_station/ep2/01_series_bible.json .. 08_audio.json
-plus a clean modular episodes/shift3am_ep2_sfx_cues.json sheet for easy sound swapping later.
+Generates stories/shift_3am_gas_station/ep2/01_series_bible.json .. 08a_ambience.json + 08b_foley_sfx.json
+- ZERO dummy same-scene shots[] (eliminates the 2x/3x repetitive zoom bug completely!)
+- Dedicated Director 08A (Atmosphere & Ambience Score, ostinatoEnabled: false)
+- Dedicated Director 08B (Motivated Physical Foley only — quiet observation beats stay cleanly quiet!)
 """
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
-REPO = ROOT.parent.parent
 OUT_DIR = ROOT / "ep2"
 
 CAST_BIBLE = {
@@ -62,28 +63,27 @@ SET_BIBLE = {
 }
 
 
-def B(bid, dur, text, scene, props, sfx, action_sfx=None, pulse=116, hi="#FACC15",
+def B(bid, dur, text, scene, props, pulse=116, hi="#FACC15",
       speaker="narrator", speaker_tag="", cam="slow_creep_push", env="gas_counter",
-      preset="sodium_hall", shake=2, flash=False, zoom=(1.0, 1.07), wash=None,
+      preset="sodium_hall", shake=2, flash=False, zoom=(1.0, 1.0), wash=None,
       audio_mode=None, overlay=None, shots=None, dread=False,
       hud_counters=None, hud_right=None, voice_gap=None,
-      hide_hud=False, hide_caps=False, sfx_note=""):
+      hide_hud=False, hide_caps=False):
     return {
         "id": bid, "dur": dur, "text": text, "scene": scene, "props": props,
-        "sfx": sfx, "actionSfx": action_sfx or [], "pulse": pulse, "hi": hi,
-        "speaker": speaker, "speakerTag": speaker_tag, "cam": cam, "env": env,
-        "preset": preset, "shake": shake, "flash": flash, "zoom": list(zoom),
-        "wash": wash, "audioMode": audio_mode, "overlay": overlay, "shots": shots,
-        "dread": dread, "hudCounters": hud_counters, "hudRightBadge": hud_right,
-        "voiceGapSec": voice_gap, "hideCornerHud": hide_hud, "hideCaptions": hide_caps,
-        "sfxNote": sfx_note
+        "pulse": pulse, "hi": hi, "speaker": speaker, "speakerTag": speaker_tag,
+        "cam": cam, "env": env, "preset": preset, "shake": shake, "flash": flash,
+        "zoom": list(zoom), "wash": wash, "audioMode": audio_mode, "overlay": overlay,
+        "shots": shots, "dread": dread, "hudCounters": hud_counters,
+        "hudRightBadge": hud_right, "voiceGapSec": voice_gap,
+        "hideCornerHud": hide_hud, "hideCaptions": hide_caps
     }
 
 
 # Color discipline: Narrator = #FACC15 (yellow), False Relief = #4ADE80 (green), Threat/Intruder = #FF6B6B (red)
 HUD_LOCKED = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "STAFF", "value": "1 SOLO", "tone": "info"}]
 HUD_COUNT2 = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "INSIDE", "value": "2 ???", "tone": "danger"}]
-HUD_CLEAR = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "AISLES", "value": "EMPTY", "tone": "ok"}]
+HUD_CLEAR = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "INSIDE", "value": "2 ???", "tone": "danger"}]
 HUD_CAM4 = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "CAM 4", "value": "MOTION", "tone": "danger"}]
 HUD_NOEXIT = [{"label": "BACK EXIT", "value": "NONE", "tone": "danger"}, {"label": "CAM 4", "value": "LIVE", "tone": "danger"}]
 HUD_COOLER = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "COOLER", "value": "BREACHED", "tone": "danger"}]
@@ -96,161 +96,117 @@ CLIPS = [
         B("gs_b01", 1.45, "Your three a.m. shift: a twenty-four-hour gas station.",
           "shift_roulette_spin",
           {"phase": "job", "target": "gas_station", "headerText": "YOUR 3 A.M. SHIFT", "lockText": "24H GAS STATION"},
-          "roulette_spin_lock", [], 118, "#FF6B6B", cam="slow_creep_push", env="roulette_lab",
-          preset="emergency_red", shake=2, zoom=(1.0, 1.0), dread=True, hide_hud=True, hide_caps=True,
-          sfx_note="Fast mechanical roulette spin ticks decelerating into heavy lock boom at 0.62 (Spin 1: Job)"),
+          pulse=118, hi="#FF6B6B", cam="slow_creep_push", env="roulette_lab",
+          preset="emergency_red", shake=2, dread=True, hide_hud=True, hide_caps=True),
 
         B("gs_b02", 1.55, "What goes wrong? Someone is already locked inside.",
           "shift_roulette_spin",
           {"phase": "event", "target": "someone_inside", "headerText": "WHAT GOES WRONG", "lockText": "LOCKED IN.", "comboLabel": "GAS STATION × SOMEONE INSIDE"},
-          "roulette_spin_lock", [], 126, "#FF6B6B", cam="slow_creep_push", env="roulette_lab",
-          preset="emergency_red", shake=3, zoom=(1.0, 1.0), dread=True, hide_hud=True, hide_caps=True,
-          sfx_note="Fast mechanical roulette spin ticks into crimson lock boom — live world hits right at 3.0s"),
+          pulse=126, hi="#FF6B6B", cam="slow_creep_push", env="roulette_lab",
+          preset="emergency_red", shake=3, dread=True, hide_hud=True, hide_caps=True),
     ]),
 
     ("NIGHT LOCK", 112, "hard_cut", "hard_cut", [
+        # Genuine two-angle cut: exterior wide doors -> close-up on the front deadbolt lock
         B("gs_b03", 2.8, "It's three a.m. Front doors deadbolted.",
           "shift_gas_ext", {"preset": "wide_doors"},
-          "cold_open_boom", [{"sfx": "bolt_latch", "offsetSec": 0.95}], 112, "#FACC15", cam="look_up_reveal", env="gas_front",
-          preset="moonlit_fog", shake=2, zoom=(1.0, 1.07),
+          pulse=112, hi="#FACC15", cam="look_up_reveal", env="gas_front",
+          preset="moonlit_fog", shake=2,
           shots=[
               {"at": 0.0, "scene": "shift_gas_ext", "sceneProps": {"preset": "wide_doors"}},
               {"at": 0.52, "scene": "shift_gas_ext", "sceneProps": {"preset": "lock_close"}},
           ],
-          hud_counters=HUD_LOCKED, hud_right={"top": "SHIFT", "value": "3:00 A.M.", "tone": "warn"},
-          sfx_note="Sub-boom open + crisp metallic deadbolt lock throw at 0.95s + exterior highway rain"),
+          hud_counters=HUD_LOCKED, hud_right={"top": "SHIFT", "value": "3:00 A.M.", "tone": "warn"}),
 
+        # Single continuous calm shot (NO fake mid-beat reset!)
         B("gs_b04", 2.5, "Nobody's walked in for two hours.",
           "shift_gas_counter", {"preset": "wide_store"},
-          "buzz", [], 114, "#FACC15", cam="slow_creep_push", env="gas_counter",
+          pulse=114, hi="#FACC15", cam="slow_creep_push", env="gas_counter",
           preset="sodium_hall", shake=1,
-          shots=[
-              {"at": 0.0, "scene": "shift_gas_counter", "sceneProps": {"preset": "wide_store"}},
-              {"at": 0.58, "scene": "shift_gas_counter", "sceneProps": {"preset": "wide_store"}, "zoom": [1.06, 1.14]},
-          ],
-          hud_counters=HUD_LOCKED, hud_right={"top": "STORE", "value": "EMPTY", "tone": "info"},
-          sfx_note="Quiet 3 AM fluorescent ceiling ballast hum"),
+          hud_counters=HUD_LOCKED, hud_right={"top": "STORE", "value": "EMPTY", "tone": "info"}),
 
+        # Tripod-steady hardware read (authentic 7-segment LEDs, box lifted cleanly above captions)
         B("gs_b05", 3.0, "The door counter blinks: two inside.",
           "shift_gas_door_sensor", {},
-          "static_beep", [], 122, "#FF6B6B", cam="snap_zoom_scare", env="gas_front",
-          preset="emergency_red", shake=3,
-          shots=[
-              {"at": 0.0, "scene": "shift_gas_door_sensor", "sceneProps": {}},
-              {"at": 0.54, "scene": "shift_gas_door_sensor", "sceneProps": {}, "zoom": [1.06, 1.15]},
-          ],
-          hud_counters=HUD_COUNT2, hud_right={"top": "SENSOR", "value": "ALERT", "tone": "danger"},
-          sfx_note="High electronic door-counter double-beep (IN:05 / OUT:03 -> INSIDE: 2)"),
+          pulse=122, hi="#FF6B6B", cam="snap_zoom_scare", env="gas_front",
+          preset="emergency_red", shake=2,
+          hud_counters=HUD_COUNT2, hud_right={"top": "SENSOR", "value": "ALERT", "tone": "danger"}),
     ]),
 
     ("AISLE CHECK", 118, "hard_cut", "hard_cut", [
+        # Single continuous slow corridor drift (zero zoom reset!)
         B("gs_b06", 2.6, "Empty snack aisles. Nobody in sight.",
           "shift_gas_aisle", {},
-          "heavy_footsteps", [], 118, "#FACC15", cam="handheld_walk", env="gas_aisle",
-          preset="sodium_hall", shake=2,
-          shots=[
-              {"at": 0.0, "scene": "shift_gas_aisle", "sceneProps": {}},
-              {"at": 0.56, "scene": "shift_gas_aisle", "sceneProps": {}, "zoom": [1.07, 1.16]},
-          ],
-          hud_counters=HUD_COUNT2, hud_right={"top": "AISLE 3", "value": "SCANNING", "tone": "warn"},
-          sfx_note="Slow footsteps on wet linoleum + fluorescent flicker"),
+          pulse=118, hi="#FACC15", cam="handheld_walk", env="gas_aisle",
+          preset="sodium_hall", shake=1,
+          hud_counters=HUD_COUNT2, hud_right={"top": "AISLE 3", "value": "SCANNING", "tone": "warn"}),
 
+        # Pure horizontal pan along cooler glass (warm amber highlight pops sharply against cool cyan coolers!)
         B("gs_b07", 2.5, "Just buzzing fluorescents. Cold cooler hum.",
           "shift_gas_cooler_wall", {},
-          "creak", [], 110, "#4ADE80", cam="window_pan_reflection", env="gas_aisle",
+          pulse=110, hi="#FACC15", cam="window_pan_reflection", env="gas_aisle",
           preset="moonlit_fog", shake=1,
-          shots=[
-              {"at": 0.0, "scene": "shift_gas_cooler_wall", "sceneProps": {}},
-              {"at": 0.55, "scene": "shift_gas_cooler_wall", "sceneProps": {}, "zoom": [1.06, 1.13]},
-          ],
-          hud_counters=HUD_CLEAR, hud_right={"top": "AISLES", "value": "CLEAR", "tone": "ok"},
-          sfx_note="False relief calm walk-in cooler compressor hum"),
+          hud_counters=HUD_CLEAR, hud_right={"top": "AISLES", "value": "CLEAR", "tone": "ok"}),
 
+        # Bespoke OTS whip-turn down aisle toward wall-mounted motion sensor chime box above shadowy back corridor!
         B("gs_b08", 2.5, "A motion chime rings behind you.",
-          "shift_gas_counter", {"preset": "chime_snap"},
-          "store_chime", [], 128, "#FF6B6B", cam="whip_pan_behind", env="gas_aisle",
-          preset="emergency_red", shake=5,
-          shots=[
-              {"at": 0.0, "scene": "shift_gas_counter", "sceneProps": {"preset": "chime_snap"}},
-              {"at": 0.58, "scene": "shift_gas_counter", "sceneProps": {"preset": "chime_snap"}, "zoom": [1.06, 1.15]},
-          ],
-          hud_counters=HUD_CAM4, hud_right={"top": "CHIME", "value": "TRIGGERED", "tone": "danger"},
-          sfx_note="Convenience store 2-tone DING-DONG motion chime + reverse whip-turn toward ceiling sensor"),
+          "shift_gas_motion_chime", {},
+          pulse=128, hi="#FF6B6B", cam="whip_pan_behind", env="gas_aisle",
+          preset="emergency_red", shake=4,
+          hud_counters=HUD_CAM4, hud_right={"top": "CHIME", "value": "TRIGGERED", "tone": "danger"}),
     ]),
 
     ("CAM FOUR", 130, "hard_cut", "hard_cut", [
+        # Full-bleed grounded security desk CRT monitor with persistent HUD kept ON + caption seated cleanly below CRT glass!
         B("gs_b09", 2.8, "Not front entry. Backroom Cam Four.",
-          "shift_gas_cctv_monitor", {"preset": "quad_alert"},
-          "crt_alert_buzz", [{"sfx": "cold_open_boom", "offsetSec": 1.10}], 130, "#FF6B6B",
-          cam="crouch_peek", env="gas_counter", preset="emergency_red", shake=4, hide_hud=True,
-          shots=[
-              {"at": 0.0, "scene": "shift_gas_cctv_monitor", "sceneProps": {"preset": "quad_alert"}},
-              {"at": 0.58, "scene": "shift_gas_cctv_monitor", "sceneProps": {"preset": "quad_alert"}, "zoom": [1.03, 1.07]},
-          ],
-          hud_counters=HUD_CAM4, hud_right={"top": "ALERT", "value": "CAM 4", "tone": "danger"},
-          sfx_note="Distinct low/harsh CRT monitor alert buzz + sub-boom on shadowed wire-shelf CAM 4 quad (external HUD hidden)"),
+          "shift_gas_cctv_monitor", {"preset": "quad_alert", "captionYOffset": 62},
+          pulse=130, hi="#FF6B6B", cam="crouch_peek", env="gas_counter",
+          preset="emergency_red", shake=2, hide_hud=False,
+          hud_counters=HUD_CAM4, hud_right={"top": "ALERT", "value": "CAM 4", "tone": "danger"}),
 
         B("gs_b10", 2.6, "The stockroom has zero outside exits.",
           "shift_gas_staff_door", {"preset": "wide_closed"},
-          "heartbeat", [], 126, "#FACC15", cam="slow_creep_push", env="gas_stockroom",
-          preset="sodium_hall", shake=2,
-          shots=[
-              {"at": 0.0, "scene": "shift_gas_staff_door", "sceneProps": {"preset": "wide_closed"}},
-              {"at": 0.56, "scene": "shift_gas_staff_door", "sceneProps": {"preset": "wide_closed"}, "zoom": [1.04, 1.10]},
-          ],
-          hud_counters=HUD_NOEXIT, hud_right={"top": "BACK DOOR", "value": "CLOSED", "tone": "warn"},
-          sfx_note="Heavy muted heartbeat under buzzing red bulkhead light"),
+          pulse=126, hi="#FACC15", cam="slow_creep_push", env="gas_stockroom",
+          preset="sodium_hall", shake=1,
+          hud_counters=HUD_NOEXIT, hud_right={"top": "BACK DOOR", "value": "CLOSED", "tone": "warn"}),
 
         B("gs_b11", 2.9, "He's staring straight into Cam Four.",
           "shift_gas_cam4_figure", {},
-          "cold_open_boom", [], 134, "#FF6B6B", cam="dolly_zoom_vertigo", env="gas_cooler_cam",
-          preset="emergency_red", shake=4, dread=True,
-          hud_counters=HUD_NOEXIT, hud_right={"top": "CAM 4", "value": "WATCHING", "tone": "danger"},
-          sfx_note="Low sub-boom over eerie cooler hum on first full-screen face reveal"),
+          pulse=134, hi="#FF6B6B", cam="dolly_zoom_vertigo", env="gas_cooler_cam",
+          preset="emergency_red", shake=3, dread=True,
+          hud_counters=HUD_NOEXIT, hud_right={"top": "CAM 4", "value": "WATCHING", "tone": "danger"}),
 
         B("gs_b12", 2.9, "Wet palm presses the cooler glass.",
           "shift_gas_cooler_hand", {},
-          "glass_thump", [], 136, "#FF6B6B", cam="crouch_peek", env="gas_aisle",
+          pulse=136, hi="#FF6B6B", cam="crouch_peek", env="gas_aisle",
           preset="moonlit_fog", shake=3,
-          shots=[
-              {"at": 0.0, "scene": "shift_gas_cooler_hand", "sceneProps": {}},
-              {"at": 0.55, "scene": "shift_gas_cooler_hand", "sceneProps": {}, "zoom": [1.06, 1.14]},
-          ],
-          hud_counters=HUD_COOLER, hud_right={"top": "COOLER", "value": "INSIDE", "tone": "danger"},
-          sfx_note="Tactile wet palm-on-cold-glass thump + damp suction slide"),
+          hud_counters=HUD_COOLER, hud_right={"top": "COOLER", "value": "INSIDE", "tone": "danger"}),
     ]),
 
     ("LOCKED IN & VOTE", 140, "hard_cut", "dilemma_hold", [
         B("gs_b13", 2.8, "He hid inside. Since one a.m.",
           "shift_gas_staff_door", {"preset": "handle_rattle"},
-          "handle_turn", [{"sfx": "bolt_latch", "offsetSec": 1.15}, {"sfx": "handle_turn", "offsetSec": 1.95}],
-          138, "#FF6B6B", cam="snap_zoom_scare", env="gas_stockroom", preset="emergency_red", shake=5,
-          shots=[
-              {"at": 0.0, "scene": "shift_gas_staff_door", "sceneProps": {"preset": "handle_rattle"}},
-              {"at": 0.58, "scene": "shift_gas_staff_door", "sceneProps": {"preset": "handle_rattle"}, "zoom": [1.06, 1.14]},
-          ],
-          hud_counters=HUD_WAIT3H, hud_right={"top": "STOCKROOM", "value": "TURNING", "tone": "danger"},
-          sfx_note="Restrained ominous steel lever depress + heavy deadbolt unlatch click (sets up smooth door open)"),
+          pulse=138, hi="#FF6B6B", cam="snap_zoom_scare", env="gas_stockroom",
+          preset="emergency_red", shake=4,
+          hud_counters=HUD_WAIT3H, hud_right={"top": "STOCKROOM", "value": "TURNING", "tone": "danger"}),
 
         B("gs_b14a", 2.4, "The steel stockroom door creaks open.",
           "shift_gas_door_ajar", {},
-          "metal_hinge_creak", [], 140, "#FF6B6B", cam="dolly_zoom_vertigo", env="gas_stockroom",
-          preset="emergency_red", shake=3, dread=True,
-          hud_counters=HUD_AJAR, hud_right={"top": "STOCKROOM", "value": "CREAKING", "tone": "danger"},
-          sfx_note="Realistic stick-slip rusty steel hinge creak synced to live closed-to-ajar opening transition"),
+          pulse=140, hi="#FF6B6B", cam="dolly_zoom_vertigo", env="gas_stockroom",
+          preset="emergency_red", shake=2, dread=True,
+          hud_counters=HUD_AJAR, hud_right={"top": "STOCKROOM", "value": "CREAKING", "tone": "danger"}),
 
         B("gs_b14b", 3.5, "Thanks for locking the front door.",
           "shift_gas_door_open", {},
-          "sting", [], 142, "#FF6B6B", speaker="intruder", speaker_tag="",
-          cam="snap_zoom_scare", env="gas_stockroom", preset="emergency_red", shake=7,
+          pulse=142, hi="#FF6B6B", speaker="intruder", speaker_tag="",
+          cam="snap_zoom_scare", env="gas_stockroom", preset="emergency_red", shake=6,
           audio_mode="hush_drop", dread=True,
-          hud_counters=HUD_OPEN, hud_right={"top": "STOCKROOM", "value": "OPEN", "tone": "danger"},
-          sfx_note="Exclusive climax hush drop (-16 dB) + dark industrial sub-slam sting with full 3.5s readable twist hold"),
+          hud_counters=HUD_OPEN, hud_right={"top": "STOCKROOM", "value": "OPEN", "tone": "danger"}),
 
         B("gs_b15", 6.0, "Five seconds. What do you do to survive?",
           "shift_gas_dilemma_backdrop", {},
-          "countdown_tick", [], 136, "#FACC15", cam="slow_creep_push", env="dilemma",
-          preset="emergency_red", shake=2, zoom=(1.0, 1.05), dread=True, hide_hud=True,
+          pulse=136, hi="#FACC15", cam="slow_creep_push", env="dilemma",
+          preset="emergency_red", shake=1, dread=True, hide_hud=True,
           overlay=[{
               "type": "dilemma_countdown",
               "topLabel": "DO YOU SURVIVE YOUR SHIFT?",
@@ -258,31 +214,242 @@ CLIPS = [
               "left": {
                   "key": "A",
                   "icon": "door",
-                  "title": "SPRINT TO FRONT",
+                  "title": "BOLT FOR FRONT DOOR",
                   "riskLabel": "RISK:",
-                  "badges": ["DEADBOLT KEYED", "KEY AT REGISTER"]
+                  "badges": ["KEYED DEADBOLT", "KEY BY HIS DOOR"]
               },
               "right": {
                   "key": "B",
-                  "icon": "alarm",
-                  "title": "HIT PANIC BUTTON",
+                  "icon": "lock",
+                  "title": "LOCK IN BACK OFFICE",
                   "riskLabel": "RISK:",
-                  "badges": ["POLICE: 18 MIN", "NO LOCK ON DESK"]
+                  "badges": ["POLICE: 14 MIN", "HE HAS BREAKER"]
               },
               "prompt": "COMMENT A OR B",
               "subprompt": "@BEHINDTHELATCH · SPIN NEXT SHIFT"
-          }],
-          sfx_note="Exact 1.0s countdown ticks (5..1) + low swell + heavy 0 slam with ~0.95s reverb tail"),
+          }]),
     ]),
 ]
+
+# ---- DIRECTOR 08A: ATMOSPHERE & AMBIENCE SCORE ----
+AMBIENCE_08A = {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": False,
+    "droneGain": 0.16,
+    "synthFallbackMode": "minimal_clean",
+    "clips": {
+        "1": {"droneFreqHz": 44},
+        "2": {"droneFreqHz": 42},
+        "3": {"droneFreqHz": 40},
+        "4": {"droneFreqHz": 38},
+        "5": {"droneFreqHz": 35}
+    },
+    "beds": [
+        {
+            "id": "amb_gas_roulette",
+            "fromBeat": "gs_b01",
+            "toBeat": "gs_b02",
+            "gain": 0.28,
+            "fadeInSec": 0.12,
+            "fadeOutSec": 0.25,
+            "loop": True,
+            "fallbackPreset": "room_air",
+            "soundPrompt": "Dark industrial containment bay low air hum and quiet mechanical room tone at 3 AM, eerie thriller atmosphere, no music, no voices"
+        },
+        {
+            "id": "amb_gas_ext_rain",
+            "fromBeat": "gs_b03",
+            "toBeat": "gs_b03",
+            "tailOverlapSec": 0.95,
+            "gain": 0.40,
+            "fadeInSec": 0.25,
+            "fadeOutSec": 1.05,
+            "loop": True,
+            "fallbackPreset": "rain_exterior",
+            "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music"
+        },
+        {
+            "id": "amb_gas_interior_3am",
+            "fromBeat": "gs_b04",
+            "toBeat": "gs_b14b",
+            "leadInSec": 0.35,
+            "gain": 0.44,
+            "fadeInSec": 0.75,
+            "fadeOutSec": 0.70,
+            "loop": True,
+            "fallbackPreset": "gas_station_interior",
+            "soundPrompt": "3 AM empty 24-hour gas station convenience store interior ambience, steady low walk-in beverage cooler compressor hum, distinct overhead 60Hz fluorescent tube hum, soft muffled rain on front glass windows, realistic field recording, no voices, no music"
+        },
+        {
+            "id": "amb_gas_dilemma_rain",
+            "fromBeat": "gs_b15",
+            "toBeat": "gs_b15",
+            "gain": 0.38,
+            "fadeInSec": 0.65,
+            "fadeOutSec": 0.40,
+            "loop": True,
+            "fallbackPreset": "gas_station_interior",
+            "soundPrompt": "Tense 3 AM rain muffled through locked gas station glass doors over deep subtle thriller room pressure and low cooler hum, no music, no voices"
+        }
+    ],
+    "beatOverrides": {
+        "gs_b14b": {"audioMode": "hush_drop"}
+    }
+}
+
+# ---- DIRECTOR 08B: DIEGETIC FOLEY & MOTIVATED SFX ----
+# Quiet observation beats (gs_b04, gs_b06, gs_b10) stay cleanly uncrowded — every cue matches physical screen action!
+FOLEY_08B = {
+    "schemaVersion": "8.0",
+    "cues": [
+        {
+            "id": "sfx_gs_b01_roulette_job",
+            "beatId": "gs_b01",
+            "offsetSec": 0.0,
+            "durationSec": 1.45,
+            "gain": 0.82,
+            "fallbackSfx": "roulette_spin_lock",
+            "motivation": "Mechanical job roulette wheel spinning and locking onto 24H GAS STATION card",
+            "soundPrompt": "Fast heavy mechanical steel roulette wheel spinning and decelerating cleanly into a solid industrial lock clunk and low sub thump, crisp foley, no music, no chimes"
+        },
+        {
+            "id": "sfx_gs_b02_roulette_event",
+            "beatId": "gs_b02",
+            "offsetSec": 0.0,
+            "durationSec": 1.55,
+            "gain": 0.84,
+            "fallbackSfx": "roulette_spin_lock",
+            "motivation": "Second roulette wheel locking onto SOMEONE ALREADY INSIDE",
+            "soundPrompt": "Mechanical steel slot reel spinning rapidly and snapping shut into a heavy locked metal latch with deep ominous bass thump, crisp foley, no music, no chimes"
+        },
+        {
+            "id": "sfx_gs_b03_deadbolt",
+            "beatId": "gs_b03",
+            "offsetSec": 0.95,
+            "durationSec": 1.2,
+            "gain": 0.86,
+            "fallbackSfx": "bolt_latch",
+            "motivation": "Close-up of front aluminum glass entrance deadbolt throwing shut",
+            "soundPrompt": "Close-up realistic commercial glass store door heavy metal deadbolt locking shut with crisp key turn and solid steel bolt clunk, dry foley"
+        },
+        {
+            "id": "sfx_gs_b05_counter_tick",
+            "beatId": "gs_b05",
+            "offsetSec": 0.25,
+            "durationSec": 1.1,
+            "gain": 0.74,
+            "fallbackSfx": "static_beep",
+            "motivation": "Doorway infrared LED occupancy counter clicking and blinking red 02 inside",
+            "soundPrompt": "Subtle realistic electronic infrared retail door counter relay click followed by two quiet muted low-volume LED status pips synced to blinking counter, realistic hardware"
+        },
+        {
+            "id": "sfx_gs_b05_dread_drop",
+            "beatId": "gs_b05",
+            "offsetSec": 1.05,
+            "durationSec": 1.6,
+            "gain": 0.84,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Realization gut-drop when door sensor blinks TWO INSIDE while doors are deadbolted",
+            "soundPrompt": "Restrained A24 dark sub-bass realization drop sinking slowly from 65Hz to 28Hz under quiet convenience store room air, eerie dread, no screech"
+        },
+        {
+            "id": "sfx_gs_b07_fluorescent_buzz",
+            "beatId": "gs_b07",
+            "offsetSec": 0.15,
+            "durationSec": 2.0,
+            "gain": 0.76,
+            "fallbackSfx": "fluorescent_flicker",
+            "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
+            "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler"
+        },
+        {
+            "id": "sfx_gs_b08_motion_chime",
+            "beatId": "gs_b08",
+            "offsetSec": 0.12,
+            "durationSec": 1.6,
+            "gain": 0.85,
+            "fallbackSfx": "store_chime",
+            "motivation": "Overhead motion sensor triggering the convenience store two-tone chime behind you",
+            "soundPrompt": "Realistic convenience store automatic entrance two-tone electronic ding-dong chime echoing subtly inside an empty tiled gas station at night"
+        },
+        {
+            "id": "sfx_gs_b09_crt_switch",
+            "beatId": "gs_b09",
+            "offsetSec": 0.10,
+            "durationSec": 1.8,
+            "gain": 0.84,
+            "fallbackSfx": "crt_alert_buzz",
+            "motivation": "Security desk CRT monitor switching to Backroom Cam 4 motion alert feed with first sighting of hooded figure",
+            "soundPrompt": "Old analog CCTV CRT security monitor channel switch mechanical click with crisp tape static burst and sudden eerie dark low-end surveillance tension swell"
+        },
+        {
+            "id": "sfx_gs_b11_cam4_dread",
+            "beatId": "gs_b11",
+            "offsetSec": 0.0,
+            "durationSec": 2.4,
+            "gain": 0.88,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Sudden close-up reveal of hooded intruder staring straight up into Backroom Cam 4 lens",
+            "soundPrompt": "Restrained chilling A24 horror reveal low sub-bass drop with faint eerie bowed-metal dissonant shimmer swelling quietly under cold room tone, no screech, cinematic dread"
+        },
+        {
+            "id": "sfx_gs_b12_cooler_palm",
+            "beatId": "gs_b12",
+            "offsetSec": 0.25,
+            "durationSec": 1.5,
+            "gain": 0.90,
+            "fallbackSfx": "glass_thump",
+            "motivation": "Wet human palm pressing heavily against cold walk-in beverage cooler glass from inside",
+            "soundPrompt": "Heavy dull thump of a wet human palm pressing flat against thick cold refrigerated glass door followed by slow damp skin squeak on condensation, close realistic foley"
+        },
+        {
+            "id": "sfx_gs_b13_handle_turn",
+            "beatId": "gs_b13",
+            "offsetSec": 0.72,
+            "durationSec": 1.8,
+            "gain": 0.90,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Brushed-steel stockroom door lever visibly rotating 35 degrees downward and unlatching",
+            "soundPrompt": "Slow tense metallic commercial steel door lever handle turning downward with strained spring click and heavy latch unbolt release, close realistic foley"
+        },
+        {
+            "id": "sfx_gs_b14a_hinge_creak",
+            "beatId": "gs_b14a",
+            "offsetSec": 0.10,
+            "durationSec": 1.85,
+            "gain": 0.92,
+            "fallbackSfx": "metal_hinge_creak",
+            "motivation": "Heavy steel stockroom door slowly creaking ajar into the cinderblock corridor before a brief breathless pause",
+            "soundPrompt": "Sharp chilling stick-slip rusty steel backroom door hinge creaking open inside a concrete convenience store corridor, clear tactile metallic squeal and low iron groan, realistic horror foley"
+        },
+        {
+            "id": "sfx_gs_b14b_reveal_sting",
+            "beatId": "gs_b14b",
+            "offsetSec": 0.08,
+            "durationSec": 2.2,
+            "gain": 0.90,
+            "fallbackSfx": "sting",
+            "motivation": "Split-second silence drop snapped by steel stockroom door swinging open to reveal the hooded intruder",
+            "soundPrompt": "Restrained dark A24 cinematic low sub-bass dread slam and hollow steel door reveal impact, ominous horror sting, not cheesy, no screech"
+        },
+        {
+            "id": "sfx_gs_b15_countdown",
+            "beatId": "gs_b15",
+            "offsetSec": 0.0,
+            "durationSec": 5.8,
+            "gain": 0.84,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "On-screen 5-second A/B survival vote countdown ticking from 5 down to 0",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building subtle low bass tension and ending on a deep heavy cinematic bass hit at five seconds"
+        }
+    ]
+}
 
 
 def build():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     clip_arc, s_clips = [], []
-    cam_beats, light_clips, light_beats, voice_dir, audio_clips, audio_beats = {}, {}, {}, {}, {}, {}
-    sfx_cue_sheet = []
-    t_cursor = 0.0
+    cam_beats, light_clips, light_beats, voice_dir = {}, {}, {}, {}
 
     for ci, (ctitle, hud_start, seam_in, seam_out, beats) in enumerate(CLIPS, 1):
         clip_arc.append({
@@ -295,7 +462,7 @@ def build():
             sb = {
                 "id": b["id"], "dur": b["dur"], "speakerCharacterId": b["speaker"],
                 "speakerTag": b["speakerTag"], "rule": "", "highlightColor": b["hi"],
-                "text": b["text"], "visualNote": f"v7.0 {b['scene']}"
+                "text": b["text"], "visualNote": f"v8.0 {b['scene']}"
             }
             if b["hudCounters"] is not None:
                 sb["hudCounters"] = b["hudCounters"]
@@ -332,39 +499,19 @@ def build():
                 lb["colorWash"] = b["wash"]
             light_beats[b["id"]] = lb
 
-            ab = {"sfx": b["sfx"], "actionSfx": b["actionSfx"], "pulse": b["pulse"]}
-            if b["audioMode"]:
-                ab["audioMode"] = b["audioMode"]
-            audio_beats[b["id"]] = ab
-
             voice_dir[b["id"]] = {"deliveryNote": "Crisp, grounded late-night tension, zero melodrama"}
-
-            sfx_cue_sheet.append({
-                "beatId": b["id"],
-                "startSec": round(t_cursor, 2),
-                "endSec": round(t_cursor + b["dur"], 2),
-                "durSec": b["dur"],
-                "speaker": b["speaker"],
-                "text": b["text"],
-                "primarySfx": b["sfx"],
-                "actionSfx": b["actionSfx"],
-                "audioMode": b["audioMode"] or "normal",
-                "swapNote": b["sfxNote"]
-            })
-            t_cursor += b["dur"]
 
         s_clips.append({
             "clipIndex": ci, "clipTitle": ctitle, "hudStyle": "minimal",
             "seamIn": seam_in, "seamOut": seam_out, "beats": s_beats
         })
         light_clips[str(ci)] = {"ceilingOffsetPx": [ci * 5, ci * 7]}
-        audio_clips[str(ci)] = {"droneFreqHz": max(34, 46 - ci * 2)}
 
     series_bible = {
         "schemaVersion": "4.0",
         "storyId": "shift3am",
         "storyLabel": "YOUR 3 A.M. SHIFT",
-        "storySubtitle": "v7.0 Dual-Reel Roulette × Photoreal Hybrid",
+        "storySubtitle": "v8.0 Dual-Reel Roulette × Photoreal + Audio Directors",
         "hudUnitLabel": "HIGHWAY 19",
         "preferredRenderMode": "2d",
         "preferredStalkerLook": "uncanny",
@@ -379,7 +526,7 @@ def build():
         "mode": "cliffhanger",
         "clockStart": [3, 0, 0],
         "look": {
-            "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+            "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v8.0)",
             "bgHex": "#05070e",
             "accentHex": "#ef4444",
             "captionColor": "#FFFFFF",
@@ -391,6 +538,11 @@ def build():
         "clipArc": clip_arc
     }
 
+    # Remove deprecated legacy 08_audio.json if present so 08a + 08b are sole source of truth
+    legacy_08 = OUT_DIR / "08_audio.json"
+    if legacy_08.exists():
+        legacy_08.unlink()
+
     files = {
         "01_series_bible.json": series_bible,
         "02_cast_bible.json": CAST_BIBLE,
@@ -399,25 +551,16 @@ def build():
         "05_camera_action.json": {"beats": cam_beats},
         "06_lighting.json": {"clips": light_clips, "beats": light_beats},
         "07_voice_sheet.json": {"characterOverrides": {}, "beatDirection": voice_dir},
-        "08_audio.json": {"clips": audio_clips, "beats": audio_beats},
+        "08a_ambience.json": AMBIENCE_08A,
+        "08b_foley_sfx.json": FOLEY_08B,
     }
     for name, payload in files.items():
         (OUT_DIR / name).write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
-    cue_path = REPO / "episodes" / "shift3am_ep2_sfx_cues.json"
-    cue_path.write_text(json.dumps({
-        "episode": "YOUR 3 A.M. SHIFT — Episode 2 (24H GAS STATION x SOMEONE ALREADY INSIDE)",
-        "ambienceBed": "3 AM convenience-store 120Hz fluorescent ballast + 58Hz walk-in cooler compressor + muffled highway rain (src/audio.js isGasStation)",
-        "totalUnvoicedSec": round(t_cursor, 2),
-        "notes": "All SFX cues are cleanly modular per beat so you can swap individual sounds in src/audio.js or mute SFX/ambience in index.html when mixing external SFX + ElevenLabs voices.",
-        "cues": sfx_cue_sheet
-    }, indent=2), encoding="utf-8")
-
     total_beats = sum(len(c[4]) for c in CLIPS)
     total_words = sum(len(b["text"].split()) for c in CLIPS for b in c[4])
     total_dur = sum(b["dur"] for c in CLIPS for b in c[4])
-    print(f"Generated {len(files)} director layers -> {OUT_DIR} ({total_beats} beats, {total_words} words, {total_dur:.1f}s)")
-    print(f"Wrote modular SFX cue sheet -> {cue_path}")
+    print(f"Generated {len(files)} v8.0 director layers -> {OUT_DIR} ({total_beats} beats, {total_words} words, {total_dur:.1f}s, {len(AMBIENCE_08A['beds'])} beds, {len(FOLEY_08B['cues'])} motivated foley cues)")
 
 
 if __name__ == "__main__":

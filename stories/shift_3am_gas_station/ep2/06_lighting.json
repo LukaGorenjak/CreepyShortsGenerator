@@ -62,7 +62,7 @@
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b04": {
@@ -73,29 +73,29 @@
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b05": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 3,
+      "shake": 2,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b06": {
       "lighting": {
         "preset": "sodium_hall"
       },
-      "shake": 2,
+      "shake": 1,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b07": {
@@ -106,51 +106,51 @@
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b08": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 5,
+      "shake": 4,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b09": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 4,
+      "shake": 2,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b10": {
       "lighting": {
         "preset": "sodium_hall"
       },
-      "shake": 2,
+      "shake": 1,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b11": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 4,
+      "shake": 3,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b12": {
@@ -161,43 +161,21 @@
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b13": {
       "lighting": {
         "preset": "emergency_red"
       },
-      "shake": 5,
+      "shake": 4,
       "flash": false,
       "zoom": [
         1.0,
-        1.07
+        1.0
       ]
     },
     "gs_b14a": {
-      "lighting": {
-        "preset": "emergency_red"
-      },
-      "shake": 3,
-      "flash": false,
-      "zoom": [
-        1.0,
-        1.07
-      ]
-    },
-    "gs_b14b": {
-      "lighting": {
-        "preset": "emergency_red"
-      },
-      "shake": 7,
-      "flash": false,
-      "zoom": [
-        1.0,
-        1.07
-      ]
-    },
-    "gs_b15": {
       "lighting": {
         "preset": "emergency_red"
       },
@@ -205,7 +183,29 @@
       "flash": false,
       "zoom": [
         1.0,
-        1.05
+        1.0
+      ]
+    },
+    "gs_b14b": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "gs_b15": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
       ]
     }
   }

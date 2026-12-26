@@ -35,18 +35,21 @@ ASSETS = [
     ("job_hotel_desk", ART_DIR / "shift_card_hotel_desk_1798221033271.jpg", (480, 720), 80),
     ("job_subway_cleaner", ART_DIR / "shift_card_subway_1798283589015.jpg", (480, 720), 80),
     ("evt_power_out", ART_DIR / "shift_evt_power_out_1798283587383.jpg", (480, 720), 80),
-    # 11 bespoke native 9:16 (648x1152) continuity-locked plates for Ep 2: 24H GAS STATION x SOMEONE ALREADY INSIDE
+    # 13 bespoke native 9:16 (648x1152) continuity-locked plates for Ep 2: 24H GAS STATION x SOMEONE ALREADY INSIDE
     ("gas_ext_rain", ART_DIR / "gas_ext_rain_1798283674934.jpg", (648, 1152), 82),
     ("gas_counter_wide", ART_DIR / "gas_counter_wide_1798283590237.jpg", (648, 1152), 82),
     ("gas_door_sensor", ART_DIR / "gas_door_sensor_1798283647589.jpg", (648, 1152), 82),
     ("gas_aisle_empty", ART_DIR / "gas_aisle_empty_1798283675975.jpg", (648, 1152), 82),
     ("gas_cooler_wall", ART_DIR / "gas_cooler_wall_1798283678236.jpg", (648, 1152), 82),
-    ("gas_cctv_monitor", ART_DIR / "gas_cctv_monitor_1798283680088.jpg", (648, 1152), 82),
+    ("gas_motion_chime", ART_DIR / "gas_motion_chime_1798303230425.jpg", (648, 1152), 82),
+    ("gas_cctv_monitor", ART_DIR / "gas_cctv_desk_full_1798303223756.jpg", (648, 1152), 82),
     ("gas_staff_door_closed", ART_DIR / "gas_staff_door_closed_1798283682205.jpg", (648, 1152), 82),
+    ("gas_handle_turning", ART_DIR / "gas_handle_bg_v3.jpg", (648, 1152), 84),
+    ("gas_handle_lever", ART_DIR / "gas_handle_lever_v3.png", (192, 60), 0),
     ("gas_cam4_figure", ART_DIR / "gas_cam4_figure_1798283719658.jpg", (648, 1152), 82),
     ("gas_cooler_hand", ART_DIR / "gas_cooler_hand_1798283718136.jpg", (648, 1152), 82),
-    ("gas_staff_door_ajar", ART_DIR / "gas_staff_door_ajar_1798283710588.jpg", (648, 1152), 82),
-    ("gas_staff_door_open", ART_DIR / "gas_staff_door_open_1798283752630.jpg", (648, 1152), 82),
+    ("gas_staff_door_ajar", ART_DIR / "gas_door_ajar_v3_1798304509047.jpg", (648, 1152), 82),
+    ("gas_staff_door_open", ART_DIR / "gas_door_open_v3_1798304507187.jpg", (648, 1152), 82),
 ]
 
 OPTIONAL_DROPINS = []
@@ -75,13 +78,19 @@ def main():
     total_jpg = 0
 
     for key, src, size, quality in ASSETS + OPTIONAL_DROPINS:
-        dst = OUT_ASSETS / f"{key}.jpg"
+        is_png = str(src).lower().endswith(".png")
+        dst = OUT_ASSETS / (f"{key}.png" if is_png else f"{key}.jpg")
         if src.exists():
-            im = Image.open(src).convert("RGB")
-            fitted = fit_cover(im, size)
-            fitted.save(dst, format="JPEG", quality=quality, optimize=True)
+            if is_png:
+                im = Image.open(src).convert("RGBA")
+                if im.size != size:
+                    im = im.resize(size, resample=Image.Resampling.LANCZOS)
+                im.save(dst, format="PNG", optimize=True)
+            else:
+                im = Image.open(src).convert("RGB")
+                fitted = fit_cover(im, size)
+                fitted.save(dst, format="JPEG", quality=quality, optimize=True)
         elif dst.exists():
-            # Allow direct re-packing from already-placed assets/shift_roulette/*.jpg
             pass
         else:
             if (key, src, size, quality) in OPTIONAL_DROPINS:
@@ -91,7 +100,8 @@ def main():
         raw = dst.read_bytes()
         total_jpg += len(raw)
         b64 = base64.b64encode(raw).decode("ascii")
-        data_map[key] = f"data:image/jpeg;base64,{b64}"
+        mime = "image/png" if is_png else "image/jpeg"
+        data_map[key] = f"data:{mime};base64,{b64}"
         print(f"  packed {key:22s} {size[0]}x{size[1]}  {len(raw):7,} bytes")
 
     js_lines = [

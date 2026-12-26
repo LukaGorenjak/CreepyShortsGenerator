@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.16,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 42
+    },
+    "3": {
+      "droneFreqHz": 40
+    },
+    "4": {
+      "droneFreqHz": 38
+    },
+    "5": {
+      "droneFreqHz": 35
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_gas_roulette",
+      "fromBeat": "gs_b01",
+      "toBeat": "gs_b02",
+      "gain": 0.28,
+      "fadeInSec": 0.12,
+      "fadeOutSec": 0.25,
+      "loop": true,
+      "fallbackPreset": "room_air",
+      "soundPrompt": "Dark industrial containment bay low air hum and quiet mechanical room tone at 3 AM, eerie thriller atmosphere, no music, no voices"
+    },
+    {
+      "id": "amb_gas_ext_rain",
+      "fromBeat": "gs_b03",
+      "toBeat": "gs_b03",
+      "tailOverlapSec": 0.95,
+      "gain": 0.4,
+      "fadeInSec": 0.25,
+      "fadeOutSec": 1.05,
+      "loop": true,
+      "fallbackPreset": "rain_exterior",
+      "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music"
+    },
+    {
+      "id": "amb_gas_interior_3am",
+      "fromBeat": "gs_b04",
+      "toBeat": "gs_b14b",
+      "leadInSec": 0.35,
+      "gain": 0.44,
+      "fadeInSec": 0.75,
+      "fadeOutSec": 0.7,
+      "loop": true,
+      "fallbackPreset": "gas_station_interior",
+      "soundPrompt": "3 AM empty 24-hour gas station convenience store interior ambience, steady low walk-in beverage cooler compressor hum, distinct overhead 60Hz fluorescent tube hum, soft muffled rain on front glass windows, realistic field recording, no voices, no music"
+    },
+    {
+      "id": "amb_gas_dilemma_rain",
+      "fromBeat": "gs_b15",
+      "toBeat": "gs_b15",
+      "gain": 0.38,
+      "fadeInSec": 0.65,
+      "fadeOutSec": 0.4,
+      "loop": true,
+      "fallbackPreset": "gas_station_interior",
+      "soundPrompt": "Tense 3 AM rain muffled through locked gas station glass doors over deep subtle thriller room pressure and low cooler hum, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "gs_b14b": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

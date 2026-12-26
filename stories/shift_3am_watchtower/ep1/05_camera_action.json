@@ -98,27 +98,7 @@
       "actions": [],
       "sceneProps": {
         "preset": "dial_extreme_macro"
-      },
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_radio_macro",
-          "sceneProps": {
-            "preset": "dial_extreme_macro"
-          }
-        },
-        {
-          "at": 0.58,
-          "scene": "shift_radio_macro",
-          "sceneProps": {
-            "preset": "dial_extreme_macro"
-          },
-          "zoom": [
-            1.06,
-            1.15
-          ]
-        }
-      ]
+      }
     },
     "sh_b06": {
       "scene": "shift_cab_desk",
@@ -129,27 +109,7 @@
       "actions": [],
       "sceneProps": {
         "preset": "cab_window_dread"
-      },
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_cab_desk",
-          "sceneProps": {
-            "preset": "cab_window_dread"
-          }
-        },
-        {
-          "at": 0.56,
-          "scene": "shift_cab_desk",
-          "sceneProps": {
-            "preset": "cab_window_dread"
-          },
-          "zoom": [
-            1.06,
-            1.16
-          ]
-        }
-      ]
+      }
     },
     "sh_b07": {
       "scene": "shift_north_window",
@@ -158,23 +118,7 @@
       },
       "cameraMove": "window_pan_reflection",
       "actions": [],
-      "sceneProps": {},
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_north_window",
-          "sceneProps": {}
-        },
-        {
-          "at": 0.55,
-          "scene": "shift_north_window",
-          "sceneProps": {},
-          "zoom": [
-            1.08,
-            1.18
-          ]
-        }
-      ]
+      "sceneProps": {}
     },
     "sh_b08": {
       "scene": "shift_radio_macro",
@@ -185,27 +129,7 @@
       "actions": [],
       "sceneProps": {
         "preset": "tx_cord_macro"
-      },
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_radio_macro",
-          "sceneProps": {
-            "preset": "tx_cord_macro"
-          }
-        },
-        {
-          "at": 0.58,
-          "scene": "shift_radio_macro",
-          "sceneProps": {
-            "preset": "tx_cord_macro"
-          },
-          "zoom": [
-            1.08,
-            1.18
-          ]
-        }
-      ]
+      }
     },
     "sh_b09": {
       "scene": "shift_radio_macro",
@@ -239,23 +163,7 @@
       },
       "cameraMove": "crouch_peek",
       "actions": [],
-      "sceneProps": {},
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_cab_door",
-          "sceneProps": {}
-        },
-        {
-          "at": 0.6,
-          "scene": "shift_cab_door",
-          "sceneProps": {},
-          "zoom": [
-            1.08,
-            1.18
-          ]
-        }
-      ]
+      "sceneProps": {}
     },
     "sh_b11": {
       "scene": "shift_radio_macro",
@@ -276,23 +184,7 @@
       },
       "cameraMove": "dolly_zoom_vertigo",
       "actions": [],
-      "sceneProps": {},
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_watchtower_stairs",
-          "sceneProps": {}
-        },
-        {
-          "at": 0.56,
-          "scene": "shift_watchtower_stairs",
-          "sceneProps": {},
-          "zoom": [
-            1.08,
-            1.2
-          ]
-        }
-      ]
+      "sceneProps": {}
     },
     "sh_b13": {
       "scene": "shift_door_breach",
@@ -330,27 +222,7 @@
       "actions": [],
       "sceneProps": {
         "preset": "wide_reveal"
-      },
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_door_eyes",
-          "sceneProps": {
-            "preset": "wide_reveal"
-          }
-        },
-        {
-          "at": 0.52,
-          "scene": "shift_door_eyes",
-          "sceneProps": {
-            "preset": "wide_reveal"
-          },
-          "zoom": [
-            1.06,
-            1.15
-          ]
-        }
-      ]
+      }
     },
     "sh_b14b": {
       "scene": "shift_door_eyes",

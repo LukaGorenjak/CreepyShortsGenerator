@@ -2,7 +2,7 @@
   "schemaVersion": "4.0",
   "storyId": "shift3am",
   "storyLabel": "YOUR 3 A.M. SHIFT",
-  "storySubtitle": "v7.0 Dual-Reel Roulette \u00d7 Photoreal Hybrid",
+  "storySubtitle": "v8.0 Dual-Reel Roulette \u00d7 Photoreal + Audio Directors",
   "hudUnitLabel": "HIGHWAY 19",
   "preferredRenderMode": "2d",
   "preferredStalkerLook": "uncanny",
@@ -21,7 +21,7 @@
     0
   ],
   "look": {
-    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v7.0)",
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v8.0)",
     "bgHex": "#05070e",
     "accentHex": "#ef4444",
     "captionColor": "#FFFFFF",

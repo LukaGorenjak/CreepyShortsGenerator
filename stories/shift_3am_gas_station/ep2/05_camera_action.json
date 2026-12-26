@@ -71,27 +71,7 @@
       "actions": [],
       "sceneProps": {
         "preset": "wide_store"
-      },
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_gas_counter",
-          "sceneProps": {
-            "preset": "wide_store"
-          }
-        },
-        {
-          "at": 0.58,
-          "scene": "shift_gas_counter",
-          "sceneProps": {
-            "preset": "wide_store"
-          },
-          "zoom": [
-            1.06,
-            1.14
-          ]
-        }
-      ]
+      }
     },
     "gs_b05": {
       "scene": "shift_gas_door_sensor",
@@ -100,23 +80,7 @@
       },
       "cameraMove": "snap_zoom_scare",
       "actions": [],
-      "sceneProps": {},
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_gas_door_sensor",
-          "sceneProps": {}
-        },
-        {
-          "at": 0.54,
-          "scene": "shift_gas_door_sensor",
-          "sceneProps": {},
-          "zoom": [
-            1.06,
-            1.15
-          ]
-        }
-      ]
+      "sceneProps": {}
     },
     "gs_b06": {
       "scene": "shift_gas_aisle",
@@ -125,23 +89,7 @@
       },
       "cameraMove": "handheld_walk",
       "actions": [],
-      "sceneProps": {},
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_gas_aisle",
-          "sceneProps": {}
-        },
-        {
-          "at": 0.56,
-          "scene": "shift_gas_aisle",
-          "sceneProps": {},
-          "zoom": [
-            1.07,
-            1.16
-          ]
-        }
-      ]
+      "sceneProps": {}
     },
     "gs_b07": {
       "scene": "shift_gas_cooler_wall",
@@ -150,54 +98,16 @@
       },
       "cameraMove": "window_pan_reflection",
       "actions": [],
-      "sceneProps": {},
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_gas_cooler_wall",
-          "sceneProps": {}
-        },
-        {
-          "at": 0.55,
-          "scene": "shift_gas_cooler_wall",
-          "sceneProps": {},
-          "zoom": [
-            1.06,
-            1.13
-          ]
-        }
-      ]
+      "sceneProps": {}
     },
     "gs_b08": {
-      "scene": "shift_gas_counter",
+      "scene": "shift_gas_motion_chime",
       "environment": {
         "ref": "gas_aisle"
       },
       "cameraMove": "whip_pan_behind",
       "actions": [],
-      "sceneProps": {
-        "preset": "chime_snap"
-      },
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_gas_counter",
-          "sceneProps": {
-            "preset": "chime_snap"
-          }
-        },
-        {
-          "at": 0.58,
-          "scene": "shift_gas_counter",
-          "sceneProps": {
-            "preset": "chime_snap"
-          },
-          "zoom": [
-            1.06,
-            1.15
-          ]
-        }
-      ]
+      "sceneProps": {}
     },
     "gs_b09": {
       "scene": "shift_gas_cctv_monitor",
@@ -207,29 +117,9 @@
       "cameraMove": "crouch_peek",
       "actions": [],
       "sceneProps": {
-        "preset": "quad_alert"
-      },
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_gas_cctv_monitor",
-          "sceneProps": {
-            "preset": "quad_alert"
-          }
-        },
-        {
-          "at": 0.58,
-          "scene": "shift_gas_cctv_monitor",
-          "sceneProps": {
-            "preset": "quad_alert"
-          },
-          "zoom": [
-            1.03,
-            1.07
-          ]
-        }
-      ],
-      "hideCornerHud": true
+        "preset": "quad_alert",
+        "captionYOffset": 62
+      }
     },
     "gs_b10": {
       "scene": "shift_gas_staff_door",
@@ -240,27 +130,7 @@
       "actions": [],
       "sceneProps": {
         "preset": "wide_closed"
-      },
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_gas_staff_door",
-          "sceneProps": {
-            "preset": "wide_closed"
-          }
-        },
-        {
-          "at": 0.56,
-          "scene": "shift_gas_staff_door",
-          "sceneProps": {
-            "preset": "wide_closed"
-          },
-          "zoom": [
-            1.04,
-            1.1
-          ]
-        }
-      ]
+      }
     },
     "gs_b11": {
       "scene": "shift_gas_cam4_figure",
@@ -279,23 +149,7 @@
       },
       "cameraMove": "crouch_peek",
       "actions": [],
-      "sceneProps": {},
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_gas_cooler_hand",
-          "sceneProps": {}
-        },
-        {
-          "at": 0.55,
-          "scene": "shift_gas_cooler_hand",
-          "sceneProps": {},
-          "zoom": [
-            1.06,
-            1.14
-          ]
-        }
-      ]
+      "sceneProps": {}
     },
     "gs_b13": {
       "scene": "shift_gas_staff_door",
@@ -306,27 +160,7 @@
       "actions": [],
       "sceneProps": {
         "preset": "handle_rattle"
-      },
-      "shots": [
-        {
-          "at": 0.0,
-          "scene": "shift_gas_staff_door",
-          "sceneProps": {
-            "preset": "handle_rattle"
-          }
-        },
-        {
-          "at": 0.58,
-          "scene": "shift_gas_staff_door",
-          "sceneProps": {
-            "preset": "handle_rattle"
-          },
-          "zoom": [
-            1.06,
-            1.14
-          ]
-        }
-      ]
+      }
     },
     "gs_b14a": {
       "scene": "shift_gas_door_ajar",
@@ -364,21 +198,21 @@
           "left": {
             "key": "A",
             "icon": "door",
-            "title": "SPRINT TO FRONT",
+            "title": "BOLT FOR FRONT DOOR",
             "riskLabel": "RISK:",
             "badges": [
-              "DEADBOLT KEYED",
-              "KEY AT REGISTER"
+              "KEYED DEADBOLT",
+              "KEY BY HIS DOOR"
             ]
           },
           "right": {
             "key": "B",
-            "icon": "alarm",
-            "title": "HIT PANIC BUTTON",
+            "icon": "lock",
+            "title": "LOCK IN BACK OFFICE",
             "riskLabel": "RISK:",
             "badges": [
-              "POLICE: 18 MIN",
-              "NO LOCK ON DESK"
+              "POLICE: 14 MIN",
+              "HE HAS BREAKER"
             ]
           },
           "prompt": "COMMENT A OR B",

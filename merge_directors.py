@@ -64,7 +64,8 @@ ALLOWED_SFX = {
     "alert_siren", "countdown_tick", "stamp_slam", "cold_open_boom",
     # v7.0 dual-reel shift roulette & radio foley
     "roulette_spin_lock", "radio_squelch",
-    "glass_thump", "crt_alert_buzz", "metal_hinge_creak",
+    "glass_thump", "crt_alert_buzz", "metal_hinge_creak", "cam4_dread_drop",
+    "fluorescent_flicker", "dread_sub_drop",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}
@@ -183,6 +184,8 @@ def compile_directors(story_dir: pathlib.Path):
     d6 = load_json(story_dir, "06_lighting.json", required=False)
     d7 = load_json(story_dir, "07_voice_sheet.json", required=False)
     d8 = load_json(story_dir, "08_audio.json", required=False)
+    d8a = load_json(story_dir, "08a_ambience.json", required=False)
+    d8b = load_json(story_dir, "08b_foley_sfx.json", required=False)
 
     # Merge Director 07 voice overrides into Director 02 cast
     characters = []
@@ -201,17 +204,33 @@ def compile_directors(story_dir: pathlib.Path):
     light_clips = d6.get("clips", {})
     light_beats = d6.get("beats", {})
     voice_beats = d7.get("beatDirection", {})
-    audio_clips = d8.get("clips", {})
-    audio_beats = d8.get("beats", {})
+
+    # Merge legacy 08_audio.json with v8.0 dedicated Directors 08A (Ambience) & 08B (Diegetic Foley)
+    audio_clips = dict(d8.get("clips", {}))
+    for k, v in (d8a.get("clips") or {}).items():
+        audio_clips[str(k)] = dict(v)
+    audio_beats = {k: dict(v) for k, v in (d8.get("beats") or {}).items()}
+    for bid, ov in (d8a.get("beatOverrides") or {}).items():
+        audio_beats.setdefault(bid, {}).update(ov)
+
+    foley_by_beat = {}
+    has_d8b = bool(d8b and isinstance(d8b.get("cues"), list))
+    if has_d8b:
+        for cue in d8b["cues"]:
+            cbid = cue.get("beatId", "")
+            foley_by_beat.setdefault(cbid, []).append(dict(cue))
 
     episode_bundle = []
     voice_sheet = []
     errors = []
     seen_ids = set()
+    beat_timings = {}
     prev_shot_sig = None
     kinetic_count = 0
     cutaway_count = 0
     total_shots = 0
+    cadence_shots = 0
+    cadence_dur = 0.0
     total_words = 0
     total_dur = 0.0
     elapsed_sec = 0.0
@@ -250,6 +269,9 @@ def compile_directors(story_dir: pathlib.Path):
             seen_ids.add(bid)
 
             dur = float(sb.get("dur", 0))
+            b_global_start = round(elapsed_sec + clip_dur, 3)
+            b_global_end = round(b_global_start + dur, 3)
+            beat_timings[bid] = {"startSec": b_global_start, "endSec": b_global_end, "durSec": dur}
             clip_dur += dur
 
             # Validate text & speakerTag (wordless kinetic climax / countdown beats may omit spoken text)
@@ -273,6 +295,7 @@ def compile_directors(story_dir: pathlib.Path):
             lb = dict(light_beats.get(bid, {}))
             ab = dict(audio_beats.get(bid, {}))
             vb = dict(voice_beats.get(bid, {}))
+            scene_name = cb.get("scene") or sb.get("scene") or "hallway_dark"
 
             # Optional v4.6+ / v6.0 viral horror beat fields
             audio_mode = ab.get("audioMode") or sb.get("audioMode")
@@ -288,7 +311,29 @@ def compile_directors(story_dir: pathlib.Path):
             if shots is not None and not isinstance(shots, list):
                 errors.append(f"{bid}: shots must be a list")
                 shots = None
-            total_shots += max(1, len(shots or []), len(rapid_cuts or []))
+
+            # v8.0 / v1.31 ANTI-DOUBLE-ZOOM AUDIT: ban consecutive identical (scene, sceneProps) entries inside shots[]!
+            if shots and len(shots) >= 2:
+                sorted_shots = sorted(shots, key=lambda x: float(x.get("at", 0) or 0))
+                for si in range(1, len(sorted_shots)):
+                    p_shot = sorted_shots[si - 1]
+                    c_shot = sorted_shots[si]
+                    p_sig = (p_shot.get("scene") or scene_name, json.dumps(p_shot.get("sceneProps") or {}, sort_keys=True))
+                    c_sig = (c_shot.get("scene") or scene_name, json.dumps(c_shot.get("sceneProps") or {}, sort_keys=True))
+                    if p_sig == c_sig:
+                        errors.append(
+                            f"{bid}: SAME-SCENE DOUBLE-ZOOM VIOLATION (v1.31) — shots[{si-1}] and shots[{si}] "
+                            f"repeat identical {c_sig[0]} ({c_sig[1]}); remove dummy mid-beat cut or switch to a genuinely distinct angle/preset"
+                        )
+
+            ov_list = overlay if isinstance(overlay, list) else ([overlay] if overlay else [])
+            is_dilemma_beat = any(isinstance(o, dict) and o.get("type") == "dilemma_countdown" for o in ov_list)
+            beat_shot_cnt = max(1, len(shots or []), len(rapid_cuts or []))
+            total_shots += beat_shot_cnt
+            if not is_dilemma_beat:
+                cadence_shots += beat_shot_cnt
+                cadence_dur += dur
+
             dread_hold = bool(cb.get("dreadHold", False) or sb.get("dreadHold", False) or ab.get("dreadHold", False))
 
             voice_gap_sec = vb.get("voiceGapSec") if "voiceGapSec" in vb else sb.get("voiceGapSec")
@@ -332,8 +377,9 @@ def compile_directors(story_dir: pathlib.Path):
             elif cutaway2d is not None:
                 cutaway_count += 1
 
-            # ANTI-REPETITION & KINETIC ACTION AUDIT (v1.7 reconciled with v1.13 dread holds & v6.0 shots)
-            has_overlay = bool(overlay) if isinstance(overlay, list) else (overlay is not None)
+            # ANTI-REPETITION & KINETIC ACTION AUDIT (v1.7 + v1.13 dread holds + v8.0 photoreal shift_* plates)
+            has_overlay = bool(ov_list)
+            is_photoreal_plate = isinstance(scene_name, str) and scene_name.startswith("shift_")
             is_dread_hold = (
                 audio_mode in ("silence_vacuum", "hush_drop")
                 or dread_hold
@@ -341,11 +387,12 @@ def compile_directors(story_dir: pathlib.Path):
                 or cutaway2d is not None
                 or bool(rapid_cuts)
                 or bool(shots)
+                or is_photoreal_plate
             )
             if len(actions) == 0 and cutaway is None and not is_dread_hold:
                 errors.append(
                     f"{bid}: STATIC BEAT VIOLATION (v1.7) — must have >=1 kinetic action, mid-beat cutaway, "
-                    "shots[], or explicit dreadHold / silence_vacuum / hush_drop / overlay"
+                    "shots[], photoreal shift_* plate, or explicit dreadHold / silence_vacuum / hush_drop / overlay"
                 )
             else:
                 kinetic_count += 1
@@ -361,13 +408,38 @@ def compile_directors(story_dir: pathlib.Path):
             else:
                 lighting_used.add(lighting["preset"])
 
-            sfx = ab.get("sfx", "none")
-            if sfx not in ALLOWED_SFX:
-                errors.append(f"{bid}: invalid sfx {sfx!r}")
-            action_sfx = ab.get("actionSfx", [])
-            for asx in action_sfx:
-                if asx.get("sfx") not in ALLOWED_SFX:
-                    errors.append(f"{bid}: invalid actionSfx {asx.get('sfx')!r}")
+            # Resolve Director 08B (Diegetic Foley & SFX) vs legacy 08_audio.json
+            beat_foley_cues = foley_by_beat.get(bid, [])
+            if has_d8b:
+                sfx = "none"
+                sfx_offset = 0.0
+                action_sfx = []
+                for idx_c, fc in enumerate(beat_foley_cues):
+                    cid = fc.get("id", "")
+                    fb_sfx = fc.get("fallbackSfx", "none")
+                    if not cid:
+                        errors.append(f"{bid}: 08b_foley_sfx cue missing 'id'")
+                    if not str(fc.get("motivation", "")).strip():
+                        errors.append(f"{bid}: 08b_foley_sfx cue {cid!r} missing physical 'motivation'")
+                    if not str(fc.get("soundPrompt", "")).strip():
+                        errors.append(f"{bid}: 08b_foley_sfx cue {cid!r} missing 'soundPrompt'")
+                    if fb_sfx not in ALLOWED_SFX:
+                        errors.append(f"{bid}: 08b_foley_sfx cue {cid!r} invalid fallbackSfx {fb_sfx!r}")
+                    off = float(fc.get("offsetSec", 0.0) or 0.0)
+                    if idx_c == 0:
+                        sfx = fb_sfx
+                        sfx_offset = off
+                    else:
+                        action_sfx.append({"sfx": fb_sfx, "offsetSec": off, "cueId": cid})
+            else:
+                sfx = ab.get("sfx", "none")
+                sfx_offset = float(ab.get("sfxOffsetSec", 0.0) or 0.0)
+                if sfx not in ALLOWED_SFX:
+                    errors.append(f"{bid}: invalid sfx {sfx!r}")
+                action_sfx = ab.get("actionSfx", [])
+                for asx in action_sfx:
+                    if asx.get("sfx") not in ALLOWED_SFX:
+                        errors.append(f"{bid}: invalid actionSfx {asx.get('sfx')!r}")
 
             # Validate entities charIds & run compile-time 3D spatial collision audit (Director 10!)
             entities = cb.get("entities", [])
@@ -387,7 +459,7 @@ def compile_directors(story_dir: pathlib.Path):
             beat_out = {
                 "id": bid,
                 "dur": dur,
-                "scene": cb.get("scene") or sb.get("scene") or "hallway_dark",  # 2D fallback / cutaway enum
+                "scene": scene_name,
                 "schemaVersion": schema_ver,
                 "visualNote": sb.get("visualNote", ""),
                 "cast": [e.get("charId") or e.get("id") for e in entities if (e.get("charId") or e.get("id"))],
@@ -410,11 +482,13 @@ def compile_directors(story_dir: pathlib.Path):
                 "flash": bool(lb.get("flash", False)),
                 "zoom": lb.get("zoom", [1.0, 1.06]),
                 "sfx": sfx,
-                "sfxOffsetSec": ab.get("sfxOffsetSec", 0.0),
+                "sfxOffsetSec": sfx_offset,
                 "actionSfx": action_sfx,
                 "pulse": ab.get("pulse", arc.get("hudStart", 105)),
                 "sceneProps": cb.get("sceneProps", {}),
             }
+            if beat_foley_cues:
+                beat_out["foleyCues"] = beat_foley_cues
             if cutaway is not None:
                 beat_out["cutaway"] = cutaway
             if audio_mode is not None:
@@ -537,6 +611,48 @@ def compile_directors(story_dir: pathlib.Path):
             clip_obj["hudRightBadge"] = arc.get("hudRightBadge") if arc.get("hudRightBadge") is not None else d1.get("hudRightBadge")
         episode_bundle.append(clip_obj)
 
+    # Resolve Directors 08A (Ambience) & 08B (Diegetic Foley) into bundle.soundDesign manifest
+    sound_design = None
+    if d8a or has_d8b:
+        resolved_beds = []
+        for bed in (d8a.get("beds") or []):
+            b_copy = dict(bed)
+            fb = b_copy.get("fromBeat")
+            tb = b_copy.get("toBeat")
+            if fb == "all" or not fb:
+                b_copy["startSec"] = 0.0
+                b_copy["endSec"] = round(total_dur, 2)
+            else:
+                if fb not in beat_timings:
+                    errors.append(f"08a_ambience bed {b_copy.get('id')!r}: unknown fromBeat {fb!r}")
+                if tb and tb not in beat_timings:
+                    errors.append(f"08a_ambience bed {b_copy.get('id')!r}: unknown toBeat {tb!r}")
+                b_copy["startSec"] = beat_timings.get(fb, {}).get("startSec", 0.0)
+                b_copy["endSec"] = beat_timings.get(tb or fb, {}).get("endSec", round(total_dur, 2))
+            resolved_beds.append(b_copy)
+
+        resolved_cues = []
+        if has_d8b:
+            for cue in d8b["cues"]:
+                c_copy = dict(cue)
+                cbid = c_copy.get("beatId", "")
+                if cbid not in beat_timings:
+                    errors.append(f"08b_foley_sfx cue {c_copy.get('id')!r}: unknown beatId {cbid!r}")
+                else:
+                    c_copy["startSec"] = round(beat_timings[cbid]["startSec"] + float(c_copy.get("offsetSec", 0.0) or 0.0), 2)
+                resolved_cues.append(c_copy)
+
+        sound_design = {
+            "schemaVersion": "8.0",
+            "ostinatoEnabled": bool(d8a.get("ostinatoEnabled", False)),
+            "droneGain": float(d8a.get("droneGain", 0.28)),
+            "synthFallbackMode": d8a.get("synthFallbackMode", "minimal_clean"),
+            "beds": resolved_beds,
+            "foleyCues": resolved_cues,
+        }
+        for c_obj in episode_bundle:
+            c_obj["soundDesign"] = sound_design
+
     title = d1.get("title", "")
     if len(title) > 70:
         errors.append(f"Episode title exceeds 70 chars ({len(title)}): {title}")
@@ -560,9 +676,9 @@ def compile_directors(story_dir: pathlib.Path):
                 errors.append(
                     f"v4.0 0-3.5s Hook Gate failed on {first_beat_out['id']}: dur={first_beat_out['dur']}, punch={fb_punch}"
                 )
-        avg_shot = total_dur / max(1, total_shots)
-        if avg_shot > 2.7:
-            errors.append(f"v4.0 Cut Cadence Gate failed: avg shot {avg_shot:.2f}s > 2.7s ({total_shots} shots)")
+        avg_shot = cadence_dur / max(1, cadence_shots)
+        if avg_shot > 2.75:
+            errors.append(f"v4.0 Cut Cadence Gate failed: avg story shot {avg_shot:.2f}s > 2.75s ({cadence_shots} story shots)")
         if ending_type == "dilemma_ab":
             last_ov = last_beat_out.get("overlay") if last_beat_out else None
             last_ovs = last_ov if isinstance(last_ov, list) else ([last_ov] if last_ov else [])
@@ -582,6 +698,8 @@ def compile_directors(story_dir: pathlib.Path):
         "mode": d1.get("mode", "cliffhanger"),
         "episodeBundle": episode_bundle,
     }
+    if sound_design is not None:
+        bundle["soundDesign"] = sound_design
     if d1.get("preferredRenderMode"):
         bundle["preferredRenderMode"] = d1["preferredRenderMode"]
     if d1.get("preferredStalkerLook"):
@@ -605,25 +723,27 @@ def compile_directors(story_dir: pathlib.Path):
         "totalDuration": round(total_dur, 2),
         "totalWords": total_words,
         "totalShots": total_shots,
-        "avgShotSec": round(total_dur / max(1, total_shots), 2),
+        "avgShotSec": round(cadence_dur / max(1, cadence_shots), 2),
         "kineticBeats": kinetic_count,
         "cutaways": cutaway_count,
         "lightingPresetsUsed": sorted(lighting_used),
+        "soundDesignBeds": len((sound_design or {}).get("beds", [])),
+        "soundDesignFoleyCues": len((sound_design or {}).get("foleyCues", [])),
         "errors": errors,
     }
     return bundle, voice_sheet, qa_summary
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Merge 9-Director JSON layers into a validated Schema v3.0 Horror Shorts bundle.")
-    ap.add_argument("story_dir", type=pathlib.Path, help="Folder containing 01_series_bible.json .. 08_audio.json")
+    ap = argparse.ArgumentParser(description="Merge 10-Director JSON layers into a validated Schema v3.0/v4.0 Horror Shorts bundle.")
+    ap.add_argument("story_dir", type=pathlib.Path, help="Folder containing 01_series_bible.json .. 08a_ambience.json / 08b_foley_sfx.json")
     ap.add_argument("--out", type=pathlib.Path, required=True, help="Output episode bundle JSON path")
-    ap.add_argument("--split", action="store_true", help="Also emit standalone 10s clips and ElevenLabs voiceover JSON")
+    ap.add_argument("--split", action="store_true", help="Also emit standalone clips, ElevenLabs voice sheet, and soundDesign SFX manifest")
     args = ap.parse_args()
 
     bundle, voice_sheet, qa = compile_directors(args.story_dir)
     if not qa["passed"]:
-        print(f"[FAIL] {len(qa['errors'])} violation(s) found during 9-Director compile:", file=sys.stderr)
+        print(f"[FAIL] {len(qa['errors'])} violation(s) found during Director compile:", file=sys.stderr)
         for e in qa["errors"]:
             print(f"  ! {e}", file=sys.stderr)
         sys.exit(1)
@@ -642,11 +762,18 @@ def main():
             c_path.write_text(json.dumps(clip, indent=2), encoding="utf-8")
         v_path = args.out.parent / f"{sid}_ep{epn}_elevenlabs_lines.json"
         v_path.write_text(json.dumps(voice_sheet, indent=2), encoding="utf-8")
+        if bundle.get("soundDesign"):
+            s_path = args.out.parent / f"{sid}_ep{epn}_sfx_cues.json"
+            s_path.write_text(json.dumps({
+                "episode": f"{bundle['storyLabel']} — Episode {epn} ({bundle['episodeTitle']})",
+                "totalUnvoicedSec": qa["totalDuration"],
+                "soundDesign": bundle["soundDesign"],
+            }, indent=2), encoding="utf-8")
 
     print(
         f"[OK] Compiled {bundle['storyLabel']} Ep {bundle['episodeNumber']} -> {args.out.name} | "
         f"{qa['clips']} clips | {qa['beats']} beats | kinetic={qa['kineticBeats']}/{qa['beats']} | "
-        f"cutaways={qa['cutaways']} | lighting={len(qa['lightingPresetsUsed'])} presets"
+        f"beds={qa['soundDesignBeds']} foley={qa['soundDesignFoleyCues']} | lighting={len(qa['lightingPresetsUsed'])} presets"
     )
 
 

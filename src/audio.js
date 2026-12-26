@@ -567,16 +567,101 @@
       }
 
       case 'static_beep': {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'square';
-        osc.frequency.value = 1850;
-        g.gain.setValueAtTime(0.16, t);
-        g.gain.setValueAtTime(0.001, t + 0.12);
-        g.gain.setValueAtTime(0.16, t + 0.22);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
-        osc.connect(g); g.connect(dest);
-        osc.start(t); osc.stop(t + 0.4);
+        // Twin subtle infrared door-counter hardware relay clicks + muted LED blink pips (synced to blinking '02' LED!)
+        for (const off of [0.0, 0.56]) {
+          const ct = t + off;
+          const click = ctx.createBufferSource();
+          click.buffer = noiseBuf;
+          const cbp = ctx.createBiquadFilter();
+          cbp.type = 'bandpass'; cbp.frequency.value = 1680; cbp.Q.value = 3.0;
+          const cg = ctx.createGain();
+          cg.gain.setValueAtTime(0.001, ct);
+          cg.gain.linearRampToValueAtTime(0.20, ct + 0.004);
+          cg.gain.exponentialRampToValueAtTime(0.001, ct + 0.032);
+          click.connect(cbp); cbp.connect(cg); cg.connect(dest);
+          click.start(ct); click.stop(ct + 0.045);
+
+          const osc = ctx.createOscillator();
+          const lp = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1180, ct + 0.025);
+          lp.type = 'lowpass'; lp.frequency.value = 1650;
+          g.gain.setValueAtTime(0.001, ct + 0.025);
+          g.gain.linearRampToValueAtTime(0.10, ct + 0.038);
+          g.gain.exponentialRampToValueAtTime(0.001, ct + 0.14);
+          osc.connect(lp); lp.connect(g); g.connect(dest);
+          osc.start(ct + 0.025); osc.stop(ct + 0.16);
+        }
+        break;
+      }
+
+      case 'dread_sub_drop': {
+        // Restrained A24 dark realization gut-drop (68 -> 26 Hz sub + muffled low room pressure boom)
+        const dur = Math.min(2.0, Math.max(1.1, beatDur || 1.5));
+        const sub = ctx.createOscillator();
+        const sg = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(68, t);
+        sub.frequency.exponentialRampToValueAtTime(26, t + dur * 0.78);
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.62, t + 0.03);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        sub.connect(sg); sg.connect(dest);
+        sub.start(t); sub.stop(t + dur + 0.05);
+
+        const air = ctx.createBufferSource();
+        air.buffer = noiseBuf;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.setValueAtTime(280, t); lp.frequency.exponentialRampToValueAtTime(85, t + 0.55);
+        const ag = ctx.createGain();
+        ag.gain.setValueAtTime(0.001, t);
+        ag.gain.linearRampToValueAtTime(0.24, t + 0.02);
+        ag.gain.exponentialRampToValueAtTime(0.001, t + 0.62);
+        air.connect(lp); lp.connect(ag); ag.connect(dest);
+        air.start(t); air.stop(t + 0.66);
+        break;
+      }
+
+      case 'fluorescent_flicker': {
+        // Unmistakable overhead 60Hz/120Hz store fluorescent ballast hum + brief realistic starter sputter-flicker
+        const dur = Math.min(2.2, Math.max(1.2, beatDur || 1.9));
+        const bus = ctx.createGain();
+        bus.gain.setValueAtTime(0.001, t);
+        bus.gain.linearRampToValueAtTime(1.0, t + 0.08);
+        bus.gain.setValueAtTime(1.0, t + dur - 0.16);
+        bus.gain.linearRampToValueAtTime(0.001, t + dur);
+        bus.connect(dest);
+
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 540;
+        lp.connect(bus);
+
+        for (const [type, hz, amp] of [['sine', 60, 0.14], ['triangle', 120, 0.16], ['sawtooth', 240, 0.055]]) {
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = type;
+          osc.frequency.value = hz;
+          og.gain.value = amp;
+          osc.connect(og); og.connect(lp);
+          osc.start(t); osc.stop(t + dur + 0.04);
+        }
+
+        // Authentic starter tube sputter-crackle flickers at +0.34s, +0.44s, and +1.08s
+        for (const off of [0.34, 0.44, 1.08]) {
+          if (off >= dur - 0.1) continue;
+          const ft = t + off;
+          const sp = ctx.createBufferSource();
+          sp.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = 2850; bp.Q.value = 2.6;
+          const sg = ctx.createGain();
+          sg.gain.setValueAtTime(0.001, ft);
+          sg.gain.linearRampToValueAtTime(0.19, ft + 0.006);
+          sg.gain.exponentialRampToValueAtTime(0.001, ft + 0.075);
+          sp.connect(bp); bp.connect(sg); sg.connect(dest);
+          sp.start(ft); sp.stop(ft + 0.09);
+        }
         break;
       }
 
@@ -1657,72 +1742,105 @@
       }
 
       case 'roulette_spin_lock': {
-        // Synced quartic-decelerating metallic pod clicks across 0..0.62*beatDur + heavy lock-on sub-boom & latch chime!
-        const dur = Math.max(1.2, beatDur || 2.4);
-        const lockP = 0.62;
-        const clickCount = 11;
+        // Dark industrial steel ratchet ticks strictly during 0..0.54*beatDur (ZERO ticks after LOCKED IN, ZERO bright arcade chimes!)
+        const dur = Math.max(1.1, beatDur || 1.5);
+        const lockP = 0.56;
+        const clickCount = 9;
         for (let ci = 0; ci < clickCount; ci++) {
-          const targetEased = (ci + 1) / (clickCount + 0.35);
-          // Inverse of easeOutQuart(u) = 1 - (1 - u)^4
+          const targetEased = (ci + 0.85) / (clickCount + 0.45);
           const u = 1 - Math.pow(Math.max(0, 1 - targetEased), 0.25);
-          const ct = t + u * lockP * dur;
-          const hz = 1800 - (ci / clickCount) * 820;
+          const ct = t + u * (lockP - 0.03) * dur;
+          const hz = 1280 - (ci / clickCount) * 460;
 
           const click = ctx.createBufferSource();
           click.buffer = noiseBuf;
           const cbp = ctx.createBiquadFilter();
-          cbp.type = 'bandpass'; cbp.frequency.value = hz; cbp.Q.value = 3.2;
+          cbp.type = 'bandpass'; cbp.frequency.value = hz; cbp.Q.value = 3.8;
           const cg = ctx.createGain();
           cg.gain.setValueAtTime(0.001, ct);
-          cg.gain.linearRampToValueAtTime(0.24 + (ci / clickCount) * 0.08, ct + 0.004);
-          cg.gain.exponentialRampToValueAtTime(0.001, ct + 0.036);
+          cg.gain.linearRampToValueAtTime(0.20 + (ci / clickCount) * 0.08, ct + 0.003);
+          cg.gain.exponentialRampToValueAtTime(0.001, ct + 0.028);
           click.connect(cbp); cbp.connect(cg); cg.connect(dest);
-          click.start(ct); click.stop(ct + 0.042);
-
-          const ping = ctx.createOscillator();
-          const pg = ctx.createGain();
-          ping.type = 'triangle';
-          ping.frequency.setValueAtTime(680 + (1 - ci / clickCount) * 180, ct);
-          pg.gain.setValueAtTime(0.001, ct);
-          pg.gain.linearRampToValueAtTime(0.09, ct + 0.003);
-          pg.gain.exponentialRampToValueAtTime(0.001, ct + 0.028);
-          ping.connect(pg); pg.connect(dest);
-          ping.start(ct); ping.stop(ct + 0.034);
+          click.start(ct); click.stop(ct + 0.035);
         }
 
-        // Heavy crimson lock-on sub-bass boom + crisp metallic latch thud + dual-tone chime
-        const lt = t + Math.min(dur - 0.14, lockP * dur + 0.01);
+        // Heavy dark mechanical lock-in bolt clack + ominous low sub-thud right at lockP = 0.56
+        const lt = t + Math.min(dur - 0.18, lockP * dur);
         const sub = ctx.createOscillator();
         const subG = ctx.createGain();
         sub.type = 'sine';
-        sub.frequency.setValueAtTime(110, lt);
-        sub.frequency.exponentialRampToValueAtTime(28, lt + 0.44);
+        sub.frequency.setValueAtTime(98, lt);
+        sub.frequency.exponentialRampToValueAtTime(28, lt + 0.36);
         subG.gain.setValueAtTime(0.001, lt);
-        subG.gain.linearRampToValueAtTime(0.76, lt + 0.009);
-        subG.gain.exponentialRampToValueAtTime(0.001, lt + 0.52);
+        subG.gain.linearRampToValueAtTime(0.72, lt + 0.008);
+        subG.gain.exponentialRampToValueAtTime(0.001, lt + 0.44);
         sub.connect(subG); subG.connect(dest);
-        sub.start(lt); sub.stop(lt + 0.56);
+        sub.start(lt); sub.stop(lt + 0.48);
 
         const thud = ctx.createBufferSource();
         thud.buffer = noiseBuf;
         const tLp = ctx.createBiquadFilter();
-        tLp.type = 'lowpass'; tLp.frequency.setValueAtTime(720, lt); tLp.frequency.exponentialRampToValueAtTime(160, lt + 0.18);
+        tLp.type = 'lowpass'; tLp.frequency.setValueAtTime(620, lt); tLp.frequency.exponentialRampToValueAtTime(140, lt + 0.16);
         const tg = ctx.createGain();
-        tg.gain.setValueAtTime(0.45, lt);
-        tg.gain.exponentialRampToValueAtTime(0.001, lt + 0.19);
+        tg.gain.setValueAtTime(0.42, lt);
+        tg.gain.exponentialRampToValueAtTime(0.001, lt + 0.17);
         thud.connect(tLp); tLp.connect(tg); tg.connect(dest);
-        thud.start(lt); thud.stop(lt + 0.21);
+        thud.start(lt); thud.stop(lt + 0.19);
 
-        for (const [freq, delay] of [[520, 0.0], [780, 0.04]]) {
-          const ch = ctx.createOscillator();
-          const chg = ctx.createGain();
-          ch.type = 'triangle';
-          ch.frequency.setValueAtTime(freq, lt + delay);
-          chg.gain.setValueAtTime(0.001, lt + delay);
-          chg.gain.linearRampToValueAtTime(0.14, lt + delay + 0.005);
-          chg.gain.exponentialRampToValueAtTime(0.001, lt + delay + 0.20);
-          ch.connect(chg); chg.connect(dest);
-          ch.start(lt + delay); ch.stop(lt + delay + 0.23);
+        // Dry heavy relay steel bolt latch click (no tonal game-show chime)
+        const bolt = ctx.createBufferSource();
+        bolt.buffer = noiseBuf;
+        const bBp = ctx.createBiquadFilter();
+        bBp.type = 'bandpass'; bBp.frequency.value = 1650; bBp.Q.value = 3.2;
+        const bg = ctx.createGain();
+        bg.gain.setValueAtTime(0.001, lt);
+        bg.gain.linearRampToValueAtTime(0.28, lt + 0.004);
+        bg.gain.exponentialRampToValueAtTime(0.001, lt + 0.048);
+        bolt.connect(bBp); bBp.connect(bg); bg.connect(dest);
+        bolt.start(lt); bolt.stop(lt + 0.06);
+        break;
+      }
+
+      case 'cam4_dread_drop': {
+        // Restrained A24 horror face-reveal cue: deep muted sub-bass drop + unsettling faint bowed-metal harmonic swell
+        const dur = Math.min(2.6, Math.max(1.5, beatDur || 2.4));
+        const sub = ctx.createOscillator();
+        const subG = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(62, t);
+        sub.frequency.exponentialRampToValueAtTime(27, t + dur * 0.72);
+        subG.gain.setValueAtTime(0.001, t);
+        subG.gain.linearRampToValueAtTime(0.68, t + 0.025);
+        subG.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        sub.connect(subG); subG.connect(dest);
+        sub.start(t); sub.stop(t + dur + 0.05);
+
+        // Low room pressure puff on impact
+        const puff = ctx.createBufferSource();
+        puff.buffer = noiseBuf;
+        const pLp = ctx.createBiquadFilter();
+        pLp.type = 'lowpass'; pLp.frequency.setValueAtTime(340, t); pLp.frequency.exponentialRampToValueAtTime(95, t + 0.45);
+        const pg = ctx.createGain();
+        pg.gain.setValueAtTime(0.001, t);
+        pg.gain.linearRampToValueAtTime(0.26, t + 0.015);
+        pg.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+        puff.connect(pLp); pLp.connect(pg); pg.connect(dest);
+        puff.start(t); puff.stop(t + 0.52);
+
+        // Eerie quiet bowed-steel dissonant overtone shimmer (554 Hz + 587 Hz minor-second tension breath)
+        for (const [f0, f1, amp] of [[554, 542, 0.055], [587, 594, 0.048], [1108, 1094, 0.022]]) {
+          const osc = ctx.createOscillator();
+          const bp = ctx.createBiquadFilter();
+          const og = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f0, t + 0.04);
+          osc.frequency.linearRampToValueAtTime(f1, t + dur);
+          bp.type = 'bandpass'; bp.frequency.value = f0; bp.Q.value = 3.5;
+          og.gain.setValueAtTime(0.001, t + 0.04);
+          og.gain.linearRampToValueAtTime(amp, t + 0.48);
+          og.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(bp); bp.connect(og); og.connect(dest);
+          osc.start(t + 0.04); osc.stop(t + dur + 0.05);
         }
         break;
       }
@@ -1781,81 +1899,139 @@
       }
 
       case 'crt_alert_buzz': {
-        // Distinct lower, harsher vintage CRT CCTV motion-detector warning pulse (440 Hz -> 310 Hz filtered square)
-        const lp = ctx.createBiquadFilter();
-        lp.type = 'lowpass'; lp.frequency.value = 1350;
-        lp.connect(dest);
-        for (const [off, hz, len] of [[0.0, 440, 0.15], [0.22, 310, 0.24]]) {
-          const st = t + off;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(hz, st);
-          g.gain.setValueAtTime(0.001, st);
-          g.gain.linearRampToValueAtTime(0.18, st + 0.008);
-          g.gain.setValueAtTime(0.16, st + len - 0.03);
-          g.gain.exponentialRampToValueAtTime(0.001, st + len);
-          osc.connect(g); g.connect(lp);
-          osc.start(st); osc.stop(st + len + 0.02);
-        }
-        // Faint CRT static hiss burst
+        // Realistic CRT security monitor channel-switch click + crisp analog tape static burst + eerie Cam 4 discovery tension swell!
+        const rel = ctx.createBufferSource();
+        rel.buffer = noiseBuf;
+        const rbp = ctx.createBiquadFilter();
+        rbp.type = 'bandpass'; rbp.frequency.value = 1520; rbp.Q.value = 2.6;
+        const rg = ctx.createGain();
+        rg.gain.setValueAtTime(0.001, t);
+        rg.gain.linearRampToValueAtTime(0.28, t + 0.004);
+        rg.gain.exponentialRampToValueAtTime(0.001, t + 0.050);
+        rel.connect(rbp); rbp.connect(rg); rg.connect(dest);
+        rel.start(t); rel.stop(t + 0.065);
+
+        const thump = ctx.createOscillator();
+        const tg = ctx.createGain();
+        thump.type = 'sine';
+        thump.frequency.setValueAtTime(110, t);
+        thump.frequency.exponentialRampToValueAtTime(38, t + 0.28);
+        tg.gain.setValueAtTime(0.001, t);
+        tg.gain.linearRampToValueAtTime(0.38, t + 0.012);
+        tg.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+        thump.connect(tg); tg.connect(dest);
+        thump.start(t); thump.stop(t + 0.46);
+
         const stN = ctx.createBufferSource();
         stN.buffer = noiseBuf;
         const stBp = ctx.createBiquadFilter();
-        stBp.type = 'bandpass'; stBp.frequency.value = 2100; stBp.Q.value = 1.8;
+        stBp.type = 'bandpass'; stBp.frequency.value = 2100; stBp.Q.value = 1.4;
         const stG = ctx.createGain();
         stG.gain.setValueAtTime(0.001, t);
-        stG.gain.linearRampToValueAtTime(0.11, t + 0.02);
-        stG.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+        stG.gain.linearRampToValueAtTime(0.14, t + 0.025);
+        stG.gain.exponentialRampToValueAtTime(0.001, t + 0.46);
         stN.connect(stBp); stBp.connect(stG); stG.connect(dest);
-        stN.start(t); stN.stop(t + 0.40);
+        stN.start(t); stN.stop(t + 0.50);
+
+        // Chilling low dissonant Cam 4 discovery swell (73.4 Hz + 77.8 Hz minor-2nd tension)
+        const sDur = Math.min(2.0, Math.max(1.1, beatDur || 1.7));
+        const sLp = ctx.createBiquadFilter();
+        sLp.type = 'lowpass';
+        sLp.frequency.setValueAtTime(220, t + 0.06);
+        sLp.frequency.linearRampToValueAtTime(420, t + sDur * 0.65);
+        sLp.frequency.exponentialRampToValueAtTime(150, t + sDur);
+        sLp.connect(dest);
+        for (const [hz, amp] of [[73.4, 0.14], [77.8, 0.12], [293.6, 0.032]]) {
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = hz < 100 ? 'sawtooth' : 'sine';
+          osc.frequency.setValueAtTime(hz, t + 0.06);
+          og.gain.setValueAtTime(0.001, t + 0.06);
+          og.gain.linearRampToValueAtTime(amp, t + 0.34);
+          og.gain.exponentialRampToValueAtTime(0.001, t + sDur);
+          osc.connect(og); og.connect(sLp);
+          osc.start(t + 0.06); osc.stop(t + sDur + 0.05);
+        }
         break;
       }
 
       case 'metal_hinge_creak': {
-        // Realistic slow rusty steel-door hinge creak (stick-slip modal pulses 620 -> 960 -> 710 Hz + hollow steel frame undertone)
-        const dur = Math.min(1.8, Math.max(0.9, (beatDur || 2.0) * 0.72));
-        const bp = ctx.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(640, t);
-        bp.frequency.linearRampToValueAtTime(980, t + dur * 0.48);
-        bp.frequency.linearRampToValueAtTime(710, t + dur);
-        bp.Q.value = 8.5;
-        bp.connect(dest);
+        // Sharp, unmistakably audible chilling rusty steel backroom door hinge creak (dual metallic modal formants + stick-slip scrape + hollow steel frame weight!)
+        const dur = Math.min(1.85, Math.max(1.1, (beatDur || 2.2) * 0.78));
+        const masterG = ctx.createGain();
+        masterG.gain.setValueAtTime(0.001, t);
+        masterG.gain.linearRampToValueAtTime(1.0, t + 0.06);
+        masterG.gain.setValueAtTime(1.0, t + dur * 0.80);
+        masterG.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        masterG.connect(dest);
 
-        // Stick-slip irregular impulse bursts exciting the resonant metal hinge band
-        const pulses = 16;
+        // Formant 1 (560 -> 960 -> 630 Hz) + Formant 2 (1180 -> 1780 -> 1120 Hz) — crisp metallic hinge bite!
+        const bp1 = ctx.createBiquadFilter();
+        bp1.type = 'bandpass';
+        bp1.frequency.setValueAtTime(560, t);
+        bp1.frequency.linearRampToValueAtTime(960, t + dur * 0.46);
+        bp1.frequency.linearRampToValueAtTime(630, t + dur);
+        bp1.Q.value = 4.2;
+        bp1.connect(masterG);
+
+        const bp2 = ctx.createBiquadFilter();
+        bp2.type = 'bandpass';
+        bp2.frequency.setValueAtTime(1180, t);
+        bp2.frequency.linearRampToValueAtTime(1780, t + dur * 0.52);
+        bp2.frequency.linearRampToValueAtTime(1120, t + dur);
+        bp2.Q.value = 5.0;
+        bp2.connect(masterG);
+
+        // Irregular rusty stick-slip impulse train (clearly tactile steel squeal!)
+        const pulses = 18;
         for (let i = 0; i < pulses; i++) {
           const frac = i / pulses;
-          const pt = t + frac * dur * 0.92;
-          const rateHz = 610 + Math.sin(frac * Math.PI) * 340 + ((i % 3) - 1) * 45;
+          const pt = t + frac * dur * 0.90;
+          const baseHz = 540 + Math.sin(frac * Math.PI) * 380 + ((i % 3) - 1) * 55;
           const osc = ctx.createOscillator();
           const og = ctx.createGain();
           osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(rateHz, pt);
-          osc.frequency.linearRampToValueAtTime(rateHz * 0.94, pt + 0.065);
-          const envAmp = 0.065 * Math.sin(Math.min(1, frac * 1.1) * Math.PI) * (0.7 + 0.3 * ((i * 7) % 3) / 2);
+          osc.frequency.setValueAtTime(baseHz, pt);
+          osc.frequency.linearRampToValueAtTime(baseHz * 0.92, pt + 0.085);
+          const envAmp = 0.34 * Math.sin(Math.min(1, frac * 1.08 + 0.06) * Math.PI) * (0.72 + 0.28 * ((i * 5) % 3) / 2);
           og.gain.setValueAtTime(0.001, pt);
-          og.gain.linearRampToValueAtTime(Math.max(0.015, envAmp), pt + 0.014);
-          og.gain.exponentialRampToValueAtTime(0.001, pt + 0.085);
-          osc.connect(og); og.connect(bp);
-          osc.start(pt); osc.stop(pt + 0.095);
+          og.gain.linearRampToValueAtTime(Math.max(0.08, envAmp), pt + 0.014);
+          og.gain.exponentialRampToValueAtTime(0.001, pt + 0.11);
+          osc.connect(og);
+          og.connect(bp1);
+          og.connect(bp2);
+          osc.start(pt); osc.stop(pt + 0.12);
         }
 
-        // Subtle scraped metal noise bed + hollow door-frame weight
+        // Continuous bowed rusty steel groan + hollow door-frame resonance underneath
+        const groan = ctx.createOscillator();
+        const gLp = ctx.createBiquadFilter();
+        const gg = ctx.createGain();
+        groan.type = 'sawtooth';
+        groan.frequency.setValueAtTime(145, t);
+        groan.frequency.linearRampToValueAtTime(188, t + dur * 0.50);
+        groan.frequency.linearRampToValueAtTime(128, t + dur);
+        gLp.type = 'bandpass'; gLp.frequency.value = 260; gLp.Q.value = 2.6;
+        gg.gain.setValueAtTime(0.001, t);
+        gg.gain.linearRampToValueAtTime(0.24, t + dur * 0.25);
+        gg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        groan.connect(gLp); gLp.connect(gg); gg.connect(masterG);
+        groan.start(t); groan.stop(t + dur + 0.04);
+
+        // Gritty metallic scraped-iron noise layer
         const n = ctx.createBufferSource();
         n.buffer = noiseBuf;
         const nbp = ctx.createBiquadFilter();
         nbp.type = 'bandpass';
-        nbp.frequency.setValueAtTime(780, t);
-        nbp.frequency.linearRampToValueAtTime(1180, t + dur * 0.55);
-        nbp.frequency.linearRampToValueAtTime(680, t + dur);
-        nbp.Q.value = 5.5;
+        nbp.frequency.setValueAtTime(860, t);
+        nbp.frequency.linearRampToValueAtTime(1420, t + dur * 0.55);
+        nbp.frequency.linearRampToValueAtTime(740, t + dur);
+        nbp.Q.value = 3.8;
         const ng = ctx.createGain();
         ng.gain.setValueAtTime(0.001, t);
-        ng.gain.linearRampToValueAtTime(0.11, t + dur * 0.35);
+        ng.gain.linearRampToValueAtTime(0.28, t + dur * 0.30);
         ng.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        n.connect(nbp); nbp.connect(ng); ng.connect(dest);
+        n.connect(nbp); nbp.connect(ng); ng.connect(masterG);
         n.start(t); n.stop(t + dur + 0.04);
         break;
       }
@@ -1992,14 +2168,120 @@
     }
   }
 
-  // Schedules continuous horror drone + all SFX + any mapped ElevenLabs voice tracks
+  // Helper: schedule a clean location-specific minimal fallback ambience bed when no real audio stem is attached yet
+  function scheduleFallbackAmbienceBed(ctx, dest, noiseBuf, preset, t0, t1, gainVal, fadeIn, fadeOut) {
+    const dur = Math.max(0.05, t1 - t0);
+    const bus = ctx.createGain();
+    const fi = Math.min(fadeIn, dur * 0.4);
+    const fo = Math.min(fadeOut, dur * 0.4);
+    bus.gain.setValueAtTime(0.0008, t0);
+    bus.gain.linearRampToValueAtTime(Math.max(0.001, gainVal), t0 + Math.max(0.02, fi));
+    bus.gain.setValueAtTime(Math.max(0.001, gainVal), Math.max(t0 + fi, t1 - fo));
+    bus.gain.linearRampToValueAtTime(0.0008, t1);
+    bus.connect(dest);
+
+    if (preset === 'rain_exterior') {
+      const n = ctx.createBufferSource();
+      n.buffer = noiseBuf; n.loop = true;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1850; lp.Q.value = 0.6;
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 220;
+      const g = ctx.createGain(); g.gain.value = 0.24;
+      n.connect(hp); hp.connect(lp); lp.connect(g); g.connect(bus);
+      n.start(t0); n.stop(t1 + 0.04);
+    } else if (preset === 'gas_station_interior') {
+      // Rich 3am gas station interior: 60Hz/120Hz overhead fluorescent hum + 58Hz walk-in cooler compressor + muffled rain behind glass + creeping low sub-tension swell!
+      const air = ctx.createBufferSource();
+      air.buffer = noiseBuf; air.loop = true;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 0.7;
+      const g = ctx.createGain(); g.gain.value = 0.11;
+      air.connect(lp); lp.connect(g); g.connect(bus);
+      air.start(t0); air.stop(t1 + 0.04);
+
+      // Continuous warm muffled exterior rain behind the locked front glass doors (smooth continuity from exterior!)
+      const rainIn = ctx.createBufferSource();
+      rainIn.buffer = noiseBuf; rainIn.loop = true;
+      const rHp = ctx.createBiquadFilter(); rHp.type = 'highpass'; rHp.frequency.value = 190;
+      const rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 760; rLp.Q.value = 0.65;
+      const rG = ctx.createGain(); rG.gain.value = 0.16;
+      rainIn.connect(rHp); rHp.connect(rLp); rLp.connect(rG); rG.connect(bus);
+      rainIn.start(t0); rainIn.stop(t1 + 0.04);
+
+      // Distinct convenience-store cooler compressor (58Hz) + overhead 60Hz/120Hz/240Hz fluorescent ballast buzz
+      const humLp = ctx.createBiquadFilter();
+      humLp.type = 'lowpass'; humLp.frequency.value = 420;
+      humLp.connect(bus);
+      for (const [type, hz, amp] of [['sine', 58, 0.13], ['sine', 60, 0.095], ['triangle', 120, 0.075], ['sawtooth', 240, 0.022]]) {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = hz;
+        og.gain.value = amp;
+        osc.connect(og); og.connect(humLp);
+        osc.start(t0); osc.stop(t1 + 0.04);
+      }
+
+      // Slowly rising A24 low-end dread pressure pulse across the interior arc (prevents flat monotonous middle!)
+      if (dur > 6.0) {
+        const dreadOsc = ctx.createOscillator();
+        const dreadLfo = ctx.createOscillator();
+        const dreadLfoG = ctx.createGain();
+        const dreadG = ctx.createGain();
+        const dreadLp = ctx.createBiquadFilter();
+        dreadOsc.type = 'triangle';
+        dreadOsc.frequency.setValueAtTime(43, t0);
+        dreadOsc.frequency.linearRampToValueAtTime(34, t1);
+        dreadLp.type = 'lowpass'; dreadLp.frequency.value = 115;
+        dreadG.gain.setValueAtTime(0.02, t0);
+        dreadG.gain.linearRampToValueAtTime(0.24, t1 - Math.min(2.0, dur * 0.15));
+        dreadLfo.type = 'sine';
+        dreadLfo.frequency.setValueAtTime(0.55, t0);
+        dreadLfo.frequency.linearRampToValueAtTime(1.35, t1);
+        dreadLfoG.gain.value = 0.06;
+        dreadLfo.connect(dreadLfoG); dreadLfoG.connect(dreadG.gain);
+        dreadOsc.connect(dreadLp); dreadLp.connect(dreadG); dreadG.connect(bus);
+        dreadOsc.start(t0); dreadOsc.stop(t1 + 0.04);
+        dreadLfo.start(t0); dreadLfo.stop(t1 + 0.04);
+      }
+    } else if (preset === 'watchtower_wind') {
+      const wind = ctx.createBufferSource();
+      wind.buffer = noiseBuf; wind.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(240, t0);
+      bp.frequency.linearRampToValueAtTime(380, t0 + dur * 0.5);
+      bp.frequency.linearRampToValueAtTime(210, t1);
+      bp.Q.value = 1.6;
+      const g = ctx.createGain(); g.gain.value = 0.22;
+      wind.connect(bp); bp.connect(g); g.connect(bus);
+      wind.start(t0); wind.stop(t1 + 0.04);
+    } else {
+      // Quiet dark cinema room air
+      const air = ctx.createBufferSource();
+      air.buffer = noiseBuf; air.loop = true;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320;
+      const g = ctx.createGain(); g.gain.value = 0.14;
+      air.connect(lp); lp.connect(g); g.connect(bus);
+      air.start(t0); air.stop(t1 + 0.04);
+    }
+  }
+
+  // Schedules continuous horror drone/ambience + motivated SFX/foley stems + mapped ElevenLabs voice tracks
   // for the slice [windowStartSec, windowEndSec] relative to context time `ctxStartOffset`
   function scheduleAudioSegment(ctx, destNode, timeline, windowStartSec, windowEndSec, voiceMap, opts) {
     const duration = Math.max(0.1, windowEndSec - windowStartSec);
     const ctxStart = (opts && opts.ctxStartOffset) || 0;
-    const droneVolume = opts?.droneVolume ?? 0.28;
+    const baseDroneVolume = opts?.droneVolume ?? 0.28;
     const sfxVolume = opts?.sfxVolume ?? 0.85;
     const voiceVolume = opts?.voiceVolume ?? 1.0;
+    const soundStemMap = (opts && opts.soundStemMap) || null;
+    const muteSynthFallback = !!(opts && opts.muteSynthFallback);
+
+    const soundDesign = (timeline && timeline.soundDesign)
+      || (timeline && timeline.clips && timeline.clips[0] && timeline.clips[0].soundDesign)
+      || null;
+    const hasV8SoundDesign = !!(soundDesign && (Array.isArray(soundDesign.beds) || Array.isArray(soundDesign.foleyCues)));
+    const droneVolume = hasV8SoundDesign
+      ? Math.min(baseDroneVolume, Number(soundDesign.droneGain ?? 0.18))
+      : baseDroneVolume;
 
     // Master limiter to guarantee crisp non-clipping export
     const comp = ctx.createDynamicsCompressor();
@@ -2026,66 +2308,131 @@
     const tailFadeDur = isHardCutEnd ? Math.min(0.006, duration * 0.1) : Math.min(0.12, duration * 0.25);
     const holdEndTime = Math.max(ctxStart + fadeInDur, ctxStart + duration - tailFadeDur);
 
-    const droneBus = ctx.createGain();
-    droneBus.gain.setValueAtTime(0.001, ctxStart);
-    droneBus.gain.linearRampToValueAtTime(droneVolume, ctxStart + fadeInDur);
-    droneBus.gain.setValueAtTime(droneVolume, holdEndTime);
-    droneBus.gain.linearRampToValueAtTime(0.001, ctxStart + duration);
-
     // Pro Mix dynamic ducking + pre-scare vacuum silence-drop bus!
     const duckGain = ctx.createGain();
     duckGain.gain.value = 1.0;
+    duckGain.connect(comp);
+
+    // Build beat-timing map so Director 08A ambience beds follow dynamic Auto-Fit voice durations accurately
+    const beatTimeMap = new Map();
+    for (const it of timeline.beats) {
+      beatTimeMap.set(it.beat.id, { start: it.globalStart, end: it.globalEnd });
+    }
+
+    // ---- 1a. v8.0 DIRECTOR 08A CROSSFADED REAL AMBIENCE BEDS ----
+    let hasAnyRealAmbienceBed = false;
+    if (hasV8SoundDesign && Array.isArray(soundDesign.beds) && soundDesign.beds.length > 0) {
+      for (const bed of soundDesign.beds) {
+        let bStart = typeof bed.startSec === 'number' ? bed.startSec : 0;
+        let bEnd = typeof bed.endSec === 'number' ? bed.endSec : totalDur;
+        if (bed.fromBeat && bed.fromBeat !== 'all' && beatTimeMap.has(bed.fromBeat)) {
+          bStart = beatTimeMap.get(bed.fromBeat).start;
+        }
+        if (bed.toBeat && bed.toBeat !== 'all' && beatTimeMap.has(bed.toBeat)) {
+          bEnd = beatTimeMap.get(bed.toBeat).end;
+        } else if (bed.fromBeat === 'all') {
+          bStart = 0; bEnd = totalDur;
+        }
+        // Optional smooth overlap crossfade across location cuts (e.g. exterior rain muffling into interior)
+        if (typeof bed.leadInSec === 'number' && bed.leadInSec > 0) bStart = Math.max(0, bStart - bed.leadInSec);
+        if (typeof bed.tailOverlapSec === 'number' && bed.tailOverlapSec > 0) bEnd = Math.min(totalDur, bEnd + bed.tailOverlapSec);
+
+        const segS = Math.max(bStart, windowStartSec);
+        const segE = Math.min(bEnd, windowEndSec);
+        if (segE <= segS + 0.02) continue;
+
+        const t0 = ctxStart + (segS - windowStartSec);
+        const t1 = ctxStart + (segE - windowStartSec);
+        const segDur = Math.max(0.05, t1 - t0);
+        const gainVal = (Number(bed.gain) || 0.42) * Math.max(0.25, baseDroneVolume / 0.28);
+        const fi = Math.min(Number(bed.fadeInSec) || 0.35, segDur * 0.45);
+        const fo = Math.min(Number(bed.fadeOutSec) || 0.35, segDur * 0.45);
+
+        const stemBuf = soundStemMap && soundStemMap.get(bed.id);
+        if (stemBuf) {
+          hasAnyRealAmbienceBed = true;
+          const src = ctx.createBufferSource();
+          src.buffer = stemBuf;
+          src.loop = bed.loop !== false;
+          const bg = ctx.createGain();
+          bg.gain.setValueAtTime(0.0008, t0);
+          bg.gain.linearRampToValueAtTime(gainVal, t0 + Math.max(0.02, fi));
+          bg.gain.setValueAtTime(gainVal, Math.max(t0 + fi, t1 - fo));
+          bg.gain.linearRampToValueAtTime(0.0008, t1);
+          src.connect(bg);
+          bg.connect(duckGain);
+          const offsetInBuf = Math.max(0, (segS - bStart)) % Math.max(0.1, stemBuf.duration);
+          src.start(t0, offsetInBuf, segDur + 0.04);
+        } else if (!muteSynthFallback) {
+          scheduleFallbackAmbienceBed(ctx, duckGain, noiseBuf, bed.fallbackPreset || 'room_air', t0, t1, gainVal, fi, fo);
+        }
+      }
+    }
+
+    // ---- 1b. LEGACY DRONE + ROOM-TONE BED (skipped when v8.0 Director 08A beds or muteSynthFallback are active!) ----
+    const droneBus = ctx.createGain();
+    const effDroneVol = (hasAnyRealAmbienceBed || muteSynthFallback) ? 0.0001 : (hasV8SoundDesign ? droneVolume * 0.55 : droneVolume);
+    droneBus.gain.setValueAtTime(0.0008, ctxStart);
+    droneBus.gain.linearRampToValueAtTime(effDroneVol, ctxStart + fadeInDur);
+    droneBus.gain.setValueAtTime(effDroneVol, holdEndTime);
+    droneBus.gain.linearRampToValueAtTime(0.0008, ctxStart + duration);
 
     const droneFilter = ctx.createBiquadFilter();
     droneFilter.type = 'lowpass';
-    droneFilter.frequency.value = 145;
-    droneFilter.Q.value = 2.4;
+    droneFilter.frequency.value = hasV8SoundDesign ? 110 : 145;
+    droneFilter.Q.value = hasV8SoundDesign ? 1.2 : 2.4;
 
-    const lfo = ctx.createOscillator();
-    const lfoGain = ctx.createGain();
-    lfo.frequency.value = 0.18;
-    lfoGain.gain.value = 55;
-    lfo.connect(lfoGain);
-    lfoGain.connect(droneFilter.frequency);
-    lfo.start(ctxStart);
-    lfo.stop(ctxStart + duration + 0.05);
+    if (!hasAnyRealAmbienceBed && !muteSynthFallback && effDroneVol > 0.005) {
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.value = 0.18;
+      lfoGain.gain.value = hasV8SoundDesign ? 24 : 55;
+      lfo.connect(lfoGain);
+      lfoGain.connect(droneFilter.frequency);
+      lfo.start(ctxStart);
+      lfo.stop(ctxStart + duration + 0.05);
 
-    const baseFreq = timeline.clips[0]?.droneFreqHz || 42;
-    const endFreq = timeline.clips[timeline.clips.length - 1]?.droneFreqHz || 36;
+      const baseFreq = timeline.clips[0]?.droneFreqHz || 42;
+      const endFreq = timeline.clips[timeline.clips.length - 1]?.droneFreqHz || 36;
+      const droneVoices = hasV8SoundDesign
+        ? [['sine', 0, 0.55], ['triangle', -0.35, 0.14]]
+        : [['sine', 0, 0.65], ['sawtooth', 0.65, 0.22], ['triangle', -0.45, 0.25]];
 
-    for (const [type, detuneHz, gainLvl] of [['sine', 0, 0.65], ['sawtooth', 0.65, 0.22], ['triangle', -0.45, 0.25]]) {
-      const osc = ctx.createOscillator();
-      const og = ctx.createGain();
-      osc.type = type;
-      const fStart = baseFreq + (endFreq - baseFreq) * (windowStartSec / totalDur) + detuneHz;
-      const fEnd = baseFreq + (endFreq - baseFreq) * (windowEndSec / totalDur) + detuneHz;
-      osc.frequency.setValueAtTime(fStart, ctxStart);
-      osc.frequency.linearRampToValueAtTime(fEnd, ctxStart + duration);
-      og.gain.value = gainLvl;
-      osc.connect(og);
-      og.connect(droneFilter);
-      osc.start(ctxStart);
-      osc.stop(ctxStart + duration + 0.05);
+      for (const [type, detuneHz, gainLvl] of droneVoices) {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = type;
+        const fStart = baseFreq + (endFreq - baseFreq) * (windowStartSec / totalDur) + detuneHz;
+        const fEnd = baseFreq + (endFreq - baseFreq) * (windowEndSec / totalDur) + detuneHz;
+        osc.frequency.setValueAtTime(fStart, ctxStart);
+        osc.frequency.linearRampToValueAtTime(fEnd, ctxStart + duration);
+        og.gain.value = gainLvl;
+        osc.connect(og);
+        og.connect(droneFilter);
+        osc.start(ctxStart);
+        osc.stop(ctxStart + duration + 0.05);
+      }
+
+      if (!hasV8SoundDesign) {
+        const air = ctx.createBufferSource();
+        air.buffer = noiseBuf;
+        air.loop = true;
+        const airFilter = ctx.createBiquadFilter();
+        airFilter.type = 'bandpass';
+        airFilter.frequency.value = 220;
+        airFilter.Q.value = 0.8;
+        const airGain = ctx.createGain();
+        airGain.gain.value = 0.09;
+        air.connect(airFilter);
+        airFilter.connect(airGain);
+        airGain.connect(droneBus);
+        air.start(ctxStart);
+        air.stop(ctxStart + duration + 0.05);
+      }
     }
 
-    // Subtle dark room-air rumble
-    const air = ctx.createBufferSource();
-    air.buffer = noiseBuf;
-    air.loop = true;
-    const airFilter = ctx.createBiquadFilter();
-    airFilter.type = 'bandpass';
-    airFilter.frequency.value = 220;
-    airFilter.Q.value = 0.8;
-    const airGain = ctx.createGain();
-    airGain.gain.value = 0.09;
-    air.connect(airFilter);
-    airFilter.connect(airGain);
-    airGain.connect(droneBus);
-    air.start(ctxStart);
-    air.stop(ctxStart + duration + 0.05);
-
-    // ---- 1b. SUBTLE 3 A.M. APARTMENT / STORAGE / TRANSIT ROOM-TONE FOLEY BED (Pro Mix) ----
-    if (proMix) {
+    // Legacy Pro Mix Room-Tone Bed (ONLY when no v8.0 Director 08A beds are defined!)
+    if (proMix && !hasV8SoundDesign && !muteSynthFallback) {
       const isRainTransit = timeline.beats.some(it => it.beat.environment && (it.beat.environment.type === 'vehicle_cabin' || it.beat.environment.weather === 'rain'));
       const firstClip = timeline.clips && timeline.clips[0];
       const storyHint = [
@@ -2107,7 +2454,6 @@
       const isStorageFacility = !isRainTransit && (/locker|storage/.test(storyHint) || hasStorageScene);
 
       if (isRainTransit) {
-        // Distant wet rain-on-bus-roof hiss + deep diesel idle thrum
         const rainSrc = ctx.createBufferSource();
         rainSrc.buffer = noiseBuf;
         rainSrc.loop = true;
@@ -2118,7 +2464,6 @@
         rainSrc.connect(rainBp); rainBp.connect(rainG); rainG.connect(droneBus);
         rainSrc.start(ctxStart); rainSrc.stop(ctxStart + duration + 0.05);
       } else if (isStorageFacility) {
-        // Eerie 2:47 a.m. self-storage 120Hz fluorescent ballast buzz + cavernous concrete corridor air
         const ballastFilter = ctx.createBiquadFilter();
         ballastFilter.type = 'bandpass';
         ballastFilter.frequency.value = 220;
@@ -2135,7 +2480,6 @@
           bOsc.start(ctxStart); bOsc.stop(ctxStart + duration + 0.05);
         }
 
-        // Cavernous concrete corridor air with subtle 28ms hollow slapback
         const corrAir = ctx.createBufferSource();
         corrAir.buffer = noiseBuf;
         corrAir.loop = true;
@@ -2153,7 +2497,6 @@
         corrBp.connect(corrSlap); corrSlap.connect(corrWet); corrWet.connect(droneBus);
         corrAir.start(ctxStart); corrAir.stop(ctxStart + duration + 0.05);
       } else {
-        // Subtle 3 a.m. quiet apartment mains/fridge 60Hz + 120Hz fluorescent hum!
         for (const [hz, amp] of [[60, 0.055], [120, 0.028], [180, 0.012]]) {
           const hum = ctx.createOscillator();
           const hg = ctx.createGain();
@@ -2165,7 +2508,6 @@
           hum.connect(lp); lp.connect(hg); hg.connect(droneBus);
           hum.start(ctxStart); hum.stop(ctxStart + duration + 0.05);
         }
-        // Subtle continuous muffled exterior storm rain bed for Front Door interior scenes
         const isRainInterior = !isRainTransit && !isStorageFacility && /front\s*door|frontdoor/.test(storyHint);
         if (isRainInterior) {
           const ambRain = ctx.createBufferSource();
@@ -2178,13 +2520,11 @@
           ambRain.connect(ambLp); ambLp.connect(ambG); ambG.connect(droneBus);
           ambRain.start(ctxStart); ambRain.stop(ctxStart + duration + 0.05);
         }
-        // Location-specific ambience for YOUR 3 A.M. SHIFT episodes (cleanly isolated so SFX/ambience stay modular for later swaps!)
         const hasGasScene = timeline.beats.some(it => String(it.beat?.cutaway2d || it.beat?.scene || '').startsWith('shift_gas_'));
         const isGasStation = hasGasScene || /gas\s*station|highway\s*19|cooler/.test(storyHint);
         const isWatchtower = !isGasStation && /shift3am|watchtower/.test(storyHint);
 
         if (isGasStation) {
-          // 3 A.M. 24H Gas Station: faint 120Hz fluorescent ballast + low 58Hz walk-in cooler compressor hum + muffled exterior rain
           for (const [hz, amp] of [[58, 0.042], [116, 0.022], [240, 0.008]]) {
             const gOsc = ctx.createOscillator();
             const gLp = ctx.createBiquadFilter();
@@ -2235,10 +2575,10 @@
 
     droneFilter.connect(droneBus);
     droneBus.connect(duckGain);
-    duckGain.connect(comp);
 
-    // ---- 1c. BEAT/TENSION-DRIVEN ~110 BPM DARK THRILLER SYNTH-BASS OSTINATO BED (Pro Mix) ----
-    if (proMix && droneVolume > 0.01) {
+    // ---- 1c. BEAT/TENSION-DRIVEN ~110 BPM SYNTH OSTINATO (Gated OFF by Director 08A `ostinatoEnabled: false`!) ----
+    const ostinatoAllowed = hasV8SoundDesign ? (soundDesign.ostinatoEnabled === true) : true;
+    if (proMix && ostinatoAllowed && !muteSynthFallback && droneVolume > 0.01) {
       const ostFadeIn = Math.min(0.22, duration * 0.25);
       const ostHoldEnd = Math.max(ctxStart + ostFadeIn, ctxStart + duration - tailFadeDur);
       const ostinatoBus = ctx.createGain();
@@ -2247,7 +2587,6 @@
       ostinatoBus.gain.setValueAtTime(droneVolume * 0.9, ostHoldEnd);
       ostinatoBus.gain.linearRampToValueAtTime(0.001, ctxStart + duration);
 
-      // Deep, subby dark cinema LPF (strictly <= 220 Hz) — suffocating film-score pulse, zero drum ticks
       const ostLp = ctx.createBiquadFilter();
       ostLp.type = 'lowpass';
       const lpStart = 145 + 70 * Math.max(0, Math.min(1, windowStartSec / totalDur));
@@ -2259,10 +2598,10 @@
       ostinatoBus.connect(ostLp);
       ostLp.connect(duckGain);
 
+      const baseFreq = timeline.clips[0]?.droneFreqHz || 42;
       const bpm = 110;
-      const stepSec = 60 / bpm / 2; // eighth-note pulse (~0.2727s)
-      const rootHz = Math.max(42, Math.min(58, (baseFreq || 42) * 1.15)); // deep dark ~48-55Hz sub root
-      // Minor-key phrygian/thriller 8-step ostinato contour (root, root, b3, root, 4th, root, b2, root)
+      const stepSec = 60 / bpm / 2;
+      const rootHz = Math.max(42, Math.min(58, (baseFreq || 42) * 1.15));
       const ratios = [1.0, 1.0, 1.1892, 1.0, 1.3348, 1.0, 1.0595, 1.0];
       const firstIdx = Math.ceil(windowStartSec / stepSec);
       const lastIdx = Math.floor((windowEndSec - 0.04) / stepSec);
@@ -2272,7 +2611,6 @@
         const localT = gTime - windowStartSec;
         if (localT < 0 || localT >= duration - 0.03) continue;
 
-        // Locate governing beat for tension / silence_vacuum gating
         let activeBeat = null;
         for (let bi = 0; bi < timeline.beats.length; bi++) {
           const it = timeline.beats[bi];
@@ -2297,7 +2635,6 @@
         const noteDur = stepSec * 0.84;
         const t0 = ctxStart + localT;
 
-        // Deep subby dark film-score pulse (smooth triangle/sine body, zero bright ticks)
         const osc = ctx.createOscillator();
         const og = ctx.createGain();
         osc.type = stepInBar % 2 === 0 ? 'triangle' : 'sine';
@@ -2313,7 +2650,7 @@
       }
     }
 
-    // ---- 2. PER-BEAT SFX, MAPPED ELEVENLABS VOICEOVERS & DUCKING / SILENCE-DROP WINDOWS ----
+    // ---- 2. PER-BEAT MOTIVATED FOLEY STEMS / SFX, MAPPED ELEVENLABS VOICEOVERS & DUCKING WINDOWS ----
     const sfxBus = ctx.createGain();
     sfxBus.gain.value = sfxVolume;
     sfxBus.connect(comp);
@@ -2331,20 +2668,16 @@
       const localBeatStart = Math.max(0, bStart - windowStartSec);
       const localBeatEnd = Math.min(duration, bEnd - windowStartSec);
 
-      // Beat-level audioMode: silence_vacuum (dead air; only add 1Hz timer pulse when stopwatch overlay is active!)
       if (proMix && item.beat.audioMode === 'silence_vacuum' && localBeatEnd > localBeatStart + 0.05) {
         silenceVacuums.push([localBeatStart, localBeatEnd]);
 
-        if (item.beat.overlay) {
-          // Faint crisp 1Hz timer / heartbeat monitor pulse inside stopwatch silence vacuum
+        if (item.beat.overlay && !muteSynthFallback) {
           const vacStartGlobal = Math.max(bStart, windowStartSec);
           const vacEndGlobal = Math.min(bEnd, windowEndSec);
           const firstTickOffset = Math.ceil(Math.max(0, vacStartGlobal - bStart));
           for (let sec = firstTickOffset; bStart + sec < vacEndGlobal - 0.05; sec += 1.0) {
             const hitLocal = (bStart + sec) - windowStartSec;
             const ht = ctxStart + hitLocal;
-
-            // Subtle muted sub-heartbeat thump
             const hb = ctx.createOscillator();
             const hbg = ctx.createGain();
             hb.type = 'sine';
@@ -2356,7 +2689,6 @@
             hb.connect(hbg); hbg.connect(sfxBus);
             hb.start(ht); hb.stop(ht + 0.14);
 
-            // Crisp faint 1Hz ECG/stopwatch micro-blip
             const pip = ctx.createOscillator();
             const pipg = ctx.createGain();
             pip.type = 'sine';
@@ -2372,40 +2704,73 @@
         hushDrops.push([localBeatStart, localBeatEnd]);
       }
 
-      const sfxTimeGlobal = bStart + (item.beat.sfxOffsetSec || 0);
-      if (sfxTimeGlobal >= windowStartSec - 0.02 && sfxTimeGlobal < windowEndSec) {
-        const localHit = Math.max(0, sfxTimeGlobal - windowStartSec);
-        triggerSfx(ctx, sfxBus, noiseBuf, item.beat.sfx, ctxStart + localHit, item.dur);
+      // v8.0 Director 08B Motivated Foley Cues (plays REAL stem if present, else clean fallbackSfx; quiet beats play NOTHING!)
+      const hasBeatFoleyList = Array.isArray(item.beat.foleyCues) && item.beat.foleyCues.length > 0;
+      const hasD8bEpisode = !!(soundDesign && Array.isArray(soundDesign.foleyCues));
+      let hasManualTick = false;
 
-        // Schedule 0.24s vacuum silence-drop right before major scare stingers!
-        const isMajorScare = item.beat.sfx === 'sting' || item.beat.sfx === 'glass_slam'
-          || item.beat.sfx === 'door_bash_chain' || item.beat.sfx === 'bolt_cutter_snap'
-          || (item.beat.sfx === 'bang' && (item.beat.shake || 0) >= 10);
-        if (proMix && isMajorScare && localHit > 0.28) {
-          silenceDrops.push([Math.max(0, localHit - 0.24), Math.max(0.02, localHit - 0.01)]);
+      if (hasBeatFoleyList) {
+        for (const fc of item.beat.foleyCues) {
+          if (fc.fallbackSfx === 'countdown_tick') hasManualTick = true;
+          const hitGlobal = bStart + (Number(fc.offsetSec) || 0);
+          if (hitGlobal >= windowStartSec - 0.02 && hitGlobal < windowEndSec) {
+            const localHit = Math.max(0, hitGlobal - windowStartSec);
+            const hitTime = ctxStart + localHit;
+            const stemBuf = soundStemMap && soundStemMap.get(fc.id);
+            if (stemBuf) {
+              const src = ctx.createBufferSource();
+              src.buffer = stemBuf;
+              const cg = ctx.createGain();
+              cg.gain.value = Number(fc.gain ?? 0.88);
+              src.connect(cg);
+              cg.connect(sfxBus);
+              const maxDur = Math.min(stemBuf.duration, Math.max(0.25, windowEndSec - hitGlobal));
+              src.start(hitTime, 0, maxDur);
+            } else if (!muteSynthFallback && fc.fallbackSfx && fc.fallbackSfx !== 'none') {
+              triggerSfx(ctx, sfxBus, noiseBuf, fc.fallbackSfx, hitTime, Math.max(0.4, item.dur - (Number(fc.offsetSec) || 0)));
+            }
+            const fb = fc.fallbackSfx || '';
+            if (proMix && (fb === 'sting' || fb === 'glass_slam' || fb === 'door_bash_chain' || fb === 'bolt_cutter_snap') && localHit > 0.34) {
+              silenceDrops.push([Math.max(0, localHit - 0.30), Math.max(0.02, localHit - 0.01)]);
+            }
+          }
         }
-      }
+      } else if (!hasD8bEpisode) {
+        // Legacy Schema v2/v3/v4 beat SFX scheduling (unchanged for existing stories)
+        const sfxTimeGlobal = bStart + (item.beat.sfxOffsetSec || 0);
+        if (!muteSynthFallback && sfxTimeGlobal >= windowStartSec - 0.02 && sfxTimeGlobal < windowEndSec) {
+          const localHit = Math.max(0, sfxTimeGlobal - windowStartSec);
+          triggerSfx(ctx, sfxBus, noiseBuf, item.beat.sfx, ctxStart + localHit, item.dur);
 
-      // Secondary timed kinetic action SFX (`beat.actionSfx: [{ sfx, offsetSec }]`)
-      const hasManualTick = (item.beat.sfx === 'countdown_tick')
-        || (Array.isArray(item.beat.actionSfx) && item.beat.actionSfx.some(a => a && a.sfx === 'countdown_tick'));
-      if (Array.isArray(item.beat.actionSfx)) {
-        for (const asfx of item.beat.actionSfx) {
-          const atGlobal = bStart + (Number(asfx.offsetSec) || 0);
-          if (atGlobal >= windowStartSec - 0.02 && atGlobal < windowEndSec) {
-            const localHit = Math.max(0, atGlobal - windowStartSec);
-            triggerSfx(ctx, sfxBus, noiseBuf, asfx.sfx, ctxStart + localHit, Math.max(0.4, item.dur - (Number(asfx.offsetSec) || 0)));
-            if (proMix && (asfx.sfx === 'sting' || asfx.sfx === 'glass_slam' || asfx.sfx === 'door_bash_chain' || asfx.sfx === 'bolt_cutter_snap') && localHit > 0.26) {
-              silenceDrops.push([Math.max(0, localHit - 0.22), Math.max(0.02, localHit - 0.01)]);
+          const isMajorScare = item.beat.sfx === 'sting' || item.beat.sfx === 'glass_slam'
+            || item.beat.sfx === 'door_bash_chain' || item.beat.sfx === 'bolt_cutter_snap'
+            || (item.beat.sfx === 'bang' && (item.beat.shake || 0) >= 10);
+          if (proMix && isMajorScare && localHit > 0.28) {
+            silenceDrops.push([Math.max(0, localHit - 0.24), Math.max(0.02, localHit - 0.01)]);
+          }
+        }
+
+        hasManualTick = (item.beat.sfx === 'countdown_tick')
+          || (Array.isArray(item.beat.actionSfx) && item.beat.actionSfx.some(a => a && a.sfx === 'countdown_tick'));
+        if (!muteSynthFallback && Array.isArray(item.beat.actionSfx)) {
+          for (const asfx of item.beat.actionSfx) {
+            const atGlobal = bStart + (Number(asfx.offsetSec) || 0);
+            if (atGlobal >= windowStartSec - 0.02 && atGlobal < windowEndSec) {
+              const localHit = Math.max(0, atGlobal - windowStartSec);
+              triggerSfx(ctx, sfxBus, noiseBuf, asfx.sfx, ctxStart + localHit, Math.max(0.4, item.dur - (Number(asfx.offsetSec) || 0)));
+              if (proMix && (asfx.sfx === 'sting' || asfx.sfx === 'glass_slam' || asfx.sfx === 'door_bash_chain' || asfx.sfx === 'bolt_cutter_snap') && localHit > 0.26) {
+                silenceDrops.push([Math.max(0, localHit - 0.22), Math.max(0.02, localHit - 0.01)]);
+              }
             }
           }
         }
       }
 
-      // Auto-trigger exact 1.0s countdown ticks (5, 4, 3, 2, 1) + low tension swell + booming "0" slam with ~0.95s reverb tail!
+      // Auto-trigger exact 1.0s countdown ticks (5..1) + swell + "0" slam (skipped if user supplied a real stem on the dilemma cue!)
       const ovList = Array.isArray(item.beat.overlay) ? item.beat.overlay : (item.beat.overlay ? [item.beat.overlay] : []);
       const cdOv = ovList.find(o => o && o.type === 'dilemma_countdown');
-      if (cdOv) {
+      const hasRealCountdownStem = hasBeatFoleyList && item.beat.foleyCues.some(fc => soundStemMap && soundStemMap.get(fc.id));
+      if (cdOv && !hasRealCountdownStem && !muteSynthFallback) {
         const countSec = Number(cdOv.seconds || 5);
         const offsets = [];
         for (let k = (hasManualTick ? 1 : 0); k < countSec; k++) offsets.push(k * 1.0);
@@ -2417,7 +2782,6 @@
           }
         });
 
-        // Rising dark low-end tension swell leading cleanly into the "0" slam
         const zeroAt = Math.min(bEnd - 0.25, bStart + countSec);
         const swellStartG = Math.max(bStart, zeroAt - 2.0);
         const swellEndG = Math.max(swellStartG + 0.2, zeroAt - 0.04);
@@ -2439,7 +2803,6 @@
           osc.start(s0); osc.stop(s0 + sDur + 0.04);
         }
 
-        // Sharp heavy blackout slam right on "0" (leaving ~0.95s resonant tail before cut/loop!)
         if (zeroAt > bStart && zeroAt >= windowStartSec && zeroAt < windowEndSec) {
           const slamT = ctxStart + (zeroAt - windowStartSec);
           triggerSfx(ctx, sfxBus, noiseBuf, 'bang', slamT, 0.45);

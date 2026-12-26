@@ -7,11 +7,12 @@ To prevent single-prompt collapse (repetitive angles, flat scripts, or mismatche
 2. **Director 02 — Character (`02_cast_bible.json`):** Design *No, I'm not a Human* gaunt 3D silhouettes, high-contrast coat colors, signature props, and voice personas.
 3. **Director 03 — Set & Prop (`03_set_bible.json`):** Choose composable 3D environments (`vehicle_cabin`, `alley_street`, `store_aisle`, `corridor`, etc.), weather, diegetic signage, and macro cutaway objects.
 4. **Director 04 — Script (`04_script.json`):** Write `6 × 10.0s` clips (`18` beats, `≤14` words/beat, action-cuing sentences).
-5. **Director 05 — Camera & Kinetic Action (`05_camera_action.json`):** Choreograph unique `cameraMove`s, timed multi-event `actions[]`, and mid-beat 3D `cutaway`s so something shifts every `1.0–1.5s`.
+5. **Director 05 — Camera & Shot Discipline (`05_camera_action.json`):** Choreograph unique `cameraMove`s, timed multi-event `actions[]`, and genuine multi-angle `cutaway`s/`shots[]` (**NEVER dummy same-scene `shots[]` that reset & double-zoom**; single-owner zoom on photoreal `shift_*` plates).
 6. **Director 06 — Lighting & Dread (`06_lighting.json`):** Sculpt lighting preset progression (`moonlit_fog` → `bus_cabin_amber` → `emergency_red` → `ir_nightvision` → `pitch_flashlight`), claustrophobia compression, shakes, and flashes.
 7. **Director 07 — Voice (`07_voice_sheet.json`):** Add ElevenLabs v3 delivery notes, stability/style sliders, and spatial DSP filters (`door_muffle`, `pipe_echo`, `telephone`, `bluetooth_tinny`).
-8. **Director 08 — Sound & Foley (`08_audio.json`):** Score descending `droneFreqHz`, live ECG `pulse`, primary `sfx`, and action-synced `actionSfx[]`.
-9. **Director 09 — Critic & QA (`merge_directors.py` + `09_critic_qa_director.md`):** Compile layers, enforce strict anti-repetition & kinetic-action audits, emit standalone 10s clips + ElevenLabs lines, and write `09_qa_report.json`.
+8. **Director 08A — Atmosphere & Ambience (`08a_ambience.json`):** Design continuous crossfaded room-tone beds (`beds[]` with ElevenLabs `/v1/sound-generation` prompts), `ostinatoEnabled: false` restraint for photoreal horror, and `silence_vacuum`/`hush_drop` windows.
+9. **Director 08B — Diegetic Foley & SFX (`08b_foley_sfx.json`):** Author strictly motivated on-screen physical SFX (`cues[]` with `motivation` + ElevenLabs foley prompts); quiet observation beats use `sfx: "none"` (zero random synthetic beeps!). *(Legacy `08_audio.json` remains backward-compatible.)*
+10. **Director 09 — Critic & QA (`merge_directors.py` + `09_critic_qa_director.md`):** Compile layers, enforce strict anti-repetition, zero same-scene zoom-reset audits, emit clips + voice/audio manifests, and write `09_qa_report.json`.
 
 ## Compile & Embed Commands (Windows)
 ```powershell
