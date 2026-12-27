@@ -188,7 +188,7 @@ CLIPS = [
           "shift_gas_staff_door", {"preset": "handle_rattle"},
           pulse=138, hi="#FF6B6B", cam="snap_zoom_scare", env="gas_stockroom",
           preset="emergency_red", shake=4,
-          hud_counters=HUD_WAIT3H, hud_right={"top": "STOCKROOM", "value": "TURNING", "tone": "danger"}),
+          hud_counters=HUD_WAIT3H, hud_right={"top": "HANDLE", "value": "TURNING", "tone": "danger"}),
 
         B("gs_b14a", 2.4, "The steel stockroom door creaks open.",
           "shift_gas_door_ajar", {},
@@ -196,7 +196,7 @@ CLIPS = [
           preset="emergency_red", shake=2, dread=True,
           hud_counters=HUD_AJAR, hud_right={"top": "STOCKROOM", "value": "CREAKING", "tone": "danger"}),
 
-        B("gs_b14b", 3.5, "Thanks for locking the front door.",
+        B("gs_b14b", 3.5, "\"Thanks for locking the front door.\"",
           "shift_gas_door_open", {},
           pulse=142, hi="#FF6B6B", speaker="intruder", speaker_tag="",
           cam="snap_zoom_scare", env="gas_stockroom", preset="emergency_red", shake=6,
@@ -260,10 +260,10 @@ AMBIENCE_08A = {
             "id": "amb_gas_ext_rain",
             "fromBeat": "gs_b03",
             "toBeat": "gs_b03",
-            "tailOverlapSec": 0.95,
+            "tailOverlapSec": 1.15,
             "gain": 0.40,
             "fadeInSec": 0.25,
-            "fadeOutSec": 1.05,
+            "fadeOutSec": 1.25,
             "loop": True,
             "fallbackPreset": "rain_exterior",
             "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music"
@@ -272,9 +272,9 @@ AMBIENCE_08A = {
             "id": "amb_gas_interior_3am",
             "fromBeat": "gs_b04",
             "toBeat": "gs_b14b",
-            "leadInSec": 0.35,
+            "leadInSec": 0.55,
             "gain": 0.44,
-            "fadeInSec": 0.75,
+            "fadeInSec": 0.90,
             "fadeOutSec": 0.70,
             "loop": True,
             "fallbackPreset": "gas_station_interior",
@@ -298,7 +298,7 @@ AMBIENCE_08A = {
 }
 
 # ---- DIRECTOR 08B: DIEGETIC FOLEY & MOTIVATED SFX ----
-# Quiet observation beats (gs_b04, gs_b06, gs_b10) stay cleanly uncrowded — every cue matches physical screen action!
+# Quiet observation beats (gs_b04, gs_b10) stay cleanly uncrowded — every cue matches physical screen action!
 FOLEY_08B = {
     "schemaVersion": "8.0",
     "cues": [
@@ -353,14 +353,24 @@ FOLEY_08B = {
             "soundPrompt": "Restrained A24 dark sub-bass realization drop sinking slowly from 65Hz to 28Hz under quiet convenience store room air, eerie dread, no screech"
         },
         {
+            "id": "sfx_gs_b06_aisle_flicker",
+            "beatId": "gs_b06",
+            "offsetSec": 1.06,
+            "durationSec": 0.65,
+            "gain": 0.56,
+            "fallbackSfx": "fluorescent_flicker",
+            "motivation": "Overhead snack aisle fluorescent light tube flickering briefly mid-walk",
+            "soundPrompt": "Brief realistic convenience store ceiling fluorescent tube starter sputter tick and subtle dim hum, quiet dry interior foley"
+        },
+        {
             "id": "sfx_gs_b07_fluorescent_buzz",
             "beatId": "gs_b07",
-            "offsetSec": 0.15,
+            "offsetSec": 0.10,
             "durationSec": 2.0,
-            "gain": 0.76,
+            "gain": 0.64,
             "fallbackSfx": "fluorescent_flicker",
-            "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
-            "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler"
+            "motivation": "Overhead store fluorescent ballast buzzing softly over cold beverage cooler hum",
+            "soundPrompt": "Realistic soft overhead fluorescent tube electrical hum and gentle starter tick over cold walk-in beverage cooler compressor drone inside an empty gas station"
         },
         {
             "id": "sfx_gs_b08_motion_chime",

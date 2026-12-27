@@ -624,43 +624,46 @@
       }
 
       case 'fluorescent_flicker': {
-        // Unmistakable overhead 60Hz/120Hz store fluorescent ballast hum + brief realistic starter sputter-flicker
-        const dur = Math.min(2.2, Math.max(1.2, beatDur || 1.9));
+        // Warm, subtle overhead 60Hz/120Hz store ballast hum + crisp short starter sputter ticks (ZERO harsh electric-shaver buzz!)
+        const dur = Math.min(2.1, Math.max(0.55, beatDur || 1.8));
+        const fi = Math.min(0.32, dur * 0.30);
+        const fo = Math.min(0.38, dur * 0.35);
         const bus = ctx.createGain();
         bus.gain.setValueAtTime(0.001, t);
-        bus.gain.linearRampToValueAtTime(1.0, t + 0.08);
-        bus.gain.setValueAtTime(1.0, t + dur - 0.16);
+        bus.gain.linearRampToValueAtTime(1.0, t + fi);
+        bus.gain.setValueAtTime(1.0, Math.max(t + fi, t + dur - fo));
         bus.gain.linearRampToValueAtTime(0.001, t + dur);
         bus.connect(dest);
 
         const lp = ctx.createBiquadFilter();
-        lp.type = 'lowpass'; lp.frequency.value = 540;
+        lp.type = 'lowpass'; lp.frequency.value = 240; lp.Q.value = 0.7;
         lp.connect(bus);
 
-        for (const [type, hz, amp] of [['sine', 60, 0.14], ['triangle', 120, 0.16], ['sawtooth', 240, 0.055]]) {
+        for (const [hz, amp] of [[60, 0.068], [120, 0.042]]) {
           const osc = ctx.createOscillator();
           const og = ctx.createGain();
-          osc.type = type;
+          osc.type = 'sine';
           osc.frequency.value = hz;
           og.gain.value = amp;
           osc.connect(og); og.connect(lp);
           osc.start(t); osc.stop(t + dur + 0.04);
         }
 
-        // Authentic starter tube sputter-crackle flickers at +0.34s, +0.44s, and +1.08s
-        for (const off of [0.34, 0.44, 1.08]) {
-          if (off >= dur - 0.1) continue;
+        // Brief realistic electrical fluorescent starter micro-ticks synced to tube dim
+        const tickOffsets = dur < 0.9 ? [0.06, 0.24] : [0.32, 0.43, 1.08];
+        for (const off of tickOffsets) {
+          if (off >= dur - 0.08) continue;
           const ft = t + off;
           const sp = ctx.createBufferSource();
           sp.buffer = noiseBuf;
           const bp = ctx.createBiquadFilter();
-          bp.type = 'bandpass'; bp.frequency.value = 2850; bp.Q.value = 2.6;
+          bp.type = 'bandpass'; bp.frequency.value = 3600; bp.Q.value = 3.2;
           const sg = ctx.createGain();
           sg.gain.setValueAtTime(0.001, ft);
-          sg.gain.linearRampToValueAtTime(0.19, ft + 0.006);
-          sg.gain.exponentialRampToValueAtTime(0.001, ft + 0.075);
+          sg.gain.linearRampToValueAtTime(0.11, ft + 0.004);
+          sg.gain.exponentialRampToValueAtTime(0.001, ft + 0.026);
           sp.connect(bp); bp.connect(sg); sg.connect(dest);
-          sp.start(ft); sp.stop(ft + 0.09);
+          sp.start(ft); sp.stop(ft + 0.036);
         }
         break;
       }
@@ -1956,83 +1959,75 @@
       }
 
       case 'metal_hinge_creak': {
-        // Sharp, unmistakably audible chilling rusty steel backroom door hinge creak (dual metallic modal formants + stick-slip scrape + hollow steel frame weight!)
-        const dur = Math.min(1.85, Math.max(1.1, (beatDur || 2.2) * 0.78));
+        // Dry, gritty, ominous heavy steel stockroom door hinge groan (filtered metallic friction noise + hollow steel slab weight — ZERO warbly sawtooth vibrato!)
+        const dur = Math.min(1.80, Math.max(1.05, (beatDur || 2.1) * 0.76));
         const masterG = ctx.createGain();
         masterG.gain.setValueAtTime(0.001, t);
-        masterG.gain.linearRampToValueAtTime(1.0, t + 0.06);
-        masterG.gain.setValueAtTime(1.0, t + dur * 0.80);
+        masterG.gain.linearRampToValueAtTime(0.95, t + 0.14);
+        // Natural two-stage heavy steel door push (initial heave -> brief catch -> slower final drag)
+        masterG.gain.linearRampToValueAtTime(0.82, t + dur * 0.44);
+        masterG.gain.linearRampToValueAtTime(0.28, t + dur * 0.54);
+        masterG.gain.linearRampToValueAtTime(0.92, t + dur * 0.72);
         masterG.gain.exponentialRampToValueAtTime(0.001, t + dur);
         masterG.connect(dest);
 
-        // Formant 1 (560 -> 960 -> 630 Hz) + Formant 2 (1180 -> 1780 -> 1120 Hz) — crisp metallic hinge bite!
-        const bp1 = ctx.createBiquadFilter();
-        bp1.type = 'bandpass';
-        bp1.frequency.setValueAtTime(560, t);
-        bp1.frequency.linearRampToValueAtTime(960, t + dur * 0.46);
-        bp1.frequency.linearRampToValueAtTime(630, t + dur);
-        bp1.Q.value = 4.2;
-        bp1.connect(masterG);
+        // 1. Primary dry rusty iron knuckle friction scrape (pure band-limited noise, slow monotonic tension drag 380 -> 510 -> 340 Hz)
+        const scrape = ctx.createBufferSource();
+        scrape.buffer = noiseBuf; scrape.loop = true;
+        const sBp = ctx.createBiquadFilter();
+        sBp.type = 'bandpass';
+        sBp.frequency.setValueAtTime(380, t);
+        sBp.frequency.linearRampToValueAtTime(510, t + dur * 0.45);
+        sBp.frequency.linearRampToValueAtTime(440, t + dur * 0.65);
+        sBp.frequency.linearRampToValueAtTime(320, t + dur);
+        sBp.Q.value = 3.2;
+        const sLp = ctx.createBiquadFilter();
+        sLp.type = 'lowpass'; sLp.frequency.value = 980;
+        const sG = ctx.createGain();
+        sG.gain.value = 0.48;
+        scrape.connect(sBp); sBp.connect(sLp); sLp.connect(sG); sG.connect(masterG);
+        scrape.start(t); scrape.stop(t + dur + 0.04);
 
-        const bp2 = ctx.createBiquadFilter();
-        bp2.type = 'bandpass';
-        bp2.frequency.setValueAtTime(1180, t);
-        bp2.frequency.linearRampToValueAtTime(1780, t + dur * 0.52);
-        bp2.frequency.linearRampToValueAtTime(1120, t + dur);
-        bp2.Q.value = 5.0;
-        bp2.connect(masterG);
+        // 2. Dry high-grit steel pin whisper (filtered friction noise ONLY, zero oscillator vibrato!)
+        const grit = ctx.createBufferSource();
+        grit.buffer = noiseBuf; grit.loop = true;
+        const gBp = ctx.createBiquadFilter();
+        gBp.type = 'bandpass';
+        gBp.frequency.setValueAtTime(840, t);
+        gBp.frequency.linearRampToValueAtTime(1060, t + dur * 0.48);
+        gBp.frequency.linearRampToValueAtTime(760, t + dur);
+        gBp.Q.value = 6.2;
+        const gG = ctx.createGain();
+        gG.gain.setValueAtTime(0.001, t);
+        gG.gain.linearRampToValueAtTime(0.24, t + dur * 0.22);
+        gG.gain.linearRampToValueAtTime(0.10, t + dur * 0.54);
+        gG.gain.linearRampToValueAtTime(0.26, t + dur * 0.74);
+        gG.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        grit.connect(gBp); gBp.connect(gG); gG.connect(masterG);
+        grit.start(t); grit.stop(t + dur + 0.04);
 
-        // Irregular rusty stick-slip impulse train (clearly tactile steel squeal!)
-        const pulses = 18;
-        for (let i = 0; i < pulses; i++) {
-          const frac = i / pulses;
-          const pt = t + frac * dur * 0.90;
-          const baseHz = 540 + Math.sin(frac * Math.PI) * 380 + ((i % 3) - 1) * 55;
-          const osc = ctx.createOscillator();
-          const og = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(baseHz, pt);
-          osc.frequency.linearRampToValueAtTime(baseHz * 0.92, pt + 0.085);
-          const envAmp = 0.34 * Math.sin(Math.min(1, frac * 1.08 + 0.06) * Math.PI) * (0.72 + 0.28 * ((i * 5) % 3) / 2);
-          og.gain.setValueAtTime(0.001, pt);
-          og.gain.linearRampToValueAtTime(Math.max(0.08, envAmp), pt + 0.014);
-          og.gain.exponentialRampToValueAtTime(0.001, pt + 0.11);
-          osc.connect(og);
-          og.connect(bp1);
-          og.connect(bp2);
-          osc.start(pt); osc.stop(pt + 0.12);
-        }
+        // 3. Heavy hollow steel door-frame & floor-sweep structural groan (dark low-passed friction + 68->48Hz door mass)
+        const bodyN = ctx.createBufferSource();
+        bodyN.buffer = noiseBuf; bodyN.loop = true;
+        const bLp = ctx.createBiquadFilter();
+        bLp.type = 'lowpass'; bLp.frequency.value = 240; bLp.Q.value = 1.6;
+        const bG = ctx.createGain();
+        bG.gain.value = 0.34;
+        bodyN.connect(bLp); bLp.connect(bG); bG.connect(masterG);
+        bodyN.start(t); bodyN.stop(t + dur + 0.04);
 
-        // Continuous bowed rusty steel groan + hollow door-frame resonance underneath
-        const groan = ctx.createOscillator();
-        const gLp = ctx.createBiquadFilter();
-        const gg = ctx.createGain();
-        groan.type = 'sawtooth';
-        groan.frequency.setValueAtTime(145, t);
-        groan.frequency.linearRampToValueAtTime(188, t + dur * 0.50);
-        groan.frequency.linearRampToValueAtTime(128, t + dur);
-        gLp.type = 'bandpass'; gLp.frequency.value = 260; gLp.Q.value = 2.6;
-        gg.gain.setValueAtTime(0.001, t);
-        gg.gain.linearRampToValueAtTime(0.24, t + dur * 0.25);
-        gg.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        groan.connect(gLp); gLp.connect(gg); gg.connect(masterG);
-        groan.start(t); groan.stop(t + dur + 0.04);
-
-        // Gritty metallic scraped-iron noise layer
-        const n = ctx.createBufferSource();
-        n.buffer = noiseBuf;
-        const nbp = ctx.createBiquadFilter();
-        nbp.type = 'bandpass';
-        nbp.frequency.setValueAtTime(860, t);
-        nbp.frequency.linearRampToValueAtTime(1420, t + dur * 0.55);
-        nbp.frequency.linearRampToValueAtTime(740, t + dur);
-        nbp.Q.value = 3.8;
-        const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.001, t);
-        ng.gain.linearRampToValueAtTime(0.28, t + dur * 0.30);
-        ng.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        n.connect(nbp); nbp.connect(ng); ng.connect(masterG);
-        n.start(t); n.stop(t + dur + 0.04);
+        const weight = ctx.createOscillator();
+        const wLp = ctx.createBiquadFilter();
+        const wG = ctx.createGain();
+        weight.type = 'triangle';
+        weight.frequency.setValueAtTime(74, t);
+        weight.frequency.linearRampToValueAtTime(52, t + dur);
+        wLp.type = 'lowpass'; wLp.frequency.value = 135;
+        wG.gain.setValueAtTime(0.001, t);
+        wG.gain.linearRampToValueAtTime(0.22, t + 0.20);
+        wG.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        weight.connect(wLp); wLp.connect(wG); wG.connect(masterG);
+        weight.start(t); weight.stop(t + dur + 0.04);
         break;
       }
 
@@ -2172,8 +2167,8 @@
   function scheduleFallbackAmbienceBed(ctx, dest, noiseBuf, preset, t0, t1, gainVal, fadeIn, fadeOut) {
     const dur = Math.max(0.05, t1 - t0);
     const bus = ctx.createGain();
-    const fi = Math.min(fadeIn, dur * 0.4);
-    const fo = Math.min(fadeOut, dur * 0.4);
+    const fi = Math.min(fadeIn, dur * 0.45);
+    const fo = Math.min(fadeOut, dur * 0.45);
     bus.gain.setValueAtTime(0.0008, t0);
     bus.gain.linearRampToValueAtTime(Math.max(0.001, gainVal), t0 + Math.max(0.02, fi));
     bus.gain.setValueAtTime(Math.max(0.001, gainVal), Math.max(t0 + fi, t1 - fo));
@@ -2183,13 +2178,18 @@
     if (preset === 'rain_exterior') {
       const n = ctx.createBufferSource();
       n.buffer = noiseBuf; n.loop = true;
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1850; lp.Q.value = 0.6;
-      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 220;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.6;
+      // Smoothly muffle rain cutoff (1850Hz -> 720Hz) during fadeOut so cutting indoors sounds like closing heavy glass doors!
+      const muffleStart = Math.max(t0 + fi, t1 - fo);
+      lp.frequency.setValueAtTime(1850, t0);
+      lp.frequency.setValueAtTime(1850, muffleStart);
+      lp.frequency.exponentialRampToValueAtTime(720, t1);
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 210;
       const g = ctx.createGain(); g.gain.value = 0.24;
       n.connect(hp); hp.connect(lp); lp.connect(g); g.connect(bus);
       n.start(t0); n.stop(t1 + 0.04);
     } else if (preset === 'gas_station_interior') {
-      // Rich 3am gas station interior: 60Hz/120Hz overhead fluorescent hum + 58Hz walk-in cooler compressor + muffled rain behind glass + creeping low sub-tension swell!
+      // Rich 3am gas station interior: warm 58Hz cooler compressor + gentle 60/120Hz fluorescent hum + muffled rain behind glass + creeping low sub-tension!
       const air = ctx.createBufferSource();
       air.buffer = noiseBuf; air.loop = true;
       const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 0.7;
@@ -2201,19 +2201,19 @@
       const rainIn = ctx.createBufferSource();
       rainIn.buffer = noiseBuf; rainIn.loop = true;
       const rHp = ctx.createBiquadFilter(); rHp.type = 'highpass'; rHp.frequency.value = 190;
-      const rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 760; rLp.Q.value = 0.65;
-      const rG = ctx.createGain(); rG.gain.value = 0.16;
+      const rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 740; rLp.Q.value = 0.65;
+      const rG = ctx.createGain(); rG.gain.value = 0.17;
       rainIn.connect(rHp); rHp.connect(rLp); rLp.connect(rG); rG.connect(bus);
       rainIn.start(t0); rainIn.stop(t1 + 0.04);
 
-      // Distinct convenience-store cooler compressor (58Hz) + overhead 60Hz/120Hz/240Hz fluorescent ballast buzz
+      // Warm convenience-store cooler compressor (58Hz) + smooth 60Hz/120Hz sine fluorescent hum (ZERO harsh sawtooth buzz!)
       const humLp = ctx.createBiquadFilter();
-      humLp.type = 'lowpass'; humLp.frequency.value = 420;
+      humLp.type = 'lowpass'; humLp.frequency.value = 260;
       humLp.connect(bus);
-      for (const [type, hz, amp] of [['sine', 58, 0.13], ['sine', 60, 0.095], ['triangle', 120, 0.075], ['sawtooth', 240, 0.022]]) {
+      for (const [hz, amp] of [[58, 0.12], [60, 0.08], [120, 0.042]]) {
         const osc = ctx.createOscillator();
         const og = ctx.createGain();
-        osc.type = type;
+        osc.type = 'sine';
         osc.frequency.value = hz;
         og.gain.value = amp;
         osc.connect(og); og.connect(humLp);
@@ -2727,7 +2727,12 @@
               const maxDur = Math.min(stemBuf.duration, Math.max(0.25, windowEndSec - hitGlobal));
               src.start(hitTime, 0, maxDur);
             } else if (!muteSynthFallback && fc.fallbackSfx && fc.fallbackSfx !== 'none') {
-              triggerSfx(ctx, sfxBus, noiseBuf, fc.fallbackSfx, hitTime, Math.max(0.4, item.dur - (Number(fc.offsetSec) || 0)));
+              const fbGain = ctx.createGain();
+              fbGain.gain.value = Math.max(0.05, Math.min(1.2, Number(fc.gain ?? 0.90)));
+              fbGain.connect(sfxBus);
+              const remDur = Math.max(0.4, item.dur - (Number(fc.offsetSec) || 0));
+              const cueDur = (typeof fc.durationSec === 'number' && fc.durationSec > 0) ? Math.min(fc.durationSec, remDur + 0.35) : remDur;
+              triggerSfx(ctx, fbGain, noiseBuf, fc.fallbackSfx, hitTime, cueDur);
             }
             const fb = fc.fallbackSfx || '';
             if (proMix && (fb === 'sting' || fb === 'glass_slam' || fb === 'door_bash_chain' || fb === 'bolt_cutter_snap') && localHit > 0.34) {

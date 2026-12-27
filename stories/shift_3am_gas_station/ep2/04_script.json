@@ -362,7 +362,7 @@
             }
           ],
           "hudRightBadge": {
-            "top": "STOCKROOM",
+            "top": "HANDLE",
             "value": "TURNING",
             "tone": "danger"
           }
@@ -402,7 +402,7 @@
           "speakerTag": "",
           "rule": "",
           "highlightColor": "#FF6B6B",
-          "text": "Thanks for locking the front door.",
+          "text": "\"Thanks for locking the front door.\"",
           "visualNote": "v8.0 shift_gas_door_open",
           "hudCounters": [
             {

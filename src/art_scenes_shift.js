@@ -1726,16 +1726,29 @@
 
   function drawGasDoorAjar(ctx, beat, p, gt) {
     // Pixel-locked v3 olive-gray cinderblock hallway matching gs_b10 & gs_b14b identically — grounded flat linoleum floor + wet black vinyl raincoat cuff gripping ajar steel door!
-    const creakTremor = Math.max(0, 1 - p / 0.40);
+    const creakTremor = Math.max(0, 1 - p / 0.45);
     const proj = drawCoverPlate(ctx, 'gas_staff_door_ajar', {
-      zoom: lerp(1.13, 1.17, easeOutCubic(p)),
+      zoom: lerp(1.13, 1.18, easeOutCubic(p)),
       focusX: 0.52,
       focusY: 0.54,
       panX: Math.sin(gt * 0.8) * 2.0,
-      shakeX: Math.sin(gt * 42) * 2.2 * creakTremor,
+      shakeX: Math.sin(gt * 38) * 1.8 * creakTremor,
       brightness: 1.07,
       contrast: 1.15,
     });
+
+    // Subtle organic shadow creep along the right doorway opening gap (makes the door feel actively opening during the steel hinge groan!)
+    const gapEdge = proj.toCanvas(0.665, 0.24);
+    const gapBot = proj.toCanvas(0.735, 0.82);
+    const creepW = lerp(10, 42, easeInOut(p));
+    ctx.save();
+    const gShade = ctx.createLinearGradient(gapEdge.x - creepW, 0, gapEdge.x + 28, 0);
+    gShade.addColorStop(0, 'rgba(2,4,8,0)');
+    gShade.addColorStop(0.55, `rgba(2,4,8,${(0.28 + 0.24 * p).toFixed(3)})`);
+    gShade.addColorStop(1, 'rgba(2,4,8,0)');
+    ctx.fillStyle = gShade;
+    ctx.fillRect(gapEdge.x - creepW, gapEdge.y, creepW + 28, gapBot.y - gapEdge.y);
+    ctx.restore();
 
     const lamp = proj.toCanvas(0.50, 0.175);
     const pulse = 0.78 + 0.22 * Math.sin(gt * 8.0);
@@ -1750,16 +1763,16 @@
   }
 
   function drawGasDoorOpen(ctx, beat, p, gt) {
-    // Pixel-locked v3 olive-gray cinderblock hallway matching gs_b10 & gs_b14a identically — centered overhead red caged lamp + hooded vinyl raincoat intruder stepping across grounded linoleum threshold!
+    // Pixel-locked v3 olive-gray cinderblock hallway matching gs_b10 & gs_b14a identically — tighter dread push-in as hooded intruder steps into threshold!
     const hitJolt = Math.max(0, 1 - p / 0.16);
     const proj = drawCoverPlate(ctx, 'gas_staff_door_open', {
-      zoom: lerp(1.14, 1.19, easeOutCubic(p)),
-      focusX: 0.52,
-      focusY: 0.54,
+      zoom: lerp(1.18, 1.26, easeOutCubic(p)),
+      focusX: 0.51,
+      focusY: 0.53,
       shakeX: Math.sin(gt * 52) * 6 * hitJolt,
       shakeY: Math.cos(gt * 44) * 3 * hitJolt,
-      brightness: 1.08,
-      contrast: 1.15,
+      brightness: 1.08 + 0.04 * Math.sin(gt * 3.2),
+      contrast: 1.16,
     });
     const lamp = proj.toCanvas(0.50, 0.175);
     const pulse = 0.80 + 0.20 * Math.sin(gt * 11.0);

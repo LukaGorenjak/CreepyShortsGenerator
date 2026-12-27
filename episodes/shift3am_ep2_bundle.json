@@ -267,10 +267,10 @@
             "id": "amb_gas_ext_rain",
             "fromBeat": "gs_b03",
             "toBeat": "gs_b03",
-            "tailOverlapSec": 0.95,
+            "tailOverlapSec": 1.15,
             "gain": 0.4,
             "fadeInSec": 0.25,
-            "fadeOutSec": 1.05,
+            "fadeOutSec": 1.25,
             "loop": true,
             "fallbackPreset": "rain_exterior",
             "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music",
@@ -281,9 +281,9 @@
             "id": "amb_gas_interior_3am",
             "fromBeat": "gs_b04",
             "toBeat": "gs_b14b",
-            "leadInSec": 0.35,
+            "leadInSec": 0.55,
             "gain": 0.44,
-            "fadeInSec": 0.75,
+            "fadeInSec": 0.9,
             "fadeOutSec": 0.7,
             "loop": true,
             "fallbackPreset": "gas_station_interior",
@@ -362,15 +362,26 @@
             "startSec": 9.35
           },
           {
+            "id": "sfx_gs_b06_aisle_flicker",
+            "beatId": "gs_b06",
+            "offsetSec": 1.06,
+            "durationSec": 0.65,
+            "gain": 0.56,
+            "fallbackSfx": "fluorescent_flicker",
+            "motivation": "Overhead snack aisle fluorescent light tube flickering briefly mid-walk",
+            "soundPrompt": "Brief realistic convenience store ceiling fluorescent tube starter sputter tick and subtle dim hum, quiet dry interior foley",
+            "startSec": 12.36
+          },
+          {
             "id": "sfx_gs_b07_fluorescent_buzz",
             "beatId": "gs_b07",
-            "offsetSec": 0.15,
+            "offsetSec": 0.1,
             "durationSec": 2.0,
-            "gain": 0.76,
+            "gain": 0.64,
             "fallbackSfx": "fluorescent_flicker",
-            "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
-            "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler",
-            "startSec": 14.05
+            "motivation": "Overhead store fluorescent ballast buzzing softly over cold beverage cooler hum",
+            "soundPrompt": "Realistic soft overhead fluorescent tube electrical hum and gentle starter tick over cold walk-in beverage cooler compressor drone inside an empty gas station",
+            "startSec": 14.0
           },
           {
             "id": "sfx_gs_b08_motion_chime",
@@ -843,10 +854,10 @@
             "id": "amb_gas_ext_rain",
             "fromBeat": "gs_b03",
             "toBeat": "gs_b03",
-            "tailOverlapSec": 0.95,
+            "tailOverlapSec": 1.15,
             "gain": 0.4,
             "fadeInSec": 0.25,
-            "fadeOutSec": 1.05,
+            "fadeOutSec": 1.25,
             "loop": true,
             "fallbackPreset": "rain_exterior",
             "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music",
@@ -857,9 +868,9 @@
             "id": "amb_gas_interior_3am",
             "fromBeat": "gs_b04",
             "toBeat": "gs_b14b",
-            "leadInSec": 0.35,
+            "leadInSec": 0.55,
             "gain": 0.44,
-            "fadeInSec": 0.75,
+            "fadeInSec": 0.9,
             "fadeOutSec": 0.7,
             "loop": true,
             "fallbackPreset": "gas_station_interior",
@@ -938,15 +949,26 @@
             "startSec": 9.35
           },
           {
+            "id": "sfx_gs_b06_aisle_flicker",
+            "beatId": "gs_b06",
+            "offsetSec": 1.06,
+            "durationSec": 0.65,
+            "gain": 0.56,
+            "fallbackSfx": "fluorescent_flicker",
+            "motivation": "Overhead snack aisle fluorescent light tube flickering briefly mid-walk",
+            "soundPrompt": "Brief realistic convenience store ceiling fluorescent tube starter sputter tick and subtle dim hum, quiet dry interior foley",
+            "startSec": 12.36
+          },
+          {
             "id": "sfx_gs_b07_fluorescent_buzz",
             "beatId": "gs_b07",
-            "offsetSec": 0.15,
+            "offsetSec": 0.1,
             "durationSec": 2.0,
-            "gain": 0.76,
+            "gain": 0.64,
             "fallbackSfx": "fluorescent_flicker",
-            "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
-            "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler",
-            "startSec": 14.05
+            "motivation": "Overhead store fluorescent ballast buzzing softly over cold beverage cooler hum",
+            "soundPrompt": "Realistic soft overhead fluorescent tube electrical hum and gentle starter tick over cold walk-in beverage cooler compressor drone inside an empty gas station",
+            "startSec": 14.0
           },
           {
             "id": "sfx_gs_b08_motion_chime",
@@ -1167,11 +1189,23 @@
             1.0,
             1.0
           ],
-          "sfx": "none",
-          "sfxOffsetSec": 0.0,
+          "sfx": "fluorescent_flicker",
+          "sfxOffsetSec": 1.06,
           "actionSfx": [],
           "pulse": 118,
           "sceneProps": {},
+          "foleyCues": [
+            {
+              "id": "sfx_gs_b06_aisle_flicker",
+              "beatId": "gs_b06",
+              "offsetSec": 1.06,
+              "durationSec": 0.65,
+              "gain": 0.56,
+              "fallbackSfx": "fluorescent_flicker",
+              "motivation": "Overhead snack aisle fluorescent light tube flickering briefly mid-walk",
+              "soundPrompt": "Brief realistic convenience store ceiling fluorescent tube starter sputter tick and subtle dim hum, quiet dry interior foley"
+            }
+          ],
           "hudCounters": [
             {
               "label": "FRONT",
@@ -1238,7 +1272,7 @@
             1.0
           ],
           "sfx": "fluorescent_flicker",
-          "sfxOffsetSec": 0.15,
+          "sfxOffsetSec": 0.1,
           "actionSfx": [],
           "pulse": 118,
           "sceneProps": {},
@@ -1246,12 +1280,12 @@
             {
               "id": "sfx_gs_b07_fluorescent_buzz",
               "beatId": "gs_b07",
-              "offsetSec": 0.15,
+              "offsetSec": 0.1,
               "durationSec": 2.0,
-              "gain": 0.76,
+              "gain": 0.64,
               "fallbackSfx": "fluorescent_flicker",
-              "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
-              "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler"
+              "motivation": "Overhead store fluorescent ballast buzzing softly over cold beverage cooler hum",
+              "soundPrompt": "Realistic soft overhead fluorescent tube electrical hum and gentle starter tick over cold walk-in beverage cooler compressor drone inside an empty gas station"
             }
           ],
           "hudCounters": [
@@ -1383,10 +1417,10 @@
             "id": "amb_gas_ext_rain",
             "fromBeat": "gs_b03",
             "toBeat": "gs_b03",
-            "tailOverlapSec": 0.95,
+            "tailOverlapSec": 1.15,
             "gain": 0.4,
             "fadeInSec": 0.25,
-            "fadeOutSec": 1.05,
+            "fadeOutSec": 1.25,
             "loop": true,
             "fallbackPreset": "rain_exterior",
             "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music",
@@ -1397,9 +1431,9 @@
             "id": "amb_gas_interior_3am",
             "fromBeat": "gs_b04",
             "toBeat": "gs_b14b",
-            "leadInSec": 0.35,
+            "leadInSec": 0.55,
             "gain": 0.44,
-            "fadeInSec": 0.75,
+            "fadeInSec": 0.9,
             "fadeOutSec": 0.7,
             "loop": true,
             "fallbackPreset": "gas_station_interior",
@@ -1478,15 +1512,26 @@
             "startSec": 9.35
           },
           {
+            "id": "sfx_gs_b06_aisle_flicker",
+            "beatId": "gs_b06",
+            "offsetSec": 1.06,
+            "durationSec": 0.65,
+            "gain": 0.56,
+            "fallbackSfx": "fluorescent_flicker",
+            "motivation": "Overhead snack aisle fluorescent light tube flickering briefly mid-walk",
+            "soundPrompt": "Brief realistic convenience store ceiling fluorescent tube starter sputter tick and subtle dim hum, quiet dry interior foley",
+            "startSec": 12.36
+          },
+          {
             "id": "sfx_gs_b07_fluorescent_buzz",
             "beatId": "gs_b07",
-            "offsetSec": 0.15,
+            "offsetSec": 0.1,
             "durationSec": 2.0,
-            "gain": 0.76,
+            "gain": 0.64,
             "fallbackSfx": "fluorescent_flicker",
-            "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
-            "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler",
-            "startSec": 14.05
+            "motivation": "Overhead store fluorescent ballast buzzing softly over cold beverage cooler hum",
+            "soundPrompt": "Realistic soft overhead fluorescent tube electrical hum and gentle starter tick over cold walk-in beverage cooler compressor drone inside an empty gas station",
+            "startSec": 14.0
           },
           {
             "id": "sfx_gs_b08_motion_chime",
@@ -2011,10 +2056,10 @@
             "id": "amb_gas_ext_rain",
             "fromBeat": "gs_b03",
             "toBeat": "gs_b03",
-            "tailOverlapSec": 0.95,
+            "tailOverlapSec": 1.15,
             "gain": 0.4,
             "fadeInSec": 0.25,
-            "fadeOutSec": 1.05,
+            "fadeOutSec": 1.25,
             "loop": true,
             "fallbackPreset": "rain_exterior",
             "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music",
@@ -2025,9 +2070,9 @@
             "id": "amb_gas_interior_3am",
             "fromBeat": "gs_b04",
             "toBeat": "gs_b14b",
-            "leadInSec": 0.35,
+            "leadInSec": 0.55,
             "gain": 0.44,
-            "fadeInSec": 0.75,
+            "fadeInSec": 0.9,
             "fadeOutSec": 0.7,
             "loop": true,
             "fallbackPreset": "gas_station_interior",
@@ -2106,15 +2151,26 @@
             "startSec": 9.35
           },
           {
+            "id": "sfx_gs_b06_aisle_flicker",
+            "beatId": "gs_b06",
+            "offsetSec": 1.06,
+            "durationSec": 0.65,
+            "gain": 0.56,
+            "fallbackSfx": "fluorescent_flicker",
+            "motivation": "Overhead snack aisle fluorescent light tube flickering briefly mid-walk",
+            "soundPrompt": "Brief realistic convenience store ceiling fluorescent tube starter sputter tick and subtle dim hum, quiet dry interior foley",
+            "startSec": 12.36
+          },
+          {
             "id": "sfx_gs_b07_fluorescent_buzz",
             "beatId": "gs_b07",
-            "offsetSec": 0.15,
+            "offsetSec": 0.1,
             "durationSec": 2.0,
-            "gain": 0.76,
+            "gain": 0.64,
             "fallbackSfx": "fluorescent_flicker",
-            "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
-            "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler",
-            "startSec": 14.05
+            "motivation": "Overhead store fluorescent ballast buzzing softly over cold beverage cooler hum",
+            "soundPrompt": "Realistic soft overhead fluorescent tube electrical hum and gentle starter tick over cold walk-in beverage cooler compressor drone inside an empty gas station",
+            "startSec": 14.0
           },
           {
             "id": "sfx_gs_b08_motion_chime",
@@ -2367,7 +2423,7 @@
             }
           ],
           "hudRightBadge": {
-            "top": "STOCKROOM",
+            "top": "HANDLE",
             "value": "TURNING",
             "tone": "danger"
           },
@@ -2467,14 +2523,14 @@
           "speakerTag": "",
           "rule": "",
           "highlightColor": "#FF6B6B",
-          "text": "Thanks for locking the front door.",
+          "text": "\"Thanks for locking the front door.\"",
           "elevenLabsSettings": {
             "stability": 0.54,
             "similarity_boost": 0.8,
             "style": 0.18,
             "speed": 0.9
           },
-          "elevenLabsPromptText": "Thanks for locking the front door.",
+          "elevenLabsPromptText": "\"Thanks for locking the front door.\"",
           "environment": {
             "type": "threshold_peephole",
             "label": "24H Gas Station \u2014 Steel Stockroom Door"
@@ -2664,10 +2720,10 @@
             "id": "amb_gas_ext_rain",
             "fromBeat": "gs_b03",
             "toBeat": "gs_b03",
-            "tailOverlapSec": 0.95,
+            "tailOverlapSec": 1.15,
             "gain": 0.4,
             "fadeInSec": 0.25,
-            "fadeOutSec": 1.05,
+            "fadeOutSec": 1.25,
             "loop": true,
             "fallbackPreset": "rain_exterior",
             "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music",
@@ -2678,9 +2734,9 @@
             "id": "amb_gas_interior_3am",
             "fromBeat": "gs_b04",
             "toBeat": "gs_b14b",
-            "leadInSec": 0.35,
+            "leadInSec": 0.55,
             "gain": 0.44,
-            "fadeInSec": 0.75,
+            "fadeInSec": 0.9,
             "fadeOutSec": 0.7,
             "loop": true,
             "fallbackPreset": "gas_station_interior",
@@ -2759,15 +2815,26 @@
             "startSec": 9.35
           },
           {
+            "id": "sfx_gs_b06_aisle_flicker",
+            "beatId": "gs_b06",
+            "offsetSec": 1.06,
+            "durationSec": 0.65,
+            "gain": 0.56,
+            "fallbackSfx": "fluorescent_flicker",
+            "motivation": "Overhead snack aisle fluorescent light tube flickering briefly mid-walk",
+            "soundPrompt": "Brief realistic convenience store ceiling fluorescent tube starter sputter tick and subtle dim hum, quiet dry interior foley",
+            "startSec": 12.36
+          },
+          {
             "id": "sfx_gs_b07_fluorescent_buzz",
             "beatId": "gs_b07",
-            "offsetSec": 0.15,
+            "offsetSec": 0.1,
             "durationSec": 2.0,
-            "gain": 0.76,
+            "gain": 0.64,
             "fallbackSfx": "fluorescent_flicker",
-            "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
-            "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler",
-            "startSec": 14.05
+            "motivation": "Overhead store fluorescent ballast buzzing softly over cold beverage cooler hum",
+            "soundPrompt": "Realistic soft overhead fluorescent tube electrical hum and gentle starter tick over cold walk-in beverage cooler compressor drone inside an empty gas station",
+            "startSec": 14.0
           },
           {
             "id": "sfx_gs_b08_motion_chime",
@@ -2884,10 +2951,10 @@
         "id": "amb_gas_ext_rain",
         "fromBeat": "gs_b03",
         "toBeat": "gs_b03",
-        "tailOverlapSec": 0.95,
+        "tailOverlapSec": 1.15,
         "gain": 0.4,
         "fadeInSec": 0.25,
-        "fadeOutSec": 1.05,
+        "fadeOutSec": 1.25,
         "loop": true,
         "fallbackPreset": "rain_exterior",
         "soundPrompt": "3 AM steady night rain hitting metal gas station awning and wet asphalt forecourt outside glass entrance doors, distant highway hush, realistic field recording, no music",
@@ -2898,9 +2965,9 @@
         "id": "amb_gas_interior_3am",
         "fromBeat": "gs_b04",
         "toBeat": "gs_b14b",
-        "leadInSec": 0.35,
+        "leadInSec": 0.55,
         "gain": 0.44,
-        "fadeInSec": 0.75,
+        "fadeInSec": 0.9,
         "fadeOutSec": 0.7,
         "loop": true,
         "fallbackPreset": "gas_station_interior",
@@ -2979,15 +3046,26 @@
         "startSec": 9.35
       },
       {
+        "id": "sfx_gs_b06_aisle_flicker",
+        "beatId": "gs_b06",
+        "offsetSec": 1.06,
+        "durationSec": 0.65,
+        "gain": 0.56,
+        "fallbackSfx": "fluorescent_flicker",
+        "motivation": "Overhead snack aisle fluorescent light tube flickering briefly mid-walk",
+        "soundPrompt": "Brief realistic convenience store ceiling fluorescent tube starter sputter tick and subtle dim hum, quiet dry interior foley",
+        "startSec": 12.36
+      },
+      {
         "id": "sfx_gs_b07_fluorescent_buzz",
         "beatId": "gs_b07",
-        "offsetSec": 0.15,
+        "offsetSec": 0.1,
         "durationSec": 2.0,
-        "gain": 0.76,
+        "gain": 0.64,
         "fallbackSfx": "fluorescent_flicker",
-        "motivation": "Overhead store fluorescent ballast buzzing and sputtering over cold beverage cooler hum",
-        "soundPrompt": "Realistic overhead fluorescent tube electrical ballast hum and brief faint starter sputter-flicker inside a quiet tiled convenience store next to a walk-in beverage cooler",
-        "startSec": 14.05
+        "motivation": "Overhead store fluorescent ballast buzzing softly over cold beverage cooler hum",
+        "soundPrompt": "Realistic soft overhead fluorescent tube electrical hum and gentle starter tick over cold walk-in beverage cooler compressor drone inside an empty gas station",
+        "startSec": 14.0
       },
       {
         "id": "sfx_gs_b08_motion_chime",

@@ -311,8 +311,8 @@
       "speed": 0.9
     },
     "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "Thanks for locking the front door.",
-    "text": "Thanks for locking the front door."
+    "elevenLabsPromptText": "\"Thanks for locking the front door.\"",
+    "text": "\"Thanks for locking the front door.\""
   },
   {
     "storyId": "shift3am",
