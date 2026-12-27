@@ -309,8 +309,8 @@ FOLEY_08B = {
             "durationSec": 2.5,
             "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto 24H GAS STATION with a bright ta-ting bling chime",
-            "soundPrompt": "Clean crisp slight mechanical click on each spinning roulette choice decelerating smoothly over 1.6 seconds across 11 choices, zero background whir, landing on the chosen card with an unmistakable bright sparkling two-note casino ta-ting bling bell chime, crisp high-frequency sparkle, clean foley, no music"
+            "motivation": "Casino roulette reel playing warm hollow bongo-drum hand slap / wood-pops across 11 choices over 1.6s and locking onto 24H GAS STATION with a shimmering metallic ta-ting bling bell chime",
+            "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable bright shimmering two-note metallic casino ta-ting bling bell chime, crisp organic foley, no music"
         },
         {
             "id": "sfx_gs_b02_roulette_event",
@@ -319,8 +319,8 @@ FOLEY_08B = {
             "durationSec": 2.5,
             "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock_dark",
-            "motivation": "Second casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto SOMEONE ALREADY INSIDE with a bright ascending double-bling chime",
-            "soundPrompt": "Clean crisp slight tactile click on each spinning roulette choice decelerating over 1.6 seconds across 11 choices, zero muddy whir, locking onto the final choice with an unmistakable higher bright sparkling two-note casino ta-ting bling jackpot bell chime and light warm weight underneath, crisp foley, no music"
+            "motivation": "Second casino roulette reel playing warm hollow bongo-drum hand slap / wood-pops across 11 choices over 1.6s and locking onto SOMEONE ALREADY INSIDE with a shimmering ascending metallic double-bling chime",
+            "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable higher bright shimmering two-note metallic casino ta-ting bling jackpot bell chime, crisp organic foley, no music"
         },
         {
             "id": "sfx_gs_b03_deadbolt",

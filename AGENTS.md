@@ -24,3 +24,4 @@ This repository uses the **`horror-shorts-producer`** skill (`.agents/skills/hor
 ## Living Session Handoff (`HANDOFF.md`)
 - **Session Start:** Read `HANDOFF.md` at the repo root together with `.agents/skills/horror-shorts-producer/references/learned_preferences.md` so you immediately know the current studio version, approved audio/visual baseline, and where we left off.
 - **Session End (Mandatory before every GitHub push / milestone wrap-up):** Update `HANDOFF.md` at the repository root with the latest version/tag, recent changes, confirmed user preferences, and next steps (never store API keys or secrets) so Remote Projects and future sessions pick up cleanly.
+- **Auto-Push Policy:** Always commit, tag when appropriate, and push verified changes to `origin/main` automatically at the end of a task without stopping to ask first.

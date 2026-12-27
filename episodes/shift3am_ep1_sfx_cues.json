@@ -53,10 +53,10 @@
         "beatId": "sh_b01",
         "offsetSec": 0.0,
         "durationSec": 2.5,
-        "gain": 0.88,
+        "gain": 0.96,
         "fallbackSfx": "roulette_spin_lock",
-        "motivation": "Luxury casino roulette reel spinning 1.7s across 15 cards and locking onto FIRE WATCHTOWER",
-        "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.7 seconds with crisp ivory-and-brass flipper peg clicks, landing into a glossy crystalline casino slot-lock bell chime and solid mechanical latch thump, crisp clean foley, no music",
+        "motivation": "Casino roulette reel playing warm hollow bongo-drum hand slap / wood-pops across 11 choices over 1.6s and locking onto FIRE WATCHTOWER with a shimmering metallic ta-ting bling bell chime",
+        "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable bright shimmering two-note metallic casino ta-ting bling bell chime, crisp organic foley, no music",
         "startSec": 0.0
       },
       {
@@ -64,10 +64,10 @@
         "beatId": "sh_b02",
         "offsetSec": 0.0,
         "durationSec": 2.5,
-        "gain": 0.9,
-        "fallbackSfx": "roulette_spin_lock",
-        "motivation": "Second casino roulette reel spinning 1.7s and locking onto THE RADIO USES YOUR VOICE",
-        "soundPrompt": "Addicting luxury Vegas casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.7 seconds with tactile wooden-brass peg clicks, locking cleanly with a glossy casino jackpot bell ping, heavy steel latch clunk, and deep dark thriller sub-bass drop, crisp foley, no music",
+        "gain": 0.96,
+        "fallbackSfx": "roulette_spin_lock_dark",
+        "motivation": "Second casino roulette reel playing warm hollow bongo-drum hand slap / wood-pops across 11 choices over 1.6s and locking onto THE RADIO USES YOUR VOICE with a shimmering ascending metallic double-bling chime",
+        "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable higher bright shimmering two-note metallic casino ta-ting bling jackpot bell chime, crisp organic foley, no music",
         "startSec": 2.5
       },
       {

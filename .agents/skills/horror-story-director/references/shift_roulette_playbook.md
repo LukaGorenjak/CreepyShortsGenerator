@@ -60,8 +60,8 @@
 
 ---
 
-## 4. Audio Design Spec (`v8.0.3`)
-- **`roulette_spin_lock` / `roulette_spin_lock_dark` (`2.5s` each reel, `lockP=0.64`):** Schedules `11` clean, crisp, dry tactile choice clicks synced 1:1 on `1 - (1 - u)^1.9` to every choice passing the spring-flicking yellow pointer (`0.0 .. 1.60s`, zero muddy whir/buzz), landing at `1.60s` (`lockP=0.64`) into an unmistakable **bright two-note `"ta-TING! / BLING!"` casino bell chime** (Spin 1: `B5 → E6+B6+E7`; Spin 2 ascending: `C#6 → F#6+C#7+F#7`, wide open highs with light warm weight underneath).
+## 4. Audio Design Spec (`v8.0.4`)
+- **`roulette_spin_lock` / `roulette_spin_lock_dark` (`2.5s` each reel, `lockP=0.64`):** Schedules `11` warm hollow **bongo-drum hand-slap / wood-pop** hits synced 1:1 on `1 - (1 - u)^1.9` to every choice passing the spring-flicking yellow pointer (`0.0 .. 1.60s`, `375–480 Hz` relaxing membrane pitch-bend + `2.18×` hollow wood shell + `1.45 kHz` palm slap behind a `3600 Hz` LP bus — zero harsh plastic clicks or muddy whir), landing at `1.60s` (`lockP=0.64`) into a shimmering **metallic two-note `"ta-TING! / BLING!"` casino bell chime** (inharmonic `2.756×` bell partials + chorus shimmer; Spin 1: `A5 → E6`, Spin 2 ascending: `B5 → F#6`). Live beat duration (`remDur`) is always used when voices stretch beats.
 - **`radio_squelch`:** Crisp `0.16s` VHF static burst (`1400 Hz` bandpass, `Q=2.2`) + `1180 Hz` tail click.
 - **Location-Locked Ambience:** Continuous subtle night wind bed (filtered noise sweeping `220–420 Hz`, `0.036` gain) for high-altitude watchtower/cell-tower interiors.
 - **Natural Voice Pacing (`v1.17` + `v6.0`):** ElevenLabs native `1.0x` pitch (zero pitch-shifting), `pacingMode: "snappy"` (`voiceDur + 0.09s`, floor `0.85s`).

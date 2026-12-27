@@ -1746,7 +1746,7 @@
 
       case 'roulette_spin_lock':
       case 'roulette_spin_lock_dark': {
-        // Crisp per-choice roulette clicks + unmistakable bright two-note "ta-TING! / BLING!" casino lock-in chime
+        // Warm hollow bongo-drum clap/slap pops per choice + shimmering metallic two-note "ta-TING! / BLING!" lock-in chime
         // Synced 1:1 to drawRouletteSpin (lockP=0.64, 11 card strides, ease power 1.9)
         const isSpin2 = sfx === 'roulette_spin_lock_dark';
         const dur = Math.max(1.2, beatDur || 2.5);
@@ -1755,143 +1755,152 @@
         const spinDur = lockP * dur;
         const lt = t + Math.min(dur - 0.18, spinDur);
 
-        // 1. 11 clean, crisp, dry tactile clicks on each choice passing the center pointer (zero muddy whir/buzz)
+        // Shared warm bongo bus (lowpass 3600 Hz, Q=0.7) for thick, woody, organic drum slaps — zero harsh tinny hiss!
+        const bongoBus = ctx.createBiquadFilter();
+        bongoBus.type = 'lowpass';
+        bongoBus.frequency.value = 3600;
+        bongoBus.Q.value = 0.7;
+        bongoBus.connect(dest);
+
+        // 1. 11 warm hollow bongo-drum slap/pop hits synced 1:1 to each choice passing the center pointer
         for (let ci = 0; ci < totalStrides; ci++) {
           const targetFrac = (ci + 0.5) / totalStrides;
           const u = 1 - Math.pow(Math.max(0.0001, 1 - targetFrac), 1 / 1.9);
           const ct = t + u * spinDur;
           const prog = ci / Math.max(1, totalStrides - 1); // 0 -> 1
+          const baseHz = (isSpin2 ? 410 : 375) + prog * 75;
 
-          // 1a. Crisp mechanical click snap
-          const snap = ctx.createBufferSource();
-          snap.buffer = noiseBuf;
-          const sBp = ctx.createBiquadFilter();
-          sBp.type = 'bandpass';
-          sBp.frequency.value = 3400 + prog * 1100;
-          sBp.Q.value = 2.4;
-          const sG = ctx.createGain();
-          sG.gain.setValueAtTime(0.001, ct);
-          sG.gain.linearRampToValueAtTime(0.32 + prog * 0.14, ct + 0.0012);
-          sG.gain.exponentialRampToValueAtTime(0.001, ct + 0.011);
-          snap.connect(sBp); sBp.connect(sG); sG.connect(dest);
-          snap.start(ct); snap.stop(ct + 0.016);
+          // Layer A — Hollow bongo membrane fundamental (relaxing skin pitch-drop)
+          const mem = ctx.createOscillator();
+          const memG = ctx.createGain();
+          mem.type = 'sine';
+          mem.frequency.setValueAtTime(baseHz * 1.58, ct);
+          mem.frequency.exponentialRampToValueAtTime(baseHz, ct + 0.016);
+          mem.frequency.exponentialRampToValueAtTime(baseHz * 0.90, ct + 0.055);
+          memG.gain.setValueAtTime(0.001, ct);
+          memG.gain.linearRampToValueAtTime(0.42 + prog * 0.14, ct + 0.002);
+          memG.gain.exponentialRampToValueAtTime(0.001, ct + 0.060);
+          mem.connect(memG); memG.connect(bongoBus);
+          mem.start(ct); mem.stop(ct + 0.066);
 
-          // 1b. Warm tactile ivory/plastic body tap
-          const tap = ctx.createOscillator();
-          const tapG = ctx.createGain();
-          const fStart = 1950 + prog * 450;
-          tap.type = 'triangle';
-          tap.frequency.setValueAtTime(fStart, ct);
-          tap.frequency.exponentialRampToValueAtTime(fStart * 0.48, ct + 0.011);
-          tapG.gain.setValueAtTime(0.001, ct);
-          tapG.gain.linearRampToValueAtTime(0.26 + prog * 0.12, ct + 0.0015);
-          tapG.gain.exponentialRampToValueAtTime(0.001, ct + 0.016);
-          tap.connect(tapG); tapG.connect(dest);
-          tap.start(ct); tap.stop(ct + 0.022);
+          // Layer B — Hollow wood shell / rim mode
+          const shell = ctx.createOscillator();
+          const shBp = ctx.createBiquadFilter();
+          shBp.type = 'bandpass';
+          shBp.frequency.value = baseHz * 2.18;
+          shBp.Q.value = 2.0;
+          const shG = ctx.createGain();
+          shell.type = 'triangle';
+          shell.frequency.setValueAtTime(baseHz * 2.45, ct);
+          shell.frequency.exponentialRampToValueAtTime(baseHz * 2.08, ct + 0.020);
+          shG.gain.setValueAtTime(0.001, ct);
+          shG.gain.linearRampToValueAtTime(0.24 + prog * 0.08, ct + 0.0015);
+          shG.gain.exponentialRampToValueAtTime(0.001, ct + 0.034);
+          shell.connect(shBp); shBp.connect(shG); shG.connect(bongoBus);
+          shell.start(ct); shell.stop(ct + 0.040);
 
-          // 1c. Subtle anticipation gleam on final slowing clicks
-          if (prog > 0.55) {
-            const gleam = ctx.createOscillator();
-            const gleamG = ctx.createGain();
-            gleam.type = 'sine';
-            gleam.frequency.setValueAtTime(2400 + prog * 600, ct);
-            gleamG.gain.setValueAtTime(0.001, ct);
-            gleamG.gain.linearRampToValueAtTime(0.045, ct + 0.002);
-            gleamG.gain.exponentialRampToValueAtTime(0.001, ct + 0.018);
-            gleam.connect(gleamG); gleamG.connect(dest);
-            gleam.start(ct); gleam.stop(ct + 0.024);
-          }
+          // Layer C — Palm-on-skin slap ("clap on the bongo")
+          const slap = ctx.createBufferSource();
+          slap.buffer = noiseBuf;
+          const slBp = ctx.createBiquadFilter();
+          slBp.type = 'bandpass';
+          slBp.frequency.value = 1450 + prog * 350;
+          slBp.Q.value = 1.5;
+          const slG = ctx.createGain();
+          slG.gain.setValueAtTime(0.001, ct);
+          slG.gain.linearRampToValueAtTime(0.36 + prog * 0.10, ct + 0.0012);
+          slG.gain.exponentialRampToValueAtTime(0.001, ct + 0.016);
+          slap.connect(slBp); slBp.connect(slG); slG.connect(bongoBus);
+          slap.start(ct); slap.stop(ct + 0.022);
         }
 
-        // 2. Unmistakable Bright Two-Note "TA-TING! / BLING!" Lock-In Chime at lt
-        // 2a. Crisp latch micro-click at lt
-        const latch = ctx.createBufferSource();
-        latch.buffer = noiseBuf;
-        const lBp = ctx.createBiquadFilter();
-        lBp.type = 'bandpass';
-        lBp.frequency.value = 2800;
-        lBp.Q.value = 2.5;
-        const lG = ctx.createGain();
-        lG.gain.setValueAtTime(0.001, lt);
-        lG.gain.linearRampToValueAtTime(0.24, lt + 0.002);
-        lG.gain.exponentialRampToValueAtTime(0.001, lt + 0.020);
-        latch.connect(lBp); lBp.connect(lG); lG.connect(dest);
-        latch.start(lt); latch.stop(lt + 0.028);
+        // 2. Lush shimmering metallic two-note "TA-TING! / BLING!" lock-in chime at lt
+        // Tiny muted bongo-stop pop arresting the wheel right on the lock
+        const stopPop = ctx.createOscillator();
+        const stopG = ctx.createGain();
+        stopPop.type = 'sine';
+        stopPop.frequency.setValueAtTime(280, lt);
+        stopPop.frequency.exponentialRampToValueAtTime(160, lt + 0.026);
+        stopG.gain.setValueAtTime(0.001, lt);
+        stopG.gain.linearRampToValueAtTime(0.20, lt + 0.002);
+        stopG.gain.exponentialRampToValueAtTime(0.001, lt + 0.028);
+        stopPop.connect(stopG); stopG.connect(bongoBus);
+        stopPop.start(lt); stopPop.stop(lt + 0.034);
 
-        // 2b. Wide-open bright crystalline bell bus (highpass only — zero low-pass muffling!)
+        // Bright crystalline bell bus (highpass 280 Hz — wide open highs!)
         const blingBus = ctx.createBiquadFilter();
         blingBus.type = 'highpass';
         blingBus.frequency.value = 280;
         blingBus.connect(dest);
 
-        // Note 1 — "TA-" grace note at lt
+        // Note 1 — "TA-" lead-in at lt (90ms before "-TING!!")
         const graceNotes = isSpin2
-          ? [[1108.73, 0.32, 0.14], [2217.46, 0.15, 0.14]] // C#6 + C#7
-          : [[987.77, 0.30, 0.14], [1975.53, 0.14, 0.14]];  // B5 + B6
+          ? [[987.77, 0.30, 0.15], [1975.53, 0.15, 0.13], [2722.3, 0.085, 0.09]] // B5 + octave + 2.756x bell partial
+          : [[880.0, 0.28, 0.15], [1760.0, 0.14, 0.13], [2425.3, 0.08, 0.09]];   // A5 + octave + 2.756x bell partial
         for (const [hz, amp, dec] of graceNotes) {
           const gOsc = ctx.createOscillator();
           const gEnv = ctx.createGain();
           gOsc.type = 'sine';
           gOsc.frequency.setValueAtTime(hz, lt);
           gEnv.gain.setValueAtTime(0.001, lt);
-          gEnv.gain.linearRampToValueAtTime(amp, lt + 0.003);
+          gEnv.gain.linearRampToValueAtTime(amp, lt + 0.0025);
           gEnv.gain.exponentialRampToValueAtTime(0.001, lt + dec);
           gOsc.connect(gEnv); gEnv.connect(blingBus);
           gOsc.start(lt); gOsc.stop(lt + dec + 0.02);
         }
 
-        // Sharp 5200 Hz mallet click on "TA-"
+        // Crisp 4600 Hz metallic mallet ping on "TA-"
         const mallet1 = ctx.createBufferSource();
         mallet1.buffer = noiseBuf;
         const m1Bp = ctx.createBiquadFilter();
-        m1Bp.type = 'bandpass'; m1Bp.frequency.value = 5200; m1Bp.Q.value = 2.0;
+        m1Bp.type = 'bandpass'; m1Bp.frequency.value = 4600; m1Bp.Q.value = 2.2;
         const m1G = ctx.createGain();
         m1G.gain.setValueAtTime(0.001, lt);
-        m1G.gain.linearRampToValueAtTime(0.16, lt + 0.0012);
-        m1G.gain.exponentialRampToValueAtTime(0.001, lt + 0.006);
+        m1G.gain.linearRampToValueAtTime(0.18, lt + 0.0012);
+        m1G.gain.exponentialRampToValueAtTime(0.001, lt + 0.007);
         mallet1.connect(m1Bp); m1Bp.connect(m1G); m1G.connect(blingBus);
-        mallet1.start(lt); mallet1.stop(lt + 0.012);
+        mallet1.start(lt); mallet1.stop(lt + 0.013);
 
-        // Note 2 — "-TING!" / "BLING!" sparkling jackpot bell chord at lt + 0.068
-        const t2 = lt + 0.068;
+        // Note 2 — "-TING!! / BLING!!" with micro-detuned chorus shimmer + true metallic bell/coin partials
+        const t2 = lt + 0.090;
         const blingChord = isSpin2
-          ? [[1479.98, 0.36, 0.76], [2217.46, 0.20, 0.66], [2959.96, 0.22, 0.56], [4434.92, 0.09, 0.34]] // F#6 ascending double-bling
-          : [[1318.51, 0.34, 0.72], [1975.53, 0.18, 0.62], [2637.02, 0.20, 0.54], [3951.07, 0.085, 0.32]]; // E6 bright casino bling
+          ? [[1479.98, 0.32, 0.85], [1483.8, 0.17, 0.78], [2959.96, 0.19, 0.64], [2964.5, 0.10, 0.56], [4078.8, 0.11, 0.36], [6023.5, 0.06, 0.22]] // F#6 ascending jackpot bling
+          : [[1318.51, 0.30, 0.80], [1322.0, 0.16, 0.74], [2637.02, 0.18, 0.60], [2641.5, 0.09, 0.54], [3633.8, 0.10, 0.34], [5366.3, 0.055, 0.20]]; // E6 golden casino bling
         for (const [hz, amp, dec] of blingChord) {
           const bOsc = ctx.createOscillator();
           const bEnv = ctx.createGain();
           bOsc.type = 'sine';
           bOsc.frequency.setValueAtTime(hz, t2);
           bEnv.gain.setValueAtTime(0.001, t2);
-          bEnv.gain.linearRampToValueAtTime(amp, t2 + 0.003);
+          bEnv.gain.linearRampToValueAtTime(amp, t2 + 0.0025);
           bEnv.gain.exponentialRampToValueAtTime(0.001, t2 + dec);
           bOsc.connect(bEnv); bEnv.connect(blingBus);
           bOsc.start(t2); bOsc.stop(t2 + dec + 0.03);
         }
 
-        // Metallic bell-strike sparkle transient at t2 (5800 Hz)
-        const sparkle = ctx.createBufferSource();
-        sparkle.buffer = noiseBuf;
-        const spBp = ctx.createBiquadFilter();
-        spBp.type = 'bandpass'; spBp.frequency.value = 5800; spBp.Q.value = 2.2;
-        const spG = ctx.createGain();
-        spG.gain.setValueAtTime(0.001, t2);
-        spG.gain.linearRampToValueAtTime(0.22, t2 + 0.0015);
-        spG.gain.exponentialRampToValueAtTime(0.001, t2 + 0.007);
-        sparkle.connect(spBp); spBp.connect(spG); spG.connect(blingBus);
-        sparkle.start(t2); sparkle.stop(t2 + 0.014);
+        // Crisp metallic bell-clapper strike at t2 (5400 Hz)
+        const clapper = ctx.createBufferSource();
+        clapper.buffer = noiseBuf;
+        const clBp = ctx.createBiquadFilter();
+        clBp.type = 'bandpass'; clBp.frequency.value = 5400; clBp.Q.value = 2.4;
+        const clG = ctx.createGain();
+        clG.gain.setValueAtTime(0.001, t2);
+        clG.gain.linearRampToValueAtTime(0.22, t2 + 0.0015);
+        clG.gain.exponentialRampToValueAtTime(0.001, t2 + 0.008);
+        clapper.connect(clBp); clBp.connect(clG); clG.connect(blingBus);
+        clapper.start(t2); clapper.stop(t2 + 0.015);
 
-        // 2c. Light warm weight underneath at t2 (never burying the bling!)
+        // Gentle warm body anchor underneath at t2 (never burying the bling)
         const sub = ctx.createOscillator();
         const subG = ctx.createGain();
         sub.type = 'sine';
-        sub.frequency.setValueAtTime(118, t2);
-        sub.frequency.exponentialRampToValueAtTime(44, t2 + 0.30);
+        sub.frequency.setValueAtTime(112, t2);
+        sub.frequency.exponentialRampToValueAtTime(46, t2 + 0.25);
         subG.gain.setValueAtTime(0.001, t2);
-        subG.gain.linearRampToValueAtTime(isSpin2 ? 0.34 : 0.24, t2 + 0.006);
-        subG.gain.exponentialRampToValueAtTime(0.001, t2 + 0.34);
+        subG.gain.linearRampToValueAtTime(isSpin2 ? 0.30 : 0.22, t2 + 0.005);
+        subG.gain.exponentialRampToValueAtTime(0.001, t2 + 0.28);
         sub.connect(subG); subG.connect(dest);
-        sub.start(t2); sub.stop(t2 + 0.38);
+        sub.start(t2); sub.stop(t2 + 0.32);
         break;
       }
 
@@ -2825,7 +2834,10 @@
               fbGain.gain.value = Math.max(0.05, Math.min(1.2, Number(fc.gain ?? 0.90)));
               fbGain.connect(sfxBus);
               const remDur = Math.max(0.4, item.dur - (Number(fc.offsetSec) || 0));
-              const cueDur = (typeof fc.durationSec === 'number' && fc.durationSec > 0) ? Math.min(fc.durationSec, remDur + 0.35) : remDur;
+              const isRouletteFallback = fc.fallbackSfx === 'roulette_spin_lock' || fc.fallbackSfx === 'roulette_spin_lock_dark';
+              const cueDur = (!isRouletteFallback && typeof fc.durationSec === 'number' && fc.durationSec > 0)
+                ? Math.min(fc.durationSec, remDur + 0.35)
+                : remDur;
               triggerSfx(ctx, fbGain, noiseBuf, fc.fallbackSfx, hitTime, cueDur);
             }
             const fb = fc.fallbackSfx || '';

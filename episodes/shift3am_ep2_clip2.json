@@ -422,10 +422,10 @@
         "beatId": "gs_b01",
         "offsetSec": 0.0,
         "durationSec": 2.5,
-        "gain": 0.88,
+        "gain": 0.96,
         "fallbackSfx": "roulette_spin_lock",
-        "motivation": "Luxury casino roulette reel spinning 1.7s across 15 cards and locking onto 24H GAS STATION",
-        "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.7 seconds with crisp ivory-and-brass flipper peg clicks, landing into a glossy crystalline casino slot-lock bell chime and solid mechanical latch thump, crisp clean foley, no music",
+        "motivation": "Casino roulette reel playing warm hollow bongo-drum hand slap / wood-pops across 11 choices over 1.6s and locking onto 24H GAS STATION with a shimmering metallic ta-ting bling bell chime",
+        "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable bright shimmering two-note metallic casino ta-ting bling bell chime, crisp organic foley, no music",
         "startSec": 0.0
       },
       {
@@ -433,10 +433,10 @@
         "beatId": "gs_b02",
         "offsetSec": 0.0,
         "durationSec": 2.5,
-        "gain": 0.9,
-        "fallbackSfx": "roulette_spin_lock",
-        "motivation": "Second casino roulette reel spinning 1.7s and locking onto SOMEONE ALREADY INSIDE",
-        "soundPrompt": "Addicting luxury Vegas casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.7 seconds with tactile wooden-brass peg clicks, locking cleanly with a glossy casino jackpot bell ping, heavy steel latch clunk, and deep dark thriller sub-bass drop, crisp foley, no music",
+        "gain": 0.96,
+        "fallbackSfx": "roulette_spin_lock_dark",
+        "motivation": "Second casino roulette reel playing warm hollow bongo-drum hand slap / wood-pops across 11 choices over 1.6s and locking onto SOMEONE ALREADY INSIDE with a shimmering ascending metallic double-bling chime",
+        "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable higher bright shimmering two-note metallic casino ta-ting bling jackpot bell chime, crisp organic foley, no music",
         "startSec": 2.5
       },
       {
@@ -530,13 +530,13 @@
       {
         "id": "sfx_gs_b12_cooler_palm",
         "beatId": "gs_b12",
-        "offsetSec": 0.25,
+        "offsetSec": 0.04,
         "durationSec": 1.5,
-        "gain": 0.9,
+        "gain": 0.92,
         "fallbackSfx": "glass_thump",
         "motivation": "Wet human palm pressing heavily against cold walk-in beverage cooler glass from inside",
         "soundPrompt": "Heavy dull thump of a wet human palm pressing flat against thick cold refrigerated glass door followed by slow damp skin squeak on condensation, close realistic foley",
-        "startSec": 29.45
+        "startSec": 29.24
       },
       {
         "id": "sfx_gs_b13_handle_turn",
