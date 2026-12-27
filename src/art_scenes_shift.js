@@ -315,11 +315,11 @@
     ctx.fillRect(safeLeft, railTopY - 12, safeW, 5);
     ctx.fillRect(safeLeft, railBotY + 8, safeW, 5);
 
-    const lockP = 0.60;
+    const lockP = 0.64;
     const locked = p >= lockP;
     const u = clamp(p / lockP, 0, 1);
-    const eased = 1 - Math.pow(1 - u, 2.2);
-    const totalStrides = 14;
+    const eased = 1 - Math.pow(1 - u, 1.9);
+    const totalStrides = 11;
     const startOffset = targetIdx - totalStrides;
     const curSlot = startOffset + totalStrides * eased;
     // Tactile casino spring-flipper kick whenever a card seam passes the center yellow pointer!

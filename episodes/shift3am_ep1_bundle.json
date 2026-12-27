@@ -169,10 +169,10 @@
               "beatId": "sh_b01",
               "offsetSec": 0.0,
               "durationSec": 2.5,
-              "gain": 0.88,
+              "gain": 0.96,
               "fallbackSfx": "roulette_spin_lock",
-              "motivation": "Luxury casino roulette reel spinning 1.5s across 14 cards and locking onto FIRE WATCHTOWER",
-              "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.5 seconds with crisp ivory-and-brass flipper peg clicks, landing into a velvety casino slot-lock chime and heavy mechanical latch thump, crisp clean foley, no music"
+              "motivation": "Casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto FIRE WATCHTOWER with a bright ta-ting bling chime",
+              "soundPrompt": "Clean crisp slight mechanical click on each spinning roulette choice decelerating smoothly over 1.6 seconds across 11 choices, zero background whir, landing on the chosen card with an unmistakable bright sparkling two-note casino ta-ting bling bell chime, crisp high-frequency sparkle, clean foley, no music"
             }
           ],
           "dreadHold": true,
@@ -243,10 +243,10 @@
               "beatId": "sh_b02",
               "offsetSec": 0.0,
               "durationSec": 2.5,
-              "gain": 0.9,
+              "gain": 0.96,
               "fallbackSfx": "roulette_spin_lock_dark",
-              "motivation": "Second casino roulette reel spinning 1.5s and locking into dark horror on THE RADIO USES YOUR VOICE",
-              "soundPrompt": "Addicting luxury casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.5 seconds with tactile wooden-brass peg clicks, locking cleanly with a dark ominous low bell chime, heavy steel deadbolt clunk, and deep horror sub-bass drop, crisp foley, no music"
+              "motivation": "Second casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto THE RADIO USES YOUR VOICE with a bright ascending double-bling chime",
+              "soundPrompt": "Clean crisp slight tactile click on each spinning roulette choice decelerating over 1.6 seconds across 11 choices, zero muddy whir, locking onto the final choice with an unmistakable higher bright sparkling two-note casino ta-ting bling jackpot bell chime and light warm weight underneath, crisp foley, no music"
             }
           ],
           "dreadHold": true,
@@ -311,10 +311,10 @@
             "beatId": "sh_b01",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.88,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Luxury casino roulette reel spinning 1.5s across 14 cards and locking onto FIRE WATCHTOWER",
-            "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.5 seconds with crisp ivory-and-brass flipper peg clicks, landing into a velvety casino slot-lock chime and heavy mechanical latch thump, crisp clean foley, no music",
+            "motivation": "Casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto FIRE WATCHTOWER with a bright ta-ting bling chime",
+            "soundPrompt": "Clean crisp slight mechanical click on each spinning roulette choice decelerating smoothly over 1.6 seconds across 11 choices, zero background whir, landing on the chosen card with an unmistakable bright sparkling two-note casino ta-ting bling bell chime, crisp high-frequency sparkle, clean foley, no music",
             "startSec": 0.0
           },
           {
@@ -322,10 +322,10 @@
             "beatId": "sh_b02",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.9,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock_dark",
-            "motivation": "Second casino roulette reel spinning 1.5s and locking into dark horror on THE RADIO USES YOUR VOICE",
-            "soundPrompt": "Addicting luxury casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.5 seconds with tactile wooden-brass peg clicks, locking cleanly with a dark ominous low bell chime, heavy steel deadbolt clunk, and deep horror sub-bass drop, crisp foley, no music",
+            "motivation": "Second casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto THE RADIO USES YOUR VOICE with a bright ascending double-bling chime",
+            "soundPrompt": "Clean crisp slight tactile click on each spinning roulette choice decelerating over 1.6 seconds across 11 choices, zero muddy whir, locking onto the final choice with an unmistakable higher bright sparkling two-note casino ta-ting bling jackpot bell chime and light warm weight underneath, crisp foley, no music",
             "startSec": 2.5
           },
           {
@@ -856,10 +856,10 @@
             "beatId": "sh_b01",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.88,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Luxury casino roulette reel spinning 1.5s across 14 cards and locking onto FIRE WATCHTOWER",
-            "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.5 seconds with crisp ivory-and-brass flipper peg clicks, landing into a velvety casino slot-lock chime and heavy mechanical latch thump, crisp clean foley, no music",
+            "motivation": "Casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto FIRE WATCHTOWER with a bright ta-ting bling chime",
+            "soundPrompt": "Clean crisp slight mechanical click on each spinning roulette choice decelerating smoothly over 1.6 seconds across 11 choices, zero background whir, landing on the chosen card with an unmistakable bright sparkling two-note casino ta-ting bling bell chime, crisp high-frequency sparkle, clean foley, no music",
             "startSec": 0.0
           },
           {
@@ -867,10 +867,10 @@
             "beatId": "sh_b02",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.9,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock_dark",
-            "motivation": "Second casino roulette reel spinning 1.5s and locking into dark horror on THE RADIO USES YOUR VOICE",
-            "soundPrompt": "Addicting luxury casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.5 seconds with tactile wooden-brass peg clicks, locking cleanly with a dark ominous low bell chime, heavy steel deadbolt clunk, and deep horror sub-bass drop, crisp foley, no music",
+            "motivation": "Second casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto THE RADIO USES YOUR VOICE with a bright ascending double-bling chime",
+            "soundPrompt": "Clean crisp slight tactile click on each spinning roulette choice decelerating over 1.6 seconds across 11 choices, zero muddy whir, locking onto the final choice with an unmistakable higher bright sparkling two-note casino ta-ting bling jackpot bell chime and light warm weight underneath, crisp foley, no music",
             "startSec": 2.5
           },
           {
@@ -1355,10 +1355,10 @@
             "beatId": "sh_b01",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.88,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Luxury casino roulette reel spinning 1.5s across 14 cards and locking onto FIRE WATCHTOWER",
-            "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.5 seconds with crisp ivory-and-brass flipper peg clicks, landing into a velvety casino slot-lock chime and heavy mechanical latch thump, crisp clean foley, no music",
+            "motivation": "Casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto FIRE WATCHTOWER with a bright ta-ting bling chime",
+            "soundPrompt": "Clean crisp slight mechanical click on each spinning roulette choice decelerating smoothly over 1.6 seconds across 11 choices, zero background whir, landing on the chosen card with an unmistakable bright sparkling two-note casino ta-ting bling bell chime, crisp high-frequency sparkle, clean foley, no music",
             "startSec": 0.0
           },
           {
@@ -1366,10 +1366,10 @@
             "beatId": "sh_b02",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.9,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock_dark",
-            "motivation": "Second casino roulette reel spinning 1.5s and locking into dark horror on THE RADIO USES YOUR VOICE",
-            "soundPrompt": "Addicting luxury casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.5 seconds with tactile wooden-brass peg clicks, locking cleanly with a dark ominous low bell chime, heavy steel deadbolt clunk, and deep horror sub-bass drop, crisp foley, no music",
+            "motivation": "Second casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto THE RADIO USES YOUR VOICE with a bright ascending double-bling chime",
+            "soundPrompt": "Clean crisp slight tactile click on each spinning roulette choice decelerating over 1.6 seconds across 11 choices, zero muddy whir, locking onto the final choice with an unmistakable higher bright sparkling two-note casino ta-ting bling jackpot bell chime and light warm weight underneath, crisp foley, no music",
             "startSec": 2.5
           },
           {
@@ -1952,10 +1952,10 @@
             "beatId": "sh_b01",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.88,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Luxury casino roulette reel spinning 1.5s across 14 cards and locking onto FIRE WATCHTOWER",
-            "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.5 seconds with crisp ivory-and-brass flipper peg clicks, landing into a velvety casino slot-lock chime and heavy mechanical latch thump, crisp clean foley, no music",
+            "motivation": "Casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto FIRE WATCHTOWER with a bright ta-ting bling chime",
+            "soundPrompt": "Clean crisp slight mechanical click on each spinning roulette choice decelerating smoothly over 1.6 seconds across 11 choices, zero background whir, landing on the chosen card with an unmistakable bright sparkling two-note casino ta-ting bling bell chime, crisp high-frequency sparkle, clean foley, no music",
             "startSec": 0.0
           },
           {
@@ -1963,10 +1963,10 @@
             "beatId": "sh_b02",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.9,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock_dark",
-            "motivation": "Second casino roulette reel spinning 1.5s and locking into dark horror on THE RADIO USES YOUR VOICE",
-            "soundPrompt": "Addicting luxury casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.5 seconds with tactile wooden-brass peg clicks, locking cleanly with a dark ominous low bell chime, heavy steel deadbolt clunk, and deep horror sub-bass drop, crisp foley, no music",
+            "motivation": "Second casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto THE RADIO USES YOUR VOICE with a bright ascending double-bling chime",
+            "soundPrompt": "Clean crisp slight tactile click on each spinning roulette choice decelerating over 1.6 seconds across 11 choices, zero muddy whir, locking onto the final choice with an unmistakable higher bright sparkling two-note casino ta-ting bling jackpot bell chime and light warm weight underneath, crisp foley, no music",
             "startSec": 2.5
           },
           {
@@ -2591,10 +2591,10 @@
             "beatId": "sh_b01",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.88,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Luxury casino roulette reel spinning 1.5s across 14 cards and locking onto FIRE WATCHTOWER",
-            "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.5 seconds with crisp ivory-and-brass flipper peg clicks, landing into a velvety casino slot-lock chime and heavy mechanical latch thump, crisp clean foley, no music",
+            "motivation": "Casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto FIRE WATCHTOWER with a bright ta-ting bling chime",
+            "soundPrompt": "Clean crisp slight mechanical click on each spinning roulette choice decelerating smoothly over 1.6 seconds across 11 choices, zero background whir, landing on the chosen card with an unmistakable bright sparkling two-note casino ta-ting bling bell chime, crisp high-frequency sparkle, clean foley, no music",
             "startSec": 0.0
           },
           {
@@ -2602,10 +2602,10 @@
             "beatId": "sh_b02",
             "offsetSec": 0.0,
             "durationSec": 2.5,
-            "gain": 0.9,
+            "gain": 0.96,
             "fallbackSfx": "roulette_spin_lock_dark",
-            "motivation": "Second casino roulette reel spinning 1.5s and locking into dark horror on THE RADIO USES YOUR VOICE",
-            "soundPrompt": "Addicting luxury casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.5 seconds with tactile wooden-brass peg clicks, locking cleanly with a dark ominous low bell chime, heavy steel deadbolt clunk, and deep horror sub-bass drop, crisp foley, no music",
+            "motivation": "Second casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto THE RADIO USES YOUR VOICE with a bright ascending double-bling chime",
+            "soundPrompt": "Clean crisp slight tactile click on each spinning roulette choice decelerating over 1.6 seconds across 11 choices, zero muddy whir, locking onto the final choice with an unmistakable higher bright sparkling two-note casino ta-ting bling jackpot bell chime and light warm weight underneath, crisp foley, no music",
             "startSec": 2.5
           },
           {
@@ -2763,10 +2763,10 @@
         "beatId": "sh_b01",
         "offsetSec": 0.0,
         "durationSec": 2.5,
-        "gain": 0.88,
+        "gain": 0.96,
         "fallbackSfx": "roulette_spin_lock",
-        "motivation": "Luxury casino roulette reel spinning 1.5s across 14 cards and locking onto FIRE WATCHTOWER",
-        "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.5 seconds with crisp ivory-and-brass flipper peg clicks, landing into a velvety casino slot-lock chime and heavy mechanical latch thump, crisp clean foley, no music",
+        "motivation": "Casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto FIRE WATCHTOWER with a bright ta-ting bling chime",
+        "soundPrompt": "Clean crisp slight mechanical click on each spinning roulette choice decelerating smoothly over 1.6 seconds across 11 choices, zero background whir, landing on the chosen card with an unmistakable bright sparkling two-note casino ta-ting bling bell chime, crisp high-frequency sparkle, clean foley, no music",
         "startSec": 0.0
       },
       {
@@ -2774,10 +2774,10 @@
         "beatId": "sh_b02",
         "offsetSec": 0.0,
         "durationSec": 2.5,
-        "gain": 0.9,
+        "gain": 0.96,
         "fallbackSfx": "roulette_spin_lock_dark",
-        "motivation": "Second casino roulette reel spinning 1.5s and locking into dark horror on THE RADIO USES YOUR VOICE",
-        "soundPrompt": "Addicting luxury casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.5 seconds with tactile wooden-brass peg clicks, locking cleanly with a dark ominous low bell chime, heavy steel deadbolt clunk, and deep horror sub-bass drop, crisp foley, no music",
+        "motivation": "Second casino roulette reel clicking cleanly across 11 choices over 1.6s and locking onto THE RADIO USES YOUR VOICE with a bright ascending double-bling chime",
+        "soundPrompt": "Clean crisp slight tactile click on each spinning roulette choice decelerating over 1.6 seconds across 11 choices, zero muddy whir, locking onto the final choice with an unmistakable higher bright sparkling two-note casino ta-ting bling jackpot bell chime and light warm weight underneath, crisp foley, no music",
         "startSec": 2.5
       },
       {

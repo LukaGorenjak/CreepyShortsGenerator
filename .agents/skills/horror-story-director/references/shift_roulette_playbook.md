@@ -60,8 +60,8 @@
 
 ---
 
-## 4. Audio Design Spec (`v8.0.2`)
-- **`roulette_spin_lock` (`2.5s` each reel, `lockP=0.68`):** Schedules an addicting luxury casino prize-wheel / slot-reel spin: `13` crisp ivory-wood flipper peg clacks + delicate rising crystalline brass bell pings synced 1:1 on the exact cubic ease-out curve (`easeOutCubic`) to every card crossing the spring-flicking yellow pointer (`0.0 .. 1.70s`) over a warm spinning wheel bearing whir, locking at `1.70s` (`lockP=0.68`) into a crisp mechanical reel-stop latch + glossy velvet casino lock chime (`D5 + A5 + E6`) + deep dark sub-bass boom (`96 → 30 Hz`).
+## 4. Audio Design Spec (`v8.0.3`)
+- **`roulette_spin_lock` / `roulette_spin_lock_dark` (`2.5s` each reel, `lockP=0.64`):** Schedules `11` clean, crisp, dry tactile choice clicks synced 1:1 on `1 - (1 - u)^1.9` to every choice passing the spring-flicking yellow pointer (`0.0 .. 1.60s`, zero muddy whir/buzz), landing at `1.60s` (`lockP=0.64`) into an unmistakable **bright two-note `"ta-TING! / BLING!"` casino bell chime** (Spin 1: `B5 → E6+B6+E7`; Spin 2 ascending: `C#6 → F#6+C#7+F#7`, wide open highs with light warm weight underneath).
 - **`radio_squelch`:** Crisp `0.16s` VHF static burst (`1400 Hz` bandpass, `Q=2.2`) + `1180 Hz` tail click.
 - **Location-Locked Ambience:** Continuous subtle night wind bed (filtered noise sweeping `220–420 Hz`, `0.036` gain) for high-altitude watchtower/cell-tower interiors.
 - **Natural Voice Pacing (`v1.17` + `v6.0`):** ElevenLabs native `1.0x` pitch (zero pitch-shifting), `pacingMode: "snappy"` (`voiceDur + 0.09s`, floor `0.85s`).
