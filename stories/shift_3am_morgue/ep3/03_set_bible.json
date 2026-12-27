@@ -1,0 +1,28 @@
+{
+  "locations": {
+    "roulette_lab": {
+      "type": "corridor",
+      "label": "3 A.M. Shift Containment Reel Bay"
+    },
+    "morgue_vault": {
+      "type": "small_room",
+      "label": "Hospital Basement B2 \u2014 Refrigerated Morgue Vault"
+    },
+    "morgue_door": {
+      "type": "threshold_peephole",
+      "label": "Morgue Unit B2 \u2014 Mag-Locked Steel Entry Door"
+    },
+    "morgue_hall": {
+      "type": "corridor",
+      "label": "Basement Tiled Corridor Ramp Beyond Wired Glass"
+    },
+    "morgue_desk": {
+      "type": "small_room",
+      "label": "Cold Storage Intake Desk & Stainless Drawers"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split A/B Survival Dilemma Backdrop"
+    }
+  }
+}

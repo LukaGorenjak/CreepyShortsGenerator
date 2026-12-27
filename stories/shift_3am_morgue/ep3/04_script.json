@@ -1,0 +1,442 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "DUAL-REEL ROULETTE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "mg_b01",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Your three a.m. shift: the night morgue.",
+          "visualNote": "v8.1 shift_roulette_spin",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        },
+        {
+          "id": "mg_b02",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "What goes wrong? The door unlocks from outside.",
+          "visualNote": "v8.1 shift_roulette_spin",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "MAG-LOCKED B2",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "mg_b03",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "It's three a.m. Basement cold storage.",
+          "visualNote": "v8.1 shift_morgue_vault",
+          "hudCounters": [
+            {
+              "label": "DOOR",
+              "value": "MAG-LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "STAFF",
+              "value": "1 SOLO",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SHIFT",
+            "value": "3:00 A.M.",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "mg_b04",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Mag-locked steel door. Only two active badges.",
+          "visualNote": "v8.1 shift_morgue_door_closed",
+          "hudCounters": [
+            {
+              "label": "DOOR",
+              "value": "MAG-LOCKED",
+              "tone": "warn"
+            },
+            {
+              "label": "BADGES",
+              "value": "2 ACTIVE",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "ACCESS",
+            "value": "RESTRICTED",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "mg_b05",
+          "dur": 2.7,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Outer reader beeps green. Badge zero-two-zero-four.",
+          "visualNote": "v8.1 shift_morgue_badge_reader",
+          "hudCounters": [
+            {
+              "label": "OUTER",
+              "value": "UNLOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "BADGE",
+              "value": "#0204",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SCANNER",
+            "value": "GREEN",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "DRAWER THREE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "mg_b06",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#4ADE80",
+          "text": "Guard Miller's early rounds. Empty white hallway.",
+          "visualNote": "v8.1 shift_morgue_hall_window",
+          "hudCounters": [
+            {
+              "label": "OUTER",
+              "value": "UNLOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "BADGE",
+              "value": "#0204",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "HALLWAY",
+            "value": "CLEAR",
+            "tone": "ok"
+          }
+        },
+        {
+          "id": "mg_b07",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Then you check tonight's cold-storage intake log.",
+          "visualNote": "v8.1 shift_morgue_desk_log",
+          "hudCounters": [
+            {
+              "label": "OUTER",
+              "value": "UNLOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "BADGE",
+              "value": "#0204",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "INTAKE",
+            "value": "CHECKING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "mg_b08",
+          "dur": 2.7,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Miller is inside Drawer Three. Since one.",
+          "visualNote": "v8.1 shift_morgue_drawer_tag",
+          "hudCounters": [
+            {
+              "label": "DRAWER 3",
+              "value": "MILLER",
+              "tone": "danger"
+            },
+            {
+              "label": "BADGE",
+              "value": "#0204",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "INTAKE",
+            "value": "1:15 A.M.",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "OUTSIDE GLASS",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "mg_b09",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Heavy boots echo down the concrete ramp.",
+          "visualNote": "v8.1 shift_morgue_hall_steps",
+          "hudCounters": [
+            {
+              "label": "DRAWER 3",
+              "value": "MILLER",
+              "tone": "danger"
+            },
+            {
+              "label": "HALLWAY",
+              "value": "STEPS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "MOTION",
+            "value": "CLOSING",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "mg_b10",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Inner door scanner flashes green. Mag-lock drops.",
+          "visualNote": "v8.1 shift_morgue_inner_reader",
+          "hudCounters": [
+            {
+              "label": "INNER",
+              "value": "UNLOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "BADGE",
+              "value": "#0204",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "MAG-LOCK",
+            "value": "OFF",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "mg_b11",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "He presses Miller's cracked badge against glass.",
+          "visualNote": "v8.1 shift_morgue_glass_face",
+          "hudCounters": [
+            {
+              "label": "INNER",
+              "value": "UNLOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "BADGE",
+              "value": "#0204",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "WINDOW",
+            "value": "BREACH",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "mg_b12",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Empty Drawer Four behind you. Elevator outside.",
+          "visualNote": "v8.1 shift_morgue_vault_escape",
+          "hudCounters": [
+            {
+              "label": "DRAWER 4",
+              "value": "EMPTY",
+              "tone": "warn"
+            },
+            {
+              "label": "ELEVATOR",
+              "value": "OUTSIDE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "UNIT B2",
+            "value": "TRAPPED",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "BREACH & VOTE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "mg_b13",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "The brushed-steel lever pushes slowly down.",
+          "visualNote": "v8.1 shift_morgue_handle_turn",
+          "hudCounters": [
+            {
+              "label": "MAG-LOCK",
+              "value": "OFF",
+              "tone": "danger"
+            },
+            {
+              "label": "HANDLE",
+              "value": "TURNING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LATCH",
+            "value": "OPENING",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "mg_b14a",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Heavy steel hinges groan wide into mist.",
+          "visualNote": "v8.1 shift_morgue_door_ajar",
+          "hudCounters": [
+            {
+              "label": "MAG-LOCK",
+              "value": "OFF",
+              "tone": "danger"
+            },
+            {
+              "label": "DOOR",
+              "value": "AJAR",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "MORGUE",
+            "value": "BREACHED",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "mg_b14b",
+          "dur": 3.5,
+          "speakerCharacterId": "intruder",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "\"Miller didn't need his badge.\"",
+          "visualNote": "v8.1 shift_morgue_door_open",
+          "hudCounters": [
+            {
+              "label": "MAG-LOCK",
+              "value": "OFF",
+              "tone": "danger"
+            },
+            {
+              "label": "DOOR",
+              "value": "OPEN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "THRESHOLD",
+            "value": "INSIDE",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "mg_b15",
+          "dur": 6.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. What do you do to survive?",
+          "visualNote": "v8.1 shift_morgue_dilemma_backdrop",
+          "dreadHold": true,
+          "hideCornerHud": true
+        }
+      ]
+    }
+  ]
+}

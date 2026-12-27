@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.16,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 40
+    },
+    "3": {
+      "droneFreqHz": 38
+    },
+    "4": {
+      "droneFreqHz": 36
+    },
+    "5": {
+      "droneFreqHz": 33
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_morgue_roulette",
+      "fromBeat": "mg_b01",
+      "toBeat": "mg_b02",
+      "gain": 0.26,
+      "fadeInSec": 0.12,
+      "fadeOutSec": 0.25,
+      "loop": true,
+      "fallbackPreset": "room_air",
+      "soundPrompt": "Dark industrial containment bay low air hum and quiet mechanical room tone at 3 AM, eerie thriller atmosphere, no music, no voices"
+    },
+    {
+      "id": "amb_morgue_cooler_vault",
+      "fromBeat": "mg_b03",
+      "toBeat": "mg_b14b",
+      "leadInSec": 0.35,
+      "gain": 0.4,
+      "fadeInSec": 0.65,
+      "fadeOutSec": 0.7,
+      "loop": true,
+      "fallbackPreset": "morgue_cooler",
+      "soundPrompt": "3 AM empty hospital basement morgue cold-storage room ambience, steady low industrial refrigeration chiller compressor drone, cold sterile HVAC airflow, faint fluorescent ballast hum inside tiled basement, realistic field recording, no voices, no music"
+    },
+    {
+      "id": "amb_morgue_dilemma_chill",
+      "fromBeat": "mg_b15",
+      "toBeat": "mg_b15",
+      "gain": 0.34,
+      "fadeInSec": 0.55,
+      "fadeOutSec": 0.4,
+      "loop": true,
+      "fallbackPreset": "morgue_cooler",
+      "soundPrompt": "Tense 3 AM sterile hospital basement morgue refrigeration hum over subtle low thriller room pressure, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "mg_b14b": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

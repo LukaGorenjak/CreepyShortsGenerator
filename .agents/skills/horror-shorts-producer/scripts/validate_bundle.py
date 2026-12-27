@@ -43,6 +43,12 @@ ALLOWED_SCENES = {
     "shift_gas_aisle", "shift_gas_cooler_wall", "shift_gas_motion_chime", "shift_gas_cctv_monitor",
     "shift_gas_staff_door", "shift_gas_cam4_figure", "shift_gas_cooler_hand",
     "shift_gas_door_ajar", "shift_gas_door_open", "shift_gas_dilemma_backdrop",
+    # v8.1 Episode 3: NIGHT MORGUE x DOOR UNLOCKS FROM OUTSIDE
+    "shift_morgue_vault", "shift_morgue_door_closed", "shift_morgue_badge_reader",
+    "shift_morgue_hall_window", "shift_morgue_desk_log", "shift_morgue_drawer_tag",
+    "shift_morgue_hall_steps", "shift_morgue_inner_reader", "shift_morgue_glass_face",
+    "shift_morgue_vault_escape", "shift_morgue_handle_turn", "shift_morgue_door_ajar",
+    "shift_morgue_door_open", "shift_morgue_dilemma_backdrop",
     # Spatial infographics
     "building_grid_counter", "wall_split_blueprint", "vertical_floor_distance",
     "under_door_shadows",
@@ -59,9 +65,9 @@ ALLOWED_SFX = {
     "rail_wheel_squeak", "hanger_clink", "store_chime", "latch_unlock",
     "eas_alarm", "fob_click",
     "alert_siren", "countdown_tick", "stamp_slam", "cold_open_boom",
-    "roulette_spin_lock", "radio_squelch",
+    "roulette_spin_lock", "roulette_spin_lock_dark", "radio_squelch",
     "glass_thump", "crt_alert_buzz", "metal_hinge_creak", "cam4_dread_drop",
-    "fluorescent_flicker", "dread_sub_drop",
+    "fluorescent_flicker", "dread_sub_drop", "badge_beep_unlock",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",

@@ -1,0 +1,212 @@
+{
+  "beats": {
+    "mg_b01": {
+      "scene": "shift_roulette_spin",
+      "environment": {
+        "ref": "roulette_lab"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "phase": "job",
+        "target": "night_morgue",
+        "headerText": "YOUR 3 A.M. SHIFT",
+        "lockText": "NIGHT MORGUE"
+      },
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    "mg_b02": {
+      "scene": "shift_roulette_spin",
+      "environment": {
+        "ref": "roulette_lab"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "phase": "event",
+        "target": "door_unlocks",
+        "headerText": "WHAT GOES WRONG",
+        "lockText": "UNLOCKED.",
+        "comboLabel": "NIGHT MORGUE \u00d7 DOOR UNLOCKS"
+      },
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    "mg_b03": {
+      "scene": "shift_morgue_vault",
+      "environment": {
+        "ref": "morgue_vault"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {}
+    },
+    "mg_b04": {
+      "scene": "shift_morgue_door_closed",
+      "environment": {
+        "ref": "morgue_door"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {}
+    },
+    "mg_b05": {
+      "scene": "shift_morgue_badge_reader",
+      "environment": {
+        "ref": "morgue_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 72
+      }
+    },
+    "mg_b06": {
+      "scene": "shift_morgue_hall_window",
+      "environment": {
+        "ref": "morgue_hall"
+      },
+      "cameraMove": "window_pan_reflection",
+      "actions": [],
+      "sceneProps": {}
+    },
+    "mg_b07": {
+      "scene": "shift_morgue_desk_log",
+      "environment": {
+        "ref": "morgue_desk"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 72
+      }
+    },
+    "mg_b08": {
+      "scene": "shift_morgue_drawer_tag",
+      "environment": {
+        "ref": "morgue_desk"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 72
+      },
+      "dreadHold": true
+    },
+    "mg_b09": {
+      "scene": "shift_morgue_hall_steps",
+      "environment": {
+        "ref": "morgue_hall"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {}
+    },
+    "mg_b10": {
+      "scene": "shift_morgue_inner_reader",
+      "environment": {
+        "ref": "morgue_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 72
+      }
+    },
+    "mg_b11": {
+      "scene": "shift_morgue_glass_face",
+      "environment": {
+        "ref": "morgue_hall"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 72
+      },
+      "dreadHold": true
+    },
+    "mg_b12": {
+      "scene": "shift_morgue_vault_escape",
+      "environment": {
+        "ref": "morgue_vault"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {}
+    },
+    "mg_b13": {
+      "scene": "shift_morgue_handle_turn",
+      "environment": {
+        "ref": "morgue_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 72
+      }
+    },
+    "mg_b14a": {
+      "scene": "shift_morgue_door_ajar",
+      "environment": {
+        "ref": "morgue_door"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {},
+      "dreadHold": true
+    },
+    "mg_b14b": {
+      "scene": "shift_morgue_door_open",
+      "environment": {
+        "ref": "morgue_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {},
+      "dreadHold": true
+    },
+    "mg_b15": {
+      "scene": "shift_morgue_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "DO YOU SURVIVE YOUR SHIFT?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "lock",
+            "title": "HIDE IN DRAWER 04",
+            "riskLabel": "RISK:",
+            "badges": [
+              "LOCKS FROM OUTSIDE",
+              "-4\u00b0C NO HANDLE"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "door",
+            "title": "BOLT FOR ELEVATOR",
+            "riskLabel": "RISK:",
+            "badges": [
+              "18 SEC WAIT TIME",
+              "HE BLOCKS DOOR"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH \u00b7 SPIN NEXT SHIFT"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true
+    }
+  }
+}

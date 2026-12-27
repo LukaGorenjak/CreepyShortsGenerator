@@ -65,7 +65,7 @@ ALLOWED_SFX = {
     # v7.0 dual-reel shift roulette & radio foley
     "roulette_spin_lock", "roulette_spin_lock_dark", "radio_squelch",
     "glass_thump", "crt_alert_buzz", "metal_hinge_creak", "cam4_dread_drop",
-    "fluorescent_flicker", "dread_sub_drop",
+    "fluorescent_flicker", "dread_sub_drop", "badge_beep_unlock",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}

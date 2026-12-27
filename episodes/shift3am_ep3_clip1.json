@@ -1,0 +1,417 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "hudUnitLabel": "MORGUE B2",
+  "episodeNumber": 3,
+  "episodeTitle": "NIGHT MORGUE \u00d7 DOOR UNLOCKS FROM OUTSIDE",
+  "clipIndex": 1,
+  "totalClips": 5,
+  "clipTitle": "DUAL-REEL ROULETTE",
+  "title": "3 AM Shift: Night Morgue \u00d7 Door Unlocks From Outside",
+  "description": "YOUR 3 A.M. SHIFT spun: NIGHT MORGUE \u00d7 DOOR UNLOCKS FROM OUTSIDE. Badge #0204 unlocked Basement Cold Storage at 3:01 A.M. \u2014 but Guard Miller has been inside Drawer 03 since 1:15. A: Hide in Drawer 04 or B: Bolt for Elevator? Spin next shift in the comments! #BehindTheLatch #3AMShift #AnalogHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    5,
+    7
+  ],
+  "droneFreqHz": 44,
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v8.1)",
+    "bgHex": "#04080e",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.56,
+    "grainOpacity": 0.035
+  },
+  "clockStart": [
+    3,
+    0,
+    0
+  ],
+  "hudMode": "pulse",
+  "hudStart": 120,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.78,
+        "style": 0.72,
+        "speed": 1.1
+      },
+      "appearance": null
+    },
+    {
+      "id": "intruder",
+      "name": "THRESHOLD",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Calm, chillingly matter-of-fact hushed voice echoing softly inside a cold tiled hospital basement doorway",
+      "elevenLabsSettings": {
+        "stability": 0.54,
+        "similarity_boost": 0.8,
+        "style": 0.18,
+        "speed": 0.9
+      },
+      "appearance": {
+        "skinTone": "#b0b8c1",
+        "hairStyle": "short",
+        "hairColor": "#111827",
+        "outfitType": "jacket",
+        "outfitColor": "#172033",
+        "expression": "deadpan",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": false,
+        "irisHex": "#7c9499",
+        "stalkerLook": "uncanny"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "mg_b01",
+      "dur": 2.5,
+      "scene": "shift_roulette_spin",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.1 shift_roulette_spin",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Your three a.m. shift: the night morgue.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.78,
+        "style": 0.72,
+        "speed": 1.1
+      },
+      "elevenLabsPromptText": "Your 3 A.M. shift \u2014 the NIGHT MORGUE!",
+      "environment": {
+        "type": "corridor",
+        "label": "3 A.M. Shift Containment Reel Bay"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ],
+      "sfx": "roulette_spin_lock",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 120,
+      "sceneProps": {
+        "phase": "job",
+        "target": "night_morgue",
+        "headerText": "YOUR 3 A.M. SHIFT",
+        "lockText": "NIGHT MORGUE"
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_mg_b01_roulette_job",
+          "beatId": "mg_b01",
+          "offsetSec": 0.0,
+          "durationSec": 2.5,
+          "gain": 0.84,
+          "fallbackSfx": "roulette_spin_lock",
+          "motivation": "Casino roulette reel playing warm hollow bongo-drum hand slaps across 11 choices over 1.6s and locking onto NIGHT MORGUE with a shimmering metallic ta-ting bling chime",
+          "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable bright shimmering two-note metallic casino ta-ting bling bell chime, crisp organic foley, no music"
+        }
+      ],
+      "dreadHold": true,
+      "captionMode": "punch",
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    {
+      "id": "mg_b02",
+      "dur": 2.5,
+      "scene": "shift_roulette_spin",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.1 shift_roulette_spin",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "What goes wrong? The door unlocks from outside.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.78,
+        "style": 0.72,
+        "speed": 1.1
+      },
+      "elevenLabsPromptText": "What goes wrong?! The door UNLOCKS from outside!",
+      "environment": {
+        "type": "corridor",
+        "label": "3 A.M. Shift Containment Reel Bay"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ],
+      "sfx": "roulette_spin_lock_dark",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 120,
+      "sceneProps": {
+        "phase": "event",
+        "target": "door_unlocks",
+        "headerText": "WHAT GOES WRONG",
+        "lockText": "UNLOCKED.",
+        "comboLabel": "NIGHT MORGUE \u00d7 DOOR UNLOCKS"
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_mg_b02_roulette_event",
+          "beatId": "mg_b02",
+          "offsetSec": 0.0,
+          "durationSec": 2.5,
+          "gain": 0.84,
+          "fallbackSfx": "roulette_spin_lock_dark",
+          "motivation": "Second casino roulette reel playing warm hollow bongo-drum hand slaps across 11 choices over 1.6s and locking onto DOOR UNLOCKS FROM OUTSIDE with an ascending metallic double-bling chime",
+          "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable higher bright shimmering two-note metallic casino ta-ting bling jackpot bell chime, crisp organic foley, no music"
+        }
+      ],
+      "dreadHold": true,
+      "captionMode": "punch",
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.16,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_morgue_roulette",
+        "fromBeat": "mg_b01",
+        "toBeat": "mg_b02",
+        "gain": 0.26,
+        "fadeInSec": 0.12,
+        "fadeOutSec": 0.25,
+        "loop": true,
+        "fallbackPreset": "room_air",
+        "soundPrompt": "Dark industrial containment bay low air hum and quiet mechanical room tone at 3 AM, eerie thriller atmosphere, no music, no voices",
+        "startSec": 0.0,
+        "endSec": 5.0
+      },
+      {
+        "id": "amb_morgue_cooler_vault",
+        "fromBeat": "mg_b03",
+        "toBeat": "mg_b14b",
+        "leadInSec": 0.35,
+        "gain": 0.4,
+        "fadeInSec": 0.65,
+        "fadeOutSec": 0.7,
+        "loop": true,
+        "fallbackPreset": "morgue_cooler",
+        "soundPrompt": "3 AM empty hospital basement morgue cold-storage room ambience, steady low industrial refrigeration chiller compressor drone, cold sterile HVAC airflow, faint fluorescent ballast hum inside tiled basement, realistic field recording, no voices, no music",
+        "startSec": 5.0,
+        "endSec": 39.5
+      },
+      {
+        "id": "amb_morgue_dilemma_chill",
+        "fromBeat": "mg_b15",
+        "toBeat": "mg_b15",
+        "gain": 0.34,
+        "fadeInSec": 0.55,
+        "fadeOutSec": 0.4,
+        "loop": true,
+        "fallbackPreset": "morgue_cooler",
+        "soundPrompt": "Tense 3 AM sterile hospital basement morgue refrigeration hum over subtle low thriller room pressure, no music, no voices",
+        "startSec": 39.5,
+        "endSec": 45.5
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_mg_b01_roulette_job",
+        "beatId": "mg_b01",
+        "offsetSec": 0.0,
+        "durationSec": 2.5,
+        "gain": 0.84,
+        "fallbackSfx": "roulette_spin_lock",
+        "motivation": "Casino roulette reel playing warm hollow bongo-drum hand slaps across 11 choices over 1.6s and locking onto NIGHT MORGUE with a shimmering metallic ta-ting bling chime",
+        "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable bright shimmering two-note metallic casino ta-ting bling bell chime, crisp organic foley, no music",
+        "startSec": 0.0
+      },
+      {
+        "id": "sfx_mg_b02_roulette_event",
+        "beatId": "mg_b02",
+        "offsetSec": 0.0,
+        "durationSec": 2.5,
+        "gain": 0.84,
+        "fallbackSfx": "roulette_spin_lock_dark",
+        "motivation": "Second casino roulette reel playing warm hollow bongo-drum hand slaps across 11 choices over 1.6s and locking onto DOOR UNLOCKS FROM OUTSIDE with an ascending metallic double-bling chime",
+        "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable higher bright shimmering two-note metallic casino ta-ting bling jackpot bell chime, crisp organic foley, no music",
+        "startSec": 2.5
+      },
+      {
+        "id": "sfx_mg_b05_outer_badge",
+        "beatId": "mg_b05",
+        "offsetSec": 0.55,
+        "durationSec": 1.1,
+        "gain": 0.78,
+        "fallbackSfx": "badge_beep_unlock",
+        "motivation": "Outer basement corridor RFID keycard reader beeping green for Badge #0204 and releasing electromagnetic mag-lock",
+        "soundPrompt": "Realistic hospital wall-mounted RFID keycard security reader crisp double access beep followed by heavy electromagnetic steel door mag-lock solenoid clunk echoing faintly in tiled concrete basement, dry foley",
+        "startSec": 10.55
+      },
+      {
+        "id": "sfx_mg_b06_hall_flicker",
+        "beatId": "mg_b06",
+        "offsetSec": 0.82,
+        "durationSec": 0.7,
+        "gain": 0.52,
+        "fallbackSfx": "fluorescent_flicker",
+        "motivation": "Overhead sterile white-tiled hospital basement fluorescent tube sputtering briefly over empty ramp",
+        "soundPrompt": "Brief realistic hospital basement overhead fluorescent tube starter sputter tick and soft electrical hum in an empty tiled corridor, quiet dry interior foley",
+        "startSec": 13.52
+      },
+      {
+        "id": "sfx_mg_b08_drawer_dread",
+        "beatId": "mg_b08",
+        "offsetSec": 0.06,
+        "durationSec": 2.1,
+        "gain": 0.78,
+        "fallbackSfx": "cam4_dread_drop",
+        "motivation": "Chilling realization gut-drop reading frosted Drawer 03 tag: MILLER, R. ID #0204 since 1:15 A.M.",
+        "soundPrompt": "Restrained chilling A24 horror reveal low sub-bass drop with faint icy bowed-stainless dissonant shimmer swelling quietly under cold morgue air, no screech, cinematic dread",
+        "startSec": 17.76
+      },
+      {
+        "id": "sfx_mg_b09_boot_steps",
+        "beatId": "mg_b09",
+        "offsetSec": 0.22,
+        "durationSec": 2.1,
+        "gain": 0.78,
+        "fallbackSfx": "heavy_footsteps",
+        "motivation": "Slow heavy work boots echoing down the wet white-tiled hospital basement corridor ramp toward the door",
+        "soundPrompt": "Four slow heavy deliberate rubber-soled security boots walking down a wet white-tiled concrete hospital basement corridor ramp toward camera, realistic hollow concrete reverb, no voices",
+        "startSec": 20.62
+      },
+      {
+        "id": "sfx_mg_b10_inner_badge",
+        "beatId": "mg_b10",
+        "offsetSec": 0.48,
+        "durationSec": 1.15,
+        "gain": 0.8,
+        "fallbackSfx": "badge_beep_unlock",
+        "motivation": "Inner morgue door RFID keycard scanner snapping RED to GREEN right outside and dropping the heavy mag-lock",
+        "soundPrompt": "Close loud realistic hospital RFID security keycard double beep right outside a steel door followed immediately by heavy electromagnetic steel mag-lock solenoid releasing with a deep metallic clunk, dry foley",
+        "startSec": 23.38
+      },
+      {
+        "id": "sfx_mg_b11_badge_glass",
+        "beatId": "mg_b11",
+        "offsetSec": 0.14,
+        "durationSec": 1.4,
+        "gain": 0.78,
+        "fallbackSfx": "glass_thump",
+        "motivation": "Pale hand tapping and pressing Miller's cracked plastic ID badge flat against the thick wired-glass observation slit",
+        "soundPrompt": "Close realistic dull tap and pressure thump of a hand pressing a hard plastic ID card flat against thick wired safety glass inside a heavy steel hospital door, subtle cold glass vibration, dry foley",
+        "startSec": 25.54
+      },
+      {
+        "id": "sfx_mg_b13_lever_turn",
+        "beatId": "mg_b13",
+        "offsetSec": 0.68,
+        "durationSec": 1.8,
+        "gain": 0.78,
+        "fallbackSfx": "handle_turn",
+        "motivation": "Heavy brushed-steel morgue door lever slowly rotating 36 degrees downward under torque and unlatching",
+        "soundPrompt": "Slow tense heavy hospital stainless-steel door lever handle pushing downward with strained spring click and crisp metallic mortise latch release, close realistic foley",
+        "startSec": 31.38
+      },
+      {
+        "id": "sfx_mg_b14a_door_groan",
+        "beatId": "mg_b14a",
+        "offsetSec": 0.1,
+        "durationSec": 1.9,
+        "gain": 0.78,
+        "fallbackSfx": "metal_hinge_creak",
+        "motivation": "Heavy teal-steel cold-storage door groaning open on stiff hinges into refrigerated basement mist",
+        "soundPrompt": "Heavy insulated stainless hospital cold-storage steel door hinges groaning slowly open into a quiet tiled basement room, chilling metallic stick-slip creak and low steel resonance, realistic horror foley",
+        "startSec": 33.6
+      },
+      {
+        "id": "sfx_mg_b14b_threshold_sting",
+        "beatId": "mg_b14b",
+        "offsetSec": 0.08,
+        "durationSec": 2.2,
+        "gain": 0.74,
+        "fallbackSfx": "sting",
+        "motivation": "Split-second silence drop snapped by steel morgue door swinging wide to reveal the pale stranger holding Miller's badge",
+        "soundPrompt": "Restrained dark A24 cinematic low sub-bass dread slam and hollow steel threshold reveal impact, ominous horror sting, not cheesy, no screech",
+        "startSec": 36.08
+      },
+      {
+        "id": "sfx_mg_b15_countdown",
+        "beatId": "mg_b15",
+        "offsetSec": 0.0,
+        "durationSec": 5.8,
+        "gain": 0.76,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "On-screen 5-second A/B survival vote countdown ticking from 5 down to 0",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building subtle low bass tension and ending on a deep heavy cinematic bass hit at five seconds",
+        "startSec": 39.5
+      }
+    ]
+  }
+}

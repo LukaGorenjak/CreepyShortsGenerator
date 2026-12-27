@@ -2263,6 +2263,64 @@
         }
         break;
       }
+
+      case 'badge_beep_unlock': {
+        // Authentic hospital RFID card-reader dual access beep (2640Hz -> 3120Hz) + heavy electromagnetic mag-lock bolt release thunk!
+        const beepLp = ctx.createBiquadFilter();
+        beepLp.type = 'lowpass';
+        beepLp.frequency.value = 3800;
+        beepLp.connect(dest);
+
+        for (const [off, hz, durB, amp] of [[0.0, 2640, 0.068, 0.24], [0.095, 3120, 0.095, 0.28]]) {
+          const bt = t + off;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(hz, bt);
+          g.gain.setValueAtTime(0.001, bt);
+          g.gain.linearRampToValueAtTime(amp, bt + 0.004);
+          g.gain.setValueAtTime(amp * 0.9, bt + durB * 0.72);
+          g.gain.exponentialRampToValueAtTime(0.001, bt + durB);
+          osc.connect(g); g.connect(beepLp);
+          osc.start(bt); osc.stop(bt + durB + 0.015);
+        }
+
+        // Heavy electromagnetic steel mag-lock solenoid release clunk (0.24s after swipe)
+        const mt = t + 0.24;
+        const thud = ctx.createOscillator();
+        const thudG = ctx.createGain();
+        thud.type = 'sine';
+        thud.frequency.setValueAtTime(128, mt);
+        thud.frequency.exponentialRampToValueAtTime(42, mt + 0.16);
+        thudG.gain.setValueAtTime(0.001, mt);
+        thudG.gain.linearRampToValueAtTime(0.56, mt + 0.006);
+        thudG.gain.exponentialRampToValueAtTime(0.001, mt + 0.22);
+        thud.connect(thudG); thudG.connect(dest);
+        thud.start(mt); thud.stop(mt + 0.25);
+
+        const clack = ctx.createBufferSource();
+        clack.buffer = noiseBuf;
+        const cBp = ctx.createBiquadFilter();
+        cBp.type = 'bandpass'; cBp.frequency.value = 1180; cBp.Q.value = 2.4;
+        const cG = ctx.createGain();
+        cG.gain.setValueAtTime(0.46, mt);
+        cG.gain.exponentialRampToValueAtTime(0.001, mt + 0.085);
+        clack.connect(cBp); cBp.connect(cG); cG.connect(dest);
+        clack.start(mt); clack.stop(mt + 0.11);
+
+        // Short tiled concrete hallway metallic tail on mag-lock drop
+        const tail = ctx.createBufferSource();
+        tail.buffer = noiseBuf;
+        const tBp = ctx.createBiquadFilter();
+        tBp.type = 'bandpass'; tBp.frequency.value = 640; tBp.Q.value = 3.0;
+        const tG = ctx.createGain();
+        tG.gain.setValueAtTime(0.001, mt + 0.025);
+        tG.gain.linearRampToValueAtTime(0.14, mt + 0.05);
+        tG.gain.exponentialRampToValueAtTime(0.001, mt + 0.34);
+        tail.connect(tBp); tBp.connect(tG); tG.connect(dest);
+        tail.start(mt + 0.02); tail.stop(mt + 0.38);
+        break;
+      }
     }
   }
 
@@ -2344,6 +2402,52 @@
         dreadOsc.connect(dreadLp); dreadLp.connect(dreadG); dreadG.connect(bus);
         dreadOsc.start(t0); dreadOsc.stop(t1 + 0.04);
         dreadLfo.start(t0); dreadLfo.stop(t1 + 0.04);
+      }
+    } else if (preset === 'morgue_cooler') {
+      // Sterile basement hospital morgue cold-storage refrigeration unit: deep 52Hz/104Hz chiller hum + cold HVAC air vent + escalating subterranean sub-pressure!
+      const vent = ctx.createBufferSource();
+      vent.buffer = noiseBuf; vent.loop = true;
+      const vHp = ctx.createBiquadFilter(); vHp.type = 'highpass'; vHp.frequency.value = 260;
+      const vLp = ctx.createBiquadFilter(); vLp.type = 'lowpass'; vLp.frequency.value = 680; vLp.Q.value = 0.85;
+      const vG = ctx.createGain(); vG.gain.value = 0.14;
+      vent.connect(vHp); vHp.connect(vLp); vLp.connect(vG); vG.connect(bus);
+      vent.start(t0); vent.stop(t1 + 0.04);
+
+      // Smooth industrial chiller compressor (52Hz fundamental + 104Hz harmonic + faint 60Hz fluorescent)
+      const chLp = ctx.createBiquadFilter();
+      chLp.type = 'lowpass'; chLp.frequency.value = 240;
+      chLp.connect(bus);
+      for (const [hz, amp] of [[52, 0.14], [104, 0.055], [60, 0.05]]) {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = hz;
+        og.gain.value = amp;
+        osc.connect(og); og.connect(chLp);
+        osc.start(t0); osc.stop(t1 + 0.04);
+      }
+
+      // Slowly creeping sterile basement sub-bass dread pressure across the morgue sequence
+      if (dur > 6.0) {
+        const subOsc = ctx.createOscillator();
+        const subLfo = ctx.createOscillator();
+        const subLfoG = ctx.createGain();
+        const subG = ctx.createGain();
+        const subLp = ctx.createBiquadFilter();
+        subOsc.type = 'triangle';
+        subOsc.frequency.setValueAtTime(41, t0);
+        subOsc.frequency.linearRampToValueAtTime(32, t1);
+        subLp.type = 'lowpass'; subLp.frequency.value = 110;
+        subG.gain.setValueAtTime(0.02, t0);
+        subG.gain.linearRampToValueAtTime(0.24, t1 - Math.min(2.0, dur * 0.15));
+        subLfo.type = 'sine';
+        subLfo.frequency.setValueAtTime(0.45, t0);
+        subLfo.frequency.linearRampToValueAtTime(1.25, t1);
+        subLfoG.gain.value = 0.055;
+        subLfo.connect(subLfoG); subLfoG.connect(subG.gain);
+        subOsc.connect(subLp); subLp.connect(subG); subG.connect(bus);
+        subOsc.start(t0); subOsc.stop(t1 + 0.04);
+        subLfo.start(t0); subLfo.stop(t1 + 0.04);
       }
     } else if (preset === 'watchtower_wind') {
       const wind = ctx.createBufferSource();

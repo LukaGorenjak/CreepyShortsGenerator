@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "schemaVersion": "4.0",
+  "clips": 5,
+  "beats": 16,
+  "totalDuration": 45.5,
+  "totalWords": 109,
+  "totalShots": 16,
+  "avgShotSec": 2.63,
+  "kineticBeats": 16,
+  "cutaways": 0,
+  "lightingPresetsUsed": [
+    "emergency_red",
+    "fluorescent_flicker",
+    "moonlit_fog"
+  ],
+  "soundDesignBeds": 3,
+  "soundDesignFoleyCues": 12,
+  "errors": []
+}

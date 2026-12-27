@@ -1,0 +1,69 @@
+{
+  "characterOverrides": {},
+  "beatDirection": {
+    "mg_b01": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Your 3 A.M. shift \u2014 the NIGHT MORGUE!"
+    },
+    "mg_b02": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "What goes wrong?! The door UNLOCKS from outside!"
+    },
+    "mg_b03": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "It's three a.m.! Basement cold storage!"
+    },
+    "mg_b04": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Mag-locked steel door \u2014 and ONLY two active badges!"
+    },
+    "mg_b05": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Then the outer reader beeps GREEN! Badge zero-two-zero-four!"
+    },
+    "mg_b06": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Oh... Guard Miller's early rounds... just an empty white hallway..."
+    },
+    "mg_b07": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Wait \u2014 then you check tonight's cold-storage intake log..."
+    },
+    "mg_b08": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "NO WAY \u2014 Miller is INSIDE Drawer Three... since ONE!"
+    },
+    "mg_b09": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Heavy boots echo RIGHT down the concrete ramp!"
+    },
+    "mg_b10": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "The inner door scanner flashes GREEN \u2014 the mag-lock DROPS!"
+    },
+    "mg_b11": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "He presses Miller's cracked badge FLAT against the glass!"
+    },
+    "mg_b12": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Empty Drawer Four behind you! Elevator OUTSIDE!"
+    },
+    "mg_b13": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "The brushed-steel lever pushes... slowly... DOWN!"
+    },
+    "mg_b14a": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Heavy steel hinges groan wide into the cold mist..."
+    },
+    "mg_b14b": {
+      "deliveryNote": "Chillingly calm, soft deadpan hospital-corridor hush",
+      "elevenLabsPromptText": "Miller... didn't need his badge."
+    },
+    "mg_b15": {
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "FIVE seconds! What do YOU do to survive?!"
+    }
+  }
+}

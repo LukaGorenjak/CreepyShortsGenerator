@@ -1854,6 +1854,636 @@
     drawDarkVignette(ctx, 0.58, true);
   }
 
+  // --------------------------------------------------------------------------
+  // 6. EPISODE 3 — NIGHT MORGUE × DOOR UNLOCKS FROM OUTSIDE (12 BESPOKE PLATES)
+  // --------------------------------------------------------------------------
+  function drawMorgueVault(ctx, beat, p, gt) {
+    const flick = Math.sin(gt * 31) * Math.sin(gt * 6.7) > 0.88 ? 0.86 : 1.07;
+    const proj = drawCoverPlate(ctx, 'morgue_vault', {
+      zoom: lerp(1.02, 1.06, p),
+      focusX: 0.50,
+      focusY: 0.50,
+      panX: Math.sin(gt * 0.6) * 4,
+      brightness: flick,
+      contrast: 1.14,
+    });
+
+    // Subtle crimson emergency doorway spill pulsing gently from left exit
+    const exitPt = proj.toCanvas(0.06, 0.48);
+    const pulse = 0.78 + 0.22 * Math.sin(gt * 3.8);
+    const eg = ctx.createRadialGradient(exitPt.x, exitPt.y, 12, exitPt.x + 120, exitPt.y + 40, 420);
+    eg.addColorStop(0, `rgba(220,38,38,${(0.20 * pulse).toFixed(3)})`);
+    eg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = eg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Chilled drifting refrigerated vapor curling out from ajar morgue drawer
+    drawDriftingMist(ctx, gt, H * 0.54, 190, 0.15, '186,230,253');
+    drawDarkVignette(ctx, 0.58, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawMorgueDoorClosed(ctx, beat, p, gt) {
+    const proj = drawCoverPlate(ctx, 'morgue_door_closed', {
+      zoom: lerp(1.03, 1.07, p),
+      focusX: 0.50,
+      focusY: 0.52,
+      panX: Math.sin(gt * 0.65) * 3,
+      brightness: 1.06,
+      contrast: 1.14,
+    });
+
+    // Overhead crimson caged bulkhead lamp subtle glow (stays cleanly centered between top HUD boxes!)
+    const lamp = proj.toCanvas(0.50, 0.12);
+    const lPulse = 0.76 + 0.24 * Math.sin(gt * 4.2);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 10, lamp.x, lamp.y, 260);
+    lg.addColorStop(0, `rgba(255,70,70,${(0.24 * lPulse).toFixed(3)})`);
+    lg.addColorStop(0.5, `rgba(220,38,38,${(0.09 * lPulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle red locked LED on wall-mounted RFID reader to the right of door (u=0.848, v=0.453)
+    const led = proj.toCanvas(0.848, 0.453);
+    const rG = ctx.createRadialGradient(led.x, led.y, 1, led.x, led.y, 44);
+    rG.addColorStop(0, `rgba(255,80,80,${(0.75 * lPulse).toFixed(3)})`);
+    rG.addColorStop(1, 'rgba(239,68,68,0)');
+    ctx.fillStyle = rG;
+    ctx.fillRect(led.x - 50, led.y - 50, 100, 100);
+
+    drawDriftingMist(ctx, gt, H * 0.76, 150, 0.08, '186,230,253');
+    drawDarkVignette(ctx, 0.56, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawMorgueBadgeReaderCore(ctx, p, gt, isInner) {
+    // Shared precision RFID LCD + LED renderer for mg_b05 (outer door) and mg_b10 (inner door)
+    const unlockAt = isInner ? 0.20 : 0.22;
+    const isUnlocked = p >= unlockAt;
+    const snapJolt = isUnlocked ? Math.max(0, 1 - (p - unlockAt) / 0.18) : 0;
+
+    const proj = drawCoverPlate(ctx, 'morgue_badge_reader', {
+      zoom: isInner ? lerp(1.16, 1.19, easeOutCubic(p)) : lerp(1.13, 1.16, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: isInner ? 0.565 : 0.56,
+      panX: Math.sin(gt * 0.75) * 2.5,
+      shakeX: Math.sin(gt * 62) * (isInner ? 7.5 : 3.5) * snapJolt,
+      shakeY: Math.cos(gt * 54) * (isInner ? 4.5 : 2.0) * snapJolt,
+      brightness: isInner ? 1.02 : 1.06,
+      contrast: isInner ? 1.22 : 1.16,
+    });
+
+    // Recessed matte-black LCD panel bounds measured from morgue_badge_reader (u:[0.308..0.692], v:[0.352..0.644])
+    const pTL = proj.toCanvas(0.312, 0.356);
+    const pBR = proj.toCanvas(0.688, 0.640);
+    const rx = pTL.x;
+    const ry = pTL.y;
+    const rw = Math.max(80, pBR.x - pTL.x);
+    const rh = Math.max(80, pBR.y - pTL.y);
+    const cx = rx + rw * 0.5;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, rw, rh, 10);
+    ctx.clip();
+
+    // Dark recessed LCD backing
+    ctx.fillStyle = isUnlocked ? '#031510' : '#120608';
+    ctx.fillRect(rx, ry, rw, rh);
+
+    const pulse = 0.84 + 0.16 * Math.sin(gt * 14);
+    const scrGlow = ctx.createRadialGradient(cx, ry + rh * 0.44, 14, cx, ry + rh * 0.48, rw * 0.66);
+    scrGlow.addColorStop(0, isUnlocked
+      ? `rgba(16,185,129,${(0.30 * pulse).toFixed(3)})`
+      : `rgba(239,68,68,${(0.22 * pulse).toFixed(3)})`);
+    scrGlow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = scrGlow;
+    ctx.fillRect(rx, ry, rw, rh);
+
+    // Crisp clinical RFID terminal UI inside glass screen
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Top zone banner strip
+    ctx.fillStyle = isUnlocked ? 'rgba(16,185,129,0.20)' : 'rgba(239,68,68,0.18)';
+    ctx.fillRect(rx, ry, rw, rh * 0.17);
+    ctx.fillStyle = isUnlocked ? '#6ee7b7' : '#fca5a5';
+    ctx.font = `900 ${Math.max(16, Math.round(rw * 0.080))}px Consolas, "Courier New", monospace`;
+    ctx.fillText(isInner ? 'INNER MORGUE DOOR' : 'OUTER CORRIDOR DOOR', cx, ry + rh * 0.09, rw * 0.90);
+
+    // Primary status pill
+    const statusTxt = isUnlocked ? (isInner ? 'MAG-LOCK OFF' : 'UNLOCKED') : 'MAG-LOCKED';
+    ctx.fillStyle = isUnlocked ? '#34d399' : '#f87171';
+    ctx.shadowColor = isUnlocked ? 'rgba(52,211,153,0.80)' : 'rgba(248,113,113,0.75)';
+    ctx.shadowBlur = 14;
+    ctx.font = `900 ${Math.max(24, Math.round(rw * 0.130))}px Consolas, "Courier New", monospace`;
+    ctx.fillText(statusTxt, cx, ry + rh * 0.32, rw * 0.88);
+    ctx.shadowBlur = 0;
+
+    // Subtle divider line
+    ctx.fillStyle = isUnlocked ? 'rgba(52,211,153,0.32)' : 'rgba(248,113,113,0.24)';
+    ctx.fillRect(rx + rw * 0.10, ry + rh * 0.44, rw * 0.80, 2);
+
+    if (isUnlocked) {
+      ctx.fillStyle = 'rgba(209,250,229,0.76)';
+      ctx.font = `800 ${Math.max(14, Math.round(rw * 0.068))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('ACTIVE CREDENTIAL', cx, ry + rh * 0.54, rw * 0.86);
+
+      ctx.fillStyle = '#fef08a';
+      ctx.shadowColor = 'rgba(250,204,21,0.70)';
+      ctx.shadowBlur = 12;
+      ctx.font = `900 ${Math.max(28, Math.round(rw * 0.152))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('BADGE #0204', cx, ry + rh * 0.68, rw * 0.88);
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = `800 ${Math.max(14, Math.round(rw * 0.068))}px Consolas, "Courier New", monospace`;
+      ctx.fillText(isInner ? '03:02:19 · ACCESS OK' : '03:01:08 · ACCESS OK', cx, ry + rh * 0.83, rw * 0.88);
+    } else {
+      ctx.fillStyle = 'rgba(254,202,202,0.74)';
+      ctx.font = `800 ${Math.max(16, Math.round(rw * 0.078))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('SCAN KEYCARD', cx, ry + rh * 0.62, rw * 0.86);
+      ctx.fillStyle = 'rgba(248,113,113,0.62)';
+      ctx.font = `800 ${Math.max(13, Math.round(rw * 0.065))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('UNIT B2 · RESTRICTED', cx, ry + rh * 0.79, rw * 0.86);
+    }
+
+    // Crisp recessed LCD scanlines + diagonal glass sheen + inner bezel shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.20)';
+    for (let sy = ry; sy < ry + rh; sy += 4) ctx.fillRect(rx, sy, rw, 1);
+
+    const sheen = ctx.createLinearGradient(rx, ry, rx + rw * 0.85, ry + rh * 0.8);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.13)');
+    sheen.addColorStop(0.28, 'rgba(255,255,255,0.03)');
+    sheen.addColorStop(0.55, 'rgba(255,255,255,0)');
+    sheen.addColorStop(1, 'rgba(186,230,253,0.06)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(rx, ry, rw, rh);
+
+    ctx.strokeStyle = 'rgba(0,0,0,0.82)';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(rx, ry, rw, rh);
+    ctx.restore();
+
+    // Physical circular glass LED dome directly above LCD (u=0.500, v=0.301)
+    const led = proj.toCanvas(0.500, 0.301);
+    const ledRgb = isUnlocked ? '52,211,153' : '239,68,68';
+    const ledCore = isUnlocked ? '#a7f3d0' : '#fca5a5';
+    const ledRad = isUnlocked ? (125 + snapJolt * 70) : 72;
+    const lg = ctx.createRadialGradient(led.x, led.y, 4, led.x, led.y, ledRad);
+    lg.addColorStop(0, `rgba(255,255,255,${(isUnlocked ? 0.96 : 0.78).toFixed(3)})`);
+    lg.addColorStop(0.16, `rgba(${ledRgb},${(isUnlocked ? 0.92 : 0.72).toFixed(3)})`);
+    lg.addColorStop(0.45, `rgba(${ledRgb},${(isUnlocked ? 0.34 : 0.22).toFixed(3)})`);
+    lg.addColorStop(1, `rgba(${ledRgb},0)`);
+    ctx.fillStyle = lg;
+    ctx.fillRect(led.x - ledRad, led.y - ledRad, ledRad * 2, ledRad * 2);
+
+    ctx.beginPath();
+    ctx.arc(led.x, led.y, 11, 0, Math.PI * 2);
+    ctx.fillStyle = ledCore;
+    ctx.fill();
+
+    if (isInner) {
+      // Escalated crimson emergency spill from ceiling bulkhead on inner reader beat
+      const rSpill = ctx.createLinearGradient(0, 0, 0, H * 0.48);
+      rSpill.addColorStop(0, `rgba(185,28,28,${(0.24 + 0.14 * snapJolt).toFixed(3)})`);
+      rSpill.addColorStop(1, 'rgba(185,28,28,0)');
+      ctx.fillStyle = rSpill;
+      ctx.fillRect(0, 0, W, H * 0.48);
+    }
+
+    drawDarkVignette(ctx, 0.56, isInner);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawMorgueBadgeReader(ctx, beat, p, gt) {
+    drawMorgueBadgeReaderCore(ctx, p, gt, false);
+  }
+
+  function drawMorgueInnerReader(ctx, beat, p, gt) {
+    drawMorgueBadgeReaderCore(ctx, p, gt, true);
+  }
+
+  function drawMorgueHallWindow(ctx, beat, p, gt) {
+    // False Relief Dip: empty white-tiled basement corridor through wired-glass window slit + subtle tube flicker
+    const tubeDip = (p > 0.34 && p < 0.39) || (p > 0.43 && p < 0.46) ? 0.74 : 1.07;
+    drawCoverPlate(ctx, 'morgue_hall_window', {
+      zoom: lerp(1.02, 1.06, p),
+      focusX: 0.50,
+      focusY: 0.48,
+      panX: Math.sin(gt * 0.65) * 3,
+      brightness: tubeDip,
+      contrast: tubeDip < 0.9 ? 1.22 : 1.12,
+    });
+    if (tubeDip < 0.9) {
+      ctx.fillStyle = 'rgba(8,14,24,0.18)';
+      ctx.fillRect(0, 0, W, H);
+    }
+    drawDriftingMist(ctx, gt, H * 0.58, 160, 0.06, '186,230,253');
+    drawDarkVignette(ctx, 0.58, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawMorgueDeskLog(ctx, beat, p, gt) {
+    // Stainless intake clipboard lifted cleanly (focusY=0.63) so ALL 4 rows sit cleanly above captions!
+    const proj = drawCoverPlate(ctx, 'morgue_desk_log', {
+      zoom: lerp(1.22, 1.26, easeOutCubic(p)),
+      focusX: 0.46,
+      focusY: 0.63,
+      panX: Math.sin(gt * 0.55) * 2,
+      brightness: 1.04,
+      contrast: 1.14,
+    });
+
+    // Perspective-aligned printed hospital intake log mapped directly onto the tilted clipboard paper below the metal clip
+    const tl = proj.toCanvas(0.205, 0.442);
+    const tr = proj.toCanvas(0.600, 0.376);
+    const bl = proj.toCanvas(0.365, 0.692);
+
+    const rw = Math.hypot(tr.x - tl.x, tr.y - tl.y);
+    const rh = Math.hypot(bl.x - tl.x, bl.y - tl.y);
+    const a = (tr.x - tl.x) / rw;
+    const b = (tr.y - tl.y) / rw;
+    const c = (bl.x - tl.x) / rh;
+    const d = (bl.y - tl.y) / rh;
+
+    ctx.save();
+    ctx.transform(a, b, c, d, tl.x, tl.y);
+    ctx.beginPath();
+    ctx.rect(-8, -8, rw + 16, rh + 16);
+    ctx.clip();
+
+    // Multiply-style dark ink look directly on the real paper texture
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+
+    const hdrFs = Math.max(13, Math.round(rw * 0.056));
+    ctx.fillStyle = 'rgba(15,23,42,0.88)';
+    ctx.font = `900 ${hdrFs}px Consolas, "Courier New", monospace`;
+    ctx.fillText('MORGUE COLD-STORAGE LOG · B2', rw * 0.03, rh * 0.07, rw * 0.94);
+
+    ctx.fillStyle = 'rgba(15,23,42,0.55)';
+    ctx.fillRect(rw * 0.03, rh * 0.13, rw * 0.94, 2);
+
+    const rows = [
+      { bay: 'BAY 01', name: 'DOE, J.', badge: 'EXT', time: '22:40', hot: false },
+      { bay: 'BAY 02', name: 'VANCE, K.', badge: 'EXT', time: '23:55', hot: false },
+      { bay: 'BAY 03', name: 'MILLER, R.', badge: '#0204', time: '01:15', hot: true },
+      { bay: 'BAY 04', name: '[ EMPTY ]', badge: '----', time: 'OPEN', hot: false },
+    ];
+
+    const rowFs = Math.max(12, Math.round(rw * 0.050));
+    const revealP = clamp((p - 0.18) / 0.42, 0, 1);
+
+    rows.forEach((r, idx) => {
+      const ry = rh * (0.24 + idx * 0.185);
+      if (r.hot) {
+        // Subtle chilling red highlighter band + ink underline on Miller's #0204 row!
+        ctx.fillStyle = `rgba(220,38,38,${(0.14 + 0.10 * revealP).toFixed(3)})`;
+        ctx.fillRect(rw * 0.015, ry - rh * 0.07, rw * 0.97 * easeOutCubic(Math.max(0.25, revealP)), rh * 0.145);
+
+        ctx.strokeStyle = `rgba(185,28,28,${(0.82 * revealP).toFixed(3)})`;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(rw * 0.03, ry + rh * 0.062);
+        ctx.lineTo(rw * 0.03 + rw * 0.93 * easeOutCubic(revealP), ry + rh * 0.062);
+        ctx.stroke();
+      }
+      ctx.font = `${r.hot ? '900' : '700'} ${rowFs}px Consolas, "Courier New", monospace`;
+      ctx.fillStyle = r.hot ? 'rgba(153,27,27,0.96)' : 'rgba(30,41,59,0.74)';
+      ctx.fillText(`${r.bay}  ${r.name}`, rw * 0.04, ry, rw * 0.56);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = r.hot ? 'rgba(185,28,28,0.98)' : 'rgba(51,65,85,0.68)';
+      ctx.fillText(`${r.badge} · ${r.time}`, rw * 0.96, ry, rw * 0.38);
+      ctx.textAlign = 'left';
+    });
+
+    ctx.restore();
+
+    drawDarkVignette(ctx, 0.56, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawMorgueDrawerTag(ctx, beat, p, gt) {
+    // Tight frosted stainless Drawer 03 reveal lifted cleanly above captions!
+    const dreadJolt = Math.max(0, 1 - p / 0.16);
+    const proj = drawCoverPlate(ctx, 'morgue_drawer_tag', {
+      zoom: lerp(1.16, 1.21, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.60,
+      shakeX: Math.sin(gt * 58) * 4.5 * dreadJolt,
+      shakeY: Math.cos(gt * 46) * 2.5 * dreadJolt,
+      brightness: 1.06,
+      contrast: 1.16,
+    });
+
+    // Exact blank off-white card interior inside riveted stainless frame: u:[0.264..0.734], v:[0.382..0.552]
+    const pTL = proj.toCanvas(0.264, 0.382);
+    const pBR = proj.toCanvas(0.734, 0.552);
+    const rx = pTL.x;
+    const ry = pTL.y;
+    const rw = Math.max(100, pBR.x - pTL.x);
+    const rh = Math.max(60, pBR.y - pTL.y);
+    const cx = rx + rw * 0.5;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(rx, ry, rw, rh);
+    ctx.clip();
+
+    // Stamped hospital cold-storage mortuary card ink (blended naturally onto cardboard texture)
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Top dark clinical header strip
+    ctx.fillStyle = 'rgba(15,23,42,0.88)';
+    ctx.fillRect(rx, ry, rw, rh * 0.24);
+    ctx.fillStyle = 'rgba(226,232,240,0.92)';
+    ctx.font = `900 ${Math.max(15, Math.round(rw * 0.064))}px Consolas, "Courier New", monospace`;
+    ctx.fillText('COLD STORAGE · DRAWER 03', cx, ry + rh * 0.125, rw * 0.90);
+
+    // Stamped name in bold weathered charcoal ink
+    ctx.fillStyle = 'rgba(15,23,42,0.92)';
+    ctx.font = `900 ${Math.max(26, Math.round(rw * 0.128))}px Consolas, "Courier New", monospace`;
+    ctx.fillText('MILLER, R.', cx, ry + rh * 0.48, rw * 0.88);
+
+    // Subtle hairline divider
+    ctx.fillStyle = 'rgba(15,23,42,0.28)';
+    ctx.fillRect(rx + rw * 0.08, ry + rh * 0.66, rw * 0.84, 2);
+
+    // Chilling crimson stamped badge number & intake time
+    ctx.fillStyle = 'rgba(185,28,28,0.94)';
+    ctx.font = `900 ${Math.max(18, Math.round(rw * 0.082))}px Consolas, "Courier New", monospace`;
+    ctx.fillText('ID #0204  ·  01:15 A.M.', cx, ry + rh * 0.83, rw * 0.90);
+
+    // Subtle inner shadow from overhanging riveted stainless metal frame lips
+    const topSh = ctx.createLinearGradient(0, ry, 0, ry + 18);
+    topSh.addColorStop(0, 'rgba(0,0,0,0.42)');
+    topSh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = topSh;
+    ctx.fillRect(rx, ry, rw, 18);
+
+    const botSh = ctx.createLinearGradient(0, ry + rh - 14, 0, ry + rh);
+    botSh.addColorStop(0, 'rgba(0,0,0,0)');
+    botSh.addColorStop(1, 'rgba(0,0,0,0.34)');
+    ctx.fillStyle = botSh;
+    ctx.fillRect(rx, ry + rh - 14, rw, 14);
+    ctx.restore();
+
+    drawDriftingMist(ctx, gt, H * 0.54, 180, 0.14, '186,230,253');
+    drawDarkVignette(ctx, 0.56, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawMorgueHallSteps(ctx, beat, p, gt) {
+    // Wired-glass hallway POV: distant figure walking straight down the ramp synced to heavy boot thuds!
+    let stepJolt = 0;
+    for (const st of [0.10, 0.38, 0.66, 0.90]) {
+      const d = p - st;
+      if (d >= 0 && d < 0.11) stepJolt = Math.max(stepJolt, (1 - d / 0.11));
+    }
+    const tubeDip = (p > 0.48 && p < 0.53) ? 0.72 : 1.07;
+    drawCoverPlate(ctx, 'morgue_hall_steps', {
+      zoom: lerp(1.03, 1.11, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.50,
+      shakeY: stepJolt * 5.0,
+      shakeX: Math.sin(gt * 48) * 1.8 * stepJolt,
+      brightness: tubeDip,
+      contrast: 1.18,
+    });
+    drawDarkVignette(ctx, 0.58, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawMorgueGlassFace(ctx, beat, p, gt) {
+    // Continuity-locked stranger lifted cleanly so Miller's cracked blue ID card sits well above captions!
+    const thumpJolt = Math.max(0, 1 - p / 0.18);
+    const proj = drawCoverPlate(ctx, 'morgue_glass_face', {
+      zoom: lerp(1.14, 1.20, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.60,
+      shakeX: Math.sin(gt * 66) * 9.0 * thumpJolt,
+      shakeY: Math.cos(gt * 54) * 6.0 * thumpJolt,
+      brightness: 1.06,
+      contrast: 1.16,
+    });
+
+    // Subtle expanding cold breath fog behind glass near mouth/chin
+    const breathPt = proj.toCanvas(0.495, 0.465);
+    const fogP = clamp((p - 0.15) / 0.75, 0, 1);
+    const fogR = 55 + easeOutCubic(fogP) * 95;
+    const fg = ctx.createRadialGradient(breathPt.x, breathPt.y, 8, breathPt.x, breathPt.y, fogR);
+    fg.addColorStop(0, `rgba(224,242,254,${(0.11 * Math.sin(fogP * Math.PI * 0.85)).toFixed(3)})`);
+    fg.addColorStop(1, 'rgba(224,242,254,0)');
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle crisp metallic glint across Miller's cracked blue ID card (u=0.645, v=0.525)
+    const badgePt = proj.toCanvas(0.645, 0.525);
+    const bGlint = Math.max(0, Math.sin(clamp((p - 0.12) / 0.55, 0, 1) * Math.PI));
+    if (bGlint > 0.02) {
+      const bg = ctx.createRadialGradient(badgePt.x, badgePt.y, 4, badgePt.x, badgePt.y, 90);
+      bg.addColorStop(0, `rgba(186,230,253,${(0.28 * bGlint).toFixed(3)})`);
+      bg.addColorStop(1, 'rgba(186,230,253,0)');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    drawDarkVignette(ctx, 0.54, true);
+    drawCaptionScrim(ctx, 0.42);
+  }
+
+  function drawMorgueVaultEscape(ctx, beat, p, gt) {
+    // Foreshadows BOTH Dilemma Options A & B clearly: open frosty empty Drawer 04 tray (right) + crimson elevator exit (left)!
+    const proj = drawCoverPlate(ctx, 'morgue_vault_escape', {
+      zoom: lerp(1.03, 1.07, p),
+      focusX: lerp(0.53, 0.47, easeInOut(p)),
+      focusY: 0.50,
+      brightness: 1.07,
+      contrast: 1.15,
+    });
+
+    // Pulsing crimson spill from left exit corridor toward basement elevator
+    const exitPt = proj.toCanvas(0.06, 0.48);
+    const pulse = 0.78 + 0.22 * Math.sin(gt * 6.5);
+    const eg = ctx.createRadialGradient(exitPt.x, exitPt.y, 12, exitPt.x + 120, exitPt.y + 40, 420);
+    eg.addColorStop(0, `rgba(239,68,68,${(0.28 * pulse).toFixed(3)})`);
+    eg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = eg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDriftingMist(ctx, gt, H * 0.54, 210, 0.18, '186,230,253');
+    drawDarkVignette(ctx, 0.56, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawMorgueHandleTurn(ctx, beat, p, gt) {
+    // Single unbroken dark teal-steel morgue door macro lifted cleanly so rotating lever swings strictly above captions!
+    let turnDeg = 0;
+    if (p < 0.14) {
+      turnDeg = 0;
+    } else if (p < 0.28) {
+      turnDeg = lerp(0, -10, easeInOut((p - 0.14) / 0.14));
+    } else if (p < 0.52) {
+      turnDeg = lerp(-10, -36, easeOutCubic((p - 0.28) / 0.24));
+    } else {
+      turnDeg = -36 + Math.sin(gt * 40) * 1.4;
+    }
+
+    let turnJolt = 0;
+    for (const kt of [0.27, 0.51]) {
+      const d = p - kt;
+      if (d >= 0 && d < 0.14) turnJolt = Math.max(turnJolt, (1 - d / 0.14) * 0.85);
+    }
+
+    const proj = drawCoverPlate(ctx, 'morgue_handle_bg', {
+      zoom: lerp(1.16, 1.20, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.62,
+      shakeX: Math.sin(gt * 58) * 5.0 * turnJolt,
+      shakeY: Math.cos(gt * 48) * 3.5 * turnJolt,
+      brightness: 1.08 + turnJolt * 0.05,
+      contrast: 1.15,
+    });
+
+    // Composite REAL photoreal brushed-steel lever PNG rotating smoothly around exact rosette spindle (u=0.74603, v=0.50149)
+    const leverImg = images['morgue_handle_lever'];
+    if (leverImg && leverImg.complete && leverImg.naturalWidth) {
+      const piv = proj.toCanvas(0.74603, 0.50149);
+      const lvW = proj.drawW * 0.75926;
+      const lvH = proj.drawH * 0.08110;
+      const pivOffX = lvW * 0.88850;
+      const pivOffY = lvH * 0.48624;
+      const canvasRad = (turnDeg) * Math.PI / 180; // Left-pointing lever rotated CCW (-36 deg) depresses DOWNWARD!
+
+      // Live rotating overhead-lit soft cast shadow on the dark teal-steel door
+      ctx.save();
+      ctx.translate(piv.x + 6, piv.y + 30);
+      ctx.rotate(canvasRad);
+      ctx.fillStyle = 'rgba(2,5,8,0.52)';
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 24;
+      ctx.beginPath();
+      ctx.roundRect(-pivOffX + 10, -pivOffY + 12, lvW - 28, lvH * 0.70, 18);
+      ctx.fill();
+      ctx.restore();
+
+      // Photographic brushed-steel lever rotating smoothly around circular hub spindle
+      ctx.save();
+      ctx.translate(piv.x, piv.y);
+      ctx.rotate(canvasRad);
+      ctx.drawImage(leverImg, -pivOffX, -pivOffY, lvW, lvH);
+      ctx.restore();
+    }
+
+    const topRed = ctx.createLinearGradient(0, 0, 0, H * 0.42);
+    topRed.addColorStop(0, `rgba(185,28,28,${(0.16 + 0.08 * turnJolt).toFixed(3)})`);
+    topRed.addColorStop(1, 'rgba(185,28,28,0)');
+    ctx.fillStyle = topRed;
+    ctx.fillRect(0, 0, W, H * 0.42);
+
+    drawDarkVignette(ctx, 0.56, true);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawMorgueDoorAjar(ctx, beat, p, gt) {
+    // Continuity-locked ajar teal-steel morgue door with pale fingers gripping edge + green RFID light + crimson spill
+    const creakTremor = Math.max(0, 1 - p / 0.45);
+    const proj = drawCoverPlate(ctx, 'morgue_door_ajar', {
+      zoom: lerp(1.04, 1.09, easeOutCubic(p)),
+      focusX: 0.51,
+      focusY: 0.52,
+      panX: Math.sin(gt * 0.8) * 2.0,
+      shakeX: Math.sin(gt * 38) * 1.8 * creakTremor,
+      brightness: 1.07,
+      contrast: 1.15,
+    });
+
+    // Subtle organic shadow creep along the right doorway opening gap as steel hinges groan inward
+    const gapTop = proj.toCanvas(0.685, 0.21);
+    const gapBot = proj.toCanvas(0.755, 0.84);
+    const creepW = lerp(10, 36, easeInOut(p));
+    ctx.save();
+    const gShade = ctx.createLinearGradient(gapTop.x - creepW, 0, gapTop.x + 26, 0);
+    gShade.addColorStop(0, 'rgba(2,4,8,0)');
+    gShade.addColorStop(0.55, `rgba(2,4,8,${(0.24 + 0.22 * p).toFixed(3)})`);
+    gShade.addColorStop(1, 'rgba(2,4,8,0)');
+    ctx.fillStyle = gShade;
+    ctx.fillRect(gapTop.x - creepW, gapTop.y, creepW + 26, gapBot.y - gapTop.y);
+    ctx.restore();
+
+    const lamp = proj.toCanvas(0.50, 0.12);
+    const pulse = 0.78 + 0.22 * Math.sin(gt * 8.0);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 10, lamp.x, lamp.y, 260);
+    lg.addColorStop(0, `rgba(255,65,65,${(0.24 * pulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Emerald green unlocked RFID glow on right wall
+    const led = proj.toCanvas(0.848, 0.453);
+    const eg = ctx.createRadialGradient(led.x, led.y, 2, led.x, led.y, 58);
+    eg.addColorStop(0, 'rgba(52,211,153,0.72)');
+    eg.addColorStop(1, 'rgba(16,185,129,0)');
+    ctx.fillStyle = eg;
+    ctx.fillRect(led.x - 60, led.y - 60, 120, 120);
+
+    drawDriftingMist(ctx, gt, H * 0.76, 170, 0.12, '186,230,253');
+    drawDarkVignette(ctx, 0.54, true);
+    drawCaptionScrim(ctx, 0.42);
+  }
+
+  function drawMorgueDoorOpen(ctx, beat, p, gt) {
+    // Climax wide-open morgue doorway with pale gaunt stranger holding Miller's badge calmly on the threshold!
+    const hitJolt = Math.max(0, 1 - p / 0.16);
+    const proj = drawCoverPlate(ctx, 'morgue_door_open', {
+      zoom: lerp(1.05, 1.13, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.49,
+      shakeX: Math.sin(gt * 52) * 6 * hitJolt,
+      shakeY: Math.cos(gt * 44) * 3 * hitJolt,
+      brightness: 1.07 + 0.04 * Math.sin(gt * 3.2),
+      contrast: 1.16,
+    });
+
+    const lamp = proj.toCanvas(0.50, 0.12);
+    const pulse = 0.80 + 0.20 * Math.sin(gt * 11.0);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 12, lamp.x, lamp.y, 290);
+    lg.addColorStop(0, `rgba(255,70,70,${(0.25 * pulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDriftingMist(ctx, gt, H * 0.78, 180, 0.12, '186,230,253');
+    drawDarkVignette(ctx, 0.52, true);
+    drawCaptionScrim(ctx, 0.42);
+  }
+
+  function drawMorgueDilemmaBackdrop(ctx, beat, p, gt) {
+    // Split icy-cyan (Option A: Hide in Drawer 04) vs crimson (Option B: Bolt for Elevator) tension wash
+    drawCoverPlate(ctx, 'morgue_vault_escape', {
+      zoom: lerp(1.06, 1.10, p),
+      focusX: 0.50,
+      focusY: 0.50,
+      brightness: 0.80,
+      contrast: 1.20,
+      saturate: 0.78,
+    });
+
+    const split = ctx.createLinearGradient(0, 0, W, 0);
+    split.addColorStop(0, 'rgba(14,116,144,0.30)');
+    split.addColorStop(0.5, 'rgba(6,9,18,0.46)');
+    split.addColorStop(1, 'rgba(153,27,27,0.34)');
+    ctx.fillStyle = split;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDriftingMist(ctx, gt, H * 0.64, 220, 0.16, '186,230,253');
+    drawRisingEmbers(ctx, gt, 18, 0.42, '248,113,113');
+    drawDarkVignette(ctx, 0.58, true);
+  }
+
   function drawShiftScene(ctx, scene, beat, clip, beatProgress, globalTime) {
     const p = clamp(beatProgress || 0, 0, 1);
     const gt = globalTime || 0;
@@ -1927,6 +2557,49 @@
         return true;
       case 'shift_gas_dilemma_backdrop':
         drawGasDilemmaBackdrop(ctx, beat, p, gt);
+        return true;
+      // Episode 3: Night Morgue x Door Unlocks From Outside
+      case 'shift_morgue_vault':
+        drawMorgueVault(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_door_closed':
+        drawMorgueDoorClosed(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_badge_reader':
+        drawMorgueBadgeReader(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_hall_window':
+        drawMorgueHallWindow(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_desk_log':
+        drawMorgueDeskLog(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_drawer_tag':
+        drawMorgueDrawerTag(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_hall_steps':
+        drawMorgueHallSteps(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_inner_reader':
+        drawMorgueInnerReader(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_glass_face':
+        drawMorgueGlassFace(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_vault_escape':
+        drawMorgueVaultEscape(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_handle_turn':
+        drawMorgueHandleTurn(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_door_ajar':
+        drawMorgueDoorAjar(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_door_open':
+        drawMorgueDoorOpen(ctx, beat, p, gt);
+        return true;
+      case 'shift_morgue_dilemma_backdrop':
+        drawMorgueDilemmaBackdrop(ctx, beat, p, gt);
         return true;
       default:
         return false;

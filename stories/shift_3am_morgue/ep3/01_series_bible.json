@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "storyLabel": "YOUR 3 A.M. SHIFT",
+  "storySubtitle": "v8.1 Dual-Reel Roulette \u00d7 Photoreal + Audio Directors",
+  "hudUnitLabel": "MORGUE B2",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "uncanny",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 3,
+  "episodeTitle": "NIGHT MORGUE \u00d7 DOOR UNLOCKS FROM OUTSIDE",
+  "title": "3 AM Shift: Night Morgue \u00d7 Door Unlocks From Outside",
+  "description": "YOUR 3 A.M. SHIFT spun: NIGHT MORGUE \u00d7 DOOR UNLOCKS FROM OUTSIDE. Badge #0204 unlocked Basement Cold Storage at 3:01 A.M. \u2014 but Guard Miller has been inside Drawer 03 since 1:15. A: Hide in Drawer 04 or B: Bolt for Elevator? Spin next shift in the comments! #BehindTheLatch #3AMShift #AnalogHorror",
+  "mode": "cliffhanger",
+  "clockStart": [
+    3,
+    0,
+    0
+  ],
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v8.1)",
+    "bgHex": "#04080e",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.56,
+    "grainOpacity": 0.035
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "DUAL-REEL ROULETTE",
+      "hudMode": "pulse",
+      "hudStart": 120,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "MAG-LOCKED B2",
+      "hudMode": "pulse",
+      "hudStart": 112,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "DRAWER THREE",
+      "hudMode": "pulse",
+      "hudStart": 118,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "OUTSIDE GLASS",
+      "hudMode": "pulse",
+      "hudStart": 132,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "BREACH & VOTE",
+      "hudMode": "pulse",
+      "hudStart": 142,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

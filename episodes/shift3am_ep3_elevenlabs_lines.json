@@ -1,0 +1,338 @@
+[
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b01",
+    "filename": "mg_b01.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Your 3 A.M. shift \u2014 the NIGHT MORGUE!",
+    "text": "Your three a.m. shift: the night morgue."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b02",
+    "filename": "mg_b02.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "What goes wrong?! The door UNLOCKS from outside!",
+    "text": "What goes wrong? The door unlocks from outside."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b03",
+    "filename": "mg_b03.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "It's three a.m.! Basement cold storage!",
+    "text": "It's three a.m. Basement cold storage."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b04",
+    "filename": "mg_b04.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Mag-locked steel door \u2014 and ONLY two active badges!",
+    "text": "Mag-locked steel door. Only two active badges."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b05",
+    "filename": "mg_b05.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.7,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Then the outer reader beeps GREEN! Badge zero-two-zero-four!",
+    "text": "Outer reader beeps green. Badge zero-two-zero-four."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b06",
+    "filename": "mg_b06.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Oh... Guard Miller's early rounds... just an empty white hallway...",
+    "text": "Guard Miller's early rounds. Empty white hallway."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b07",
+    "filename": "mg_b07.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Wait \u2014 then you check tonight's cold-storage intake log...",
+    "text": "Then you check tonight's cold-storage intake log."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b08",
+    "filename": "mg_b08.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.7,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "NO WAY \u2014 Miller is INSIDE Drawer Three... since ONE!",
+    "text": "Miller is inside Drawer Three. Since one."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b09",
+    "filename": "mg_b09.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Heavy boots echo RIGHT down the concrete ramp!",
+    "text": "Heavy boots echo down the concrete ramp."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b10",
+    "filename": "mg_b10.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "The inner door scanner flashes GREEN \u2014 the mag-lock DROPS!",
+    "text": "Inner door scanner flashes green. Mag-lock drops."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b11",
+    "filename": "mg_b11.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "He presses Miller's cracked badge FLAT against the glass!",
+    "text": "He presses Miller's cracked badge against glass."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b12",
+    "filename": "mg_b12.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Empty Drawer Four behind you! Elevator OUTSIDE!",
+    "text": "Empty Drawer Four behind you. Elevator outside."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b13",
+    "filename": "mg_b13.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "The brushed-steel lever pushes... slowly... DOWN!",
+    "text": "The brushed-steel lever pushes slowly down."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b14a",
+    "filename": "mg_b14a.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Heavy steel hinges groan wide into the cold mist...",
+    "text": "Heavy steel hinges groan wide into mist."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b14b",
+    "filename": "mg_b14b.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.5,
+    "speaker": "THRESHOLD",
+    "voiceSlot": "stalker",
+    "voiceFilter": "letterbox_hush",
+    "elevenLabsPersona": "Calm, chillingly matter-of-fact hushed voice echoing softly inside a cold tiled hospital basement doorway",
+    "elevenLabsSettings": {
+      "stability": 0.54,
+      "similarity_boost": 0.8,
+      "style": 0.18,
+      "speed": 0.9
+    },
+    "deliveryNote": "Chillingly calm, soft deadpan hospital-corridor hush",
+    "elevenLabsPromptText": "Miller... didn't need his badge.",
+    "text": "\"Miller didn't need his badge.\""
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 3,
+    "beatId": "mg_b15",
+    "filename": "mg_b15.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 6.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "FIVE seconds! What do YOU do to survive?!",
+    "text": "Five seconds. What do you do to survive?"
+  }
+]

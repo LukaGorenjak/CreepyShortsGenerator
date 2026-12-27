@@ -50,6 +50,20 @@ ASSETS = [
     ("gas_cooler_hand", ART_DIR / "gas_cooler_hand_1798283718136.jpg", (648, 1152), 82),
     ("gas_staff_door_ajar", ART_DIR / "gas_door_ajar_v3_1798304509047.jpg", (648, 1152), 82),
     ("gas_staff_door_open", ART_DIR / "gas_door_open_v3_1798304507187.jpg", (648, 1152), 82),
+    # 12 bespoke native 9:16 (648x1152) continuity-locked plates for Ep 3: NIGHT MORGUE x DOOR UNLOCKS FROM OUTSIDE
+    ("morgue_vault", ART_DIR / "morgue_vault_1798403720311.jpg", (648, 1152), 79),
+    ("morgue_door_closed", ART_DIR / "morgue_door_closed_1798403726106.jpg", (648, 1152), 79),
+    ("morgue_badge_reader", ART_DIR / "morgue_badge_reader_1798403725615.jpg", (648, 1152), 79),
+    ("morgue_hall_window", ART_DIR / "morgue_hall_window_1798403727992.jpg", (648, 1152), 79),
+    ("morgue_desk_log", ART_DIR / "morgue_desk_log_1798403729410.jpg", (648, 1152), 79),
+    ("morgue_drawer_tag", ART_DIR / "morgue_drawer_tag_1798403729454.jpg", (648, 1152), 79),
+    ("morgue_hall_steps", ART_DIR / "morgue_hall_steps_1798403766055.jpg", (648, 1152), 79),
+    ("morgue_glass_face", ART_DIR / "morgue_glass_face_1798403775793.jpg", (648, 1152), 79),
+    ("morgue_vault_escape", ART_DIR / "morgue_vault_escape_1798403782022.jpg", (648, 1152), 79),
+    ("morgue_handle_bg", ART_DIR / "morgue_handle_bg.jpg", (648, 1152), 82),
+    ("morgue_handle_lever", ART_DIR / "morgue_handle_lever_crop.png", (492, 93), 0),
+    ("morgue_door_ajar", ART_DIR / "morgue_door_ajar_1798403775036.jpg", (648, 1152), 79),
+    ("morgue_door_open", ART_DIR / "morgue_door_open_1798403807905.jpg", (648, 1152), 79),
 ]
 
 OPTIONAL_DROPINS = []
