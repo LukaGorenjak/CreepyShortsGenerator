@@ -42,12 +42,12 @@
       "role": "narrator",
       "voiceSlot": "narrator",
       "voiceFilter": "narrator_intimate",
-      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
       "appearance": null
     },
@@ -93,12 +93,12 @@
       "highlightColor": "#FF6B6B",
       "text": "Your three a.m. shift: a twenty-four-hour gas station.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "Your three a.m. shift: a twenty-four-hour gas station.",
+      "elevenLabsPromptText": "Your 3 A.M. shift \u2014 a twenty-four-hour GAS STATION!",
       "environment": {
         "type": "corridor",
         "label": "3 A.M. Shift Containment Reel Bay"
@@ -166,12 +166,12 @@
       "highlightColor": "#FF6B6B",
       "text": "What goes wrong? Someone is already locked inside.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "What goes wrong? Someone is already locked inside.",
+      "elevenLabsPromptText": "What goes wrong?! Someone is ALREADY locked inside!",
       "environment": {
         "type": "corridor",
         "label": "3 A.M. Shift Containment Reel Bay"

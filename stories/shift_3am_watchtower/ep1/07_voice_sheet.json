@@ -2,52 +2,68 @@
   "characterOverrides": {},
   "beatDirection": {
     "sh_b01": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Your 3 A.M. shift \u2014 a FIRE WATCHTOWER!"
     },
     "sh_b02": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "What goes wrong?! The radio uses YOUR OWN VOICE!"
     },
     "sh_b03": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "120 feet up! Just ONE iron ladder down!"
     },
     "sh_b04": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Three a.m.! Channel seven crackles open... static!"
     },
     "sh_b05": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Don't look out the north window."
     },
     "sh_b06": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Wait \u2014 that's YOUR OWN voice! Same breath... calm!"
     },
     "sh_b07": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "You scan the dark pines below \u2014 completely empty!"
     },
     "sh_b08": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "You slam transmit! Who IS on channel seven?!"
     },
     "sh_b09": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "It's me. Stay inside. Bolt the door."
     },
     "sh_b10": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "You SLAM the brass deadbolt shut \u2014 breathe!"
     },
     "sh_b11": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "WAIT a second... why is the signal MAXED OUT?!"
     },
     "sh_b12": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "That frequency ONLY peaks within twenty feet!"
     },
     "sh_b13": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "THREE slow knocks hit the steel door!"
     },
     "sh_b14a": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "The deadbolt clicks... OPEN!"
     },
     "sh_b14b": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "I said stay inside... not alone."
     },
     "sh_b15": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "FIVE seconds! Do YOU survive your shift?!"
     }
   }
 }

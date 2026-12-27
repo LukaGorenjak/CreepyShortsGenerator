@@ -54,12 +54,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -120,12 +120,12 @@
           "highlightColor": "#FF6B6B",
           "text": "Your three a.m. shift: Fire Watchtower.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Your three a.m. shift: Fire Watchtower.",
+          "elevenLabsPromptText": "Your 3 A.M. shift \u2014 a FIRE WATCHTOWER!",
           "environment": {
             "type": "corridor",
             "label": "3 A.M. Shift Containment Reel Bay"
@@ -193,12 +193,12 @@
           "highlightColor": "#FF6B6B",
           "text": "What goes wrong? The radio uses your voice.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "What goes wrong? The radio uses your voice.",
+          "elevenLabsPromptText": "What goes wrong?! The radio uses YOUR OWN VOICE!",
           "environment": {
             "type": "corridor",
             "label": "3 A.M. Shift Containment Reel Bay"
@@ -474,12 +474,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -540,12 +540,12 @@
           "highlightColor": "#FACC15",
           "text": "120 feet up. One iron ladder down.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "120 feet up. One iron ladder down.",
+          "elevenLabsPromptText": "120 feet up! Just ONE iron ladder down!",
           "environment": {
             "type": "alley_street",
             "label": "Forestry Fire Watchtower \u2014 120 ft"
@@ -628,12 +628,12 @@
           "highlightColor": "#FACC15",
           "text": "Three a.m. Channel seven crackles open. Static.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Three a.m. Channel seven crackles open. Static.",
+          "elevenLabsPromptText": "Three a.m.! Channel seven crackles open... static!",
           "environment": {
             "type": "small_room",
             "label": "Lookout Cab \u2014 VHF Radio Desk"
@@ -1019,12 +1019,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -1085,12 +1085,12 @@
           "highlightColor": "#FACC15",
           "text": "It's your own voice. Same breath. Calm.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "It's your own voice. Same breath. Calm.",
+          "elevenLabsPromptText": "Wait \u2014 that's YOUR OWN voice! Same breath... calm!",
           "environment": {
             "type": "small_room",
             "label": "Lookout Cab \u2014 North Window"
@@ -1157,12 +1157,12 @@
           "highlightColor": "#FACC15",
           "text": "You scan the dark pines below. Empty.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "You scan the dark pines below. Empty.",
+          "elevenLabsPromptText": "You scan the dark pines below \u2014 completely empty!",
           "environment": {
             "type": "small_room",
             "label": "Lookout Cab \u2014 North Window"
@@ -1227,12 +1227,12 @@
           "highlightColor": "#FACC15",
           "text": "You press transmit. Who's on channel seven?",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "You press transmit. Who's on channel seven?",
+          "elevenLabsPromptText": "You slam transmit! Who IS on channel seven?!",
           "environment": {
             "type": "small_room",
             "label": "Lookout Cab \u2014 VHF Radio Desk"
@@ -1518,12 +1518,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -1670,12 +1670,12 @@
           "highlightColor": "#4ADE80",
           "text": "You slam the brass deadbolt shut. Breathe.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "You slam the brass deadbolt shut. Breathe.",
+          "elevenLabsPromptText": "You SLAM the brass deadbolt shut \u2014 breathe!",
           "environment": {
             "type": "threshold_peephole",
             "label": "Lookout Cab \u2014 Steel Catwalk Door"
@@ -1752,12 +1752,12 @@
           "highlightColor": "#FF6B6B",
           "text": "Wait. Why is the signal maxed out?",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Wait. Why is the signal maxed out?",
+          "elevenLabsPromptText": "WAIT a second... why is the signal MAXED OUT?!",
           "environment": {
             "type": "small_room",
             "label": "Lookout Cab \u2014 VHF Radio Desk"
@@ -1826,12 +1826,12 @@
           "highlightColor": "#FF6B6B",
           "text": "That frequency only peaks within twenty feet.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "That frequency only peaks within twenty feet.",
+          "elevenLabsPromptText": "That frequency ONLY peaks within twenty feet!",
           "environment": {
             "type": "stairwell",
             "label": "Exterior Wet Iron Ladder Cage"
@@ -2115,12 +2115,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -2181,12 +2181,12 @@
           "highlightColor": "#FF6B6B",
           "text": "Three slow knocks hit the steel door.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Three slow knocks hit the steel door.",
+          "elevenLabsPromptText": "THREE slow knocks hit the steel door!",
           "environment": {
             "type": "threshold_peephole",
             "label": "Lookout Cab \u2014 Steel Catwalk Door"
@@ -2281,12 +2281,12 @@
           "highlightColor": "#FF6B6B",
           "text": "The deadbolt clicks open.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "The deadbolt clicks open.",
+          "elevenLabsPromptText": "The deadbolt clicks... OPEN!",
           "environment": {
             "type": "threshold_peephole",
             "label": "Lookout Cab \u2014 Steel Catwalk Door"
@@ -2370,7 +2370,7 @@
             "style": 0.2,
             "speed": 0.88
           },
-          "elevenLabsPromptText": "I said stay inside. Not alone.",
+          "elevenLabsPromptText": "I said stay inside... not alone.",
           "environment": {
             "type": "threshold_peephole",
             "label": "Lookout Cab \u2014 Steel Catwalk Door"
@@ -2451,12 +2451,12 @@
           "highlightColor": "#FACC15",
           "text": "Five seconds. Do you survive your shift?",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Five seconds. Do you survive your shift?",
+          "elevenLabsPromptText": "FIVE seconds! Do YOU survive your shift?!",
           "environment": {
             "type": "threshold_peephole",
             "label": "Split A/B Survival Dilemma Backdrop"

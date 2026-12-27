@@ -42,12 +42,12 @@
       "role": "narrator",
       "voiceSlot": "narrator",
       "voiceFilter": "narrator_intimate",
-      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
       "appearance": null
     },
@@ -93,12 +93,12 @@
       "highlightColor": "#FACC15",
       "text": "It's three a.m. Front doors deadbolted.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "It's three a.m. Front doors deadbolted.",
+      "elevenLabsPromptText": "It's three a.m.! Front doors? Deadbolted shut!",
       "environment": {
         "type": "small_room",
         "label": "24H Gas Station \u2014 Locked Glass Entrance"
@@ -193,12 +193,12 @@
       "highlightColor": "#FACC15",
       "text": "Nobody's walked in for two hours.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "Nobody's walked in for two hours.",
+      "elevenLabsPromptText": "Nobody has walked in for TWO whole hours...",
       "environment": {
         "type": "small_room",
         "label": "24H Gas Station \u2014 Checkout Counter & CRT"
@@ -265,12 +265,12 @@
       "highlightColor": "#FF6B6B",
       "text": "The door counter blinks: two inside.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "The door counter blinks: two inside.",
+      "elevenLabsPromptText": "Then the door counter blinks \u2014 TWO inside?!",
       "environment": {
         "type": "small_room",
         "label": "24H Gas Station \u2014 Locked Glass Entrance"

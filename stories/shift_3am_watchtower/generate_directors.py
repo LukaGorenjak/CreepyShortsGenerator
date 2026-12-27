@@ -21,8 +21,8 @@ CAST_BIBLE = {
             "role": "narrator",
             "voiceSlot": "narrator",
             "voiceFilter": "narrator_intimate",
-            "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
-            "elevenLabsSettings": {"stability": 0.44, "similarity_boost": 0.78, "style": 0.24, "speed": 1.05},
+            "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+            "elevenLabsSettings": {"stability": 0.26, "similarity_boost": 0.78, "style": 0.72, "speed": 1.10},
             "appearance": None
         },
         {
@@ -474,7 +474,28 @@ def build():
                 lb["colorWash"] = b["wash"]
             light_beats[b["id"]] = lb
 
-            voice_dir[b["id"]] = {"deliveryNote": "Crisp, grounded late-night tension, zero melodrama"}
+            vp_map = {
+                "sh_b01": "Your 3 A.M. shift — a FIRE WATCHTOWER!",
+                "sh_b02": "What goes wrong?! The radio uses YOUR OWN VOICE!",
+                "sh_b03": "120 feet up! Just ONE iron ladder down!",
+                "sh_b04": "Three a.m.! Channel seven crackles open... static!",
+                "sh_b05": "Don't look out the north window.",
+                "sh_b06": "Wait — that's YOUR OWN voice! Same breath... calm!",
+                "sh_b07": "You scan the dark pines below — completely empty!",
+                "sh_b08": "You slam transmit! Who IS on channel seven?!",
+                "sh_b09": "It's me. Stay inside. Bolt the door.",
+                "sh_b10": "You SLAM the brass deadbolt shut — breathe!",
+                "sh_b11": "WAIT a second... why is the signal MAXED OUT?!",
+                "sh_b12": "That frequency ONLY peaks within twenty feet!",
+                "sh_b13": "THREE slow knocks hit the steel door!",
+                "sh_b14a": "The deadbolt clicks... OPEN!",
+                "sh_b14b": "I said stay inside... not alone.",
+                "sh_b15": "FIVE seconds! Do YOU survive your shift?!",
+            }
+            voice_dir[b["id"]] = {
+                "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing — crisp dynamic peaks, zero monotone",
+                "elevenLabsPromptText": vp_map.get(b["id"], b["text"])
+            }
 
         s_clips.append({
             "clipIndex": ci, "clipTitle": ctitle, "hudStyle": "minimal",

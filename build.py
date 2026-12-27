@@ -57,7 +57,7 @@ for sid, eps in extra_by_story.items():
     eps.sort(key=lambda e: int(e.get('episodeNumber', 1)))
     first = eps[0]
     slabel = 'YOUR 3 A.M. SHIFT' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storyLabel') or sid.upper())
-    ssub = f'v8.0.4 Dual-Reel Roulette × Photoreal + Audio Directors ({len(eps)} Shifts)' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)')
+    ssub = f'v8.0.5 Dual-Reel Roulette × Photoreal + Audio Directors ({len(eps)} Shifts)' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)')
     stories_catalog.append({
         'id': sid,
         'label': slabel,
@@ -90,7 +90,7 @@ HTML = f"""<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>BEHIND THE LATCH — Horror Shorts Studio v8.0.4</title>
+  <title>BEHIND THE LATCH — Horror Shorts Studio v8.0.5</title>
   <style>
     :root {{
       --bg: #060911;
@@ -722,7 +722,7 @@ HTML = f"""<!DOCTYPE html>
         <div class="brand">
           <div class="brand-icon">🔒</div>
           <div>
-            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v8.0.4</span></h1>
+            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v8.0.5</span></h1>
             <div id="projectTitle" class="sub">Loading story bundle...</div>
           </div>
         </div>
@@ -833,15 +833,38 @@ HTML = f"""<!DOCTYPE html>
               <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;">
                 Model:
                 <select id="elModelSelect" class="el-select">
-                  <option value="eleven_multilingual_v2" selected>Multilingual v2 (Best Horror Tone)</option>
+                  <option value="eleven_multilingual_v2" selected>Multilingual v2 (Punchy w/ Style Slider)</option>
+                  <option value="eleven_v3">Eleven v3 (Most Expressive + Audio Tags!)</option>
                   <option value="eleven_turbo_v2_5">Turbo v2.5 (Fast / Half Credits)</option>
-                  <option value="eleven_v3">Eleven v3 (Expressive)</option>
                 </select>
               </label>
               <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;cursor:pointer;">
                 <input id="chkElOverwrite" type="checkbox" /> Overwrite existing
               </label>
               <span id="elCostSummary" class="el-cost">0/18 voiced</span>
+            </div>
+            <div class="el-row" style="gap:8px;flex-wrap:wrap;align-items:center;">
+              <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;">
+                Energy:
+                <select id="elEnergySelect" class="el-select">
+                  <option value="enthusiastic" selected>🔥 Viral Enthusiastic (High Energy)</option>
+                  <option value="hype_max">🚀 Max Hype / Fast Hook</option>
+                  <option value="intense">⚡ High-Stakes Thriller</option>
+                  <option value="calm_dread">🌑 Calm 3 A.M. Dread</option>
+                  <option value="custom">🎛 Custom (Sliders)</option>
+                </select>
+              </label>
+              <div id="elEnergySliders" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted);">
+                <label style="display:flex;align-items:center;gap:4px;" title="Higher = more enthusiastic/expressive voice acting">
+                  Style <input id="elStyleSlider" type="range" min="0" max="1" step="0.02" value="0.72" style="width:64px;" /> <strong id="elStyleVal" style="color:var(--text);min-width:28px;">0.72</strong>
+                </label>
+                <label style="display:flex;align-items:center;gap:4px;" title="Lower = more dynamic pitch variation & emotion">
+                  Stability <input id="elStabilitySlider" type="range" min="0.15" max="0.85" step="0.01" value="0.26" style="width:64px;" /> <strong id="elStabilityVal" style="color:var(--text);min-width:28px;">0.26</strong>
+                </label>
+                <label style="display:flex;align-items:center;gap:4px;" title="Slightly faster = punchier Shorts retention">
+                  Speed <input id="elSpeedSlider" type="range" min="0.85" max="1.20" step="0.01" value="1.10" style="width:64px;" /> <strong id="elSpeedVal" style="color:var(--text);min-width:28px;">1.10</strong>
+                </label>
+              </div>
             </div>
             <div id="elRoleRows" class="el-role-list"></div>
             <div class="el-row">

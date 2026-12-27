@@ -42,12 +42,12 @@
       "role": "narrator",
       "voiceSlot": "narrator",
       "voiceFilter": "narrator_intimate",
-      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
       "appearance": null
     },
@@ -194,12 +194,12 @@
       "highlightColor": "#4ADE80",
       "text": "You slam the brass deadbolt shut. Breathe.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "You slam the brass deadbolt shut. Breathe.",
+      "elevenLabsPromptText": "You SLAM the brass deadbolt shut \u2014 breathe!",
       "environment": {
         "type": "threshold_peephole",
         "label": "Lookout Cab \u2014 Steel Catwalk Door"
@@ -276,12 +276,12 @@
       "highlightColor": "#FF6B6B",
       "text": "Wait. Why is the signal maxed out?",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "Wait. Why is the signal maxed out?",
+      "elevenLabsPromptText": "WAIT a second... why is the signal MAXED OUT?!",
       "environment": {
         "type": "small_room",
         "label": "Lookout Cab \u2014 VHF Radio Desk"
@@ -350,12 +350,12 @@
       "highlightColor": "#FF6B6B",
       "text": "That frequency only peaks within twenty feet.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "That frequency only peaks within twenty feet.",
+      "elevenLabsPromptText": "That frequency ONLY peaks within twenty feet!",
       "environment": {
         "type": "stairwell",
         "label": "Exterior Wet Iron Ladder Cage"

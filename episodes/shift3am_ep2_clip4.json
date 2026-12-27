@@ -42,12 +42,12 @@
       "role": "narrator",
       "voiceSlot": "narrator",
       "voiceFilter": "narrator_intimate",
-      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
       "appearance": null
     },
@@ -93,12 +93,12 @@
       "highlightColor": "#FF6B6B",
       "text": "Not front entry. Backroom Cam Four.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "Not front entry. Backroom Cam Four.",
+      "elevenLabsPromptText": "Not the front door! Backroom Cam FOUR!",
       "environment": {
         "type": "small_room",
         "label": "24H Gas Station \u2014 Checkout Counter & CRT"
@@ -178,12 +178,12 @@
       "highlightColor": "#FACC15",
       "text": "The stockroom has zero outside exits.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "The stockroom has zero outside exits.",
+      "elevenLabsPromptText": "And the stockroom has ZERO outside exits!",
       "environment": {
         "type": "threshold_peephole",
         "label": "24H Gas Station \u2014 Steel Stockroom Door"
@@ -250,12 +250,12 @@
       "highlightColor": "#FF6B6B",
       "text": "He's staring straight into Cam Four.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "He's staring straight into Cam Four.",
+      "elevenLabsPromptText": "Oh no \u2014 he's staring STRAIGHT into Cam Four!",
       "environment": {
         "type": "small_room",
         "label": "Walk-In Beverage Cooler \u2014 Overhead Cam 4"
@@ -333,12 +333,12 @@
       "highlightColor": "#FF6B6B",
       "text": "Wet palm presses the cooler glass.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "Wet palm presses the cooler glass.",
+      "elevenLabsPromptText": "A wet palm SLAPS the cooler glass!",
       "environment": {
         "type": "corridor",
         "label": "24H Gas Station \u2014 Fluorescent Snack Aisle & Coolers"

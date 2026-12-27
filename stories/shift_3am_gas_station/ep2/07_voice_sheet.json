@@ -2,52 +2,68 @@
   "characterOverrides": {},
   "beatDirection": {
     "gs_b01": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Your 3 A.M. shift \u2014 a twenty-four-hour GAS STATION!"
     },
     "gs_b02": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "What goes wrong?! Someone is ALREADY locked inside!"
     },
     "gs_b03": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "It's three a.m.! Front doors? Deadbolted shut!"
     },
     "gs_b04": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Nobody has walked in for TWO whole hours..."
     },
     "gs_b05": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Then the door counter blinks \u2014 TWO inside?!"
     },
     "gs_b06": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Empty snack aisles! Nobody in sight!"
     },
     "gs_b07": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Just buzzing fluorescents... and that cold cooler hum..."
     },
     "gs_b08": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Wait \u2014 a motion chime rings right behind you!"
     },
     "gs_b09": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Not the front door! Backroom Cam FOUR!"
     },
     "gs_b10": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "And the stockroom has ZERO outside exits!"
     },
     "gs_b11": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Oh no \u2014 he's staring STRAIGHT into Cam Four!"
     },
     "gs_b12": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "A wet palm SLAPS the cooler glass!"
     },
     "gs_b13": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "He hid inside... since ONE a.m.!"
     },
     "gs_b14a": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "The steel stockroom door slowly creaks open..."
     },
     "gs_b14b": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "Thanks... for locking the front door."
     },
     "gs_b15": {
-      "deliveryNote": "Crisp, grounded late-night tension, zero melodrama"
+      "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+      "elevenLabsPromptText": "FIVE seconds! What do YOU do to survive?!"
     }
   }
 }

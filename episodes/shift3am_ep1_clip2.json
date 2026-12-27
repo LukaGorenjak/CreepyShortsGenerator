@@ -42,12 +42,12 @@
       "role": "narrator",
       "voiceSlot": "narrator",
       "voiceFilter": "narrator_intimate",
-      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
       "appearance": null
     },
@@ -108,12 +108,12 @@
       "highlightColor": "#FACC15",
       "text": "120 feet up. One iron ladder down.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "120 feet up. One iron ladder down.",
+      "elevenLabsPromptText": "120 feet up! Just ONE iron ladder down!",
       "environment": {
         "type": "alley_street",
         "label": "Forestry Fire Watchtower \u2014 120 ft"
@@ -196,12 +196,12 @@
       "highlightColor": "#FACC15",
       "text": "Three a.m. Channel seven crackles open. Static.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "Three a.m. Channel seven crackles open. Static.",
+      "elevenLabsPromptText": "Three a.m.! Channel seven crackles open... static!",
       "environment": {
         "type": "small_room",
         "label": "Lookout Cab \u2014 VHF Radio Desk"

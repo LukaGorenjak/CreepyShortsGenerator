@@ -42,12 +42,12 @@
       "role": "narrator",
       "voiceSlot": "narrator",
       "voiceFilter": "narrator_intimate",
-      "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+      "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
       "appearance": null
     },
@@ -108,12 +108,12 @@
       "highlightColor": "#FF6B6B",
       "text": "Three slow knocks hit the steel door.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "Three slow knocks hit the steel door.",
+      "elevenLabsPromptText": "THREE slow knocks hit the steel door!",
       "environment": {
         "type": "threshold_peephole",
         "label": "Lookout Cab \u2014 Steel Catwalk Door"
@@ -208,12 +208,12 @@
       "highlightColor": "#FF6B6B",
       "text": "The deadbolt clicks open.",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "The deadbolt clicks open.",
+      "elevenLabsPromptText": "The deadbolt clicks... OPEN!",
       "environment": {
         "type": "threshold_peephole",
         "label": "Lookout Cab \u2014 Steel Catwalk Door"
@@ -297,7 +297,7 @@
         "style": 0.2,
         "speed": 0.88
       },
-      "elevenLabsPromptText": "I said stay inside. Not alone.",
+      "elevenLabsPromptText": "I said stay inside... not alone.",
       "environment": {
         "type": "threshold_peephole",
         "label": "Lookout Cab \u2014 Steel Catwalk Door"
@@ -378,12 +378,12 @@
       "highlightColor": "#FACC15",
       "text": "Five seconds. Do you survive your shift?",
       "elevenLabsSettings": {
-        "stability": 0.44,
+        "stability": 0.26,
         "similarity_boost": 0.78,
-        "style": 0.24,
-        "speed": 1.05
+        "style": 0.72,
+        "speed": 1.1
       },
-      "elevenLabsPromptText": "Five seconds. Do you survive your shift?",
+      "elevenLabsPromptText": "FIVE seconds! Do YOU survive your shift?!",
       "environment": {
         "type": "threshold_peephole",
         "label": "Split A/B Survival Dilemma Backdrop"

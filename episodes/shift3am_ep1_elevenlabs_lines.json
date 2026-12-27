@@ -9,15 +9,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "Your three a.m. shift: Fire Watchtower.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Your 3 A.M. shift \u2014 a FIRE WATCHTOWER!",
     "text": "Your three a.m. shift: Fire Watchtower."
   },
   {
@@ -30,15 +30,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "What goes wrong? The radio uses your voice.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "What goes wrong?! The radio uses YOUR OWN VOICE!",
     "text": "What goes wrong? The radio uses your voice."
   },
   {
@@ -51,15 +51,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "120 feet up. One iron ladder down.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "120 feet up! Just ONE iron ladder down!",
     "text": "120 feet up. One iron ladder down."
   },
   {
@@ -72,15 +72,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "Three a.m. Channel seven crackles open. Static.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Three a.m.! Channel seven crackles open... static!",
     "text": "Three a.m. Channel seven crackles open. Static."
   },
   {
@@ -100,7 +100,7 @@
       "style": 0.16,
       "speed": 0.96
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
     "elevenLabsPromptText": "Don't look out the north window.",
     "text": "Don't look out the north window."
   },
@@ -114,15 +114,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "It's your own voice. Same breath. Calm.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Wait \u2014 that's YOUR OWN voice! Same breath... calm!",
     "text": "It's your own voice. Same breath. Calm."
   },
   {
@@ -135,15 +135,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "You scan the dark pines below. Empty.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "You scan the dark pines below \u2014 completely empty!",
     "text": "You scan the dark pines below. Empty."
   },
   {
@@ -156,15 +156,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "You press transmit. Who's on channel seven?",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "You slam transmit! Who IS on channel seven?!",
     "text": "You press transmit. Who's on channel seven?"
   },
   {
@@ -184,7 +184,7 @@
       "style": 0.16,
       "speed": 0.96
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
     "elevenLabsPromptText": "It's me. Stay inside. Bolt the door.",
     "text": "It's me. Stay inside. Bolt the door."
   },
@@ -198,15 +198,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "You slam the brass deadbolt shut. Breathe.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "You SLAM the brass deadbolt shut \u2014 breathe!",
     "text": "You slam the brass deadbolt shut. Breathe."
   },
   {
@@ -219,15 +219,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "Wait. Why is the signal maxed out?",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "WAIT a second... why is the signal MAXED OUT?!",
     "text": "Wait. Why is the signal maxed out?"
   },
   {
@@ -240,15 +240,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "That frequency only peaks within twenty feet.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "That frequency ONLY peaks within twenty feet!",
     "text": "That frequency only peaks within twenty feet."
   },
   {
@@ -261,15 +261,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "Three slow knocks hit the steel door.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "THREE slow knocks hit the steel door!",
     "text": "Three slow knocks hit the steel door."
   },
   {
@@ -282,15 +282,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "The deadbolt clicks open.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "The deadbolt clicks... OPEN!",
     "text": "The deadbolt clicks open."
   },
   {
@@ -310,8 +310,8 @@
       "style": 0.2,
       "speed": 0.88
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "I said stay inside. Not alone.",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "I said stay inside... not alone.",
     "text": "I said stay inside. Not alone."
   },
   {
@@ -324,15 +324,15 @@
     "speaker": "NARRATOR",
     "voiceSlot": "narrator",
     "voiceFilter": "narrator_intimate",
-    "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
     "elevenLabsSettings": {
-      "stability": 0.44,
+      "stability": 0.26,
       "similarity_boost": 0.78,
-      "style": 0.24,
-      "speed": 1.05
+      "style": 0.72,
+      "speed": 1.1
     },
-    "deliveryNote": "Crisp, grounded late-night tension, zero melodrama",
-    "elevenLabsPromptText": "Five seconds. Do you survive your shift?",
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "FIVE seconds! Do YOU survive your shift?!",
     "text": "Five seconds. Do you survive your shift?"
   }
 ]

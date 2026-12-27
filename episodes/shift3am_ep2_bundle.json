@@ -54,12 +54,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -105,12 +105,12 @@
           "highlightColor": "#FF6B6B",
           "text": "Your three a.m. shift: a twenty-four-hour gas station.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Your three a.m. shift: a twenty-four-hour gas station.",
+          "elevenLabsPromptText": "Your 3 A.M. shift \u2014 a twenty-four-hour GAS STATION!",
           "environment": {
             "type": "corridor",
             "label": "3 A.M. Shift Containment Reel Bay"
@@ -178,12 +178,12 @@
           "highlightColor": "#FF6B6B",
           "text": "What goes wrong? Someone is already locked inside.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "What goes wrong? Someone is already locked inside.",
+          "elevenLabsPromptText": "What goes wrong?! Someone is ALREADY locked inside!",
           "environment": {
             "type": "corridor",
             "label": "3 A.M. Shift Containment Reel Bay"
@@ -518,12 +518,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -569,12 +569,12 @@
           "highlightColor": "#FACC15",
           "text": "It's three a.m. Front doors deadbolted.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "It's three a.m. Front doors deadbolted.",
+          "elevenLabsPromptText": "It's three a.m.! Front doors? Deadbolted shut!",
           "environment": {
             "type": "small_room",
             "label": "24H Gas Station \u2014 Locked Glass Entrance"
@@ -669,12 +669,12 @@
           "highlightColor": "#FACC15",
           "text": "Nobody's walked in for two hours.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Nobody's walked in for two hours.",
+          "elevenLabsPromptText": "Nobody has walked in for TWO whole hours...",
           "environment": {
             "type": "small_room",
             "label": "24H Gas Station \u2014 Checkout Counter & CRT"
@@ -741,12 +741,12 @@
           "highlightColor": "#FF6B6B",
           "text": "The door counter blinks: two inside.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "The door counter blinks: two inside.",
+          "elevenLabsPromptText": "Then the door counter blinks \u2014 TWO inside?!",
           "environment": {
             "type": "small_room",
             "label": "24H Gas Station \u2014 Locked Glass Entrance"
@@ -1105,12 +1105,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -1156,12 +1156,12 @@
           "highlightColor": "#FACC15",
           "text": "Empty snack aisles. Nobody in sight.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Empty snack aisles. Nobody in sight.",
+          "elevenLabsPromptText": "Empty snack aisles! Nobody in sight!",
           "environment": {
             "type": "corridor",
             "label": "24H Gas Station \u2014 Fluorescent Snack Aisle & Coolers"
@@ -1238,12 +1238,12 @@
           "highlightColor": "#FACC15",
           "text": "Just buzzing fluorescents. Cold cooler hum.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Just buzzing fluorescents. Cold cooler hum.",
+          "elevenLabsPromptText": "Just buzzing fluorescents... and that cold cooler hum...",
           "environment": {
             "type": "corridor",
             "label": "24H Gas Station \u2014 Fluorescent Snack Aisle & Coolers"
@@ -1320,12 +1320,12 @@
           "highlightColor": "#FF6B6B",
           "text": "A motion chime rings behind you.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "A motion chime rings behind you.",
+          "elevenLabsPromptText": "Wait \u2014 a motion chime rings right behind you!",
           "environment": {
             "type": "corridor",
             "label": "24H Gas Station \u2014 Fluorescent Snack Aisle & Coolers"
@@ -1668,12 +1668,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -1719,12 +1719,12 @@
           "highlightColor": "#FF6B6B",
           "text": "Not front entry. Backroom Cam Four.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Not front entry. Backroom Cam Four.",
+          "elevenLabsPromptText": "Not the front door! Backroom Cam FOUR!",
           "environment": {
             "type": "small_room",
             "label": "24H Gas Station \u2014 Checkout Counter & CRT"
@@ -1804,12 +1804,12 @@
           "highlightColor": "#FACC15",
           "text": "The stockroom has zero outside exits.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "The stockroom has zero outside exits.",
+          "elevenLabsPromptText": "And the stockroom has ZERO outside exits!",
           "environment": {
             "type": "threshold_peephole",
             "label": "24H Gas Station \u2014 Steel Stockroom Door"
@@ -1876,12 +1876,12 @@
           "highlightColor": "#FF6B6B",
           "text": "He's staring straight into Cam Four.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "He's staring straight into Cam Four.",
+          "elevenLabsPromptText": "Oh no \u2014 he's staring STRAIGHT into Cam Four!",
           "environment": {
             "type": "small_room",
             "label": "Walk-In Beverage Cooler \u2014 Overhead Cam 4"
@@ -1959,12 +1959,12 @@
           "highlightColor": "#FF6B6B",
           "text": "Wet palm presses the cooler glass.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Wet palm presses the cooler glass.",
+          "elevenLabsPromptText": "A wet palm SLAPS the cooler glass!",
           "environment": {
             "type": "corridor",
             "label": "24H Gas Station \u2014 Fluorescent Snack Aisle & Coolers"
@@ -2307,12 +2307,12 @@
           "role": "narrator",
           "voiceSlot": "narrator",
           "voiceFilter": "narrator_intimate",
-          "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
+          "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
           "appearance": null
         },
@@ -2358,12 +2358,12 @@
           "highlightColor": "#FF6B6B",
           "text": "He hid inside. Since one a.m.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "He hid inside. Since one a.m.",
+          "elevenLabsPromptText": "He hid inside... since ONE a.m.!",
           "environment": {
             "type": "threshold_peephole",
             "label": "24H Gas Station \u2014 Steel Stockroom Door"
@@ -2442,12 +2442,12 @@
           "highlightColor": "#FF6B6B",
           "text": "The steel stockroom door creaks open.",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "The steel stockroom door creaks open.",
+          "elevenLabsPromptText": "The steel stockroom door slowly creaks open...",
           "environment": {
             "type": "threshold_peephole",
             "label": "24H Gas Station \u2014 Steel Stockroom Door"
@@ -2530,7 +2530,7 @@
             "style": 0.18,
             "speed": 0.9
           },
-          "elevenLabsPromptText": "\"Thanks for locking the front door.\"",
+          "elevenLabsPromptText": "Thanks... for locking the front door.",
           "environment": {
             "type": "threshold_peephole",
             "label": "24H Gas Station \u2014 Steel Stockroom Door"
@@ -2609,12 +2609,12 @@
           "highlightColor": "#FACC15",
           "text": "Five seconds. What do you do to survive?",
           "elevenLabsSettings": {
-            "stability": 0.44,
+            "stability": 0.26,
             "similarity_boost": 0.78,
-            "style": 0.24,
-            "speed": 1.05
+            "style": 0.72,
+            "speed": 1.1
           },
-          "elevenLabsPromptText": "Five seconds. What do you do to survive?",
+          "elevenLabsPromptText": "FIVE seconds! What do YOU do to survive?!",
           "environment": {
             "type": "threshold_peephole",
             "label": "Split A/B Survival Dilemma Backdrop"

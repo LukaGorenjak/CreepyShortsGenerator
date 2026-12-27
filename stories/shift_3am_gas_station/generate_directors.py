@@ -21,8 +21,8 @@ CAST_BIBLE = {
             "role": "narrator",
             "voiceSlot": "narrator",
             "voiceFilter": "narrator_intimate",
-            "elevenLabsPersona": "Dry, intense close-mic UK late-night thriller narrator; clipped urgency, zero melodrama",
-            "elevenLabsSettings": {"stability": 0.44, "similarity_boost": 0.78, "style": 0.24, "speed": 1.05},
+            "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+            "elevenLabsSettings": {"stability": 0.26, "similarity_boost": 0.78, "style": 0.72, "speed": 1.10},
             "appearance": None
         },
         {
@@ -509,7 +509,28 @@ def build():
                 lb["colorWash"] = b["wash"]
             light_beats[b["id"]] = lb
 
-            voice_dir[b["id"]] = {"deliveryNote": "Crisp, grounded late-night tension, zero melodrama"}
+            vp_map = {
+                "gs_b01": "Your 3 A.M. shift — a twenty-four-hour GAS STATION!",
+                "gs_b02": "What goes wrong?! Someone is ALREADY locked inside!",
+                "gs_b03": "It's three a.m.! Front doors? Deadbolted shut!",
+                "gs_b04": "Nobody has walked in for TWO whole hours...",
+                "gs_b05": "Then the door counter blinks — TWO inside?!",
+                "gs_b06": "Empty snack aisles! Nobody in sight!",
+                "gs_b07": "Just buzzing fluorescents... and that cold cooler hum...",
+                "gs_b08": "Wait — a motion chime rings right behind you!",
+                "gs_b09": "Not the front door! Backroom Cam FOUR!",
+                "gs_b10": "And the stockroom has ZERO outside exits!",
+                "gs_b11": "Oh no — he's staring STRAIGHT into Cam Four!",
+                "gs_b12": "A wet palm SLAPS the cooler glass!",
+                "gs_b13": "He hid inside... since ONE a.m.!",
+                "gs_b14a": "The steel stockroom door slowly creaks open...",
+                "gs_b14b": "Thanks... for locking the front door.",
+                "gs_b15": "FIVE seconds! What do YOU do to survive?!",
+            }
+            voice_dir[b["id"]] = {
+                "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing — crisp dynamic peaks, zero monotone",
+                "elevenLabsPromptText": vp_map.get(b["id"], b["text"])
+            }
 
         s_clips.append({
             "clipIndex": ci, "clipTitle": ctitle, "hudStyle": "minimal",

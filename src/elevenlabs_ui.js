@@ -10,15 +10,24 @@
   const LS_MODEL = 'csg_el_model';
   const LS_ROLES = 'csg_el_role_voices';
   const LS_VOICES = 'csg_el_cached_voices';
+  const LS_ENERGY = 'csg_el_energy';
+  const LS_ENERGY_CUSTOM = 'csg_el_energy_custom';
 
   const IDB_NAME = 'CreepyShortsVoiceCache';
   const IDB_STORE = 'clips';
 
+  const ENERGY_PRESETS = {
+    enthusiastic: { stability: 0.26, similarity_boost: 0.78, style: 0.72, speed: 1.10, v3Tags: true, defaultTag: '[excited]' },
+    hype_max: { stability: 0.22, similarity_boost: 0.76, style: 0.86, speed: 1.15, v3Tags: true, defaultTag: '[excited]' },
+    intense: { stability: 0.32, similarity_boost: 0.78, style: 0.54, speed: 1.06, v3Tags: true, defaultTag: '[urgent]' },
+    calm_dread: { stability: 0.52, similarity_boost: 0.80, style: 0.22, speed: 0.98, v3Tags: false, defaultTag: '' }
+  };
+
   const ROLE_PRESETS = {
     narrator: {
       label: 'NARRATOR',
-      hint: 'Calm, deep, close-mic 3 a.m. narrator',
-      stability: 0.58, similarity_boost: 0.80, style: 0.15, use_speaker_boost: true, speed: 0.98
+      hint: 'High-energy, enthusiastic viral Shorts narrator',
+      stability: 0.26, similarity_boost: 0.78, style: 0.72, use_speaker_boost: true, speed: 1.10
     },
     stalker: {
       label: 'STALKER / MANIAC',
@@ -303,23 +312,77 @@
     }));
   }
 
+  function getActiveNarratorEnergy() {
+    const sel = document.getElementById('elEnergySelect');
+    const styleEl = document.getElementById('elStyleSlider');
+    const stabEl = document.getElementById('elStabilitySlider');
+    const speedEl = document.getElementById('elSpeedSlider');
+    const presetKey = (sel && sel.value) || lsGet(LS_ENERGY, 'enthusiastic');
+    const base = ENERGY_PRESETS[presetKey] || ENERGY_PRESETS.enthusiastic;
+    const style = styleEl ? Number(styleEl.value) : base.style;
+    const stability = stabEl ? Number(stabEl.value) : base.stability;
+    const speed = speedEl ? Number(speedEl.value) : base.speed;
+    return {
+      presetKey,
+      stability: Number.isFinite(stability) ? Math.max(0.15, Math.min(0.85, stability)) : base.stability,
+      similarity_boost: base.similarity_boost,
+      style: Number.isFinite(style) ? Math.max(0, Math.min(1, style)) : base.style,
+      speed: Number.isFinite(speed) ? Math.max(0.85, Math.min(1.20, speed)) : base.speed,
+      v3Tags: presetKey === 'custom' ? true : !!base.v3Tags,
+      defaultTag: presetKey === 'custom' ? '[excited]' : (base.defaultTag || '')
+    };
+  }
+
+  function formatSpokenTextForModel(rawText, modelId, role, item, energy) {
+    const txt = String(rawText || '').trim();
+    if (!txt) return txt;
+    if (modelId !== 'eleven_v3') {
+      // Strip accidental leading [tag] so v2 / Turbo models never read emotional tags aloud
+      return txt.replace(/^\s*\[[^\]]+\]\s*/, '');
+    }
+    if (/^\s*\[[^\]]+\]/.test(txt)) return txt;
+    if (role === 'stalker') return `[whispering] ${txt}`;
+    if (role === 'narrator' && energy && energy.v3Tags) {
+      const beat = (item && item.beat) || {};
+      const sp = beat.sceneProps || {};
+      if (beat.scene === 'shift_roulette_spin' && sp.phase === 'job') return `[excited] ${txt}`;
+      if (beat.scene === 'shift_roulette_spin' && sp.phase === 'event') return `[dramatic] ${txt}`;
+      if (/five seconds/i.test(txt) || (Array.isArray(beat.overlay) && beat.overlay.some(o => o && o.type === 'dilemma_countdown'))) {
+        return `[urgent] ${txt}`;
+      }
+      if (beat.dreadHold || Number(beat.pulse) >= 134 || txt.includes('!')) return `[tense] ${txt}`;
+      return `${energy.defaultTag || '[excited]'} ${txt}`;
+    }
+    return txt;
+  }
+
   async function synthesizeBeatMP3(apiKey, voiceId, modelId, role, item, prevText, nextText) {
     const preset = ROLE_PRESETS[role] || ROLE_PRESETS.narrator;
     const lineS = item.beat.elevenLabsSettings || {};
+    const energy = getActiveNarratorEnergy();
+    const isNarrator = role === 'narrator';
+    let resolvedStability = isNarrator ? energy.stability : Number(lineS.stability ?? preset.stability);
+    if (modelId === 'eleven_v3') {
+      // Eleven v3 expects discrete stability values: 0.0 (Creative), 0.5 (Natural), or 1.0 (Robust)
+      resolvedStability = resolvedStability <= 0.35 ? 0.0 : (resolvedStability <= 0.75 ? 0.5 : 1.0);
+    }
     const voiceSettings = {
-      stability: Number(lineS.stability ?? preset.stability),
-      similarity_boost: Number(lineS.similarity_boost ?? preset.similarity_boost),
-      style: Number(lineS.style ?? preset.style),
+      stability: resolvedStability,
+      similarity_boost: isNarrator ? energy.similarity_boost : Number(lineS.similarity_boost ?? preset.similarity_boost),
+      style: isNarrator ? energy.style : Number(lineS.style ?? preset.style),
       use_speaker_boost: preset.use_speaker_boost
     };
-    const rawSpeed = lineS.speed !== undefined && lineS.speed !== null ? Number(lineS.speed) : preset.speed;
+    const rawSpeed = isNarrator
+      ? energy.speed
+      : (lineS.speed !== undefined && lineS.speed !== null ? Number(lineS.speed) : preset.speed);
     const resolvedSpeed = Number.isFinite(rawSpeed) ? Math.max(0.7, Math.min(1.2, rawSpeed)) : preset.speed;
     if (typeof resolvedSpeed === 'number' && modelId !== 'eleven_v3') {
       voiceSettings.speed = resolvedSpeed;
     }
 
+    const spokenText = formatSpokenTextForModel(getBeatSpokenText(item), modelId, role, item, energy);
     const body = {
-      text: getBeatSpokenText(item),
+      text: spokenText,
       model_id: modelId,
       voice_settings: voiceSettings
     };
@@ -342,7 +405,7 @@
     // Graceful fallback retry if a specific model rejects speed / context fields
     if (!resp.ok && (resp.status === 400 || resp.status === 422)) {
       const safeBody = {
-        text: getBeatSpokenText(item),
+        text: spokenText,
         model_id: modelId,
         voice_settings: {
           stability: voiceSettings.stability,
@@ -1196,6 +1259,64 @@
       selModel.value = lsGet(LS_MODEL, 'eleven_multilingual_v2');
       selModel.onchange = () => lsSet(LS_MODEL, selModel.value);
     }
+
+    const selEnergy = document.getElementById('elEnergySelect');
+    const styleSlider = document.getElementById('elStyleSlider');
+    const stabSlider = document.getElementById('elStabilitySlider');
+    const speedSlider = document.getElementById('elSpeedSlider');
+    const styleVal = document.getElementById('elStyleVal');
+    const stabVal = document.getElementById('elStabilityVal');
+    const speedVal = document.getElementById('elSpeedVal');
+
+    const syncSliderReadouts = () => {
+      if (styleSlider && styleVal) styleVal.textContent = Number(styleSlider.value).toFixed(2);
+      if (stabSlider && stabVal) stabVal.textContent = Number(stabSlider.value).toFixed(2);
+      if (speedSlider && speedVal) speedVal.textContent = Number(speedSlider.value).toFixed(2);
+    };
+    const applyEnergyPresetToSliders = (key) => {
+      const p = ENERGY_PRESETS[key];
+      if (!p) return;
+      if (styleSlider) styleSlider.value = String(p.style);
+      if (stabSlider) stabSlider.value = String(p.stability);
+      if (speedSlider) speedSlider.value = String(p.speed);
+      syncSliderReadouts();
+    };
+
+    if (selEnergy) {
+      const savedEnergy = lsGet(LS_ENERGY, 'enthusiastic');
+      selEnergy.value = (savedEnergy === 'custom' || ENERGY_PRESETS[savedEnergy]) ? savedEnergy : 'enthusiastic';
+      if (selEnergy.value === 'custom') {
+        try {
+          const custom = JSON.parse(lsGet(LS_ENERGY_CUSTOM, '{}'));
+          if (styleSlider && Number.isFinite(Number(custom.style))) styleSlider.value = String(custom.style);
+          if (stabSlider && Number.isFinite(Number(custom.stability))) stabSlider.value = String(custom.stability);
+          if (speedSlider && Number.isFinite(Number(custom.speed))) speedSlider.value = String(custom.speed);
+        } catch (_) {
+          applyEnergyPresetToSliders('enthusiastic');
+        }
+        syncSliderReadouts();
+      } else {
+        applyEnergyPresetToSliders(selEnergy.value);
+      }
+      selEnergy.onchange = () => {
+        lsSet(LS_ENERGY, selEnergy.value);
+        if (selEnergy.value !== 'custom') applyEnergyPresetToSliders(selEnergy.value);
+      };
+    }
+
+    const onCustomSliderInput = () => {
+      syncSliderReadouts();
+      if (selEnergy) selEnergy.value = 'custom';
+      lsSet(LS_ENERGY, 'custom');
+      lsSet(LS_ENERGY_CUSTOM, JSON.stringify({
+        style: styleSlider ? Number(styleSlider.value) : 0.72,
+        stability: stabSlider ? Number(stabSlider.value) : 0.26,
+        speed: speedSlider ? Number(speedSlider.value) : 1.10
+      }));
+    };
+    if (styleSlider) styleSlider.oninput = onCustomSliderInput;
+    if (stabSlider) stabSlider.oninput = onCustomSliderInput;
+    if (speedSlider) speedSlider.oninput = onCustomSliderInput;
 
     if (keyInput) {
       keyInput.oninput = () => {

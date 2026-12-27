@@ -1,14 +1,14 @@
 # CreepyShortsGenerator — Living Session Handoff
 
-> **Last Updated:** `2026-12-27` | **Current Version / Tag:** `v8.0.4-bongo-roulette-bling` | **Memory:** `v1.36` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
+> **Last Updated:** `2026-12-27` | **Current Version / Tag:** `v8.0.5-expressive-narration` | **Memory:** `v1.38` | **Brand:** `@BehindTheLatch` (`#BehindTheLatch`) | **Repo:** `https://github.com/LukaGorenjak/CreepyShortsGenerator.git`
 
 ---
 
 ## 1. Quick Start for the Next Agent
 Before writing stories, editing code, or building episodes:
-1. Read **`AGENTS.md`** (repo rules, workflow, and build verification).
-2. Read **`.agents/skills/horror-story-director/SKILL.md`** (`v2.0` — modern standalone `45–75s` Cold-Paradox blueprint + `references/viral_modern_arc_dna.md` + **`references/shift_roulette_playbook.md`** for `@nullnuclear.de`-style dual-reel roulette horror, now locked to `2.5s` per spin with `11` warm bongo-drum slap pops + shimmering metallic `"ta-TING! / BLING!"` chime).
-3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`** (including promoted **`v1.31` Single-Owner Camera Zoom**, **`v1.32` Dedicated Audio Directors 08A/08B + Real Stems**, **`v1.33` Casino Roulette 2.5s Cadence**, **`v1.34` Self-Critic Paused by User**, **`v1.35` Ta-Ting / Bling Lock-In**, and **`v1.36` Warm Bongo-Slap Roulette Ticks & Shimmering Metallic Bling**), **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`**, and **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.36`**). **NOTE:** `horror-blind-critic` is **PAUSED BY USER** — do NOT run it automatically until the user explicitly asks to re-enable it.
+1. Read **`AGENTS.md`** (repo rules, workflow, auto-push policy, and build verification).
+2. Read **`.agents/skills/horror-story-director/SKILL.md`** (`v2.0` — modern standalone `45–75s` Cold-Paradox blueprint + `references/viral_modern_arc_dna.md` + **`references/shift_roulette_playbook.md`** for `@nullnuclear.de`-style dual-reel roulette horror, locked to `2.5s` per spin with `11` warm bongo-drum slap pops + shimmering metallic `"ta-TING! / BLING!"` chime).
+3. Read **`.agents/skills/horror-shorts-producer/SKILL.md`** (including promoted **`v1.31` Single-Owner Camera Zoom**, **`v1.32` Dedicated Audio Directors 08A/08B + Real Stems**, **`v1.33` Casino Roulette 2.5s Cadence**, **`v1.35` Ta-Ting / Bling Lock-In**, **`v1.36` Warm Bongo-Slap Roulette Ticks**, and **`v1.38` High-Energy Expressive ElevenLabs Narration**), **`.agents/skills/horror-shorts-producer/references/object_craft_standard.md`**, and **`.agents/skills/horror-shorts-producer/references/learned_preferences.md`** (currently at **`v1.38`**). **NOTE:** `horror-blind-critic` is **PAUSED BY USER** (`v1.34`) — do NOT run it automatically until the user explicitly asks to re-enable it.
 4. **Brand Lock:** Always use **`@BehindTheLatch`** / **`#BehindTheLatch`** — **NEVER** `#creepydilemmas` and **NEVER** `#shorts`.
 5. **Session-End Rule (`v1.19`):** Always update this **`HANDOFF.md`** (date, version/tag, what changed, confirmed preferences, and next steps) at the end of every session or milestone before pushing to GitHub.
 
@@ -70,18 +70,28 @@ Before writing stories, editing code, or building episodes:
 5. **`LOCKER BAY 14 (2:47 A.M.)`** *(Series #3 — `episodes/lockerbay14_ep1..3_bundle.json`, `stories/locker_bay_14/`)* — 3-part (`3 × 60s`) UK 24-hour self-storage survival-horror series with 6 bespoke 2D storage scenes, v4.9 Graphic-Novel Protagonist Rig, and physical shutter-lift slow-reveal.
 6. **`FLAT 4B (3:07 A.M.)`** *(Series #4 — `episodes/episode1..7_bundle.json`)* — Complete 7-part apartment survival series (`7 × 60s`, seamless loop). **Episode 1 is user-approved** with v4.6.1 natural voices + Pro Audio Mix.
 7. **`NIGHT BUS — ROUTE 00`** *(Story #5 — `episodes/nightbus_ep1_bundle.json`)* — Schema v3.0 kinetic action 3D showcase (`60s`, `dither8` default).
-- **Self-Contained Studio (`index.html`):** Built via `python3 build.py` (**19 JS modules**, `node --check` verified, **`5430.6 KB`**, **7 stories, 20 episodes**, **`v8.0.4`** header badge, **🔊 Ambience & SFX** real-stems tab, `2.5s` `11`-hit bongo-slap + shimmering metallic `"ta-TING! / BLING!"` Casino Roulette engine, single-owner camera zoom, 25 packed Shift assets in `art_images_shift.js`, and 23 scenes in `art_scenes_shift.js`).
+- **Self-Contained Studio (`index.html`):** Built via `python3 build.py` (**19 JS modules**, `node --check` verified, **`5439.0 KB`**, **7 stories, 20 episodes**, **`v8.0.5`** header badge, Narration Energy Presets + live Style/Stability/Speed sliders + auto Eleven v3 inline emotional tags, **🔊 Ambience & SFX** real-stems tab, `2.5s` `11`-hit bongo-slap + shimmering metallic `"ta-TING! / BLING!"` Casino Roulette engine, single-owner camera zoom, 25 packed Shift assets in `art_images_shift.js`, and 23 scenes in `art_scenes_shift.js`).
 
 ---
 
 ## 4. Next Up (Where We Left Off)
-1. **Generate Real Sound Effects Stems & Voices in `index.html`:** Pull `main` locally → open `index.html` (confirm **`v8.0.4`** pill in top-left!) → open **🔊 Ambience & SFX** → clear any old cached roulette stems if testing built-in bongo/bling audio, or click **⚡ Generate Missing via ElevenLabs** (with **Overwrite** checked for the updated bongo-slap prompts), generate voices in **🎙 Voices & Beats**, and export final `.mp4`! *(Auto-push to `origin/main` is now active — `v8.0.4-bongo-roulette-bling` is pushed.)*
-2. **Spin Episode 3 of `YOUR 3 A.M. SHIFT`:** All `7` Jobs × `4` Events (`28` combos) have photoreal roulette cards ready — next top combos: `NIGHT MORGUE × DOOR UNLOCKS FROM OUTSIDE`, `HOTEL FRONT DESK × POWER OUT`, or `SUBWAY CLEANER × RADIO USES YOUR VOICE`.
+1. **Regenerate Enthusiastic Narration in `index.html` (`v8.0.5`):** Pull `main` locally → open `index.html` (confirm **`v8.0.5`** pill!) → in **Voices & Beats**, try **`Eleven v3 (Most Expressive + Audio Tags!)`** or **`Multilingual v2`** with **`🔥 Viral Enthusiastic`** / **`🚀 Max Hype`**, pick an energetic creator voice (e.g. Adam / Liam / Charlie / Mark / Josh), check **Overwrite existing**, and regenerate! *(Auto-push to `origin/main` is active — `v8.0.5-expressive-narration` is pushed.)*
+2. **Generate Real Sound Effects Stems in `index.html`:** In **🔊 Ambience & SFX**, clear any old cached roulette stems if testing built-in bongo/bling audio, or click **⚡ Generate Missing via ElevenLabs** (with **Overwrite** checked for updated bongo-slap prompts), then export final `.mp4`!
+3. **Spin Episode 3 of `YOUR 3 A.M. SHIFT`:** All `7` Jobs × `4` Events (`28` combos) have photoreal roulette cards ready — next top combos: `NIGHT MORGUE × DOOR UNLOCKS FROM OUTSIDE`, `HOTEL FRONT DESK × POWER OUT`, or `SUBWAY CLEANER × RADIO USES YOUR VOICE`.
 
 ---
 
 ## 5. Session Log (Latest Entries)
-- **`2026-12-27` (`v8.0.4-bongo-roulette-bling`, Memory `v1.36`):**
+- **`2026-12-27` (`v8.0.5-expressive-narration`, Memory `v1.38`):**
+  - **Recursive Learning Promoted (`v1.35`, `v1.36`, `v1.38`):** Saved `High-Energy Expressive ElevenLabs Narration (Zero Monotone Delivery)` (`v1.38`) and promoted `v1.35`, `v1.36`, and `v1.38` into `.agents/skills/horror-shorts-producer/SKILL.md` (Rules 6 & 8), marked `[PROMOTED]` in `learned_preferences.md`.
+  - **Narration Energy Presets, Live Sliders & Eleven v3 Audio Tags (`build.py`, `src/elevenlabs_ui.js`):**
+    - Replaced sleepy audiobook defaults (`stability 0.44–0.58, style 0.15–0.24`) with **`🔥 Viral Enthusiastic`** default (`Style 0.72`, `Stability 0.26`, `Speed 1.10`) plus **`🚀 Max Hype`**, **`⚡ High-Stakes Thriller`**, **`🌑 Calm 3 A.M. Dread`**, and **`🎛 Custom (Sliders)`** persisted in `localStorage`.
+    - Live sliders override narrator JSON defaults immediately while preserving distinct contrast for non-narrator roles (`stalker`, `caller`).
+    - Added `formatSpokenTextForModel()`: auto-prepends smart inline audio tags (`[excited]`, `[dramatic]`, `[urgent]`, `[tense]`, `[whispering]`) ONLY on `eleven_v3` (and snaps `eleven_v3` stability to `0.0 / 0.5 / 1.0`), while stripping `[tags]` on `v2` / `turbo` so they're never read aloud.
+    - Bumped visible badge/title/subtitle to **`v8.0.5`** and fixed `#elStabilitySlider` `step="0.01"` (caught during live UI check where `step="0.02"` snapped `0.26 → 0.27`).
+  - **Dynamic Prosody Prompts on Ep 1 & Ep 2 (`stories/shift_3am_*/generate_directors.py`):** Updated narrator persona/settings and added punchy prosody-marked `elevenLabsPromptText` (`!`, `?!`, `—`, stressed CAPS) across all `16` beats on both Watchtower and Gas Station (leaving on-screen captions untouched).
+  - **Verified & Pushed:** Recompiled Ep 1 & Ep 2 with `--split` (`0` violations), `19/19` JS passed `node --check`, rebuilt `index.html` (`5439.0 KB`), verified live UI in headless browser (`0` console errors, default/switch preset readouts confirmed). **Dual Blind Critic NOT run (paused by user).**
+- **`2026-12-27` (`v8.0.4-bongo-roulette-bling`, Memory `v1.36`, commit `fb60a94`):**
   - **Recursive Learning (`v1.36`):** Recorded `Warm Bongo-Slap / Wood-Pop Roulette Ticks & Shimmering Metallic Ta-Ting Bling` into `learned_preferences.md` and updated `SKILL.md` Rule 8 & `shift_roulette_playbook.md` Section 4.
   - **Warm Bongo-Drum Slap + Shimmering Metallic `"TA-TING! / BLING!"` (`src/audio.js`, `build.py`, `stories/shift_3am_*/generate_directors.py`):**
     - Replaced harsh `3.4–4.5 kHz` plastic roulette ticks with `11` warm hollow bongo-drum hand-slap / wood-pop hits (`375–480 Hz` relaxing skin pitch-drop + `2.18×` hollow wood shell mode + `1.45 kHz` palm slap through a `3600 Hz` LP `bongoBus`, zero tinny hiss).
