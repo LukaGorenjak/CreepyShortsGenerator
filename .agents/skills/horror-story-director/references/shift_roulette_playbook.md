@@ -23,12 +23,12 @@
 
 | Act | Time Window | Scene / Visual | Pacing & Hook Function |
 |---|---|---|---|
-| **Spin 1 — JOB** | `0.0–2.4s` | `shift_roulette_spin` (`phase: "job"`, 7 Job pods) | Instant scroll-stop! Fast quartic ease-out deceleration past yellow needle + metallic ticks → slams on **`FIRE WATCHTOWER`**. Corner HUD & captions hidden. |
-| **Spin 2 — ANOMALY** | `2.4–4.8s` | `shift_roulette_spin` (`phase: "event"`, 4 Event pods) | Double dopamine hit! Decelerates to **`RADIO USES YOUR VOICE`** → crimson lock-on boom (`<=0.16` alpha flash!) + **`LOCKED IN.`** combo pill (`WATCHTOWER × RADIO VOICE`). |
-| **Act 1 — Anchor & Clue #1** | `4.8–14.5s` | Hard cut to dark cinematic `9:16` plates (`ext`, `desk`, `radio`) | Establish height/isolation (`120 feet up`) + immediate paradox: your own voice transmits over Channel 4 while you haven't touched the mic. |
-| **Act 2 — Escalation & Breadcrumb** | `14.5–25.0s` | `window`, `trapdoor`, `radio` (`signal_max` FX) | Show **Clue #1** (only one flashlight pinpoint / distant mist) and **Clue #2** (radio says *"check the floor hatch"* — and `SIGNAL: 5/5 · <20 FT`). |
-| **Act 3 — False Relief → Gut Punch** | `25.0–42.0s` | `stairs`, `trapdoor_breach`, `eyes_slit` | Brief pause / check down the ladder → shadowy silhouette holding a walkie-talkie with glowing red LED → trapdoor slams violently with crimson light shafts → sunken eyes stare straight up through 2-inch gap. |
-| **Act 4 — Survival Vote** | `42.0–48.0s` | `shift_dilemma_backdrop` + `dilemma_countdown` (`topLabel: "DO YOU SURVIVE YOUR SHIFT?"`) | 5-second crimson countdown (`A: HOLD THE HATCH` vs `B: CLIMB THE CATWALK`), both genuinely terrifying! CTA: **`COMMENT A OR B` / `SPIN NEXT SHIFT IN COMMENTS`**. |
+| **Spin 1 — JOB** | `0.0–2.5s` | `shift_roulette_spin` (`phase: "job"`, 7 Job pods) | Instant scroll-stop! Smooth `1.70s` cubic ease-out deceleration across `13` card strides past spring-flicking yellow casino pointer + addicting ivory/brass casino wheel peg ticks → locks at `1.70s` (`lockP=0.68`) with glossy casino lock chime + `0.80s` readable hold on **`FIRE WATCHTOWER`**. Corner HUD & captions hidden. |
+| **Spin 2 — ANOMALY** | `2.5–5.0s` | `shift_roulette_spin` (`phase: "event"`, 4 Event pods) | Double dopamine hit! Decelerates `1.70s` to **`RADIO USES YOUR VOICE`** → casino lock chime + crimson lock-on sub-boom (`<=0.16` alpha flash!) + **`LOCKED IN.`** combo pill (`WATCHTOWER × RADIO VOICE`). |
+| **Act 1 — Anchor & Clue #1** | `5.0–15.0s` | Hard cut to dark cinematic `9:16` plates (`ext`, `desk`, `radio`) | Establish height/isolation (`120 feet up`) + immediate paradox: your own voice transmits over Channel 4 while you haven't touched the mic. |
+| **Act 2 — Escalation & Breadcrumb** | `15.0–25.5s` | `window`, `trapdoor`, `radio` (`signal_max` FX) | Show **Clue #1** (only one flashlight pinpoint / distant mist) and **Clue #2** (radio says *"check the floor hatch"* — and `SIGNAL: 5/5 · <20 FT`). |
+| **Act 3 — False Relief → Gut Punch** | `25.5–42.5s` | `stairs`, `trapdoor_breach`, `eyes_slit` | Brief pause / check down the ladder → shadowy silhouette holding a walkie-talkie with glowing red LED → trapdoor slams violently with crimson light shafts → sunken eyes stare straight up through 2-inch gap. |
+| **Act 4 — Survival Vote** | `42.5–48.5s` | `shift_dilemma_backdrop` + `dilemma_countdown` (`topLabel: "DO YOU SURVIVE YOUR SHIFT?"`) | 5-second crimson countdown (`A: HOLD THE HATCH` vs `B: CLIMB THE CATWALK`), both genuinely terrifying! CTA: **`COMMENT A OR B` / `SPIN NEXT SHIFT IN COMMENTS`**. |
 
 ### Combo Bank (`7 × 4 = 28` Reusable Episodes From 11 Shared Cards)
 - **Reel 1 — `YOUR JOB` (`7` cards):**
@@ -49,19 +49,19 @@
 
 ---
 
-## 3. Visual, Typography & Safe-Zone Laws (`v7.0`)
+## 3. Visual, Typography & Safe-Zone Laws (`v7.0–v8.0`)
 1. **ZERO Baked AI Text:** Never ask `generate_image` to bake labels inside roulette cards or story plates. Render ALL pod headers (`FIRE WATCHTOWER`, `NIGHT MORGUE`, etc.), top/bottom banners, `RX/TX` meters, signal bars, and countdown labels crisply via HTML5 Canvas (`Montserrat`/`Arial Black`, heavy outline).
 2. **Dark A24 / Red-Lit Film Still Grading:** Deep obsidian `#05070e` shadows, high-contrast crimson `#ef4444` and warm tungsten amber `#f59e0b` practicals, wet steel / timber textures, zero gore, zero cheap neon gradients.
 3. **Live Procedural Motion Over Every Plate (`30fps`):** Never show a frozen JPEG! Layer smooth camera zoom/pan, handheld breathing sway, impact shakes on knocks, drifting fog/mist bands, rising embers, rain streaks on glass, live VHF audio waveforms, blinking red aviation/radio LEDs, and oscillating under-crack light shafts.
 4. **Universal Safe-Zone Discipline (`1080 × 1920`):**
    - Keep all roulette headers, lock banners, `dilemma_countdown` `topLabel`, HUD counters, and punch captions strictly inside **`x: 48..888, y: 288..1248`** (clear of TikTok/YouTube Shorts right rail & bottom caption bar).
-   - Suppress corner HUD (`hideCornerHud: true`) and captions (`hideCaptions: true`) during the `0.0–4.8s` dual-reel roulette spin so nothing competes with the yellow selector needle.
+   - Suppress corner HUD (`hideCornerHud: true`) and captions (`hideCaptions: true`) during the `0.0–5.0s` dual-reel roulette spin so nothing competes with the yellow selector pointer.
    - Cap all crimson lock-on / impact flashes to **`<= 0.16` alpha** (never blinding whiteouts).
 
 ---
 
-## 4. Audio Design Spec (`v7.0`)
-- **`roulette_spin_lock`:** Schedules `11` metallic damped click-ticks (`1800 → 900 Hz` bandpass) decelerating on the **exact quartic ease-out curve** (`0.0 .. 0.74 * beatDur`), locking at `0.76 * beatDur` into a heavy sub-bass boom (`95 → 32 Hz`) + crisp dual-tone lock latch chime (`520 Hz + 780 Hz`).
+## 4. Audio Design Spec (`v8.0.2`)
+- **`roulette_spin_lock` (`2.5s` each reel, `lockP=0.68`):** Schedules an addicting luxury casino prize-wheel / slot-reel spin: `13` crisp ivory-wood flipper peg clacks + delicate rising crystalline brass bell pings synced 1:1 on the exact cubic ease-out curve (`easeOutCubic`) to every card crossing the spring-flicking yellow pointer (`0.0 .. 1.70s`) over a warm spinning wheel bearing whir, locking at `1.70s` (`lockP=0.68`) into a crisp mechanical reel-stop latch + glossy velvet casino lock chime (`D5 + A5 + E6`) + deep dark sub-bass boom (`96 → 30 Hz`).
 - **`radio_squelch`:** Crisp `0.16s` VHF static burst (`1400 Hz` bandpass, `Q=2.2`) + `1180 Hz` tail click.
 - **Location-Locked Ambience:** Continuous subtle night wind bed (filtered noise sweeping `220–420 Hz`, `0.036` gain) for high-altitude watchtower/cell-tower interiors.
 - **Natural Voice Pacing (`v1.17` + `v6.0`):** ElevenLabs native `1.0x` pitch (zero pitch-shifting), `pacingMode: "snappy"` (`voiceDur + 0.09s`, floor `0.85s`).

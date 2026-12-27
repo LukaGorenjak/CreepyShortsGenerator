@@ -344,7 +344,7 @@
         // Labeled top bar for exact critic citation (beat # + timestamp + beat ID + scene)
         sctx.fillStyle = '#0f172a';
         sctx.fillRect(x, y, tileW, headerH);
-        sctx.strokeStyle = '#334155';
+        sctx.strokeStyle = '#64748b';
         sctx.lineWidth = 2;
         sctx.strokeRect(x, y, tileW, tileH + headerH);
 

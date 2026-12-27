@@ -1744,63 +1744,149 @@
         break;
       }
 
-      case 'roulette_spin_lock': {
-        // Dark industrial steel ratchet ticks strictly during 0..0.54*beatDur (ZERO ticks after LOCKED IN, ZERO bright arcade chimes!)
-        const dur = Math.max(1.1, beatDur || 1.5);
-        const lockP = 0.56;
-        const clickCount = 9;
-        for (let ci = 0; ci < clickCount; ci++) {
-          const targetEased = (ci + 0.85) / (clickCount + 0.45);
-          const u = 1 - Math.pow(Math.max(0, 1 - targetEased), 0.25);
-          const ct = t + u * (lockP - 0.03) * dur;
-          const hz = 1280 - (ci / clickCount) * 460;
+      case 'roulette_spin_lock':
+      case 'roulette_spin_lock_dark': {
+        // Addicting luxury casino roulette / slot-reel spin synced 1:1 to drawRouletteSpin (lockP=0.60, 14 card strides, ease power 2.2)!
+        const isDarkSpin2 = sfx === 'roulette_spin_lock_dark';
+        const dur = Math.max(1.2, beatDur || 2.5);
+        const lockP = 0.60;
+        const totalStrides = 14;
+        const spinDur = lockP * dur;
+        const lt = t + Math.min(dur - 0.18, spinDur);
 
-          const click = ctx.createBufferSource();
-          click.buffer = noiseBuf;
-          const cbp = ctx.createBiquadFilter();
-          cbp.type = 'bandpass'; cbp.frequency.value = hz; cbp.Q.value = 3.8;
-          const cg = ctx.createGain();
-          cg.gain.setValueAtTime(0.001, ct);
-          cg.gain.linearRampToValueAtTime(0.20 + (ci / clickCount) * 0.08, ct + 0.003);
-          cg.gain.exponentialRampToValueAtTime(0.001, ct + 0.028);
-          click.connect(cbp); cbp.connect(cg); cg.connect(dest);
-          click.start(ct); click.stop(ct + 0.035);
+        // 1. Subtle warm wooden casino wheel bearing whir fading smoothly to stillness at lockP
+        const whir = ctx.createBufferSource();
+        whir.buffer = noiseBuf; whir.loop = true;
+        const wBp = ctx.createBiquadFilter();
+        wBp.type = 'bandpass';
+        wBp.frequency.setValueAtTime(340, t);
+        wBp.frequency.exponentialRampToValueAtTime(140, lt);
+        wBp.Q.value = 1.8;
+        const wG = ctx.createGain();
+        wG.gain.setValueAtTime(0.001, t);
+        wG.gain.linearRampToValueAtTime(0.065, t + 0.08);
+        wG.gain.setValueAtTime(0.055, Math.max(t + 0.1, lt - 0.25));
+        wG.gain.linearRampToValueAtTime(0.001, lt);
+        whir.connect(wBp); wBp.connect(wG); wG.connect(dest);
+        whir.start(t); whir.stop(lt + 0.04);
+
+        // 2. 14 strictly decelerating casino wheel flipper peg clacks + delicate rising crystalline slot pings!
+        for (let ci = 0; ci < totalStrides; ci++) {
+          const targetFrac = (ci + 0.5) / totalStrides;
+          const u = 1 - Math.pow(Math.max(0.0001, 1 - targetFrac), 1 / 2.2);
+          const ct = t + u * spinDur;
+          const prog = ci / Math.max(1, totalStrides - 1); // 0 -> 1
+
+          // 2a. Tactile ivory/mahogany casino wheel peg knock (crisp percussive woodblock drop)
+          const peg = ctx.createOscillator();
+          const pegG = ctx.createGain();
+          const fStart = 1820 + prog * 340;
+          peg.type = 'triangle';
+          peg.frequency.setValueAtTime(fStart, ct);
+          peg.frequency.exponentialRampToValueAtTime(fStart * 0.54, ct + 0.015);
+          pegG.gain.setValueAtTime(0.001, ct);
+          pegG.gain.linearRampToValueAtTime(0.22 + prog * 0.12, ct + 0.002);
+          pegG.gain.exponentialRampToValueAtTime(0.001, ct + 0.022);
+          peg.connect(pegG); pegG.connect(dest);
+          peg.start(ct); peg.stop(ct + 0.028);
+
+          // 2b. Crisp brass-peg transient snap
+          const snap = ctx.createBufferSource();
+          snap.buffer = noiseBuf;
+          const sBp = ctx.createBiquadFilter();
+          sBp.type = 'bandpass';
+          sBp.frequency.value = 2400 + prog * 950;
+          sBp.Q.value = 3.2;
+          const sG = ctx.createGain();
+          sG.gain.setValueAtTime(0.001, ct);
+          sG.gain.linearRampToValueAtTime(0.20 + prog * 0.10, ct + 0.002);
+          sG.gain.exponentialRampToValueAtTime(0.001, ct + 0.014);
+          snap.connect(sBp); sBp.connect(sG); sG.connect(dest);
+          snap.start(ct); snap.stop(ct + 0.020);
+
+          // 2c. Addicting glossy casino wheel crystalline harmonic ping (subtle ascending sheen on slower suspenseful ticks)
+          const bell = ctx.createOscillator();
+          const bellG = ctx.createGain();
+          bell.type = 'sine';
+          const chimeHz = 1174.7 * Math.pow(1.045, ci);
+          bell.frequency.setValueAtTime(chimeHz, ct);
+          const bellAmp = 0.042 + prog * 0.050;
+          const bellDecay = 0.025 + prog * 0.040;
+          bellG.gain.setValueAtTime(0.001, ct);
+          bellG.gain.linearRampToValueAtTime(bellAmp, ct + 0.003);
+          bellG.gain.exponentialRampToValueAtTime(0.001, ct + bellDecay);
+          bell.connect(bellG); bellG.connect(dest);
+          bell.start(ct); bell.stop(ct + bellDecay + 0.01);
         }
 
-        // Heavy dark mechanical lock-in bolt clack + ominous low sub-thud right at lockP = 0.56
-        const lt = t + Math.min(dur - 0.18, lockP * dur);
+        // 3. Dark Luxury Casino Lock-In Impact at lockP (heavy mechanical steel deadbolt clunk + dark casino bell + deep horror sub-drop!)
+        // 3a. Crisp heavy mechanical reel-stop steel deadbolt latch clunk
+        const bolt = ctx.createBufferSource();
+        bolt.buffer = noiseBuf;
+        const bBp = ctx.createBiquadFilter();
+        bBp.type = 'bandpass'; bBp.frequency.value = isDarkSpin2 ? 1480 : 1650; bBp.Q.value = 2.8;
+        const bg = ctx.createGain();
+        bg.gain.setValueAtTime(0.001, lt);
+        bg.gain.linearRampToValueAtTime(isDarkSpin2 ? 0.42 : 0.36, lt + 0.003);
+        bg.gain.exponentialRampToValueAtTime(0.001, lt + 0.052);
+        bolt.connect(bBp); bBp.connect(bg); bg.connect(dest);
+        bolt.start(lt); bolt.stop(lt + 0.065);
+
+        const clunk = ctx.createOscillator();
+        const clunkG = ctx.createGain();
+        clunk.type = 'triangle';
+        clunk.frequency.setValueAtTime(isDarkSpin2 ? 175 : 195, lt);
+        clunk.frequency.exponentialRampToValueAtTime(isDarkSpin2 ? 48 : 58, lt + 0.085);
+        clunkG.gain.setValueAtTime(0.001, lt);
+        clunkG.gain.linearRampToValueAtTime(isDarkSpin2 ? 0.50 : 0.42, lt + 0.004);
+        clunkG.gain.exponentialRampToValueAtTime(0.001, lt + 0.105);
+        clunk.connect(clunkG); clunkG.connect(dest);
+        clunk.start(lt); clunk.stop(lt + 0.12);
+
+        // 3b. Spin 1: sleek luxury casino minor-fifth lock chime | Spin 2: dark ominous tritone horror bell slamming into 3 A.M. dread!
+        const chimeLp = ctx.createBiquadFilter();
+        chimeLp.type = 'lowpass';
+        chimeLp.frequency.setValueAtTime(isDarkSpin2 ? 2350 : 3200, lt);
+        chimeLp.frequency.exponentialRampToValueAtTime(isDarkSpin2 ? 760 : 1080, lt + 0.58);
+        chimeLp.connect(dest);
+
+        const lockNotes = isDarkSpin2
+          ? [[293.66, 0.16, 0.62], [415.30, 0.11, 0.52], [622.25, 0.06, 0.38]] // D4 + G#4 tritone + D#5 ominous dark bell
+          : [[587.33, 0.16, 0.54], [880.0, 0.11, 0.44], [1396.91, 0.055, 0.32]]; // D5 + A5 + F6 sleek dark-velvet casino fifth
+        for (const [hz, amp, dec] of lockNotes) {
+          const ch = ctx.createOscillator();
+          const chG = ctx.createGain();
+          ch.type = 'sine';
+          ch.frequency.setValueAtTime(hz, lt);
+          if (isDarkSpin2) ch.frequency.exponentialRampToValueAtTime(hz * 0.985, lt + dec);
+          chG.gain.setValueAtTime(0.001, lt);
+          chG.gain.linearRampToValueAtTime(amp, lt + 0.006);
+          chG.gain.exponentialRampToValueAtTime(0.001, lt + dec);
+          ch.connect(chG); chG.connect(chimeLp);
+          ch.start(lt); ch.stop(lt + dec + 0.03);
+        }
+
+        // 3c. Deep dark thriller sub-bass drop anchoring the casino lock straight into 3 A.M. dread!
         const sub = ctx.createOscillator();
         const subG = ctx.createGain();
         sub.type = 'sine';
-        sub.frequency.setValueAtTime(98, lt);
-        sub.frequency.exponentialRampToValueAtTime(28, lt + 0.36);
+        sub.frequency.setValueAtTime(isDarkSpin2 ? 84 : 94, lt);
+        sub.frequency.exponentialRampToValueAtTime(isDarkSpin2 ? 24 : 27, lt + 0.48);
         subG.gain.setValueAtTime(0.001, lt);
-        subG.gain.linearRampToValueAtTime(0.72, lt + 0.008);
-        subG.gain.exponentialRampToValueAtTime(0.001, lt + 0.44);
+        subG.gain.linearRampToValueAtTime(isDarkSpin2 ? 0.78 : 0.70, lt + 0.007);
+        subG.gain.exponentialRampToValueAtTime(0.001, lt + 0.56);
         sub.connect(subG); subG.connect(dest);
-        sub.start(lt); sub.stop(lt + 0.48);
+        sub.start(lt); sub.stop(lt + 0.60);
 
         const thud = ctx.createBufferSource();
         thud.buffer = noiseBuf;
         const tLp = ctx.createBiquadFilter();
-        tLp.type = 'lowpass'; tLp.frequency.setValueAtTime(620, lt); tLp.frequency.exponentialRampToValueAtTime(140, lt + 0.16);
+        tLp.type = 'lowpass'; tLp.frequency.setValueAtTime(520, lt); tLp.frequency.exponentialRampToValueAtTime(125, lt + 0.19);
         const tg = ctx.createGain();
-        tg.gain.setValueAtTime(0.42, lt);
-        tg.gain.exponentialRampToValueAtTime(0.001, lt + 0.17);
+        tg.gain.setValueAtTime(isDarkSpin2 ? 0.46 : 0.38, lt);
+        tg.gain.exponentialRampToValueAtTime(0.001, lt + 0.22);
         thud.connect(tLp); tLp.connect(tg); tg.connect(dest);
-        thud.start(lt); thud.stop(lt + 0.19);
-
-        // Dry heavy relay steel bolt latch click (no tonal game-show chime)
-        const bolt = ctx.createBufferSource();
-        bolt.buffer = noiseBuf;
-        const bBp = ctx.createBiquadFilter();
-        bBp.type = 'bandpass'; bBp.frequency.value = 1650; bBp.Q.value = 3.2;
-        const bg = ctx.createGain();
-        bg.gain.setValueAtTime(0.001, lt);
-        bg.gain.linearRampToValueAtTime(0.28, lt + 0.004);
-        bg.gain.exponentialRampToValueAtTime(0.001, lt + 0.048);
-        bolt.connect(bBp); bBp.connect(bg); bg.connect(dest);
-        bolt.start(lt); bolt.stop(lt + 0.06);
+        thud.start(lt); thud.stop(lt + 0.24);
         break;
       }
 
@@ -1873,31 +1959,34 @@
         pane.connect(pg); pg.connect(dest);
         pane.start(t); pane.stop(t + 0.16);
 
-        // Wet palm contact slap noise
+        // Sharp wet palm contact slap smack against cold glass
         const slap = ctx.createBufferSource();
         slap.buffer = noiseBuf;
         const sbp = ctx.createBiquadFilter();
-        sbp.type = 'bandpass'; sbp.frequency.value = 680; sbp.Q.value = 1.6;
+        sbp.type = 'bandpass';
+        sbp.frequency.setValueAtTime(1250, t);
+        sbp.frequency.exponentialRampToValueAtTime(560, t + 0.055);
+        sbp.Q.value = 1.4;
         const sg = ctx.createGain();
-        sg.gain.setValueAtTime(0.38, t);
-        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+        sg.gain.setValueAtTime(0.56, t);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.070);
         slap.connect(sbp); sbp.connect(sg); sg.connect(dest);
-        slap.start(t); slap.stop(t + 0.09);
+        slap.start(t); slap.stop(t + 0.085);
 
-        // Subtle damp palm drag friction on foggy glass (t+0.16..0.72)
+        // Damp skin-on-cold-glass condensation drag squeak (t+0.14..0.68)
         const drag = ctx.createBufferSource();
         drag.buffer = noiseBuf;
         const dbp = ctx.createBiquadFilter();
         dbp.type = 'bandpass';
-        dbp.frequency.setValueAtTime(1120, t + 0.16);
-        dbp.frequency.linearRampToValueAtTime(760, t + 0.68);
-        dbp.Q.value = 7.5;
+        dbp.frequency.setValueAtTime(1480, t + 0.14);
+        dbp.frequency.linearRampToValueAtTime(860, t + 0.64);
+        dbp.Q.value = 8.5;
         const dg = ctx.createGain();
-        dg.gain.setValueAtTime(0.001, t + 0.16);
-        dg.gain.linearRampToValueAtTime(0.085, t + 0.30);
-        dg.gain.exponentialRampToValueAtTime(0.001, t + 0.72);
+        dg.gain.setValueAtTime(0.001, t + 0.14);
+        dg.gain.linearRampToValueAtTime(0.11, t + 0.26);
+        dg.gain.exponentialRampToValueAtTime(0.001, t + 0.68);
         drag.connect(dbp); dbp.connect(dg); dg.connect(dest);
-        drag.start(t + 0.16); drag.stop(t + 0.75);
+        drag.start(t + 0.14); drag.stop(t + 0.72);
         break;
       }
 

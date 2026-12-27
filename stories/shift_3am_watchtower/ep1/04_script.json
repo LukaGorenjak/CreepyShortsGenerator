@@ -9,7 +9,7 @@
       "beats": [
         {
           "id": "sh_b01",
-          "dur": 1.9,
+          "dur": 2.5,
           "speakerCharacterId": "narrator",
           "speakerTag": "",
           "rule": "",
@@ -22,7 +22,7 @@
         },
         {
           "id": "sh_b02",
-          "dur": 1.9,
+          "dur": 2.5,
           "speakerCharacterId": "narrator",
           "speakerTag": "",
           "rule": "",

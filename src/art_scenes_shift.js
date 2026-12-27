@@ -134,7 +134,7 @@
     };
   }
 
-  function drawImageCoverInRect(ctx, img, rx, ry, rw, rh, alpha) {
+  function drawImageCoverInRect(ctx, img, rx, ry, rw, rh, alpha, filterStr) {
     if (!img || !img.complete || !img.naturalWidth) {
       ctx.fillStyle = '#0c1018';
       ctx.fillRect(rx, ry, rw, rh);
@@ -149,10 +149,12 @@
     const dy = ry + (rh - dh) * 0.5;
     ctx.save();
     if (alpha !== undefined) ctx.globalAlpha = alpha;
+    if (filterStr) ctx.filter = filterStr;
     ctx.beginPath();
     ctx.rect(rx, ry, rw, rh);
     ctx.clip();
     ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.filter = 'none';
     ctx.restore();
   }
 
@@ -269,34 +271,38 @@
     for (let rx = 36; rx < W; rx += 120) ctx.fillRect(rx, 0, 12, H);
 
     // Reflective dark-concrete floor perspective lines beneath bay
-    const floorGlow = ctx.createRadialGradient(540, 1180, 40, 540, 1340, 620);
-    floorGlow.addColorStop(0, 'rgba(185,28,28,0.18)');
-    floorGlow.addColorStop(0.5, 'rgba(88,28,36,0.08)');
+    const floorGlow = ctx.createRadialGradient(540, 1280, 40, 540, 1460, 660);
+    floorGlow.addColorStop(0, 'rgba(185,28,28,0.20)');
+    floorGlow.addColorStop(0.5, 'rgba(88,28,36,0.09)');
     floorGlow.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = floorGlow;
-    ctx.fillRect(0, 1020, W, 900);
-    ctx.strokeStyle = 'rgba(148,163,184,0.09)';
+    ctx.fillRect(0, 1120, W, 800);
+    ctx.strokeStyle = 'rgba(148,163,184,0.10)';
     ctx.lineWidth = 2;
     for (let k = -3; k <= 3; k++) {
       ctx.beginPath();
-      ctx.moveTo(540 + k * 115, 1028);
-      ctx.lineTo(540 + k * 290, H);
+      ctx.moveTo(540 + k * 118, 1084);
+      ctx.lineTo(540 + k * 295, H);
       ctx.stroke();
     }
-    drawDriftingMist(ctx, gt, 1220, 200, 0.08, '220,38,38');
+    drawDriftingMist(ctx, gt, 1340, 220, 0.09, '220,38,38');
 
-    // 2. Pod bay centered inside universal safe zone (x: 48..888, center 468) with generous vertical clearance!
-    const safeLeft = 48;
-    const safeRight = 888;
+    // 2. Symmetrically centered casino roulette viewport (x: 60..1020, center 540; vertical y: 472..1028 cleanly above TikTok bottom/right UI!)
+    const safeLeft = 60;
+    const safeRight = 1020;
     const safeW = safeRight - safeLeft;
-    const bayCenterX = 468;
-    const railTopY = 366;
-    const railBotY = 930;
-    const cardW = 392;
+    const bayCenterX = 540;
+    const railTopY = 472;
+    const railBotY = 1028;
+    const cardW = 356;
     const cardH = 508;
-    const gap = 26;
+    const gap = 24;
     const stride = cardW + gap;
-    const cardY = 394;
+    const cardY = 496;
+
+    // Recessed dark casino bay housing backdrop
+    ctx.fillStyle = '#07080d';
+    ctx.fillRect(safeLeft, railTopY + 8, safeW, railBotY - railTopY - 16);
 
     const railG = ctx.createLinearGradient(0, railTopY - 8, 0, railTopY + 12);
     railG.addColorStop(0, '#090c14');
@@ -305,27 +311,30 @@
     ctx.fillStyle = railG;
     ctx.fillRect(safeLeft, railTopY - 8, safeW, 18);
     ctx.fillRect(safeLeft, railBotY - 8, safeW, 18);
-    ctx.fillStyle = 'rgba(239,68,68,0.18)';
+    ctx.fillStyle = 'rgba(239,68,68,0.22)';
     ctx.fillRect(safeLeft, railTopY - 12, safeW, 5);
     ctx.fillRect(safeLeft, railBotY + 8, safeW, 5);
 
-    const lockP = 0.56;
+    const lockP = 0.60;
     const locked = p >= lockP;
     const u = clamp(p / lockP, 0, 1);
-    const eased = easeOutQuart(u);
-    const totalStrides = 9;
+    const eased = 1 - Math.pow(1 - u, 2.2);
+    const totalStrides = 14;
     const startOffset = targetIdx - totalStrides;
     const curSlot = startOffset + totalStrides * eased;
+    // Tactile casino spring-flipper kick whenever a card seam passes the center yellow pointer!
+    const slotFrac = ((curSlot % 1) + 1) % 1;
+    const seamKick = !locked ? Math.pow(Math.max(0, 1 - Math.abs(slotFrac - 0.5) / 0.22), 2) : 0;
 
-    // 3. Draw scrolling containment glass pods strictly clipped inside x: 48..888 (ZERO right-rail crossing!)
+    // 3. Draw seamlessly wrapped scrolling containment glass pods clipped strictly inside safeLeft..safeRight
     ctx.save();
     ctx.beginPath();
-    ctx.rect(safeLeft, railTopY + 10, safeW, railBotY - railTopY - 18);
+    ctx.rect(safeLeft + 4, railTopY + 10, safeW - 8, railBotY - railTopY - 18);
     ctx.clip();
 
     const firstSlot = Math.floor(curSlot) - 2;
     const lastSlot = Math.ceil(curSlot) + 2;
-    const speedBlur = u < 0.48 ? (1 - u / 0.48) : 0;
+    const speedBlur = u < 0.42 ? (1 - u / 0.42) : 0;
 
     for (let si = firstSlot; si <= lastSlot; si++) {
       const idx = ((si % deck.length) + deck.length) % deck.length;
@@ -338,17 +347,20 @@
       const isCenterLocked = locked && distFromNeedle < 18;
       const centerFocus = clamp(1 - distFromNeedle / (stride * 1.15), 0, 1);
       const img = images[card.key];
+      const cardFilter = card.id === 'someone_inside'
+        ? 'brightness(1.42) contrast(1.16)'
+        : (card.id === 'power_out' || card.id === 'door_unlocks' ? 'brightness(1.16) contrast(1.08)' : '');
 
       if (speedBlur > 0.10) {
-        drawImageCoverInRect(ctx, img, rx - speedBlur * 38, cardY, cardW, cardH, 0.24 * speedBlur);
-        drawImageCoverInRect(ctx, img, rx - speedBlur * 18, cardY, cardW, cardH, 0.36 * speedBlur);
+        drawImageCoverInRect(ctx, img, rx - speedBlur * 36, cardY, cardW, cardH, 0.24 * speedBlur, cardFilter);
+        drawImageCoverInRect(ctx, img, rx - speedBlur * 16, cardY, cardW, cardH, 0.36 * speedBlur, cardFilter);
       }
 
       ctx.save();
       ctx.fillStyle = '#0b0e15';
       ctx.strokeStyle = isCenterLocked
         ? `rgba(239,68,68,${0.90 + 0.10 * Math.sin(gt * 18)})`
-        : (centerFocus > 0.6 ? 'rgba(250,204,21,0.38)' : 'rgba(148,163,184,0.34)');
+        : (centerFocus > 0.65 ? 'rgba(250,204,21,0.52)' : 'rgba(148,163,184,0.36)');
       ctx.lineWidth = isCenterLocked ? 7 : 4;
       if (isCenterLocked) {
         ctx.shadowColor = 'rgba(239,68,68,0.88)';
@@ -364,23 +376,38 @@
       ctx.roundRect(rx + 6, cardY + 6, cardW - 12, cardH - 12, 10);
       ctx.clip();
 
-      const podAlpha = 0.72 + 0.28 * centerFocus;
-      drawImageCoverInRect(ctx, img, rx + 6, cardY + 6, cardW - 12, cardH - 12, podAlpha);
+      const podAlpha = 0.78 + 0.22 * centerFocus;
+      drawImageCoverInRect(ctx, img, rx + 6, cardY + 6, cardW - 12, cardH - 12, podAlpha, cardFilter);
 
       if (centerFocus < 0.85) {
-        ctx.fillStyle = `rgba(6,9,18,${(1 - centerFocus) * 0.46})`;
+        ctx.fillStyle = `rgba(6,9,18,${(1 - centerFocus) * 0.40})`;
         ctx.fillRect(rx + 6, cardY + 6, cardW - 12, cardH - 12);
       }
 
       const sheenG = ctx.createLinearGradient(rx, cardY, rx + cardW * 0.7, cardY + cardH * 0.65);
-      sheenG.addColorStop(0, 'rgba(255,255,255,0.10)');
+      sheenG.addColorStop(0, 'rgba(255,255,255,0.11)');
       sheenG.addColorStop(0.32, 'rgba(255,255,255,0.02)');
       sheenG.addColorStop(0.36, 'rgba(255,255,255,0.0)');
       sheenG.addColorStop(1, 'rgba(255,255,255,0.0)');
       ctx.fillStyle = sheenG;
       ctx.fillRect(rx + 6, cardY + 6, cardW - 12, cardH - 12);
 
-      const titleAlpha = clamp((centerFocus - 0.34) / 0.38, 0, 1);
+      // Brief glossy golden casino glint sweeping diagonally across locked card on lock-in
+      if (isCenterLocked) {
+        const gP = clamp((p - lockP) / 0.18, 0, 1);
+        if (gP < 1) {
+          const gx = lerp(rx - 140, rx + cardW + 140, gP);
+          const glG = ctx.createLinearGradient(gx - 70, cardY, gx + 70, cardY + cardH);
+          glG.addColorStop(0, 'rgba(254,240,138,0)');
+          glG.addColorStop(0.5, `rgba(254,240,138,${(0.28 * (1 - gP)).toFixed(3)})`);
+          glG.addColorStop(1, 'rgba(254,240,138,0)');
+          ctx.fillStyle = glG;
+          ctx.fillRect(rx + 6, cardY + 6, cardW - 12, cardH - 12);
+        }
+      }
+
+      // Only draw typography on cards cleanly inside the center display window (zero sliced text on peeking edge cards!)
+      const titleAlpha = clamp((centerFocus - 0.68) / 0.24, 0, 1);
       if (titleAlpha > 0.02) {
         const hdrG = ctx.createLinearGradient(0, cardY + 6, 0, cardY + 132);
         hdrG.addColorStop(0, `rgba(3,5,10,${(0.96 * titleAlpha).toFixed(3)})`);
@@ -396,7 +423,7 @@
         ctx.shadowColor = isCenterLocked ? 'rgba(239,68,68,0.85)' : 'rgba(255,255,255,0.42)';
         ctx.shadowBlur = isCenterLocked ? 14 : 8;
         ctx.fillStyle = '#ffffff';
-        ctx.font = '900 32px "Montserrat", "Poppins", "Arial Black", sans-serif';
+        ctx.font = '900 31px "Montserrat", "Poppins", "Arial Black", sans-serif';
         ctx.fillText(card.label, cx, cardY + 40, cardW - 28);
         ctx.shadowBlur = 0;
 
@@ -404,8 +431,8 @@
           ctx.shadowColor = 'rgba(0,0,0,0.94)';
           ctx.shadowBlur = 6;
           ctx.fillStyle = isCenterLocked ? '#fef08a' : '#f1f5f9';
-          ctx.font = '900 27px Consolas, "Courier New", monospace';
-          ctx.fillText(card.sub, cx, cardY + 84, cardW - 28);
+          ctx.font = '900 25px Consolas, "Courier New", monospace';
+          ctx.fillText(card.sub, cx, cardY + 82, cardW - 28);
           ctx.shadowBlur = 0;
         }
         ctx.restore();
@@ -424,34 +451,41 @@
       ctx.restore();
     }
 
-    // Smooth 170px horizontal edge fade masks strictly inside safeLeft..safeRight
-    const leftEdge = ctx.createLinearGradient(safeLeft, 0, safeLeft + 170, 0);
-    leftEdge.addColorStop(0, 'rgba(13,9,16,1.0)');
-    leftEdge.addColorStop(0.42, 'rgba(13,9,16,0.82)');
-    leftEdge.addColorStop(0.78, 'rgba(13,9,16,0.28)');
-    leftEdge.addColorStop(1, 'rgba(13,9,16,0)');
+    // Smooth symmetric 128px dark horizontal edge-fade masks inside safeLeft..safeRight
+    const leftEdge = ctx.createLinearGradient(safeLeft, 0, safeLeft + 128, 0);
+    leftEdge.addColorStop(0, 'rgba(7,8,13,0.98)');
+    leftEdge.addColorStop(0.45, 'rgba(7,8,13,0.68)');
+    leftEdge.addColorStop(1, 'rgba(7,8,13,0)');
     ctx.fillStyle = leftEdge;
-    ctx.fillRect(safeLeft, railTopY, 170, railBotY - railTopY);
+    ctx.fillRect(safeLeft, railTopY + 10, 128, railBotY - railTopY - 18);
 
-    const rightEdge = ctx.createLinearGradient(safeRight - 170, 0, safeRight, 0);
-    rightEdge.addColorStop(0, 'rgba(13,9,16,0)');
-    rightEdge.addColorStop(0.22, 'rgba(13,9,16,0.28)');
-    rightEdge.addColorStop(0.58, 'rgba(13,9,16,0.82)');
-    rightEdge.addColorStop(1, 'rgba(13,9,16,1.0)');
+    const rightEdge = ctx.createLinearGradient(safeRight - 128, 0, safeRight, 0);
+    rightEdge.addColorStop(0, 'rgba(7,8,13,0)');
+    rightEdge.addColorStop(0.55, 'rgba(7,8,13,0.68)');
+    rightEdge.addColorStop(1, 'rgba(7,8,13,0.98)');
     ctx.fillStyle = rightEdge;
-    ctx.fillRect(safeRight - 170, railTopY, 170, railBotY - railTopY);
+    ctx.fillRect(safeRight - 128, railTopY + 10, 128, railBotY - railTopY - 18);
     ctx.restore();
 
-    // 4. Crisp outer yellow L-shaped corner selector brackets + top/bottom triangle notches
+    // Symmetric metallic left & right bezel walls framing the recessed casino window
+    const sideWallG = ctx.createLinearGradient(0, railTopY, 0, railBotY);
+    sideWallG.addColorStop(0, '#334155');
+    sideWallG.addColorStop(0.5, '#64748b');
+    sideWallG.addColorStop(1, '#1e293b');
+    ctx.fillStyle = sideWallG;
+    ctx.fillRect(safeLeft - 4, railTopY - 8, 8, railBotY - railTopY + 18);
+    ctx.fillRect(safeRight - 4, railTopY - 8, 8, railBotY - railTopY + 18);
+
+    // 4. Crisp outer yellow L-shaped corner selector brackets + spring-flicking casino pointer triangles!
     const bx0 = bayCenterX - cardW * 0.5 - 10;
     const bx1 = bayCenterX + cardW * 0.5 + 10;
     const by0 = cardY - 8;
     const by1 = cardY + cardH + 8;
     const blen = 40;
     ctx.save();
-    ctx.strokeStyle = locked ? '#ef4444' : '#facc15';
+    ctx.strokeStyle = locked ? '#ef4444' : (seamKick > 0.35 ? '#fef08a' : '#facc15');
     ctx.shadowColor = locked ? '#ef4444' : '#facc15';
-    ctx.shadowBlur = locked ? 20 : 14;
+    ctx.shadowBlur = locked ? 20 : (14 + seamKick * 12);
     ctx.lineWidth = 6;
     ctx.lineCap = 'square';
     ctx.beginPath();
@@ -461,21 +495,31 @@
     ctx.moveTo(bx1 - blen, by1); ctx.lineTo(bx1, by1); ctx.lineTo(bx1, by1 - blen);
     ctx.stroke();
 
-    ctx.fillStyle = '#facc15';
+    const flickRad = seamKick * 0.22; // ~12.6 deg spring-loaded flipper kick as each card passes!
+    ctx.fillStyle = seamKick > 0.35 ? '#fef08a' : '#facc15';
     ctx.globalAlpha = locked ? (0.88 + 0.12 * Math.sin(gt * 18)) : 1.0;
-    ctx.beginPath();
-    ctx.moveTo(bayCenterX - 18, railTopY - 8);
-    ctx.lineTo(bayCenterX + 18, railTopY - 8);
-    ctx.lineTo(bayCenterX, railTopY + 16);
-    ctx.closePath();
-    ctx.fill();
 
+    ctx.save();
+    ctx.translate(bayCenterX, railTopY - 6);
+    ctx.rotate(flickRad);
     ctx.beginPath();
-    ctx.moveTo(bayCenterX - 18, railBotY + 8);
-    ctx.lineTo(bayCenterX + 18, railBotY + 8);
-    ctx.lineTo(bayCenterX, railBotY - 16);
+    ctx.moveTo(-18, -2);
+    ctx.lineTo(18, -2);
+    ctx.lineTo(0, 22);
     ctx.closePath();
     ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(bayCenterX, railBotY + 6);
+    ctx.rotate(-flickRad);
+    ctx.beginPath();
+    ctx.moveTo(-18, 2);
+    ctx.lineTo(18, 2);
+    ctx.lineTo(0, -22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
     ctx.restore();
 
     // 5. Subtle crimson lock-on flash (<= 0.16 alpha)
@@ -488,7 +532,7 @@
       }
     }
 
-    // 6. Bold coral-red outlined headers + generously spaced combo pill & footer cleanly inside safe zone!
+    // 6. Bold coral-red outlined headers + generously spaced combo pill & footer cleanly centered inside safe zone!
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -498,23 +542,23 @@
     ctx.font = '900 56px "Montserrat", "Poppins", "Arial Black", sans-serif';
     ctx.lineWidth = 12;
     ctx.strokeStyle = '#030408';
-    ctx.strokeText(topText, bayCenterX, 314, 720);
+    ctx.strokeText(topText, bayCenterX, 412, 780);
     ctx.shadowColor = 'rgba(239,68,68,0.65)';
     ctx.shadowBlur = 18;
     ctx.fillStyle = '#ff4b4b';
-    ctx.fillText(topText, bayCenterX, 314, 720);
+    ctx.fillText(topText, bayCenterX, 412, 780);
     ctx.shadowBlur = 0;
 
     for (let pi = 0; pi < 2; pi++) {
       const px = bayCenterX + (pi === 0 ? -18 : 18);
       const on = (phase === 'job' && pi === 0) || phase === 'event';
       ctx.fillStyle = on ? '#ef4444' : 'rgba(148,163,184,0.35)';
-      ctx.beginPath(); ctx.arc(px, 349, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, 449, 6, 0, Math.PI * 2); ctx.fill();
     }
 
-    const botY = 1004;
+    const botY = 1102;
     if (!locked) {
-      const statusTxt = p >= 0.38 ? 'LOCKING IN...' : 'SPINNING...';
+      const statusTxt = p >= 0.36 ? 'LOCKING IN...' : 'SPINNING...';
       ctx.globalAlpha = 0.78 + 0.22 * Math.sin(gt * 18);
       ctx.font = '900 44px Consolas, "Courier New", monospace';
       ctx.lineWidth = 9;
@@ -541,8 +585,8 @@
       ctx.restore();
 
       if (phase === 'event' && sp.comboLabel) {
-        const cw = 720;
-        const pillY = 1068;
+        const cw = 680;
+        const pillY = 1164;
         ctx.fillStyle = 'rgba(6,9,17,0.94)';
         ctx.strokeStyle = '#facc15';
         ctx.lineWidth = 3;
@@ -551,16 +595,16 @@
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#fef08a';
-        ctx.font = '900 27px Consolas, "Courier New", monospace';
+        ctx.font = '900 26px Consolas, "Courier New", monospace';
         ctx.fillText(sp.comboLabel, bayCenterX, pillY + 28, cw - 36);
       }
     }
 
-    // Unified crisp branded footer cleanly inside safe zone (y = 1172 = 61.0%, 76px above y=1248!)
+    // Unified crisp branded footer cleanly above TikTok bottom caption zone (y = 1266 = 65.9%)
     const footerTxt = sp.footerText || '3 A.M. SHIFT ROULETTE · @BEHINDTHELATCH';
     ctx.fillStyle = 'rgba(226,232,240,0.82)';
     ctx.font = '800 26px Consolas, "Courier New", monospace';
-    ctx.fillText(footerTxt, bayCenterX, 1172, 760);
+    ctx.fillText(footerTxt, bayCenterX, 1266, 760);
     ctx.restore();
   }
 

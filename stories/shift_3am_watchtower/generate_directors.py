@@ -100,13 +100,13 @@ HUD_OPEN = [{"label": "DOOR", "value": "OPEN", "tone": "danger"}, {"label": "RAN
 
 CLIPS = [
     ("DUAL-REEL ROULETTE", 122, "hard_cut", "hard_cut", [
-        B("sh_b01", 1.9, "Your three a.m. shift: Fire Watchtower.",
+        B("sh_b01", 2.5, "Your three a.m. shift: Fire Watchtower.",
           "shift_roulette_spin",
           {"phase": "job", "target": "fire_watchtower", "headerText": "YOUR 3 A.M. SHIFT", "lockText": "FIRE WATCHTOWER"},
           pulse=118, hi="#FF6B6B", cam="slow_creep_push", env="roulette_lab",
           preset="emergency_red", shake=2, dread=True, hide_hud=True, hide_caps=True),
 
-        B("sh_b02", 1.9, "What goes wrong? The radio uses your voice.",
+        B("sh_b02", 2.5, "What goes wrong? The radio uses your voice.",
           "shift_roulette_spin",
           {"phase": "event", "target": "radio_voice", "headerText": "WHAT GOES WRONG", "lockText": "LOCKED IN.", "comboLabel": "WATCHTOWER × RADIO VOICE"},
           pulse=126, hi="#FF6B6B", cam="slow_creep_push", env="roulette_lab",
@@ -311,21 +311,21 @@ FOLEY_08B = {
             "id": "sfx_sh_b01_roulette_job",
             "beatId": "sh_b01",
             "offsetSec": 0.0,
-            "durationSec": 1.8,
-            "gain": 0.82,
+            "durationSec": 2.5,
+            "gain": 0.88,
             "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Mechanical job roulette wheel spinning and locking onto FIRE WATCHTOWER",
-            "soundPrompt": "Fast heavy mechanical steel roulette wheel spinning and decelerating into a solid industrial lock clunk and low bass thump, crisp foley, no music"
+            "motivation": "Luxury casino roulette reel spinning 1.5s across 14 cards and locking onto FIRE WATCHTOWER",
+            "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.5 seconds with crisp ivory-and-brass flipper peg clicks, landing into a velvety casino slot-lock chime and heavy mechanical latch thump, crisp clean foley, no music"
         },
         {
             "id": "sfx_sh_b02_roulette_event",
             "beatId": "sh_b02",
             "offsetSec": 0.0,
-            "durationSec": 1.8,
-            "gain": 0.84,
-            "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Second roulette wheel locking onto THE RADIO USES YOUR VOICE",
-            "soundPrompt": "Mechanical metal roulette reel spinning rapidly and snapping into a heavy locked latch with deep ominous bass thump, crisp foley, no music"
+            "durationSec": 2.5,
+            "gain": 0.90,
+            "fallbackSfx": "roulette_spin_lock_dark",
+            "motivation": "Second casino roulette reel spinning 1.5s and locking into dark horror on THE RADIO USES YOUR VOICE",
+            "soundPrompt": "Addicting luxury casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.5 seconds with tactile wooden-brass peg clicks, locking cleanly with a dark ominous low bell chime, heavy steel deadbolt clunk, and deep horror sub-bass drop, crisp foley, no music"
         },
         {
             "id": "sfx_sh_b04_radio_crackle",

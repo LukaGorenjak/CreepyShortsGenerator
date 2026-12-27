@@ -87,19 +87,19 @@ HUD_CLEAR = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "I
 HUD_CAM4 = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "CAM 4", "value": "MOTION", "tone": "danger"}]
 HUD_NOEXIT = [{"label": "BACK EXIT", "value": "NONE", "tone": "danger"}, {"label": "CAM 4", "value": "LIVE", "tone": "danger"}]
 HUD_COOLER = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "COOLER", "value": "BREACHED", "tone": "danger"}]
-HUD_WAIT3H = [{"label": "SHIFT", "value": "3 HRS", "tone": "warn"}, {"label": "HANDLE", "value": "TURNING", "tone": "danger"}]
+HUD_WAIT3H = [{"label": "SHIFT", "value": "3 HRS", "tone": "warn"}, {"label": "BACK DOOR", "value": "UNLOCKING", "tone": "danger"}]
 HUD_AJAR = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "DOOR", "value": "AJAR", "tone": "danger"}]
 HUD_OPEN = [{"label": "FRONT", "value": "LOCKED", "tone": "warn"}, {"label": "DOOR", "value": "OPEN", "tone": "danger"}]
 
 CLIPS = [
     ("DUAL-REEL ROULETTE", 122, "hard_cut", "hard_cut", [
-        B("gs_b01", 1.45, "Your three a.m. shift: a twenty-four-hour gas station.",
+        B("gs_b01", 2.5, "Your three a.m. shift: a twenty-four-hour gas station.",
           "shift_roulette_spin",
           {"phase": "job", "target": "gas_station", "headerText": "YOUR 3 A.M. SHIFT", "lockText": "24H GAS STATION"},
           pulse=118, hi="#FF6B6B", cam="slow_creep_push", env="roulette_lab",
           preset="emergency_red", shake=2, dread=True, hide_hud=True, hide_caps=True),
 
-        B("gs_b02", 1.55, "What goes wrong? Someone is already locked inside.",
+        B("gs_b02", 2.5, "What goes wrong? Someone is already locked inside.",
           "shift_roulette_spin",
           {"phase": "event", "target": "someone_inside", "headerText": "WHAT GOES WRONG", "lockText": "LOCKED IN.", "comboLabel": "GAS STATION × SOMEONE INSIDE"},
           pulse=126, hi="#FF6B6B", cam="slow_creep_push", env="roulette_lab",
@@ -159,7 +159,7 @@ CLIPS = [
     ("CAM FOUR", 130, "hard_cut", "hard_cut", [
         # Full-bleed grounded security desk CRT monitor with persistent HUD kept ON + caption seated cleanly below CRT glass!
         B("gs_b09", 2.8, "Not front entry. Backroom Cam Four.",
-          "shift_gas_cctv_monitor", {"preset": "quad_alert", "captionYOffset": 62},
+          "shift_gas_cctv_monitor", {"preset": "quad_alert", "captionYOffset": 118},
           pulse=130, hi="#FF6B6B", cam="crouch_peek", env="gas_counter",
           preset="emergency_red", shake=2, hide_hud=False,
           hud_counters=HUD_CAM4, hud_right={"top": "ALERT", "value": "CAM 4", "tone": "danger"}),
@@ -306,21 +306,21 @@ FOLEY_08B = {
             "id": "sfx_gs_b01_roulette_job",
             "beatId": "gs_b01",
             "offsetSec": 0.0,
-            "durationSec": 1.45,
-            "gain": 0.82,
+            "durationSec": 2.5,
+            "gain": 0.88,
             "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Mechanical job roulette wheel spinning and locking onto 24H GAS STATION card",
-            "soundPrompt": "Fast heavy mechanical steel roulette wheel spinning and decelerating cleanly into a solid industrial lock clunk and low sub thump, crisp foley, no music, no chimes"
+            "motivation": "Luxury casino roulette reel spinning 1.5s across 14 cards and locking onto 24H GAS STATION",
+            "soundPrompt": "Addicting high-stakes luxury casino prize wheel and slot reel spinning rapidly and smoothly decelerating over 1.5 seconds with crisp ivory-and-brass flipper peg clicks, landing into a velvety casino slot-lock chime and heavy mechanical latch thump, crisp clean foley, no music"
         },
         {
             "id": "sfx_gs_b02_roulette_event",
             "beatId": "gs_b02",
             "offsetSec": 0.0,
-            "durationSec": 1.55,
-            "gain": 0.84,
-            "fallbackSfx": "roulette_spin_lock",
-            "motivation": "Second roulette wheel locking onto SOMEONE ALREADY INSIDE",
-            "soundPrompt": "Mechanical steel slot reel spinning rapidly and snapping shut into a heavy locked metal latch with deep ominous bass thump, crisp foley, no music, no chimes"
+            "durationSec": 2.5,
+            "gain": 0.90,
+            "fallbackSfx": "roulette_spin_lock_dark",
+            "motivation": "Second casino roulette reel spinning 1.5s and locking into dark horror on SOMEONE ALREADY INSIDE",
+            "soundPrompt": "Addicting luxury casino wheel and mechanical slot reel spinning fast and decelerating suspensefully over 1.5 seconds with tactile wooden-brass peg clicks, locking cleanly with a dark ominous low bell chime, heavy steel deadbolt clunk, and deep horror sub-bass drop, crisp foley, no music"
         },
         {
             "id": "sfx_gs_b03_deadbolt",
@@ -405,9 +405,9 @@ FOLEY_08B = {
         {
             "id": "sfx_gs_b12_cooler_palm",
             "beatId": "gs_b12",
-            "offsetSec": 0.25,
+            "offsetSec": 0.04,
             "durationSec": 1.5,
-            "gain": 0.90,
+            "gain": 0.92,
             "fallbackSfx": "glass_thump",
             "motivation": "Wet human palm pressing heavily against cold walk-in beverage cooler glass from inside",
             "soundPrompt": "Heavy dull thump of a wet human palm pressing flat against thick cold refrigerated glass door followed by slow damp skin squeak on condensation, close realistic foley"

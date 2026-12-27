@@ -9,7 +9,7 @@
       "beats": [
         {
           "id": "gs_b01",
-          "dur": 1.45,
+          "dur": 2.5,
           "speakerCharacterId": "narrator",
           "speakerTag": "",
           "rule": "",
@@ -22,7 +22,7 @@
         },
         {
           "id": "gs_b02",
-          "dur": 1.55,
+          "dur": 2.5,
           "speakerCharacterId": "narrator",
           "speakerTag": "",
           "rule": "",
@@ -356,8 +356,8 @@
               "tone": "warn"
             },
             {
-              "label": "HANDLE",
-              "value": "TURNING",
+              "label": "BACK DOOR",
+              "value": "UNLOCKING",
               "tone": "danger"
             }
           ],

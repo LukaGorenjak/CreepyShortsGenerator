@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.32", "totalLearnings": 36, "lastUpdated": "2026-12-26"} -->
+<!-- SKILL_META: {"version": "1.33", "totalLearnings": 37, "lastUpdated": "2026-12-27"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -29,8 +29,9 @@
 - **[2026-12-24 | v1.29] v6.0 Modern Standalone 45-75s Cold-Paradox Architecture, Snappy Cuts & Dual Ending Engines**: Default new stories to Schema v4.0 standalone 45-75s episodes (115-165 words, <=11 words/beat, <=2.6s avg shot cadence, snappy voiceDur+0.09s pacing with zero dead-air floor). Open at 0-3.5s with a Cold Paradox or visual shock (never slow scene setup), build around 1 primal human fear and max 2 clear clues using diegetic HUD elements (live counters, PiP cards, stamps, speech bubbles), allow flexible 2nd/1st-person POV and optional rules, and end on either an Impossible 50/50 A/B Countdown Dilemma (dilemma_ab) or a Complete Twist Sting (twist_sting). *(Context: Analytics showed 0-3s swipe-away and mid-video drop-off; 5 uploaded viral reference clips confirmed 45-75s standalone / A-B dilemma structure, 1.9-2.6s cut cadence, and instant paradox hooks.)*
 
 ### Audio (`audio`)
-- **[2026-12-06 | v1.0] Continuous Cross-Seam Horror Drone + Diegetic Voice Filters**: Run a continuous detuned sub-bass drone seamlessly across all 6 × 10s clip boundaries with zero pops, paired with character-specific DSP filters (`door_muffle`, `telephone`, `pipe_echo`, `bluetooth_tinny`) and bulk ElevenLabs MP3 auto-mapping by beat ID. *(Context: Approved in Episode 1–7 production pipeline.)*
-- **[2026-12-17 | v1.18] Approved FLAT 4B Episode 1 Reference Mix & Voice Pipeline**: Keep FLAT 4B Episode 1 v4.6.1 as the gold-standard baseline for future stories: natural 1.0x pitch ElevenLabs voices via in-browser Voice Studio, Auto-Fit beat timing (+0.24s breathing gap, zero overlap), warm close-mic narrator EQ, Pro Audio Mix (~110 BPM thriller pulse + auto-ducking + silence drops + room tone), Minimal HUD option, and approved v1.14 2D horror face. *(Context: User listened to Episode 1 after v4.6.1 voice pitch/overlap fix and confirmed they like the finished episode.)*
+- **[2026-12-06 | v1.0 | PROMOTED] Continuous Cross-Seam Horror Drone + Diegetic Voice Filters**: Run a continuous detuned sub-bass drone seamlessly across all 6 × 10s clip boundaries with zero pops, paired with character-specific DSP filters (`door_muffle`, `telephone`, `pipe_echo`, `bluetooth_tinny`) and bulk ElevenLabs MP3 auto-mapping by beat ID. *(Context: Approved in Episode 1–7 production pipeline.)*
+- **[2026-12-17 | v1.18 | PROMOTED] Approved FLAT 4B Episode 1 Reference Mix & Voice Pipeline**: Keep FLAT 4B Episode 1 v4.6.1 as the gold-standard baseline for future stories: natural 1.0x pitch ElevenLabs voices via in-browser Voice Studio, Auto-Fit beat timing (+0.24s breathing gap, zero overlap), warm close-mic narrator EQ, Pro Audio Mix (~110 BPM thriller pulse + auto-ducking + silence drops + room tone), Minimal HUD option, and approved v1.14 2D horror face. *(Context: User listened to Episode 1 after v4.6.1 voice pitch/overlap fix and confirmed they like the finished episode.)*
+- **[2026-12-27 | v1.33 | PROMOTED] Addicting Casino Roulette Spin Sound & 2.5s Decelerating Spin Cadence**: In YOUR 3 A.M. SHIFT dual-reel roulette openings, pace each roulette reel beat at ~2.5s (1.70s smooth cubic deceleration across 13 card strides + 0.80s locked-in hold, lockP=0.68) and score each spin with an addicting casino wheel/slot-reel sound (rapid crisp decelerating ivory/brass peg clacks synced 1:1 to every card crossing the center pointer, building anticipation into a glossy crystalline casino slot-lock chime + solid mechanical latch & dark sub-thump on lock). *(Context: User requested adding an addicting casino-type roulette spin sound and slowing each roulette spin animation to ~2.5 seconds each.)*
 
 ### Pipeline (`pipeline`)
 - **[2026-12-10 | v1.2 | PROMOTED] Archive Baseline Video Before Major Renderer Upgrades**: Always render and save a verified `.mp4` snapshot (and tag the git milestone) before replacing or upgrading the rendering engine, so previous outputs are never lost. *(Context: User requested saving the 2D Episode 1 video before upgrading to Three.js.)*
@@ -86,3 +87,4 @@
 - `v1.30` (2026-12-25): [PATTERN/visual] v7.0 Dual-Reel Roulette Hook + Cinematic AI Plate Hybrid (YOUR 3 A.M. SHIFT).
 - `v1.31` (2026-12-26): [AVOID/visual] No Repetitive Same-Subject Double/Triple Zooms.
 - `v1.32` (2026-12-26): [AVOID/audio] No Random Synthetic Beeps — Dedicated Ambience & Foley Directors.
+- `v1.33` (2026-12-27): [LIKE/audio] Addicting Casino Roulette Spin Sound & 2.5s Decelerating Spin Cadence.
