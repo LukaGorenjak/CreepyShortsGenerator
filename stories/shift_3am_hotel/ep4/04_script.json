@@ -1,0 +1,442 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "DUAL-REEL ROULETTE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "ht_b01",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Your 3 A.M. shift: hotel front desk.",
+          "visualNote": "v8.2 shift_roulette_spin",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        },
+        {
+          "id": "ht_b02",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "What goes wrong? The entire power dies.",
+          "visualNote": "v8.2 shift_roulette_spin",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "BLACKOUT & RING",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "ht_b03",
+          "dur": 2.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Empty lobby. Rain pounding the glass.",
+          "visualNote": "v8.2 shift_hotel_lobby_lit",
+          "hudCounters": [
+            {
+              "label": "POWER",
+              "value": "ONLINE",
+              "tone": "ok"
+            },
+            {
+              "label": "STAFF",
+              "value": "1 SOLO",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SHIFT",
+            "value": "3:00 A.M.",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "ht_b04",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Every breaker slams off. Exit lights only.",
+          "visualNote": "v8.2 shift_hotel_blackout",
+          "hudCounters": [
+            {
+              "label": "POWER",
+              "value": "OUT",
+              "tone": "danger"
+            },
+            {
+              "label": "EXIT",
+              "value": "RED ONLY",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GRID",
+            "value": "BLACKOUT",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "ht_b05",
+          "dur": 2.7,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Room 302 calls. Static on the line.",
+          "visualNote": "v8.2 shift_hotel_pbx_call",
+          "hudCounters": [
+            {
+              "label": "POWER",
+              "value": "OUT",
+              "tone": "danger"
+            },
+            {
+              "label": "LINE 302",
+              "value": "RINGING",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PBX",
+            "value": "RINGING",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "ZERO GUESTS",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "ht_b06",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Auto doors jammed. Maybe a trapped guest.",
+          "visualNote": "v8.2 shift_hotel_lobby_calm",
+          "hudCounters": [
+            {
+              "label": "AUTO EXIT",
+              "value": "JAMMED",
+              "tone": "warn"
+            },
+            {
+              "label": "LINE 302",
+              "value": "STATIC",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "AUTO EXIT",
+            "value": "JAMMED",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "ht_b07",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Zero guests. Room 302 checked out.",
+          "visualNote": "v8.2 shift_hotel_audit_screen",
+          "hudCounters": [
+            {
+              "label": "GUESTS",
+              "value": "0 / 48",
+              "tone": "danger"
+            },
+            {
+              "label": "RM 302",
+              "value": "EMPTY",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "AUDIT",
+            "value": "0 GUESTS",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "ht_b08",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Key 302 hangs. Master key's gone.",
+          "visualNote": "v8.2 shift_hotel_key_rack",
+          "hudCounters": [
+            {
+              "label": "RM 302",
+              "value": "ON HOOK",
+              "tone": "warn"
+            },
+            {
+              "label": "MASTER",
+              "value": "CHECKING",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KEY RACK",
+            "value": "CHECKING",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "EMPTY BAIT",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "ht_b09",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Backup kicks in. Lift drops from three.",
+          "visualNote": "v8.2 shift_hotel_elevator_dial",
+          "hudCounters": [
+            {
+              "label": "MASTER",
+              "value": "MISSING",
+              "tone": "danger"
+            },
+            {
+              "label": "LIFT",
+              "value": "3 -> L",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "ELEVATOR",
+            "value": "DESCENDING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "ht_b10",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Doors slide open. Cabin is empty.",
+          "visualNote": "v8.2 shift_hotel_elevator_open",
+          "hudCounters": [
+            {
+              "label": "MASTER",
+              "value": "MISSING",
+              "tone": "danger"
+            },
+            {
+              "label": "LIFT",
+              "value": "OPENING",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CABIN",
+            "value": "OPENING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "ht_b11",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Line 302 drops. Back office lights red.",
+          "visualNote": "v8.2 shift_hotel_pbx_office",
+          "hudCounters": [
+            {
+              "label": "LINE 302",
+              "value": "DROPPED",
+              "tone": "warn"
+            },
+            {
+              "label": "PBX",
+              "value": "IDLE",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PBX",
+            "value": "IDLE",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "ht_b12",
+          "dur": 2.7,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Elevator was bait. He's behind you.",
+          "visualNote": "v8.2 shift_hotel_staff_door_closed",
+          "hudCounters": [
+            {
+              "label": "OFFICE",
+              "value": "4 FT BACK",
+              "tone": "danger"
+            },
+            {
+              "label": "MASTER",
+              "value": "MISSING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STAFF DOOR",
+            "value": "4 FT AWAY",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "BREACH & VOTE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "ht_b13",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "The brass handle turns slowly down.",
+          "visualNote": "v8.2 shift_hotel_handle_turn",
+          "hudCounters": [
+            {
+              "label": "OFFICE",
+              "value": "4 FT BACK",
+              "tone": "danger"
+            },
+            {
+              "label": "HANDLE",
+              "value": "TURNING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LATCH",
+            "value": "OPENING",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "ht_b14a",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Rusted hinges groan open.",
+          "visualNote": "v8.2 shift_hotel_staff_door_ajar",
+          "hudCounters": [
+            {
+              "label": "OFFICE",
+              "value": "BREACHED",
+              "tone": "danger"
+            },
+            {
+              "label": "DOOR",
+              "value": "AJAR",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STAFF DOOR",
+            "value": "BREACHED",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "ht_b14b",
+          "dur": 3.8,
+          "speakerCharacterId": "intruder",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "\"Killed the front doors for us.\"",
+          "visualNote": "v8.2 shift_hotel_staff_door_open",
+          "hudCounters": [
+            {
+              "label": "OFFICE",
+              "value": "BREACHED",
+              "tone": "danger"
+            },
+            {
+              "label": "MASTER",
+              "value": "IN HAND",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOORWAY",
+            "value": "4 FT AWAY",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "ht_b15",
+          "dur": 6.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. What do you do to survive?",
+          "visualNote": "v8.2 shift_hotel_dilemma_backdrop",
+          "dreadHold": true,
+          "hideCornerHud": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "hudUnitLabel": "CRESTVIEW",
+  "episodeNumber": 4,
+  "episodeTitle": "HOTEL FRONT DESK \u00d7 POWER OUT",
+  "clipIndex": 3,
+  "totalClips": 5,
+  "clipTitle": "ZERO GUESTS",
+  "title": "3 AM Shift: Hotel Front Desk \u00d7 Power Out",
+  "description": "YOUR 3 A.M. SHIFT spun: HOTEL FRONT DESK \u00d7 POWER OUT. Room 302 rang the front desk during a 3 A.M. blackout \u2014 but all 48 rooms are empty and the Master Key is missing. A: Vault to Exit or B: Dash for Lift? Spin next shift in the comments! #BehindTheLatch #3AMShift #AnalogHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    15,
+    21
+  ],
+  "droneFreqHz": 38,
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v8.2)",
+    "bgHex": "#080506",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.56,
+    "grainOpacity": 0.035
+  },
+  "clockStart": [
+    3,
+    0,
+    12
+  ],
+  "hudMode": "pulse",
+  "hudStart": 118,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.78,
+        "style": 0.72,
+        "speed": 1.1
+      },
+      "appearance": null
+    },
+    {
+      "id": "intruder",
+      "name": "NIGHT PORTER",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Chillingly polite, calm, deadpan hushed voice echoing softly inside an open dark hotel staff doorway",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.8,
+        "style": 0.18,
+        "speed": 0.89
+      },
+      "appearance": {
+        "skinTone": "#b5b9be",
+        "hairStyle": "short",
+        "hairColor": "#141418",
+        "outfitType": "coat",
+        "outfitColor": "#191c22",
+        "expression": "deadpan",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": false,
+        "irisHex": "#525866",
+        "stalkerLook": "uncanny"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ht_b06",
+      "dur": 2.5,
+      "scene": "shift_hotel_lobby_calm",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.2 shift_hotel_lobby_calm",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Auto doors jammed. Maybe a trapped guest.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.78,
+        "style": 0.72,
+        "speed": 1.1
+      },
+      "elevenLabsPromptText": "Auto doors are JAMMED... maybe a trapped guest...",
+      "environment": {
+        "type": "small_room",
+        "label": "Crestview Hotel \u2014 Mahogany Reception Lobby"
+      },
+      "cameraMove": "window_pan_reflection",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ],
+      "sfx": "bolt_latch",
+      "sfxOffsetSec": 0.14,
+      "actionSfx": [
+        {
+          "sfx": "rain_thunder",
+          "offsetSec": 0.05,
+          "cueId": "sfx_ht_b06_rain_glass"
+        }
+      ],
+      "pulse": 118,
+      "sceneProps": {},
+      "foleyCues": [
+        {
+          "id": "sfx_ht_b06_door_jam_clunk",
+          "beatId": "ht_b06",
+          "offsetSec": 0.14,
+          "durationSec": 0.55,
+          "gain": 0.68,
+          "fallbackSfx": "bolt_latch",
+          "motivation": "Heavy powered front entrance door mechanical bolt clunking jammed shut as the exit motor stalls out",
+          "soundPrompt": "Heavy commercial glass automatic hotel front entrance door mechanical lock jamming shut with a dull metallic clunk and dead motor stall buzz, grounded hardware foley"
+        },
+        {
+          "id": "sfx_ht_b06_rain_glass",
+          "beatId": "ht_b06",
+          "offsetSec": 0.05,
+          "durationSec": 2.25,
+          "gain": 0.5,
+          "fallbackSfx": "rain_thunder",
+          "motivation": "Heavy late-night storm rain pattering visibly against the jammed automatic glass entrance doors with soft distant thunder roll",
+          "soundPrompt": "Steady muffled 3 AM rainstorm pattering against thick closed glass hotel entrance doors with a very distant soft low thunder roll, grounded atmospheric interior foley, no voices"
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "AUTO EXIT",
+          "value": "JAMMED",
+          "tone": "warn"
+        },
+        {
+          "label": "LINE 302",
+          "value": "STATIC",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "AUTO EXIT",
+        "value": "JAMMED",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "ht_b07",
+      "dur": 2.6,
+      "scene": "shift_hotel_audit_screen",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.2 shift_hotel_audit_screen",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Zero guests. Room 302 checked out.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.78,
+        "style": 0.72,
+        "speed": 1.1
+      },
+      "elevenLabsPromptText": "WAIT \u2014 ZERO guests! Room Three-Oh-Two checked OUT!",
+      "environment": {
+        "type": "small_room",
+        "label": "Front Desk PBX, Backup UPS Terminal & Key Rack"
+      },
+      "cameraMove": "crouch_peek",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ],
+      "sfx": "dread_sub_drop",
+      "sfxOffsetSec": 0.08,
+      "actionSfx": [],
+      "pulse": 118,
+      "sceneProps": {
+        "captionYOffset": 76
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_ht_b07_zero_guests_drop",
+          "beatId": "ht_b07",
+          "offsetSec": 0.08,
+          "durationSec": 2.05,
+          "gain": 0.84,
+          "fallbackSfx": "dread_sub_drop",
+          "motivation": "Cold unmistakable A24 sub-bass realization drop right at cut onto 0 / 48 ROOMS and RM 302 CHECKED OUT at 21:14",
+          "soundPrompt": "Unmistakable cold A24 psychological horror low sub-bass drop with faint hollow metallic resonance as a hotel check-in monitor reveals zero guests stayed the night, chilling cinematic impact, no screech"
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "GUESTS",
+          "value": "0 / 48",
+          "tone": "danger"
+        },
+        {
+          "label": "RM 302",
+          "value": "EMPTY",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "AUDIT",
+        "value": "0 GUESTS",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "ht_b08",
+      "dur": 2.6,
+      "scene": "shift_hotel_key_rack",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.2 shift_hotel_key_rack",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Key 302 hangs. Master key's gone.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.78,
+        "style": 0.72,
+        "speed": 1.1
+      },
+      "elevenLabsPromptText": "Key Three-Oh-Two still hangs \u2014 and the master key's GONE!",
+      "environment": {
+        "type": "small_room",
+        "label": "Front Desk PBX, Backup UPS Terminal & Key Rack"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ],
+      "sfx": "cam4_dread_drop",
+      "sfxOffsetSec": 0.9,
+      "actionSfx": [],
+      "pulse": 118,
+      "sceneProps": {
+        "captionYOffset": 84,
+        "hudMidSwitch": {
+          "at": 0.44,
+          "hudCounters": [
+            {
+              "label": "RM 302",
+              "value": "ON HOOK",
+              "tone": "warn"
+            },
+            {
+              "label": "MASTER",
+              "value": "MISSING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KEY RACK",
+            "value": "MISSING",
+            "tone": "danger"
+          }
+        }
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_ht_b08_keyrack_dread",
+          "beatId": "ht_b08",
+          "offsetSec": 0.9,
+          "durationSec": 1.65,
+          "gain": 0.8,
+          "fallbackSfx": "cam4_dread_drop",
+          "motivation": "Chilling realization sting hitting sharply right as the empty Master Key hook is noticed and HUD flips red MISSING",
+          "soundPrompt": "Restrained chilling A24 horror reveal low sub-bass drop with faint cold tarnished-brass dissonant shimmer swelling sharply right as an empty hotel Master Key hook is spotted, no screech, cinematic dread"
+        }
+      ],
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "RM 302",
+          "value": "ON HOOK",
+          "tone": "warn"
+        },
+        {
+          "label": "MASTER",
+          "value": "CHECKING",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "KEY RACK",
+        "value": "CHECKING",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.16,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_hotel_roulette",
+        "fromBeat": "ht_b01",
+        "toBeat": "ht_b02",
+        "gain": 0.26,
+        "fadeInSec": 0.12,
+        "fadeOutSec": 0.25,
+        "loop": true,
+        "fallbackPreset": "room_air",
+        "soundPrompt": "Dark industrial containment bay low air hum and quiet mechanical room tone at 3 AM, eerie thriller atmosphere, no music, no voices",
+        "startSec": 0.0,
+        "endSec": 5.0
+      },
+      {
+        "id": "amb_hotel_blackout_lobby",
+        "fromBeat": "ht_b03",
+        "toBeat": "ht_b14b",
+        "leadInSec": 0.35,
+        "gain": 0.4,
+        "fadeInSec": 0.65,
+        "fadeOutSec": 0.7,
+        "loop": true,
+        "fallbackPreset": "hotel_blackout_lobby",
+        "soundPrompt": "3 AM empty vintage hotel lobby during a power outage, muffled rain pattering steadily against distant glass entrance doors, cavernous quiet wood lobby room tone, faint 60Hz desk battery backup inverter hum and restrained deep thriller pulse, realistic atmospheric field recording, no voices, no music",
+        "startSec": 5.0,
+        "endSec": 39.9
+      },
+      {
+        "id": "amb_hotel_dilemma_chill",
+        "fromBeat": "ht_b15",
+        "toBeat": "ht_b15",
+        "gain": 0.34,
+        "fadeInSec": 0.55,
+        "fadeOutSec": 0.4,
+        "loop": true,
+        "fallbackPreset": "hotel_blackout_lobby",
+        "soundPrompt": "Tense 3 AM blackout vintage hotel lobby muffled rain and subtle low thriller pressure hum, no music, no voices",
+        "startSec": 39.9,
+        "endSec": 45.9
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_ht_b01_roulette_job",
+        "beatId": "ht_b01",
+        "offsetSec": 0.0,
+        "durationSec": 2.5,
+        "gain": 0.84,
+        "fallbackSfx": "roulette_spin_lock",
+        "motivation": "Casino roulette reel playing warm hollow bongo-drum hand slaps across 11 choices over 1.6s and locking onto HOTEL FRONT DESK with a shimmering metallic ta-ting bling chime",
+        "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable bright shimmering two-note metallic casino ta-ting bling bell chime, crisp organic foley, no music",
+        "startSec": 0.0
+      },
+      {
+        "id": "sfx_ht_b02_roulette_event",
+        "beatId": "ht_b02",
+        "offsetSec": 0.0,
+        "durationSec": 2.5,
+        "gain": 0.84,
+        "fallbackSfx": "roulette_spin_lock_dark",
+        "motivation": "Second casino roulette reel playing warm hollow bongo-drum hand slaps across 11 choices over 1.6s and locking onto POWER OUT with a metallic double-bling chime anchored by a dark sub-thump",
+        "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, landing on the chosen card with a bright metallic casino ta-ting bling chime layered over a deep ominous midnight bass thud, crisp organic foley, no music",
+        "startSec": 2.5
+      },
+      {
+        "id": "sfx_ht_b04_breaker_drop",
+        "beatId": "ht_b04",
+        "offsetSec": 0.2,
+        "durationSec": 1.35,
+        "gain": 0.82,
+        "fallbackSfx": "power_breaker_drop",
+        "motivation": "Every hotel electrical breaker slamming shut into blackout with descending HVAC/lighting power-down whine and emergency exit relay click",
+        "soundPrompt": "Heavy commercial hotel building main circuit breaker slamming off with a loud metallic switch clunk, electrical lights and lobby HVAC powering down with a smooth descending hum into eerie blackout silence, followed by a distant emergency light relay click, realistic foley",
+        "startSec": 7.4
+      },
+      {
+        "id": "sfx_ht_b05_pbx_ring_static",
+        "beatId": "ht_b05",
+        "offsetSec": 0.08,
+        "durationSec": 2.45,
+        "gain": 0.8,
+        "fallbackSfx": "phone_ring_desk",
+        "motivation": "Vintage hotel front-desk PBX console ringing once on Line 302, crisp plastic handset pickup clack at 0.88s, then eerie open analog telephone static & crackle",
+        "soundPrompt": "One crisp vintage hotel front desk PBX landline phone ring followed immediately by a sharp plastic handset pickup clack and 1.5 seconds of eerie quiet analog open-line telephone static hiss and faint crackle, dry foley, no voices",
+        "startSec": 9.78
+      },
+      {
+        "id": "sfx_ht_b06_door_jam_clunk",
+        "beatId": "ht_b06",
+        "offsetSec": 0.14,
+        "durationSec": 0.55,
+        "gain": 0.68,
+        "fallbackSfx": "bolt_latch",
+        "motivation": "Heavy powered front entrance door mechanical bolt clunking jammed shut as the exit motor stalls out",
+        "soundPrompt": "Heavy commercial glass automatic hotel front entrance door mechanical lock jamming shut with a dull metallic clunk and dead motor stall buzz, grounded hardware foley",
+        "startSec": 12.54
+      },
+      {
+        "id": "sfx_ht_b06_rain_glass",
+        "beatId": "ht_b06",
+        "offsetSec": 0.05,
+        "durationSec": 2.25,
+        "gain": 0.5,
+        "fallbackSfx": "rain_thunder",
+        "motivation": "Heavy late-night storm rain pattering visibly against the jammed automatic glass entrance doors with soft distant thunder roll",
+        "soundPrompt": "Steady muffled 3 AM rainstorm pattering against thick closed glass hotel entrance doors with a very distant soft low thunder roll, grounded atmospheric interior foley, no voices",
+        "startSec": 12.45
+      },
+      {
+        "id": "sfx_ht_b07_zero_guests_drop",
+        "beatId": "ht_b07",
+        "offsetSec": 0.08,
+        "durationSec": 2.05,
+        "gain": 0.84,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Cold unmistakable A24 sub-bass realization drop right at cut onto 0 / 48 ROOMS and RM 302 CHECKED OUT at 21:14",
+        "soundPrompt": "Unmistakable cold A24 psychological horror low sub-bass drop with faint hollow metallic resonance as a hotel check-in monitor reveals zero guests stayed the night, chilling cinematic impact, no screech",
+        "startSec": 14.98
+      },
+      {
+        "id": "sfx_ht_b08_keyrack_dread",
+        "beatId": "ht_b08",
+        "offsetSec": 0.9,
+        "durationSec": 1.65,
+        "gain": 0.8,
+        "fallbackSfx": "cam4_dread_drop",
+        "motivation": "Chilling realization sting hitting sharply right as the empty Master Key hook is noticed and HUD flips red MISSING",
+        "soundPrompt": "Restrained chilling A24 horror reveal low sub-bass drop with faint cold tarnished-brass dissonant shimmer swelling sharply right as an empty hotel Master Key hook is spotted, no screech, cinematic dread",
+        "startSec": 18.4
+      },
+      {
+        "id": "sfx_ht_b09_elevator_ding",
+        "beatId": "ht_b09",
+        "offsetSec": 0.32,
+        "durationSec": 2.15,
+        "gain": 0.8,
+        "fallbackSfx": "elevator_bell_ding",
+        "motivation": "Backup power waking vintage lobby brass elevator cables descending from 3 to L and ringing a resonant brass arrival ding",
+        "soundPrompt": "Vintage antique hotel brass elevator shaft cables humming softly downward for 1.5 seconds followed by a crisp warm resonant metallic brass hotel elevator arrival bell ding echoing in an empty dark lobby, realistic foley",
+        "startSec": 20.42
+      },
+      {
+        "id": "sfx_ht_b10_elevator_doors",
+        "beatId": "ht_b10",
+        "offsetSec": 0.04,
+        "durationSec": 1.45,
+        "gain": 0.78,
+        "fallbackSfx": "pneumatic_door",
+        "motivation": "Heavy vintage tarnished-brass double elevator doors sliding open smoothly from center revealing an empty flickering cab",
+        "soundPrompt": "Heavy vintage brass hotel elevator double doors mechanically sliding open on metal tracks with a soft metallic rattle and hollow empty cab air resonance, realistic quiet foley",
+        "startSec": 22.64
+      },
+      {
+        "id": "sfx_ht_b11_line_drop_click",
+        "beatId": "ht_b11",
+        "offsetSec": 0.08,
+        "durationSec": 0.35,
+        "gain": 0.72,
+        "fallbackSfx": "fob_click",
+        "motivation": "Crisp mechanical PBX line-disconnect click right as Line 302 drops dead",
+        "soundPrompt": "Crisp analog hotel desk phone relay disconnect click as an active line drops dead, short dry hardware foley",
+        "startSec": 25.18
+      },
+      {
+        "id": "sfx_ht_b11_pbx_office_alert",
+        "beatId": "ht_b11",
+        "offsetSec": 1.0,
+        "durationSec": 1.3,
+        "gain": 0.82,
+        "fallbackSfx": "crt_alert_buzz",
+        "motivation": "Front-desk PBX console snapping crimson red onto Back Office Ext 00 synced simultaneously to HUD and screen flip at p=0.34",
+        "soundPrompt": "Short sharp hotel desk PBX intercom relay click and tense electronic red-line alert buzz when an internal back-office phone line switches on in a dark room, crisp dry hardware foley",
+        "startSec": 26.1
+      },
+      {
+        "id": "sfx_ht_b12_bait_riser",
+        "beatId": "ht_b12",
+        "offsetSec": 0.16,
+        "durationSec": 2.28,
+        "gain": 0.66,
+        "fallbackSfx": "riser",
+        "motivation": "Low suffocating A24 tension swell as you realize the empty elevator was bait and turn to face the dark walnut staff door 4 feet away",
+        "soundPrompt": "Restrained suffocating dark A24 thriller low-frequency tension riser swelling steadily over 2.3 seconds into a quiet breath-held moment before a door handle turns, no harsh shriek",
+        "startSec": 28.26
+      },
+      {
+        "id": "sfx_ht_b13_brass_lever",
+        "beatId": "ht_b13",
+        "offsetSec": 0.68,
+        "durationSec": 1.8,
+        "gain": 0.78,
+        "fallbackSfx": "handle_turn",
+        "motivation": "Antique brushed-brass staff door lever rotating slowly downward 30 degrees behind the reception desk and unlatching",
+        "soundPrompt": "Slow tense antique heavy brass door lever handle rotating downward on a solid walnut wood door with strained spring tension and crisp metallic mortise latch click, close realistic foley",
+        "startSec": 31.48
+      },
+      {
+        "id": "sfx_ht_b14a_walnut_creak",
+        "beatId": "ht_b14a",
+        "offsetSec": 0.1,
+        "durationSec": 1.9,
+        "gain": 0.78,
+        "fallbackSfx": "metal_hinge_creak",
+        "motivation": "Heavy dark varnished walnut back-office staff door groaning slowly open on rusted antique brass hinges in red bulkhead light",
+        "soundPrompt": "Heavy solid vintage walnut wood office door on stiff rusted brass hinges groaning slowly open in a silent dark hotel lobby, low resonant wood and hinge stick-slip creak, realistic horror foley",
+        "startSec": 33.7
+      },
+      {
+        "id": "sfx_ht_b14b_porter_sting",
+        "beatId": "ht_b14b",
+        "offsetSec": 0.08,
+        "durationSec": 2.2,
+        "gain": 0.74,
+        "fallbackSfx": "sting",
+        "motivation": "Split-second silence drop snapped by wide-open staff doorway revealing the pale gaunt night intruder dangling the Master Key",
+        "soundPrompt": "Restrained dark A24 cinematic low sub-bass dread slam and hollow dark-wood lobby threshold reveal impact, ominous psychological horror sting, not cheesy, no screech",
+        "startSec": 36.18
+      },
+      {
+        "id": "sfx_ht_b15_countdown",
+        "beatId": "ht_b15",
+        "offsetSec": 0.0,
+        "durationSec": 5.8,
+        "gain": 0.76,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "On-screen 5-second A/B survival vote countdown ticking from 5 down to 0",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building subtle low bass tension and ending on a deep heavy cinematic bass hit at five seconds",
+        "startSec": 39.9
+      }
+    ]
+  }
+}

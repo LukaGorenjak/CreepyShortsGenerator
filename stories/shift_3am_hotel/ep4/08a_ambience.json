@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.16,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 40
+    },
+    "3": {
+      "droneFreqHz": 38
+    },
+    "4": {
+      "droneFreqHz": 36
+    },
+    "5": {
+      "droneFreqHz": 33
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_hotel_roulette",
+      "fromBeat": "ht_b01",
+      "toBeat": "ht_b02",
+      "gain": 0.26,
+      "fadeInSec": 0.12,
+      "fadeOutSec": 0.25,
+      "loop": true,
+      "fallbackPreset": "room_air",
+      "soundPrompt": "Dark industrial containment bay low air hum and quiet mechanical room tone at 3 AM, eerie thriller atmosphere, no music, no voices"
+    },
+    {
+      "id": "amb_hotel_blackout_lobby",
+      "fromBeat": "ht_b03",
+      "toBeat": "ht_b14b",
+      "leadInSec": 0.35,
+      "gain": 0.4,
+      "fadeInSec": 0.65,
+      "fadeOutSec": 0.7,
+      "loop": true,
+      "fallbackPreset": "hotel_blackout_lobby",
+      "soundPrompt": "3 AM empty vintage hotel lobby during a power outage, muffled rain pattering steadily against distant glass entrance doors, cavernous quiet wood lobby room tone, faint 60Hz desk battery backup inverter hum and restrained deep thriller pulse, realistic atmospheric field recording, no voices, no music"
+    },
+    {
+      "id": "amb_hotel_dilemma_chill",
+      "fromBeat": "ht_b15",
+      "toBeat": "ht_b15",
+      "gain": 0.34,
+      "fadeInSec": 0.55,
+      "fadeOutSec": 0.4,
+      "loop": true,
+      "fallbackPreset": "hotel_blackout_lobby",
+      "soundPrompt": "Tense 3 AM blackout vintage hotel lobby muffled rain and subtle low thriller pressure hum, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "ht_b14b": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

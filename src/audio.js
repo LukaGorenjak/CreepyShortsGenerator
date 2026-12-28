@@ -597,29 +597,58 @@
       }
 
       case 'dread_sub_drop': {
-        // Restrained A24 dark realization gut-drop (68 -> 26 Hz sub + muffled low room pressure boom)
-        const dur = Math.min(2.0, Math.max(1.1, beatDur || 1.5));
+        // Unmistakable A24 dark realization gut-drop: deep 74->28Hz sub + phone-audible 138->56Hz warm octave punch + faint cold glass/brass chill!
+        const dur = Math.min(2.1, Math.max(1.2, beatDur || 1.7));
         const sub = ctx.createOscillator();
         const sg = ctx.createGain();
         sub.type = 'sine';
-        sub.frequency.setValueAtTime(68, t);
-        sub.frequency.exponentialRampToValueAtTime(26, t + dur * 0.78);
+        sub.frequency.setValueAtTime(74, t);
+        sub.frequency.exponentialRampToValueAtTime(28, t + dur * 0.78);
         sg.gain.setValueAtTime(0.001, t);
-        sg.gain.linearRampToValueAtTime(0.62, t + 0.03);
+        sg.gain.linearRampToValueAtTime(0.72, t + 0.025);
         sg.gain.exponentialRampToValueAtTime(0.001, t + dur);
         sub.connect(sg); sg.connect(dest);
         sub.start(t); sub.stop(t + dur + 0.05);
 
+        // Phone-speaker audible upper-bass punch (138Hz -> 54Hz warm lowpass triangle)
+        const up = ctx.createOscillator();
+        const upLp = ctx.createBiquadFilter();
+        upLp.type = 'lowpass'; upLp.frequency.setValueAtTime(340, t); upLp.frequency.exponentialRampToValueAtTime(110, t + 0.9);
+        const upG = ctx.createGain();
+        up.type = 'triangle';
+        up.frequency.setValueAtTime(138, t);
+        up.frequency.exponentialRampToValueAtTime(54, t + dur * 0.68);
+        upG.gain.setValueAtTime(0.001, t);
+        upG.gain.linearRampToValueAtTime(0.42, t + 0.018);
+        upG.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.85);
+        up.connect(upLp); upLp.connect(upG); upG.connect(dest);
+        up.start(t); up.stop(t + dur + 0.05);
+
+        // Restrained cold dissonant horror shimmer (311Hz + 330Hz soft bowed swell)
+        for (const [hz, amp] of [[311.1, 0.075], [329.6, 0.065]]) {
+          const ch = ctx.createOscillator();
+          const chLp = ctx.createBiquadFilter(); chLp.type = 'lowpass'; chLp.frequency.value = 820;
+          const chG = ctx.createGain();
+          ch.type = 'sine';
+          ch.frequency.setValueAtTime(hz, t + 0.06);
+          ch.frequency.linearRampToValueAtTime(hz * 0.96, t + dur);
+          chG.gain.setValueAtTime(0.001, t + 0.05);
+          chG.gain.linearRampToValueAtTime(amp, t + 0.35);
+          chG.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          ch.connect(chLp); chLp.connect(chG); chG.connect(dest);
+          ch.start(t + 0.05); ch.stop(t + dur + 0.05);
+        }
+
         const air = ctx.createBufferSource();
         air.buffer = noiseBuf;
         const lp = ctx.createBiquadFilter();
-        lp.type = 'lowpass'; lp.frequency.setValueAtTime(280, t); lp.frequency.exponentialRampToValueAtTime(85, t + 0.55);
+        lp.type = 'lowpass'; lp.frequency.setValueAtTime(340, t); lp.frequency.exponentialRampToValueAtTime(90, t + 0.65);
         const ag = ctx.createGain();
         ag.gain.setValueAtTime(0.001, t);
-        ag.gain.linearRampToValueAtTime(0.24, t + 0.02);
-        ag.gain.exponentialRampToValueAtTime(0.001, t + 0.62);
+        ag.gain.linearRampToValueAtTime(0.32, t + 0.018);
+        ag.gain.exponentialRampToValueAtTime(0.001, t + 0.72);
         air.connect(lp); lp.connect(ag); ag.connect(dest);
-        air.start(t); air.stop(t + 0.66);
+        air.start(t); air.stop(t + 0.76);
         break;
       }
 
@@ -1747,10 +1776,10 @@
       case 'roulette_spin_lock':
       case 'roulette_spin_lock_dark': {
         // Warm hollow bongo-drum clap/slap pops per choice + shimmering metallic two-note "ta-TING! / BLING!" lock-in chime
-        // Synced 1:1 to drawRouletteSpin (lockP=0.64, 11 card strides, ease power 1.9)
+        // Synced 1:1 to drawRouletteSpin (lockP=0.54, 11 card strides, ease power 1.9)
         const isSpin2 = sfx === 'roulette_spin_lock_dark';
         const dur = Math.max(1.2, beatDur || 2.5);
-        const lockP = 0.64;
+        const lockP = 0.54;
         const totalStrides = 11;
         const spinDur = lockP * dur;
         const lt = t + Math.min(dur - 0.18, spinDur);
@@ -1826,6 +1855,20 @@
         stopG.gain.exponentialRampToValueAtTime(0.001, lt + 0.028);
         stopPop.connect(stopG); stopG.connect(bongoBus);
         stopPop.start(lt); stopPop.stop(lt + 0.034);
+
+        // On Spin 2 (What Goes Wrong), anchor the casino "ta-TING! / BLING!" with a deep midnight horror sub-thump!
+        if (isSpin2) {
+          const subHit = ctx.createOscillator();
+          const subHitG = ctx.createGain();
+          subHit.type = 'sine';
+          subHit.frequency.setValueAtTime(76, lt + 0.075);
+          subHit.frequency.exponentialRampToValueAtTime(34, lt + 0.42);
+          subHitG.gain.setValueAtTime(0.001, lt + 0.075);
+          subHitG.gain.linearRampToValueAtTime(0.42, lt + 0.09);
+          subHitG.gain.exponentialRampToValueAtTime(0.001, lt + 0.56);
+          subHit.connect(subHitG); subHitG.connect(dest);
+          subHit.start(lt + 0.075); subHit.stop(lt + 0.60);
+        }
 
         // Bright crystalline bell bus (highpass 280 Hz — wide open highs!)
         const blingBus = ctx.createBiquadFilter();
@@ -2321,6 +2364,207 @@
         tail.start(mt + 0.02); tail.stop(mt + 0.38);
         break;
       }
+
+      case 'power_breaker_drop': {
+        // Heavy hotel main-panel breaker slam + descending fluorescent/HVAC power-down wind-down + distant emergency relay click!
+        const bt = t + 0.14;
+        // 1. Heavy metallic switchgear slam + deep chest contactor thump
+        const thump = ctx.createOscillator();
+        const thG = ctx.createGain();
+        thump.type = 'sine';
+        thump.frequency.setValueAtTime(148, bt);
+        thump.frequency.exponentialRampToValueAtTime(38, bt + 0.22);
+        thG.gain.setValueAtTime(0.001, bt);
+        thG.gain.linearRampToValueAtTime(0.68, bt + 0.006);
+        thG.gain.exponentialRampToValueAtTime(0.001, bt + 0.28);
+        thump.connect(thG); thG.connect(dest);
+        thump.start(bt); thump.stop(bt + 0.31);
+
+        const clack = ctx.createBufferSource();
+        clack.buffer = noiseBuf;
+        const cBp = ctx.createBiquadFilter();
+        cBp.type = 'bandpass'; cBp.frequency.value = 1320; cBp.Q.value = 2.0;
+        const cG = ctx.createGain();
+        cG.gain.setValueAtTime(0.56, bt);
+        cG.gain.exponentialRampToValueAtTime(0.001, bt + 0.095);
+        clack.connect(cBp); cBp.connect(cG); cG.connect(dest);
+        clack.start(bt); clack.stop(bt + 0.12);
+
+        // 2. Smooth descending lobby HVAC & ballast power-down whine (310Hz -> 52Hz)
+        const wdLp = ctx.createBiquadFilter();
+        wdLp.type = 'lowpass'; wdLp.frequency.value = 460;
+        wdLp.connect(dest);
+        for (const [type, f0, f1, amp] of [['triangle', 295, 52, 0.22], ['sine', 148, 36, 0.26]]) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f0, bt + 0.01);
+          osc.frequency.exponentialRampToValueAtTime(f1, bt + 0.88);
+          g.gain.setValueAtTime(0.001, bt);
+          g.gain.linearRampToValueAtTime(amp, bt + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, bt + 0.94);
+          osc.connect(g); g.connect(wdLp);
+          osc.start(bt); osc.stop(bt + 0.98);
+        }
+
+        // 3. Distant emergency exit-lamp relay click (+0.52s)
+        const rt = bt + 0.52;
+        const rel = ctx.createBufferSource();
+        rel.buffer = noiseBuf;
+        const rBp = ctx.createBiquadFilter();
+        rBp.type = 'bandpass'; rBp.frequency.value = 2100; rBp.Q.value = 4.0;
+        const rG = ctx.createGain();
+        rG.gain.setValueAtTime(0.24, rt);
+        rG.gain.exponentialRampToValueAtTime(0.001, rt + 0.032);
+        rel.connect(rBp); rBp.connect(rG); rG.connect(dest);
+        rel.start(rt); rel.stop(rt + 0.045);
+        break;
+      }
+
+      case 'phone_ring_desk': {
+        // Authentic hotel PBX single ring -> mechanical handset pickup clack (+0.82s) -> eerie open telephone line static & subtle crackle!
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 1120; bp.Q.value = 1.4;
+        bp.connect(dest);
+
+        // 1. Crisp vintage commercial hotel PBX ring burst (0.04s -> 0.64s)
+        {
+          const rt = t + 0.04;
+          const ringDur = 0.60;
+          const burstBus = ctx.createGain();
+          burstBus.gain.setValueAtTime(0.001, rt);
+          burstBus.gain.linearRampToValueAtTime(0.46, rt + 0.018);
+          burstBus.gain.setValueAtTime(0.44, rt + ringDur - 0.04);
+          burstBus.gain.exponentialRampToValueAtTime(0.001, rt + ringDur);
+
+          const amGain = ctx.createGain();
+          amGain.gain.value = 0.62;
+          const lfo = ctx.createOscillator();
+          const lfoG = ctx.createGain();
+          lfo.type = 'sine';
+          lfo.frequency.value = 20;
+          lfoG.gain.value = 0.36;
+          lfo.connect(lfoG); lfoG.connect(amGain.gain);
+          amGain.connect(burstBus);
+          burstBus.connect(bp);
+          lfo.start(rt); lfo.stop(rt + ringDur + 0.04);
+
+          for (const [hz, amp, type] of [[440, 0.34, 'sine'], [480, 0.32, 'sine'], [1340, 0.16, 'triangle'], [1820, 0.09, 'sine']]) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = type;
+            osc.frequency.value = hz;
+            g.gain.value = amp;
+            osc.connect(g); g.connect(amGain);
+            osc.start(rt); osc.stop(rt + ringDur + 0.04);
+          }
+        }
+
+        // 2. Crisp physical plastic/cradle handset pickup clack at +0.80s
+        const pt = t + 0.80;
+        const pk = ctx.createBufferSource();
+        pk.buffer = noiseBuf;
+        const pkBp = ctx.createBiquadFilter();
+        pkBp.type = 'bandpass'; pkBp.frequency.value = 1650; pkBp.Q.value = 2.2;
+        const pkG = ctx.createGain();
+        pkG.gain.setValueAtTime(0.56, pt);
+        pkG.gain.exponentialRampToValueAtTime(0.001, pt + 0.048);
+        pk.connect(pkBp); pkBp.connect(pkG); pkG.connect(dest);
+        pk.start(pt); pk.stop(pt + 0.065);
+
+        const pkThud = ctx.createOscillator();
+        const pkThG = ctx.createGain();
+        pkThud.type = 'sine';
+        pkThud.frequency.setValueAtTime(220, pt);
+        pkThud.frequency.exponentialRampToValueAtTime(85, pt + 0.04);
+        pkThG.gain.setValueAtTime(0.32, pt);
+        pkThG.gain.exponentialRampToValueAtTime(0.001, pt + 0.045);
+        pkThud.connect(pkThG); pkThG.connect(dest);
+        pkThud.start(pt); pkThud.stop(pt + 0.055);
+
+        // 3. Eerie open telephone line static hiss + subtle analog crackle (smooth 2350Hz telephone roll-off & clean fade-out)
+        const st0 = t + 0.85;
+        const stDur = 1.50;
+        const stat = ctx.createBufferSource();
+        stat.buffer = noiseBuf; stat.loop = true;
+        const stHp = ctx.createBiquadFilter(); stHp.type = 'highpass'; stHp.frequency.value = 520;
+        const stLp = ctx.createBiquadFilter(); stLp.type = 'lowpass'; stLp.frequency.value = 2350; stLp.Q.value = 1.1;
+        const stG = ctx.createGain();
+        stG.gain.setValueAtTime(0.001, st0);
+        stG.gain.linearRampToValueAtTime(0.17, st0 + 0.08);
+        stG.gain.setValueAtTime(0.155, st0 + stDur - 0.22);
+        stG.gain.exponentialRampToValueAtTime(0.001, st0 + stDur);
+        stat.connect(stHp); stHp.connect(stLp); stLp.connect(stG); stG.connect(dest);
+        stat.start(st0); stat.stop(st0 + stDur + 0.04);
+
+        // Subtle intermittent analog phone-line crackle spikes inside the static
+        for (const crOff of [0.18, 0.56, 0.94, 1.24]) {
+          const ct = st0 + crOff;
+          const cr = ctx.createBufferSource();
+          cr.buffer = noiseBuf;
+          const crBp = ctx.createBiquadFilter(); crBp.type = 'bandpass'; crBp.frequency.value = 2200; crBp.Q.value = 3.2;
+          const crG = ctx.createGain();
+          crG.gain.setValueAtTime(0.34, ct);
+          crG.gain.exponentialRampToValueAtTime(0.001, ct + 0.024);
+          cr.connect(crBp); crBp.connect(crG); crG.connect(dest);
+          cr.start(ct); cr.stop(ct + 0.032);
+        }
+        break;
+      }
+
+      case 'elevator_bell_ding': {
+        // Mechanical cable hum + soft shaft descent -> warm vintage brass hotel elevator arrival chime "DING!" synced to needle landing on L!
+        // 1. Subtle mechanical elevator motor/cable descent (0.0s -> 1.55s)
+        const cabLp = ctx.createBiquadFilter();
+        cabLp.type = 'lowpass'; cabLp.frequency.value = 340;
+        cabLp.connect(dest);
+        const motor = ctx.createOscillator();
+        const mG = ctx.createGain();
+        motor.type = 'triangle';
+        motor.frequency.setValueAtTime(98, t);
+        motor.frequency.linearRampToValueAtTime(72, t + 1.48);
+        mG.gain.setValueAtTime(0.001, t);
+        mG.gain.linearRampToValueAtTime(0.16, t + 0.18);
+        mG.gain.setValueAtTime(0.14, t + 1.32);
+        mG.gain.exponentialRampToValueAtTime(0.001, t + 1.56);
+        motor.connect(mG); mG.connect(cabLp);
+        motor.start(t); motor.stop(t + 1.62);
+
+        // 2. Mechanical relay clunk right before arrival bell (+1.48s)
+        const clt = t + 1.48;
+        const cl = ctx.createBufferSource();
+        cl.buffer = noiseBuf;
+        const clBp = ctx.createBiquadFilter();
+        clBp.type = 'bandpass'; clBp.frequency.value = 820; clBp.Q.value = 2.6;
+        const clG = ctx.createGain();
+        clG.gain.setValueAtTime(0.28, clt);
+        clG.gain.exponentialRampToValueAtTime(0.001, clt + 0.065);
+        cl.connect(clBp); clBp.connect(clG); clG.connect(dest);
+        cl.start(clt); cl.stop(clt + 0.08);
+
+        // 3. Authentic resonant brass hotel lobby tubular bell "DING!" (+1.58s)
+        const dt = t + 1.58;
+        const bellLp = ctx.createBiquadFilter();
+        bellLp.type = 'lowpass'; bellLp.frequency.value = 4600;
+        bellLp.connect(dest);
+        for (const [hz, amp, decay] of [
+          [880, 0.34, 1.05],
+          [1318.5, 0.16, 0.72],
+          [2217.5, 0.08, 0.42],
+          [3520, 0.035, 0.22],
+        ]) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(hz, dt);
+          g.gain.setValueAtTime(0.001, dt);
+          g.gain.linearRampToValueAtTime(amp, dt + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.001, dt + decay);
+          osc.connect(g); g.connect(bellLp);
+          osc.start(dt); osc.stop(dt + decay + 0.05);
+        }
+        break;
+      }
     }
   }
 
@@ -2448,6 +2692,76 @@
         subOsc.connect(subLp); subLp.connect(subG); subG.connect(bus);
         subOsc.start(t0); subOsc.stop(t1 + 0.04);
         subLfo.start(t0); subLfo.stop(t1 + 0.04);
+      }
+    } else if (preset === 'hotel_blackout_lobby') {
+      // Cavernous 3 A.M. vintage hotel lobby during power outage: soft rain behind distant glass doors + subtle desk UPS battery inverter hum + rising A24 sub-dread!
+      const rain = ctx.createBufferSource();
+      rain.buffer = noiseBuf; rain.loop = true;
+      const rHp = ctx.createBiquadFilter(); rHp.type = 'highpass'; rHp.frequency.value = 210;
+      const rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 740; rLp.Q.value = 0.68;
+      const rG = ctx.createGain(); rG.gain.value = 0.16;
+      rain.connect(rHp); rHp.connect(rLp); rLp.connect(rG); rG.connect(bus);
+      rain.start(t0); rain.stop(t1 + 0.04);
+
+      // Subtle desk UPS backup inverter hum (60Hz sine + gentle 120Hz overtone, ZERO harsh buzz!)
+      const upsLp = ctx.createBiquadFilter();
+      upsLp.type = 'lowpass'; upsLp.frequency.value = 220;
+      upsLp.connect(bus);
+      for (const [hz, amp] of [[60, 0.095], [120, 0.036]]) {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = hz;
+        og.gain.value = amp;
+        osc.connect(og); og.connect(upsLp);
+        osc.start(t0); osc.stop(t1 + 0.04);
+      }
+
+      // Escalating A24 low-end dark lobby dread pressure + subtle muffled thriller heartbeat pulse (eliminates flat stretches!)
+      if (dur > 6.0) {
+        const subOsc = ctx.createOscillator();
+        const subLfo = ctx.createOscillator();
+        const subLfoG = ctx.createGain();
+        const subG = ctx.createGain();
+        const subLp = ctx.createBiquadFilter();
+        subOsc.type = 'triangle';
+        subOsc.frequency.setValueAtTime(42, t0);
+        subOsc.frequency.linearRampToValueAtTime(33, t1);
+        subLp.type = 'lowpass'; subLp.frequency.value = 112;
+        subG.gain.setValueAtTime(0.025, t0);
+        subG.gain.linearRampToValueAtTime(0.26, t1 - Math.min(2.0, dur * 0.15));
+        subLfo.type = 'sine';
+        subLfo.frequency.setValueAtTime(0.55, t0);
+        subLfo.frequency.linearRampToValueAtTime(1.45, t1);
+        subLfoG.gain.value = 0.065;
+        subLfo.connect(subLfoG); subLfoG.connect(subG.gain);
+        subOsc.connect(subLp); subLp.connect(subG); subG.connect(bus);
+        subOsc.start(t0); subOsc.stop(t1 + 0.04);
+        subLfo.start(t0); subLfo.stop(t1 + 0.04);
+
+        // Restrained cinematic double-thump thriller heartbeat starting around 1/3 into blackout (accelerating 58 -> 84 BPM!)
+        let ht = t0 + Math.min(9.5, dur * 0.30);
+        const endHb = t1 - 1.2;
+        while (ht < endHb) {
+          const prog = Math.max(0, Math.min(1, (ht - t0) / dur));
+          const stepSec = 1.02 - prog * 0.30; // ~59 BPM -> ~83 BPM
+          const baseAmp = 0.14 + prog * 0.18;
+          for (const [off, f0, amp] of [[0, 62, baseAmp], [0.16, 52, baseAmp * 0.65]]) {
+            const bt = ht + off;
+            if (bt >= endHb) break;
+            const hb = ctx.createOscillator();
+            const hbg = ctx.createGain();
+            hb.type = 'sine';
+            hb.frequency.setValueAtTime(f0, bt);
+            hb.frequency.exponentialRampToValueAtTime(34, bt + 0.13);
+            hbg.gain.setValueAtTime(0.001, bt);
+            hbg.gain.linearRampToValueAtTime(amp, bt + 0.012);
+            hbg.gain.exponentialRampToValueAtTime(0.001, bt + 0.16);
+            hb.connect(hbg); hbg.connect(bus);
+            hb.start(bt); hb.stop(bt + 0.18);
+          }
+          ht += stepSec;
+        }
       }
     } else if (preset === 'watchtower_wind') {
       const wind = ctx.createBufferSource();

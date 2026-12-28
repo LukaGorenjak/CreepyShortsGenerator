@@ -1,0 +1,338 @@
+[
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b01",
+    "filename": "ht_b01.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Your three a.m. shift \u2014 HOTEL FRONT DESK!",
+    "text": "Your 3 A.M. shift: hotel front desk."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b02",
+    "filename": "ht_b02.mp3",
+    "clipIndex": 1,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "What goes wrong?! The ENTIRE power dies!",
+    "text": "What goes wrong? The entire power dies."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b03",
+    "filename": "ht_b03.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.2,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Empty lobby \u2014 rain POUNDING the glass!",
+    "text": "Empty lobby. Rain pounding the glass."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b04",
+    "filename": "ht_b04.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Every breaker SLAMS off \u2014 exit lights ONLY!",
+    "text": "Every breaker slams off. Exit lights only."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b05",
+    "filename": "ht_b05.mp3",
+    "clipIndex": 2,
+    "targetDurSec": 2.7,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Then Room Three-Oh-Two CALLS \u2014 static on the line!",
+    "text": "Room 302 calls. Static on the line."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b06",
+    "filename": "ht_b06.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Auto doors are JAMMED... maybe a trapped guest...",
+    "text": "Auto doors jammed. Maybe a trapped guest."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b07",
+    "filename": "ht_b07.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.6,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "WAIT \u2014 ZERO guests! Room Three-Oh-Two checked OUT!",
+    "text": "Zero guests. Room 302 checked out."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b08",
+    "filename": "ht_b08.mp3",
+    "clipIndex": 3,
+    "targetDurSec": 2.6,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Key Three-Oh-Two still hangs \u2014 and the master key's GONE!",
+    "text": "Key 302 hangs. Master key's gone."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b09",
+    "filename": "ht_b09.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Backup kicks in \u2014 the lift DROPS from floor three!",
+    "text": "Backup kicks in. Lift drops from three."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b10",
+    "filename": "ht_b10.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "The doors slide open... the cabin is EMPTY!",
+    "text": "Doors slide open. Cabin is empty."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b11",
+    "filename": "ht_b11.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 3.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Line Three-Oh-Two DROPS \u2014 and the BACK OFFICE lights RED!",
+    "text": "Line 302 drops. Back office lights red."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b12",
+    "filename": "ht_b12.mp3",
+    "clipIndex": 4,
+    "targetDurSec": 2.7,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Elevator was BAIT! He's right BEHIND you!",
+    "text": "Elevator was bait. He's behind you."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b13",
+    "filename": "ht_b13.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 2.8,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "The brass handle turns... slowly... DOWN!",
+    "text": "The brass handle turns slowly down."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b14a",
+    "filename": "ht_b14a.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 2.5,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "Rusted hinges GROAN open...",
+    "text": "Rusted hinges groan open."
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b14b",
+    "filename": "ht_b14b.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 3.8,
+    "speaker": "NIGHT PORTER",
+    "voiceSlot": "stalker",
+    "voiceFilter": "letterbox_hush",
+    "elevenLabsPersona": "Chillingly polite, calm, deadpan hushed voice echoing softly inside an open dark hotel staff doorway",
+    "elevenLabsSettings": {
+      "stability": 0.56,
+      "similarity_boost": 0.8,
+      "style": 0.18,
+      "speed": 0.89
+    },
+    "deliveryNote": "Chillingly calm, soft deadpan hotel-lobby hush",
+    "elevenLabsPromptText": "Killed the front doors... for us.",
+    "text": "\"Killed the front doors for us.\""
+  },
+  {
+    "storyId": "shift3am",
+    "episodeNumber": 4,
+    "beatId": "ht_b15",
+    "filename": "ht_b15.mp3",
+    "clipIndex": 5,
+    "targetDurSec": 6.0,
+    "speaker": "NARRATOR",
+    "voiceSlot": "narrator",
+    "voiceFilter": "narrator_intimate",
+    "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+    "elevenLabsSettings": {
+      "stability": 0.26,
+      "similarity_boost": 0.78,
+      "style": 0.72,
+      "speed": 1.1
+    },
+    "deliveryNote": "High-energy, enthusiastic viral Shorts thriller pacing \u2014 crisp dynamic peaks, zero monotone",
+    "elevenLabsPromptText": "FIVE seconds! What do YOU do to survive?!",
+    "text": "Five seconds. What do you do to survive?"
+  }
+]

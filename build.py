@@ -57,7 +57,7 @@ for sid, eps in extra_by_story.items():
     eps.sort(key=lambda e: int(e.get('episodeNumber', 1)))
     first = eps[0]
     slabel = 'YOUR 3 A.M. SHIFT' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storyLabel') or sid.upper())
-    ssub = f'v8.1.1 Dual-Reel Roulette × Photoreal + Audio Directors ({len(eps)} Shifts)' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)')
+    ssub = f'v8.2.0 Dual-Reel Roulette × Photoreal + Audio Directors ({len(eps)} Shifts)' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)')
     stories_catalog.append({
         'id': sid,
         'label': slabel,
@@ -90,7 +90,7 @@ HTML = f"""<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>BEHIND THE LATCH — Horror Shorts Studio v8.1.1</title>
+  <title>BEHIND THE LATCH — Horror Shorts Studio v8.2.0</title>
   <style>
     :root {{
       --bg: #060911;
@@ -722,7 +722,7 @@ HTML = f"""<!DOCTYPE html>
         <div class="brand">
           <div class="brand-icon">🔒</div>
           <div>
-            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v8.1.1</span></h1>
+            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v8.2.0</span></h1>
             <div id="projectTitle" class="sub">Loading story bundle...</div>
           </div>
         </div>

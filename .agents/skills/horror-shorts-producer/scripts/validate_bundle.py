@@ -49,6 +49,12 @@ ALLOWED_SCENES = {
     "shift_morgue_hall_steps", "shift_morgue_inner_reader", "shift_morgue_glass_face",
     "shift_morgue_vault_escape", "shift_morgue_handle_turn", "shift_morgue_door_ajar",
     "shift_morgue_door_open", "shift_morgue_dilemma_backdrop",
+    # v8.2 Episode 4: HOTEL FRONT DESK x POWER OUT
+    "shift_hotel_lobby_lit", "shift_hotel_blackout", "shift_hotel_pbx_call",
+    "shift_hotel_lobby_calm", "shift_hotel_audit_screen", "shift_hotel_key_rack",
+    "shift_hotel_elevator_dial", "shift_hotel_elevator_open", "shift_hotel_pbx_office",
+    "shift_hotel_staff_door_closed", "shift_hotel_handle_turn", "shift_hotel_staff_door_ajar",
+    "shift_hotel_staff_door_open", "shift_hotel_dilemma_backdrop",
     # Spatial infographics
     "building_grid_counter", "wall_split_blueprint", "vertical_floor_distance",
     "under_door_shadows",
@@ -68,6 +74,7 @@ ALLOWED_SFX = {
     "roulette_spin_lock", "roulette_spin_lock_dark", "radio_squelch",
     "glass_thump", "crt_alert_buzz", "metal_hinge_creak", "cam4_dread_drop",
     "fluorescent_flicker", "dread_sub_drop", "badge_beep_unlock",
+    "power_breaker_drop", "phone_ring_desk", "elevator_bell_ding",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",

@@ -442,6 +442,26 @@
       ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fef08a';
       ctx.beginPath(); ctx.arc(cx - 3, cy - 3, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (icon === 'elevator') {
+      // Crisp vintage brass elevator cab doors + tiny up/down floor indicator triangles above
+      ctx.globalAlpha = 0.22;
+      ctx.beginPath(); ctx.roundRect(cx - 24, cy - 22, 48, 50, 6); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.roundRect(cx - 24, cy - 22, 48, 50, 6); ctx.stroke();
+      // Center vertical sliding doors split seam + inner jamb panels
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 20); ctx.lineTo(cx, cy + 28);
+      ctx.stroke();
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(cx - 17, cy - 13, 12, 32);
+      ctx.strokeRect(cx + 5, cy - 13, 12, 32);
+      // Up / down floor triangles above lintel
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, cy - 28); ctx.lineTo(cx - 6, cy - 36); ctx.lineTo(cx, cy - 28);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx + 2, cy - 35); ctx.lineTo(cx + 14, cy - 35); ctx.lineTo(cx + 8, cy - 27);
+      ctx.closePath(); ctx.fill();
     }
     ctx.restore();
   }
@@ -976,71 +996,71 @@
       const tickPulse = isZero
         ? (1.10 + 0.06 * Math.sin(globalTime * 22))
         : (1 + (urgent ? 0.12 : 0.08) * Math.pow(Math.max(0, Math.cos((elapsedSec % 1) * Math.PI * 2)), 4));
-      const centerX = 468;
+      const centerX = 540;
 
       ctx.save();
       // Subtle localized dim only — preserve atmospheric background photography!
       ctx.fillStyle = 'rgba(3, 6, 12, 0.22)';
       ctx.fillRect(0, 0, W, H);
 
-      // 1. Bold mobile-legible topLabel banner + generously spaced countdown ring (27px clear above & below!)
+      // 1. Bold mobile-legible topLabel banner + countdown ring (100% symmetric at centerX=540 strictly inside x: 192..888, y: 288..1108!)
       const hasTopLabel = !!cfg.topLabel;
       if (hasTopLabel) {
-        const lblW = 832, lblH = 54;
+        const lblW = 696, lblH = 52;
         ctx.save();
         ctx.fillStyle = 'rgba(7, 11, 20, 0.96)';
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 3.5;
         ctx.beginPath();
-        ctx.roundRect(centerX - lblW / 2, 286, lblW, lblH, 13);
+        ctx.roundRect(centerX - lblW / 2, 288, lblW, lblH, 13);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#ff6b6b';
-        ctx.font = '900 32px "Montserrat", "Arial Black", sans-serif';
+        ctx.font = '900 30px "Montserrat", "Arial Black", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(cfg.topLabel).toUpperCase(), centerX, 314, lblW - 36);
+        ctx.fillText(String(cfg.topLabel).toUpperCase(), centerX, 315, lblW - 36);
         ctx.restore();
       }
-      const rCy = hasTopLabel ? 414 : 374;
-      const rR = hasTopLabel ? 42 : 48;
+      const rCy = hasTopLabel ? 398 : 358;
+      const rR = hasTopLabel ? 40 : 46;
       ctx.save();
       ctx.translate(centerX, rCy);
       ctx.scale(tickPulse, tickPulse);
       ctx.fillStyle = isZero ? 'rgba(127, 29, 29, 0.97)' : 'rgba(7, 11, 20, 0.97)';
       ctx.beginPath(); ctx.arc(0, 0, rR, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = isZero ? '#ef4444' : 'rgba(239,68,68,0.34)';
-      ctx.lineWidth = 9;
+      ctx.lineWidth = 8.5;
       ctx.beginPath(); ctx.arc(0, 0, rR - 5, 0, Math.PI * 2); ctx.stroke();
       if (frac > 0.005) {
         ctx.strokeStyle = urgent ? '#ef4444' : '#facc15';
-        ctx.lineWidth = 9;
+        ctx.lineWidth = 8.5;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.arc(0, 0, rR - 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
         ctx.stroke();
       }
       ctx.fillStyle = isZero ? '#fef08a' : '#ffffff';
-      ctx.font = hasTopLabel ? '900 42px "Montserrat", "Arial Black", sans-serif' : '900 48px "Montserrat", "Arial Black", sans-serif';
+      ctx.font = hasTopLabel ? '900 40px "Montserrat", "Arial Black", sans-serif' : '900 46px "Montserrat", "Arial Black", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(String(secsLeft), 0, 2);
       ctx.restore();
 
-      // Generous 28px vertical gap between countdown ring bottom (460) and card top (488)!
+      // Center vertical divider cleanly between countdown ring bottom (438) and card top (460)
       ctx.strokeStyle = 'rgba(248,250,252,0.22)';
       ctx.lineWidth = 3;
       ctx.setLineDash([12, 10]);
-      ctx.beginPath(); ctx.moveTo(centerX, 488); ctx.lineTo(centerX, 1024); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(centerX, 460); ctx.lineTo(centerX, 974); ctx.stroke();
       ctx.setLineDash([]);
 
-      // 2. Side-by-side Split-Screen Cards spanning full horizontal safe zone (x: 52..884, 832px total!)
+      // 2. Symmetrically centered Side-by-Side Cards strictly inside x: 192..888 (true 50% center, 17.8% balanced margins!)
       const cards = [
-        { side: cfg.left || {}, x: 52, w: 406, accent: '#38bdf8', keyDef: 'A' },
-        { side: cfg.right || {}, x: 478, w: 406, accent: '#ef4444', keyDef: 'B' },
+        { side: cfg.left || {}, x: 192, w: 338, accent: '#38bdf8', keyDef: 'A' },
+        { side: cfg.right || {}, x: 550, w: 338, accent: '#ef4444', keyDef: 'B' },
       ];
       cards.forEach(({ side, x, w, accent, keyDef }) => {
-        const y = 488, h = 536, cx = x + w / 2;
+        const y = 460, h = 514, cx = x + w / 2;
         const borderPulse = urgent && keyDef === 'B' ? (0.78 + 0.22 * Math.sin(globalTime * 14)) : 1;
         ctx.save();
         ctx.fillStyle = 'rgba(7, 11, 20, 0.94)';
@@ -1056,48 +1076,48 @@
 
         // Key circle badge (A / B)
         ctx.fillStyle = accent;
-        ctx.beginPath(); ctx.arc(cx, y + 54, 37, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, y + 52, 35, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#020617';
-        ctx.font = '900 46px "Montserrat", "Arial Black", sans-serif';
+        ctx.font = '900 44px "Montserrat", "Arial Black", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(side.key || keyDef).toUpperCase(), cx, y + 56);
+        ctx.fillText(String(side.key || keyDef).toUpperCase(), cx, y + 54);
 
         // Crisp duotone emblem icon
-        drawDilemmaIcon(ctx, side.icon || (keyDef === 'A' ? 'door' : 'lock'), cx, y + 144, accent);
+        drawDilemmaIcon(ctx, side.icon || (keyDef === 'A' ? 'door' : 'lock'), cx, y + 138, accent);
 
-        // Bold choice title with generous >=28px inner horizontal padding (auto-wraps cleanly onto 2 centered lines!)
+        // Bold choice title with generous horizontal padding
         ctx.fillStyle = '#ffffff';
-        ctx.font = '900 32px "Montserrat", "Poppins", "Arial Black", sans-serif';
-        const titleLines = wrapHudLines(ctx, String(side.title || '').toUpperCase(), w - 56);
-        const titleBaseY = titleLines.length >= 2 ? (y + 220) : (y + 236);
+        ctx.font = '900 30px "Montserrat", "Poppins", "Arial Black", sans-serif';
+        const titleLines = wrapHudLines(ctx, String(side.title || '').toUpperCase(), w - 44);
+        const titleBaseY = titleLines.length >= 2 ? (y + 210) : (y + 226);
         titleLines.slice(0, 2).forEach((ln, li) => {
-          ctx.fillText(ln, cx, titleBaseY + li * 37, w - 52);
+          ctx.fillText(ln, cx, titleBaseY + li * 35, w - 40);
         });
 
         // Clean high-contrast RISK header + divider
         ctx.fillStyle = '#cbd5e1';
-        ctx.font = '900 25px Consolas, "Courier New", monospace';
-        ctx.fillText(String(side.riskLabel || 'RISK:').toUpperCase(), cx, y + 314, w - 44);
+        ctx.font = '900 24px Consolas, "Courier New", monospace';
+        ctx.fillText(String(side.riskLabel || 'RISK:').toUpperCase(), cx, y + 298, w - 36);
         ctx.fillStyle = 'rgba(148,163,184,0.28)';
-        ctx.fillRect(x + 28, y + 334, w - 56, 2);
+        ctx.fillRect(x + 24, y + 318, w - 48, 2);
 
-        // Large border-free tinted strip rows (+20% bigger 31px font for effortless mobile reading!)
+        // Crisp tinted strip rows with generous inner horizontal padding
         const badges = Array.isArray(side.badges) ? side.badges.slice(0, 2) : [];
         badges.forEach((bTxt, bi) => {
-          const by = y + 386 + bi * 80;
+          const by = y + 368 + bi * 76;
           ctx.fillStyle = 'rgba(15, 23, 42, 0.90)';
-          ctx.beginPath(); ctx.roundRect(x + 18, by - 32, w - 36, 64, 10); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(x + 18, by - 28, w - 36, 56, 10); ctx.fill();
           ctx.fillStyle = accent;
-          ctx.beginPath(); ctx.roundRect(x + 18, by - 32, 8, 64, [10, 0, 0, 10]); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(x + 18, by - 28, 8, 56, [10, 0, 0, 10]); ctx.fill();
           ctx.fillStyle = '#fef08a';
-          ctx.font = '900 31px Consolas, "Courier New", monospace';
-          ctx.fillText(String(bTxt).toUpperCase(), cx + 4, by + 2, w - 54);
+          ctx.font = '900 26px Consolas, "Courier New", monospace';
+          ctx.fillText(String(bTxt).toUpperCase(), cx + 5, by + 1, w - 44);
         });
       });
 
-      // 3. Bottom-center pulsing Comment CTA Pill spanning x: 52..884 (bottom border y = 1164 — 84px clear above y=1248!)
-      const ctaY = 1106;
+      // 3. Bottom-center pulsing Comment CTA Pill spanning x: 192..888 (bottom y = 1108 — 140px clear above y=1248!)
+      const ctaY = 1054;
       ctx.save();
       ctx.translate(centerX, ctaY);
       ctx.scale(1 + 0.022 * Math.sin(globalTime * 8), 1 + 0.022 * Math.sin(globalTime * 8));
@@ -1106,19 +1126,19 @@
       ctx.lineWidth = 4.5;
       ctx.shadowColor = urgent ? 'rgba(239,68,68,0.55)' : 'rgba(250,204,21,0.45)';
       ctx.shadowBlur = 18;
-      ctx.beginPath(); ctx.roundRect(-416, -58, 832, 116, 18); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-348, -54, 696, 108, 18); ctx.fill();
       ctx.shadowBlur = 0;
       ctx.stroke();
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 44px "Montserrat", "Poppins", "Arial Black", sans-serif';
+      ctx.font = '900 42px "Montserrat", "Poppins", "Arial Black", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(String(cfg.prompt || 'COMMENT A OR B').toUpperCase(), 0, -15, 780);
+      ctx.fillText(String(cfg.prompt || 'COMMENT A OR B').toUpperCase(), 0, -14, 650);
 
       ctx.fillStyle = '#fef08a';
-      ctx.font = '900 28px Consolas, monospace';
-      ctx.fillText(String(cfg.subprompt || '@BEHINDTHELATCH').toUpperCase(), 0, 30, 780);
+      ctx.font = '900 26px Consolas, monospace';
+      ctx.fillText(String(cfg.subprompt || '@BEHINDTHELATCH').toUpperCase(), 0, 28, 650);
       ctx.restore();
 
       ctx.restore();
@@ -1159,10 +1179,16 @@
     // ---- 1. TOP-LEFT CLOCK + REC INDICATOR (+ optional v6.0 live hudCounters) ----
     const isVoteScreen = hasCountdownOverlay(beat);
     const hideCornerHud = isVoteScreen || !!(beat && beat.hideCornerHud);
-    const liveCounters = (beat && Array.isArray(beat.hudCounters) && beat.hudCounters.length)
-      ? beat.hudCounters.slice(0, 2)
-      : ((clip && Array.isArray(clip.hudCounters) && clip.hudCounters.length) ? clip.hudCounters.slice(0, 2) : null);
-    const liveRightBadge = (beat && beat.hudRightBadge) || (clip && clip.hudRightBadge) || null;
+    const midSw = beat && beat.sceneProps && beat.sceneProps.hudMidSwitch;
+    const useMid = !!(midSw && typeof midSw.at === 'number' && beatProgress >= midSw.at);
+    const liveCounters = (useMid && Array.isArray(midSw.hudCounters) && midSw.hudCounters.length)
+      ? midSw.hudCounters.slice(0, 2)
+      : ((beat && Array.isArray(beat.hudCounters) && beat.hudCounters.length)
+        ? beat.hudCounters.slice(0, 2)
+        : ((clip && Array.isArray(clip.hudCounters) && clip.hudCounters.length) ? clip.hudCounters.slice(0, 2) : null));
+    const liveRightBadge = (useMid && midSw.hudRightBadge)
+      ? midSw.hudRightBadge
+      : ((beat && beat.hudRightBadge) || (clip && clip.hudRightBadge) || null);
 
     if (!hideCornerHud) {
       if (isMinimal) {
@@ -1410,10 +1436,10 @@
     }
 
     // ---- 4 & 5. SPEAKER TAG + KARAOKE CAPTIONS (suppressed cleanly on wordless climax, roulette & dilemma_countdown beats!) ----
-    // Centered squarely at SAFE_CX=468 with maxLineW=700 -> strictly inside x: 96..840 (>=48px left margin & >=240px right rail clearance!)
+    // Centered squarely at true 50% horizontal center (CAPTION_CX=540) with maxLineW=640 -> x: 220..860 (28px inside x<=888 right rail!)
     if (!isWordless && !hasCountdownOverlay(beat) && !(beat && beat.hideCaptions)) {
       const isPunch = (beat && beat.captionMode === 'punch') || (clip && clip.captionMode === 'punch');
-      const CAPTION_CX = 468;
+      const CAPTION_CX = 540;
       const capP = typeof state.captionProgress === 'number' ? state.captionProgress : beatProgress;
       const weighted = splitWordsWeighted(beat.text);
       const baseFontSize = isPunch ? 66 : (isMinimal ? 64 : 68);
@@ -1448,7 +1474,7 @@
 
         ctx.save();
         ctx.font = captionFont;
-        const maxLineW = 700;
+        const maxLineW = 640;
         let line = [];
         let lineW = 0;
         for (const w of activeChunk) {
@@ -1514,12 +1540,13 @@
         ctx.lineJoin = 'round';
         ctx.miterLimit = 2;
 
+        const maxCapOff = lines.length === 1 ? 88 : 76;
         const capYOff = (beat && beat.sceneProps && typeof beat.sceneProps.captionYOffset === 'number')
-          ? Math.max(-40, Math.min(72, beat.sceneProps.captionYOffset))
+          ? Math.max(-40, Math.min(maxCapOff, beat.sceneProps.captionYOffset))
           : 0;
         const startY = (lines.length === 1 ? 1094 : 1058) + capYOff;
         const lineH = 70;
-        const maxLineW = 700;
+        const maxLineW = 640;
 
         lines.forEach((ln, li) => {
           const lnScale = ln.width > maxLineW ? (maxLineW / ln.width) : 1.0;

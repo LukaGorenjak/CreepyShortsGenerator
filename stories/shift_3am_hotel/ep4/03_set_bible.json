@@ -1,0 +1,28 @@
+{
+  "locations": {
+    "roulette_lab": {
+      "type": "corridor",
+      "label": "3 A.M. Shift Containment Reel Bay"
+    },
+    "hotel_lobby": {
+      "type": "small_room",
+      "label": "Crestview Hotel \u2014 Mahogany Reception Lobby"
+    },
+    "hotel_desk": {
+      "type": "small_room",
+      "label": "Front Desk PBX, Backup UPS Terminal & Key Rack"
+    },
+    "hotel_elevator": {
+      "type": "elevator",
+      "label": "Tarnished Brass Lobby Elevator & Floor Dial"
+    },
+    "hotel_staff_door": {
+      "type": "threshold_peephole",
+      "label": "Dark Walnut Back-Office Staff Door Behind Desk"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split A/B Blackout Lobby Survival Dilemma Backdrop"
+    }
+  }
+}

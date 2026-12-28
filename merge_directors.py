@@ -66,6 +66,8 @@ ALLOWED_SFX = {
     "roulette_spin_lock", "roulette_spin_lock_dark", "radio_squelch",
     "glass_thump", "crt_alert_buzz", "metal_hinge_creak", "cam4_dread_drop",
     "fluorescent_flicker", "dread_sub_drop", "badge_beep_unlock",
+    # v8.2 Episode 4 hotel blackout foley
+    "power_breaker_drop", "phone_ring_desk", "elevator_bell_ding",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}

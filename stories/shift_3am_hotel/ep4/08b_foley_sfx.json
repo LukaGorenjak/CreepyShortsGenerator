@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "8.0",
+  "cues": [
+    {
+      "id": "sfx_ht_b01_roulette_job",
+      "beatId": "ht_b01",
+      "offsetSec": 0.0,
+      "durationSec": 2.5,
+      "gain": 0.84,
+      "fallbackSfx": "roulette_spin_lock",
+      "motivation": "Casino roulette reel playing warm hollow bongo-drum hand slaps across 11 choices over 1.6s and locking onto HOTEL FRONT DESK with a shimmering metallic ta-ting bling chime",
+      "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, zero tinny clicks or whir, landing on the chosen card with an unmistakable bright shimmering two-note metallic casino ta-ting bling bell chime, crisp organic foley, no music"
+    },
+    {
+      "id": "sfx_ht_b02_roulette_event",
+      "beatId": "ht_b02",
+      "offsetSec": 0.0,
+      "durationSec": 2.5,
+      "gain": 0.84,
+      "fallbackSfx": "roulette_spin_lock_dark",
+      "motivation": "Second casino roulette reel playing warm hollow bongo-drum hand slaps across 11 choices over 1.6s and locking onto POWER OUT with a metallic double-bling chime anchored by a dark sub-thump",
+      "soundPrompt": "Warm hollow bongo-drum hand slap and woody percussive pop on each spinning roulette choice decelerating smoothly across 11 choices over 1.6 seconds, landing on the chosen card with a bright metallic casino ta-ting bling chime layered over a deep ominous midnight bass thud, crisp organic foley, no music"
+    },
+    {
+      "id": "sfx_ht_b04_breaker_drop",
+      "beatId": "ht_b04",
+      "offsetSec": 0.2,
+      "durationSec": 1.35,
+      "gain": 0.82,
+      "fallbackSfx": "power_breaker_drop",
+      "motivation": "Every hotel electrical breaker slamming shut into blackout with descending HVAC/lighting power-down whine and emergency exit relay click",
+      "soundPrompt": "Heavy commercial hotel building main circuit breaker slamming off with a loud metallic switch clunk, electrical lights and lobby HVAC powering down with a smooth descending hum into eerie blackout silence, followed by a distant emergency light relay click, realistic foley"
+    },
+    {
+      "id": "sfx_ht_b05_pbx_ring_static",
+      "beatId": "ht_b05",
+      "offsetSec": 0.08,
+      "durationSec": 2.45,
+      "gain": 0.8,
+      "fallbackSfx": "phone_ring_desk",
+      "motivation": "Vintage hotel front-desk PBX console ringing once on Line 302, crisp plastic handset pickup clack at 0.88s, then eerie open analog telephone static & crackle",
+      "soundPrompt": "One crisp vintage hotel front desk PBX landline phone ring followed immediately by a sharp plastic handset pickup clack and 1.5 seconds of eerie quiet analog open-line telephone static hiss and faint crackle, dry foley, no voices"
+    },
+    {
+      "id": "sfx_ht_b06_door_jam_clunk",
+      "beatId": "ht_b06",
+      "offsetSec": 0.14,
+      "durationSec": 0.55,
+      "gain": 0.68,
+      "fallbackSfx": "bolt_latch",
+      "motivation": "Heavy powered front entrance door mechanical bolt clunking jammed shut as the exit motor stalls out",
+      "soundPrompt": "Heavy commercial glass automatic hotel front entrance door mechanical lock jamming shut with a dull metallic clunk and dead motor stall buzz, grounded hardware foley"
+    },
+    {
+      "id": "sfx_ht_b06_rain_glass",
+      "beatId": "ht_b06",
+      "offsetSec": 0.05,
+      "durationSec": 2.25,
+      "gain": 0.5,
+      "fallbackSfx": "rain_thunder",
+      "motivation": "Heavy late-night storm rain pattering visibly against the jammed automatic glass entrance doors with soft distant thunder roll",
+      "soundPrompt": "Steady muffled 3 AM rainstorm pattering against thick closed glass hotel entrance doors with a very distant soft low thunder roll, grounded atmospheric interior foley, no voices"
+    },
+    {
+      "id": "sfx_ht_b07_zero_guests_drop",
+      "beatId": "ht_b07",
+      "offsetSec": 0.08,
+      "durationSec": 2.05,
+      "gain": 0.84,
+      "fallbackSfx": "dread_sub_drop",
+      "motivation": "Cold unmistakable A24 sub-bass realization drop right at cut onto 0 / 48 ROOMS and RM 302 CHECKED OUT at 21:14",
+      "soundPrompt": "Unmistakable cold A24 psychological horror low sub-bass drop with faint hollow metallic resonance as a hotel check-in monitor reveals zero guests stayed the night, chilling cinematic impact, no screech"
+    },
+    {
+      "id": "sfx_ht_b08_keyrack_dread",
+      "beatId": "ht_b08",
+      "offsetSec": 0.9,
+      "durationSec": 1.65,
+      "gain": 0.8,
+      "fallbackSfx": "cam4_dread_drop",
+      "motivation": "Chilling realization sting hitting sharply right as the empty Master Key hook is noticed and HUD flips red MISSING",
+      "soundPrompt": "Restrained chilling A24 horror reveal low sub-bass drop with faint cold tarnished-brass dissonant shimmer swelling sharply right as an empty hotel Master Key hook is spotted, no screech, cinematic dread"
+    },
+    {
+      "id": "sfx_ht_b09_elevator_ding",
+      "beatId": "ht_b09",
+      "offsetSec": 0.32,
+      "durationSec": 2.15,
+      "gain": 0.8,
+      "fallbackSfx": "elevator_bell_ding",
+      "motivation": "Backup power waking vintage lobby brass elevator cables descending from 3 to L and ringing a resonant brass arrival ding",
+      "soundPrompt": "Vintage antique hotel brass elevator shaft cables humming softly downward for 1.5 seconds followed by a crisp warm resonant metallic brass hotel elevator arrival bell ding echoing in an empty dark lobby, realistic foley"
+    },
+    {
+      "id": "sfx_ht_b10_elevator_doors",
+      "beatId": "ht_b10",
+      "offsetSec": 0.04,
+      "durationSec": 1.45,
+      "gain": 0.78,
+      "fallbackSfx": "pneumatic_door",
+      "motivation": "Heavy vintage tarnished-brass double elevator doors sliding open smoothly from center revealing an empty flickering cab",
+      "soundPrompt": "Heavy vintage brass hotel elevator double doors mechanically sliding open on metal tracks with a soft metallic rattle and hollow empty cab air resonance, realistic quiet foley"
+    },
+    {
+      "id": "sfx_ht_b11_line_drop_click",
+      "beatId": "ht_b11",
+      "offsetSec": 0.08,
+      "durationSec": 0.35,
+      "gain": 0.72,
+      "fallbackSfx": "fob_click",
+      "motivation": "Crisp mechanical PBX line-disconnect click right as Line 302 drops dead",
+      "soundPrompt": "Crisp analog hotel desk phone relay disconnect click as an active line drops dead, short dry hardware foley"
+    },
+    {
+      "id": "sfx_ht_b11_pbx_office_alert",
+      "beatId": "ht_b11",
+      "offsetSec": 1.0,
+      "durationSec": 1.3,
+      "gain": 0.82,
+      "fallbackSfx": "crt_alert_buzz",
+      "motivation": "Front-desk PBX console snapping crimson red onto Back Office Ext 00 synced simultaneously to HUD and screen flip at p=0.34",
+      "soundPrompt": "Short sharp hotel desk PBX intercom relay click and tense electronic red-line alert buzz when an internal back-office phone line switches on in a dark room, crisp dry hardware foley"
+    },
+    {
+      "id": "sfx_ht_b12_bait_riser",
+      "beatId": "ht_b12",
+      "offsetSec": 0.16,
+      "durationSec": 2.28,
+      "gain": 0.66,
+      "fallbackSfx": "riser",
+      "motivation": "Low suffocating A24 tension swell as you realize the empty elevator was bait and turn to face the dark walnut staff door 4 feet away",
+      "soundPrompt": "Restrained suffocating dark A24 thriller low-frequency tension riser swelling steadily over 2.3 seconds into a quiet breath-held moment before a door handle turns, no harsh shriek"
+    },
+    {
+      "id": "sfx_ht_b13_brass_lever",
+      "beatId": "ht_b13",
+      "offsetSec": 0.68,
+      "durationSec": 1.8,
+      "gain": 0.78,
+      "fallbackSfx": "handle_turn",
+      "motivation": "Antique brushed-brass staff door lever rotating slowly downward 30 degrees behind the reception desk and unlatching",
+      "soundPrompt": "Slow tense antique heavy brass door lever handle rotating downward on a solid walnut wood door with strained spring tension and crisp metallic mortise latch click, close realistic foley"
+    },
+    {
+      "id": "sfx_ht_b14a_walnut_creak",
+      "beatId": "ht_b14a",
+      "offsetSec": 0.1,
+      "durationSec": 1.9,
+      "gain": 0.78,
+      "fallbackSfx": "metal_hinge_creak",
+      "motivation": "Heavy dark varnished walnut back-office staff door groaning slowly open on rusted antique brass hinges in red bulkhead light",
+      "soundPrompt": "Heavy solid vintage walnut wood office door on stiff rusted brass hinges groaning slowly open in a silent dark hotel lobby, low resonant wood and hinge stick-slip creak, realistic horror foley"
+    },
+    {
+      "id": "sfx_ht_b14b_porter_sting",
+      "beatId": "ht_b14b",
+      "offsetSec": 0.08,
+      "durationSec": 2.2,
+      "gain": 0.74,
+      "fallbackSfx": "sting",
+      "motivation": "Split-second silence drop snapped by wide-open staff doorway revealing the pale gaunt night intruder dangling the Master Key",
+      "soundPrompt": "Restrained dark A24 cinematic low sub-bass dread slam and hollow dark-wood lobby threshold reveal impact, ominous psychological horror sting, not cheesy, no screech"
+    },
+    {
+      "id": "sfx_ht_b15_countdown",
+      "beatId": "ht_b15",
+      "offsetSec": 0.0,
+      "durationSec": 5.8,
+      "gain": 0.76,
+      "fallbackSfx": "countdown_tick",
+      "motivation": "On-screen 5-second A/B survival vote countdown ticking from 5 down to 0",
+      "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building subtle low bass tension and ending on a deep heavy cinematic bass hit at five seconds"
+    }
+  ]
+}

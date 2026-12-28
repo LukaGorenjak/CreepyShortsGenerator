@@ -17,9 +17,9 @@ This repository uses the **`horror-shorts-producer`** skill (`.agents/skills/hor
 2. **Pre-Flight Check:** Before modifying scenes, scripts, or rendering code, always read `.agents/skills/horror-shorts-producer/references/learned_preferences.md` so all previously liked patterns are preserved and all logged anti-patterns are prevented.
 3. **Baseline Preservation:** Before major rendering engine upgrades, save a rendered `.mp4` sample in `exports/` and tag the current Git commit.
 
-## Dual Blind Critic Gate (`horror-blind-critic`) — PAUSED BY USER
-- **PAUSED — DO NOT run automatically until the user explicitly says to re-enable it!** Rely on compile validation, `node --check`, and direct verification in the meantime.
-- *(Reference when re-enabled: export real rendered 18-beat contact sheets (`#btnExportCriticSheets`) + full 60s `.mp4` (`#btnExportFull`), then launch **2 fresh isolated blind Critics in parallel** (Visual Art Director on PNG sheets + Ruthless First-Time Viewer on `.mp4`, zero prior chat/code context). Pass Bar: `0 CRITICAL`, `0 MAJOR`, and BOTH critics `verdict: "PASS"` with `overallScore >= 8.5/10` across up to **3 rounds**, then present the verified video with a concise **"What the Blind Critics Caught & Fixed"** summary.)*
+## Dual Blind Critic Gate (`horror-blind-critic`) — ACTIVE (MANDATORY)
+- **ACTIVE BEFORE EVERY EPISODE DELIVERY:** Export real rendered beat contact sheets (`#btnExportCriticSheets`) + full `.mp4` (`#btnExportFull`), then launch **2 fresh isolated blind Critics in parallel** (`blind-visual-critic` on PNG sheets + `blind-viewer-critic` on `.mp4` + `.mp3`, zero prior chat/code context).
+- **Pass Bar:** `0 CRITICAL`, `0 MAJOR`, and BOTH critics `verdict: "PASS"` with `overallScore >= 8.5/10` across up to **3 rounds**, then present the verified video with a concise **"What the Blind Critics Caught & Fixed"** changelog.
 
 ## Living Session Handoff (`HANDOFF.md`)
 - **Session Start:** Read `HANDOFF.md` at the repo root together with `.agents/skills/horror-shorts-producer/references/learned_preferences.md` so you immediately know the current studio version, approved audio/visual baseline, and where we left off.

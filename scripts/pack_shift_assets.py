@@ -64,6 +64,20 @@ ASSETS = [
     ("morgue_handle_lever", ART_DIR / "morgue_handle_lever_crop.png", (492, 93), 0),
     ("morgue_door_ajar", ART_DIR / "morgue_door_ajar_1798403775036.jpg", (648, 1152), 79),
     ("morgue_door_open", ART_DIR / "morgue_door_open_1798403807905.jpg", (648, 1152), 79),
+    # 13 bespoke native 9:16 (648x1152) continuity-locked plates for Ep 4: HOTEL FRONT DESK x POWER OUT
+    ("hotel_lobby_lit", ART_DIR / "hotel_lobby_lit_1798451264794.jpg", (648, 1152), 77),
+    ("hotel_lobby_blackout", ART_DIR / "hotel_lobby_blackout_1798451393778.jpg", (648, 1152), 77),
+    ("hotel_exit_doors_dark", ART_DIR / "hotel_exit_doors_dark_1798452681349.jpg", (648, 1152), 77),
+    ("hotel_pbx_phone", ART_DIR / "hotel_pbx_phone_1798451263972.jpg", (648, 1152), 77),
+    ("hotel_audit_screen", ART_DIR / "hotel_audit_screen_1798451267835.jpg", (648, 1152), 77),
+    ("hotel_key_rack", ART_DIR / "hotel_key_rack_1798451275601.jpg", (648, 1152), 77),
+    ("hotel_elevator_closed", ART_DIR / "hotel_elevator_closed_1798451272598.jpg", (648, 1152), 77),
+    ("hotel_elevator_open", ART_DIR / "hotel_elevator_open_1798451388255.jpg", (648, 1152), 77),
+    ("hotel_staff_door_closed", ART_DIR / "hotel_staff_door_closed_v2_1798452680041.jpg", (648, 1152), 77),
+    ("hotel_handle_bg", ART_DIR / "hotel_handle_bg.jpg", (648, 1152), 80),
+    ("hotel_handle_lever", ART_DIR / "hotel_handle_lever_crop.png", (480, 102), 0),
+    ("hotel_staff_door_ajar", ART_DIR / "hotel_staff_door_ajar_v2.jpg", (648, 1152), 77),
+    ("hotel_staff_door_open", ART_DIR / "hotel_staff_door_open_v2.jpg", (648, 1152), 77),
 ]
 
 OPTIONAL_DROPINS = []

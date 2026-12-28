@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "shift3am",
+  "storyLabel": "YOUR 3 A.M. SHIFT",
+  "storySubtitle": "v8.2 Dual-Reel Roulette \u00d7 Photoreal + Audio Directors",
+  "hudUnitLabel": "CRESTVIEW",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "uncanny",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 4,
+  "episodeTitle": "HOTEL FRONT DESK \u00d7 POWER OUT",
+  "title": "3 AM Shift: Hotel Front Desk \u00d7 Power Out",
+  "description": "YOUR 3 A.M. SHIFT spun: HOTEL FRONT DESK \u00d7 POWER OUT. Room 302 rang the front desk during a 3 A.M. blackout \u2014 but all 48 rooms are empty and the Master Key is missing. A: Vault to Exit or B: Dash for Lift? Spin next shift in the comments! #BehindTheLatch #3AMShift #AnalogHorror",
+  "mode": "cliffhanger",
+  "clockStart": [
+    3,
+    0,
+    0
+  ],
+  "look": {
+    "style": "Dual-Reel Roulette + Photoreal A24 Hybrid (v8.2)",
+    "bgHex": "#080506",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.56,
+    "grainOpacity": 0.035
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "DUAL-REEL ROULETTE",
+      "hudMode": "pulse",
+      "hudStart": 118,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "BLACKOUT & RING",
+      "hudMode": "pulse",
+      "hudStart": 112,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "ZERO GUESTS",
+      "hudMode": "pulse",
+      "hudStart": 118,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "EMPTY BAIT",
+      "hudMode": "pulse",
+      "hudStart": 132,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "BREACH & VOTE",
+      "hudMode": "pulse",
+      "hudStart": 142,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

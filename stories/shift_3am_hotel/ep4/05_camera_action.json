@@ -1,0 +1,297 @@
+{
+  "beats": {
+    "ht_b01": {
+      "scene": "shift_roulette_spin",
+      "environment": {
+        "ref": "roulette_lab"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "phase": "job",
+        "target": "hotel_desk",
+        "headerText": "YOUR 3 A.M. SHIFT",
+        "lockText": "HOTEL FRONT DESK"
+      },
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    "ht_b02": {
+      "scene": "shift_roulette_spin",
+      "environment": {
+        "ref": "roulette_lab"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "phase": "event",
+        "target": "power_out",
+        "headerText": "WHAT GOES WRONG",
+        "lockText": "POWER OUT.",
+        "comboLabel": "HOTEL DESK \u00d7 POWER OUT"
+      },
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    },
+    "ht_b03": {
+      "scene": "shift_hotel_lobby_lit",
+      "environment": {
+        "ref": "hotel_lobby"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {}
+    },
+    "ht_b04": {
+      "scene": "shift_hotel_blackout",
+      "environment": {
+        "ref": "hotel_lobby"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {}
+    },
+    "ht_b05": {
+      "scene": "shift_hotel_pbx_call",
+      "environment": {
+        "ref": "hotel_desk"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 80,
+        "hudMidSwitch": {
+          "at": 0.35,
+          "hudCounters": [
+            {
+              "label": "POWER",
+              "value": "OUT",
+              "tone": "danger"
+            },
+            {
+              "label": "LINE 302",
+              "value": "OPEN",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PBX",
+            "value": "STATIC",
+            "tone": "warn"
+          }
+        }
+      }
+    },
+    "ht_b06": {
+      "scene": "shift_hotel_lobby_calm",
+      "environment": {
+        "ref": "hotel_lobby"
+      },
+      "cameraMove": "window_pan_reflection",
+      "actions": [],
+      "sceneProps": {}
+    },
+    "ht_b07": {
+      "scene": "shift_hotel_audit_screen",
+      "environment": {
+        "ref": "hotel_desk"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 76
+      }
+    },
+    "ht_b08": {
+      "scene": "shift_hotel_key_rack",
+      "environment": {
+        "ref": "hotel_desk"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 84,
+        "hudMidSwitch": {
+          "at": 0.44,
+          "hudCounters": [
+            {
+              "label": "RM 302",
+              "value": "ON HOOK",
+              "tone": "warn"
+            },
+            {
+              "label": "MASTER",
+              "value": "MISSING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KEY RACK",
+            "value": "MISSING",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "ht_b09": {
+      "scene": "shift_hotel_elevator_dial",
+      "environment": {
+        "ref": "hotel_elevator"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {}
+    },
+    "ht_b10": {
+      "scene": "shift_hotel_elevator_open",
+      "environment": {
+        "ref": "hotel_elevator"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "hudMidSwitch": {
+          "at": 0.36,
+          "hudCounters": [
+            {
+              "label": "MASTER",
+              "value": "MISSING",
+              "tone": "danger"
+            },
+            {
+              "label": "LIFT",
+              "value": "EMPTY",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CABIN",
+            "value": "EMPTY",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "ht_b11": {
+      "scene": "shift_hotel_pbx_office",
+      "environment": {
+        "ref": "hotel_desk"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 80,
+        "hudMidSwitch": {
+          "at": 0.34,
+          "hudCounters": [
+            {
+              "label": "LINE 302",
+              "value": "DROPPED",
+              "tone": "warn"
+            },
+            {
+              "label": "EXT 00",
+              "value": "OFFICE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "INTERCOM",
+            "value": "EXT 00",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "ht_b12": {
+      "scene": "shift_hotel_staff_door_closed",
+      "environment": {
+        "ref": "hotel_staff_door"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 80
+      }
+    },
+    "ht_b13": {
+      "scene": "shift_hotel_handle_turn",
+      "environment": {
+        "ref": "hotel_staff_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 76
+      }
+    },
+    "ht_b14a": {
+      "scene": "shift_hotel_staff_door_ajar",
+      "environment": {
+        "ref": "hotel_staff_door"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 80
+      },
+      "dreadHold": true
+    },
+    "ht_b14b": {
+      "scene": "shift_hotel_staff_door_open",
+      "environment": {
+        "ref": "hotel_staff_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "captionYOffset": 86
+      },
+      "dreadHold": true
+    },
+    "ht_b15": {
+      "scene": "shift_hotel_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "DO YOU SURVIVE YOUR SHIFT?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "door",
+            "title": "VAULT TO EXIT",
+            "riskLabel": "RISK:",
+            "badges": [
+              "DOORS JAMMED",
+              "MUST PRY OPEN"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "elevator",
+            "title": "DASH FOR LIFT",
+            "riskLabel": "RISK:",
+            "badges": [
+              "POWER FLICKERS",
+              "HE HAS THE KEY"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH \u00b7 SPIN NEXT SHIFT"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true
+    }
+  }
+}

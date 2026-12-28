@@ -1,0 +1,46 @@
+{
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, enthusiastic, urgent viral Shorts thriller narrator; punchy peaks, dynamic suspense, zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.78,
+        "style": 0.72,
+        "speed": 1.1
+      },
+      "appearance": null
+    },
+    {
+      "id": "intruder",
+      "name": "NIGHT PORTER",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Chillingly polite, calm, deadpan hushed voice echoing softly inside an open dark hotel staff doorway",
+      "elevenLabsSettings": {
+        "stability": 0.56,
+        "similarity_boost": 0.8,
+        "style": 0.18,
+        "speed": 0.89
+      },
+      "appearance": {
+        "skinTone": "#b5b9be",
+        "hairStyle": "short",
+        "hairColor": "#141418",
+        "outfitType": "coat",
+        "outfitColor": "#191c22",
+        "expression": "deadpan",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": false,
+        "irisHex": "#525866",
+        "stalkerLook": "uncanny"
+      }
+    }
+  ]
+}

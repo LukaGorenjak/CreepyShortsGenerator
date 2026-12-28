@@ -58,7 +58,7 @@
 
   const EVENT_CARDS = [
     { id: 'door_unlocks', key: 'evt_door_unlocks', label: 'DOOR UNLOCKS', sub: 'FROM OUTSIDE' },
-    { id: 'power_out', key: 'evt_power_out', label: 'POWER OUT', sub: 'ZERO BACKUP' },
+    { id: 'power_out', key: 'evt_power_out', label: 'POWER OUT', sub: 'DYING BACKUP' },
     { id: 'someone_inside', key: 'evt_someone_inside', label: 'SOMEONE INSIDE', sub: 'UNACCOUNTED FOR' },
     { id: 'radio_voice', key: 'evt_radio_voice', label: 'RADIO VOICE', sub: 'USES YOUR VOICE' },
   ].filter(c => !!images[c.key]);
@@ -270,35 +270,35 @@
     ctx.fillStyle = 'rgba(255,255,255,0.028)';
     for (let rx = 36; rx < W; rx += 120) ctx.fillRect(rx, 0, 12, H);
 
-    // Reflective dark-concrete floor perspective lines beneath bay
-    const floorGlow = ctx.createRadialGradient(540, 1280, 40, 540, 1460, 660);
+    // Reflective dark-concrete floor perspective lines beneath bay (aligned to true 50% center bayCenterX = 540)
+    const floorGlow = ctx.createRadialGradient(540, 1240, 40, 540, 1420, 660);
     floorGlow.addColorStop(0, 'rgba(185,28,28,0.20)');
     floorGlow.addColorStop(0.5, 'rgba(88,28,36,0.09)');
     floorGlow.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = floorGlow;
-    ctx.fillRect(0, 1120, W, 800);
+    ctx.fillRect(0, 1080, W, 840);
     ctx.strokeStyle = 'rgba(148,163,184,0.10)';
     ctx.lineWidth = 2;
     for (let k = -3; k <= 3; k++) {
       ctx.beginPath();
-      ctx.moveTo(540 + k * 118, 1084);
-      ctx.lineTo(540 + k * 295, H);
+      ctx.moveTo(540 + k * 110, 1020);
+      ctx.lineTo(540 + k * 275, H);
       ctx.stroke();
     }
-    drawDriftingMist(ctx, gt, 1340, 220, 0.09, '220,38,38');
+    drawDriftingMist(ctx, gt, 1300, 220, 0.09, '220,38,38');
 
-    // 2. Symmetrically centered casino roulette viewport (x: 60..1020, center 540; vertical y: 472..1028 cleanly above TikTok bottom/right UI!)
-    const safeLeft = 60;
-    const safeRight = 1020;
+    // 2. Symmetrically centered casino roulette viewport at TRUE 50% center strictly inside x: 192..888 (<=888 right rail, balanced 17.8% margins!)
+    const safeLeft = 192;
+    const safeRight = 888;
     const safeW = safeRight - safeLeft;
     const bayCenterX = 540;
-    const railTopY = 472;
-    const railBotY = 1028;
-    const cardW = 356;
-    const cardH = 508;
-    const gap = 24;
+    const railTopY = 434;
+    const railBotY = 954;
+    const cardW = 296;
+    const cardH = 472;
+    const gap = 18;
     const stride = cardW + gap;
-    const cardY = 496;
+    const cardY = 458;
 
     // Recessed dark casino bay housing backdrop
     ctx.fillStyle = '#07080d';
@@ -315,7 +315,7 @@
     ctx.fillRect(safeLeft, railTopY - 12, safeW, 5);
     ctx.fillRect(safeLeft, railBotY + 8, safeW, 5);
 
-    const lockP = 0.64;
+    const lockP = 0.54;
     const locked = p >= lockP;
     const u = clamp(p / lockP, 0, 1);
     const eased = 1 - Math.pow(1 - u, 1.9);
@@ -428,11 +428,14 @@
         ctx.shadowBlur = 0;
 
         if (card.sub) {
-          ctx.shadowColor = 'rgba(0,0,0,0.94)';
-          ctx.shadowBlur = 6;
-          ctx.fillStyle = isCenterLocked ? '#fef08a' : '#f1f5f9';
-          ctx.font = '900 25px Consolas, "Courier New", monospace';
-          ctx.fillText(card.sub, cx, cardY + 82, cardW - 28);
+          ctx.shadowColor = 'rgba(0,0,0,0.98)';
+          ctx.shadowBlur = 8;
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = 'rgba(2,4,10,0.95)';
+          ctx.fillStyle = isCenterLocked ? '#fde047' : '#fef3c7';
+          ctx.font = '900 28px Consolas, "Courier New", monospace';
+          ctx.strokeText(card.sub, cx, cardY + 84, cardW - 24);
+          ctx.fillText(card.sub, cx, cardY + 84, cardW - 24);
           ctx.shadowBlur = 0;
         }
         ctx.restore();
@@ -451,20 +454,20 @@
       ctx.restore();
     }
 
-    // Smooth symmetric 128px dark horizontal edge-fade masks inside safeLeft..safeRight
-    const leftEdge = ctx.createLinearGradient(safeLeft, 0, safeLeft + 128, 0);
+    // Smooth symmetric 96px dark horizontal edge-fade masks inside safeLeft..safeRight (x: 48..888)
+    const leftEdge = ctx.createLinearGradient(safeLeft, 0, safeLeft + 96, 0);
     leftEdge.addColorStop(0, 'rgba(7,8,13,0.98)');
     leftEdge.addColorStop(0.45, 'rgba(7,8,13,0.68)');
     leftEdge.addColorStop(1, 'rgba(7,8,13,0)');
     ctx.fillStyle = leftEdge;
-    ctx.fillRect(safeLeft, railTopY + 10, 128, railBotY - railTopY - 18);
+    ctx.fillRect(safeLeft, railTopY + 10, 96, railBotY - railTopY - 18);
 
-    const rightEdge = ctx.createLinearGradient(safeRight - 128, 0, safeRight, 0);
+    const rightEdge = ctx.createLinearGradient(safeRight - 96, 0, safeRight, 0);
     rightEdge.addColorStop(0, 'rgba(7,8,13,0)');
     rightEdge.addColorStop(0.55, 'rgba(7,8,13,0.68)');
     rightEdge.addColorStop(1, 'rgba(7,8,13,0.98)');
     ctx.fillStyle = rightEdge;
-    ctx.fillRect(safeRight - 128, railTopY + 10, 128, railBotY - railTopY - 18);
+    ctx.fillRect(safeRight - 96, railTopY + 10, 96, railBotY - railTopY - 18);
     ctx.restore();
 
     // Symmetric metallic left & right bezel walls framing the recessed casino window
@@ -532,35 +535,35 @@
       }
     }
 
-    // 6. Bold coral-red outlined headers + generously spaced combo pill & footer cleanly centered inside safe zone!
+    // 6. Bold coral-red outlined headers + generously spaced combo pill & footer cleanly centered at x=540 inside x: 192..888, y<=1168!
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
 
     const topText = sp.headerText || (phase === 'event' ? 'WHAT GOES WRONG' : 'YOUR 3 A.M. SHIFT');
-    ctx.font = '900 56px "Montserrat", "Poppins", "Arial Black", sans-serif';
-    ctx.lineWidth = 12;
+    ctx.font = '900 52px "Montserrat", "Poppins", "Arial Black", sans-serif';
+    ctx.lineWidth = 11;
     ctx.strokeStyle = '#030408';
-    ctx.strokeText(topText, bayCenterX, 412, 780);
+    ctx.strokeText(topText, bayCenterX, 372, 680);
     ctx.shadowColor = 'rgba(239,68,68,0.65)';
     ctx.shadowBlur = 18;
     ctx.fillStyle = '#ff4b4b';
-    ctx.fillText(topText, bayCenterX, 412, 780);
+    ctx.fillText(topText, bayCenterX, 372, 680);
     ctx.shadowBlur = 0;
 
     for (let pi = 0; pi < 2; pi++) {
       const px = bayCenterX + (pi === 0 ? -18 : 18);
       const on = (phase === 'job' && pi === 0) || phase === 'event';
       ctx.fillStyle = on ? '#ef4444' : 'rgba(148,163,184,0.35)';
-      ctx.beginPath(); ctx.arc(px, 449, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, 408, 6, 0, Math.PI * 2); ctx.fill();
     }
 
-    const botY = 1102;
+    const botY = 1014;
     if (!locked) {
       const statusTxt = p >= 0.36 ? 'LOCKING IN...' : 'SPINNING...';
       ctx.globalAlpha = 0.78 + 0.22 * Math.sin(gt * 18);
-      ctx.font = '900 44px Consolas, "Courier New", monospace';
+      ctx.font = '900 42px Consolas, "Courier New", monospace';
       ctx.lineWidth = 9;
       ctx.strokeStyle = '#030408';
       ctx.strokeText(statusTxt, bayCenterX, botY, 640);
@@ -574,37 +577,37 @@
       ctx.save();
       ctx.translate(bayCenterX, botY);
       ctx.scale(sc, sc);
-      ctx.font = '900 56px "Montserrat", "Poppins", "Arial Black", sans-serif';
-      ctx.lineWidth = 13;
+      ctx.font = '900 52px "Montserrat", "Poppins", "Arial Black", sans-serif';
+      ctx.lineWidth = 12;
       ctx.strokeStyle = '#030408';
-      ctx.strokeText(lockText, 0, 0, 680);
+      ctx.strokeText(lockText, 0, 0, 660);
       ctx.shadowColor = 'rgba(239,68,68,0.85)';
       ctx.shadowBlur = 22;
       ctx.fillStyle = '#ff4b4b';
-      ctx.fillText(lockText, 0, 0, 680);
+      ctx.fillText(lockText, 0, 0, 660);
       ctx.restore();
 
       if (phase === 'event' && sp.comboLabel) {
-        const cw = 680;
-        const pillY = 1164;
+        const cw = 640;
+        const pillY = 1064;
         ctx.fillStyle = 'rgba(6,9,17,0.94)';
         ctx.strokeStyle = '#facc15';
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.roundRect(bayCenterX - cw / 2, pillY, cw, 54, 27);
+        ctx.roundRect(bayCenterX - cw / 2, pillY, cw, 50, 25);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#fef08a';
-        ctx.font = '900 26px Consolas, "Courier New", monospace';
-        ctx.fillText(sp.comboLabel, bayCenterX, pillY + 28, cw - 36);
+        ctx.font = '900 25px Consolas, "Courier New", monospace';
+        ctx.fillText(sp.comboLabel, bayCenterX, pillY + 26, cw - 36);
       }
     }
 
-    // Unified crisp branded footer cleanly above TikTok bottom caption zone (y = 1266 = 65.9%)
+    // Unified crisp branded footer strictly inside universal safe zone (y = 1152 — 96px clear above y=1248!)
     const footerTxt = sp.footerText || '3 A.M. SHIFT ROULETTE · @BEHINDTHELATCH';
-    ctx.fillStyle = 'rgba(226,232,240,0.82)';
-    ctx.font = '800 26px Consolas, "Courier New", monospace';
-    ctx.fillText(footerTxt, bayCenterX, 1266, 760);
+    ctx.fillStyle = 'rgba(241,245,249,0.88)';
+    ctx.font = '800 24px Consolas, "Courier New", monospace';
+    ctx.fillText(footerTxt, bayCenterX, 1152, 660);
     ctx.restore();
   }
 
@@ -2484,6 +2487,1224 @@
     drawDarkVignette(ctx, 0.58, true);
   }
 
+  // --------------------------------------------------------------------------
+  // 7. EPISODE 4 — HOTEL FRONT DESK × POWER OUT (v8.2 R3 FINAL CRITIC POLISH)
+  // --------------------------------------------------------------------------
+  let _macroScratch = null;
+  function getMacroScratch() {
+    if (!_macroScratch) {
+      _macroScratch = document.createElement('canvas');
+      _macroScratch.width = W;
+      _macroScratch.height = H;
+    }
+    return _macroScratch;
+  }
+
+  function drawInsetMacroPlate(ctx, imgKey, opts) {
+    const o = opts || {};
+    const img = images[imgKey];
+    const scale = o.scale ?? 0.70;
+    const cx = o.cx ?? 540;
+    const cy = o.cy ?? 780;
+    const rot = o.rotateRad ?? 0;
+    const shakeX = o.shakeX ?? 0;
+    const shakeY = o.shakeY ?? 0;
+    const bright = o.brightness ?? 1.06;
+    const ctr = o.contrast ?? 1.15;
+    const deskTint = o.deskTint || null;
+
+    // 1. Continuous full-bleed dark mahogany reception desk / wood wall surround (ZERO hard crop seam, ZERO flat pitch-black void!)
+    drawCoverPlate(ctx, imgKey, {
+      zoom: 1.48,
+      focusX: 0.50,
+      focusY: 0.52,
+      brightness: o.bgBrightness ?? 0.32,
+      contrast: 1.08,
+      saturate: 0.85,
+    });
+    const bgWood = ctx.createLinearGradient(0, 0, 0, H);
+    bgWood.addColorStop(0, 'rgba(18,7,6,0.52)');
+    bgWood.addColorStop(0.55, 'rgba(24,10,8,0.34)');
+    bgWood.addColorStop(1, 'rgba(14,5,5,0.68)');
+    ctx.fillStyle = bgWood;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle full-bleed mahogany wood-grain sheen reaching softly into the lower frame so the desk feels grounded top-to-bottom
+    if (deskTint) {
+      const dg = ctx.createRadialGradient(cx, cy + 280, 40, cx, cy + 360, 740);
+      dg.addColorStop(0, deskTint);
+      dg.addColorStop(0.65, 'rgba(42,14,10,0.14)');
+      dg.addColorStop(1, 'rgba(8,3,3,0)');
+      ctx.fillStyle = dg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    const drawW = W * scale;
+    const drawH = H * scale;
+    const dx = cx - drawW * 0.5 + shakeX;
+    const dy = cy - drawH * 0.5 + shakeY;
+
+    // 2. Draw crisp foreground prop through a smooth wide elliptical feathered alpha mask well inside image bounds (0% hard corner!)
+    if (img && img.complete && img.naturalWidth) {
+      const sc = getMacroScratch();
+      const sctx = sc.getContext('2d');
+      sctx.clearRect(0, 0, W, H);
+      sctx.save();
+      if (rot) {
+        sctx.translate(cx, cy);
+        sctx.rotate(rot);
+        sctx.translate(-cx, -cy);
+      }
+      sctx.filter = `brightness(${bright}) contrast(${ctr})`;
+      sctx.drawImage(img, dx, dy, drawW, drawH);
+      sctx.filter = 'none';
+
+      // Elliptical radial destination-in mask strictly inside [dx..dx+drawW, dy..dy+drawH] so edges dissolve seamlessly to 0 alpha!
+      sctx.globalCompositeOperation = 'destination-in';
+      const rx = drawW * (o.maskRx ?? 0.48);
+      const ry = drawH * (o.maskRy ?? 0.44);
+      const my = dy + drawH * (o.maskCy ?? 0.50);
+      sctx.save();
+      sctx.translate(cx + shakeX, my);
+      sctx.scale(1, ry / Math.max(1, rx));
+      const mg = sctx.createRadialGradient(0, 0, rx * 0.56, 0, 0, rx);
+      mg.addColorStop(0, 'rgba(255,255,255,1)');
+      mg.addColorStop(0.72, 'rgba(255,255,255,0.92)');
+      mg.addColorStop(0.92, 'rgba(255,255,255,0.28)');
+      mg.addColorStop(1, 'rgba(255,255,255,0)');
+      sctx.fillStyle = mg;
+      sctx.beginPath();
+      sctx.arc(0, 0, rx, 0, Math.PI * 2);
+      sctx.fill();
+      sctx.restore();
+      sctx.restore();
+
+      ctx.drawImage(sc, 0, 0);
+    }
+
+    return {
+      toCanvas: (u, v) => ({ x: dx + u * drawW, y: dy + v * drawH }),
+      drawW, drawH, dx, dy, cx, cy, rot,
+    };
+  }
+
+  function drawHotelLobbyLit(ctx, beat, p, gt) {
+    // Unmistakably WARM, LIT 3 A.M. hotel lobby (POWER ONLINE) + subtle unlit EXIT housing pre-seeded above street doors!
+    const proj = drawCoverPlate(ctx, 'hotel_lobby_lit', {
+      zoom: lerp(1.02, 1.06, p),
+      focusX: 0.50,
+      focusY: 0.50,
+      panX: Math.sin(gt * 0.55) * 3,
+      brightness: 1.24,
+      contrast: 1.08,
+      saturate: 1.10,
+    });
+
+    const warmWash = ctx.createRadialGradient(W * 0.42, H * 0.42, 60, W * 0.48, H * 0.48, 860);
+    warmWash.addColorStop(0, 'rgba(254,215,120,0.22)');
+    warmWash.addColorStop(0.55, 'rgba(217,140,42,0.12)');
+    warmWash.addColorStop(1, 'rgba(24,14,6,0.18)');
+    ctx.fillStyle = warmWash;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle dark unlit EXIT sign housing already mounted above street doors so it illuminates naturally at Beat 4 blackout!
+    const exPt = proj.toCanvas(0.815, 0.352);
+    const exW = proj.drawW * 0.155;
+    const exH = proj.drawH * 0.024;
+    ctx.save();
+    ctx.fillStyle = 'rgba(24,14,12,0.88)';
+    ctx.strokeStyle = 'rgba(110,72,56,0.55)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(exPt.x - exW * 0.5, exPt.y - exH * 0.5, exW, exH, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(148,54,48,0.58)';
+    ctx.font = `900 ${Math.max(18, Math.round(exH * 0.72))}px "Montserrat", "Arial Black", sans-serif`;
+    ctx.fillText('E X I T', exPt.x, exPt.y + 1, exW * 0.88);
+    ctx.restore();
+
+    const lampPt = proj.toCanvas(0.21, 0.64);
+    const breath = 0.90 + 0.10 * Math.sin(gt * 3.1);
+    const lg = ctx.createRadialGradient(lampPt.x, lampPt.y, 16, lampPt.x, lampPt.y, 380);
+    lg.addColorStop(0, `rgba(254,226,120,${(0.28 * breath).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(251,191,36,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    const rTL = proj.toCanvas(0.66, 0.35);
+    const rBR = proj.toCanvas(0.99, 0.55);
+    ctx.beginPath();
+    ctx.rect(rTL.x, rTL.y, rBR.x - rTL.x, rBR.y - rTL.y);
+    ctx.clip();
+    drawGlassRainStreaks(ctx, gt, 22, 0.18);
+    ctx.restore();
+
+    drawDarkVignette(ctx, 0.48, false);
+    drawCaptionScrim(ctx, 0.40);
+  }
+
+  function drawHotelBlackout(ctx, beat, p, gt) {
+    // Live breaker slam: lit lobby flickers -> plunges into readable red-emergency blackout (lobby desk, bell & chairs still softly rim-lit!)
+    const isLit = (p < 0.09) || (p >= 0.12 && p < 0.145);
+    const snapJolt = (p >= 0.145 && p < 0.32) ? (1 - (p - 0.145) / 0.175) : 0;
+
+    const proj = drawCoverPlate(ctx, isLit ? 'hotel_lobby_lit' : 'hotel_lobby_blackout', {
+      zoom: lerp(1.03, 1.08, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.50,
+      shakeX: Math.sin(gt * 62) * 9.0 * snapJolt,
+      shakeY: Math.cos(gt * 52) * 5.0 * snapJolt,
+      brightness: isLit ? 1.18 : 0.78,
+      contrast: isLit ? 1.10 : 1.24,
+      saturate: isLit ? 1.06 : 1.10,
+    });
+
+    if (!isLit) {
+      // Restrained dark crimson emergency veil (keeps front desk edge, brass bell & armchairs clearly legible on mobile!)
+      ctx.fillStyle = 'rgba(12,2,4,0.24)';
+      ctx.fillRect(0, 0, W, H);
+
+      // Illuminating architectural red EXIT sign above glass doors
+      const exPt = proj.toCanvas(0.815, 0.352);
+      const exW = proj.drawW * 0.155;
+      const exH = proj.drawH * 0.024;
+      const pulse = 0.86 + 0.14 * Math.sin(gt * 6.0);
+
+      const exHalo = ctx.createRadialGradient(exPt.x, exPt.y, 12, exPt.x - 40, exPt.y + 80, 460);
+      exHalo.addColorStop(0, `rgba(239,68,68,${(0.46 * pulse).toFixed(3)})`);
+      exHalo.addColorStop(0.45, `rgba(185,28,28,${(0.22 * pulse).toFixed(3)})`);
+      exHalo.addColorStop(1, 'rgba(127,29,29,0)');
+      ctx.fillStyle = exHalo;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(28,4,6,0.96)';
+      ctx.strokeStyle = 'rgba(239,68,68,0.88)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(exPt.x - exW * 0.5, exPt.y - exH * 0.5, exW, exH, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ff3b3b';
+      ctx.shadowColor = 'rgba(239,68,68,0.95)';
+      ctx.shadowBlur = 14;
+      ctx.font = `900 ${Math.max(18, Math.round(exH * 0.72))}px "Montserrat", "Arial Black", sans-serif`;
+      ctx.fillText('E X I T', exPt.x, exPt.y + 1, exW * 0.88);
+      ctx.restore();
+
+      // Crimson emergency bounce catching the foreground mahogany reception desk & tarnished brass call bell!
+      const deskRim = proj.toCanvas(0.32, 0.72);
+      const drG = ctx.createRadialGradient(deskRim.x, deskRim.y, 18, deskRim.x + 60, deskRim.y, 440);
+      drG.addColorStop(0, `rgba(220,48,48,${(0.20 * pulse).toFixed(3)})`);
+      drG.addColorStop(0.55, `rgba(153,27,27,${(0.10 * pulse).toFixed(3)})`);
+      drG.addColorStop(1, 'rgba(127,29,29,0)');
+      ctx.fillStyle = drG;
+      ctx.fillRect(0, 0, W, H);
+
+      const hallPt = proj.toCanvas(0.52, 0.43);
+      const rg = ctx.createRadialGradient(hallPt.x, hallPt.y, 14, hallPt.x, hallPt.y, 420);
+      rg.addColorStop(0, `rgba(220,38,38,${(0.34 * pulse + 0.14 * snapJolt).toFixed(3)})`);
+      rg.addColorStop(0.55, `rgba(127,29,29,${(0.16 * pulse).toFixed(3)})`);
+      rg.addColorStop(1, 'rgba(127,29,29,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    drawDarkVignette(ctx, isLit ? 0.48 : 0.60, !isLit);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawHotelPbxCore(ctx, p, gt, isBackOffice) {
+    // Strictly framed inside y=474..1076px (ZERO top HUD collision with phone/cord AND ZERO caption collision with chin/LED!)
+    // Expanded bright recessed LCD viewport with +50% bigger mobile-legible text + live ticking clock + pickup state transition!
+    const switched = isBackOffice && p >= 0.34;
+    const pickedUp = !isBackOffice && p >= 0.35;
+    const snapJolt = switched && p < 0.52 ? (1 - (p - 0.34) / 0.18) : 0;
+    const pickupJolt = pickedUp && p < 0.45 ? (1 - (p - 0.35) / 0.10) : 0;
+
+    const proj = drawInsetMacroPlate(ctx, 'hotel_pbx_phone', {
+      scale: isBackOffice ? lerp(0.54, 0.56, easeOutCubic(p)) : lerp(0.53, 0.55, easeOutCubic(p)),
+      cx: 540,
+      cy: 836,
+      rotateRad: isBackOffice ? -0.014 : 0,
+      shakeX: Math.sin(gt * 68) * (5.5 * snapJolt + 2.5 * pickupJolt),
+      shakeY: Math.cos(gt * 56) * (3.0 * snapJolt + 2.0 * pickupJolt),
+      brightness: 1.10 + snapJolt * 0.08,
+      contrast: 1.15,
+      bgBrightness: 0.38,
+      deskTint: switched ? 'rgba(135,24,24,0.24)' : 'rgba(96,52,20,0.20)',
+      maskRx: 0.46,
+      maskRy: 0.42,
+      maskCy: 0.49,
+    });
+
+    ctx.save();
+    if (proj.rot) {
+      ctx.translate(proj.cx, proj.cy);
+      ctx.rotate(proj.rot);
+      ctx.translate(-proj.cx, -proj.cy);
+    }
+
+    // Expanded recessed matte-black PBX display viewport for huge effortless mobile readability (u:[0.305..0.855], v:[0.315..0.575])
+    const pTL = proj.toCanvas(0.305, 0.315);
+    const pBR = proj.toCanvas(0.855, 0.575);
+    const rx = pTL.x;
+    const ry = pTL.y;
+    const rw = Math.max(160, pBR.x - pTL.x);
+    const rh = Math.max(120, pBR.y - pTL.y);
+    const cx = rx + rw * 0.5;
+
+    ctx.save();
+    // Subtle physical recessed bezel lip around enlarged LCD screen
+    ctx.fillStyle = '#07080a';
+    ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(rx - 5, ry - 5, rw + 10, rh + 10, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, rw, rh, 6);
+    ctx.clip();
+
+    const lcdBg = ctx.createRadialGradient(cx, ry + rh * 0.45, 16, cx, ry + rh * 0.5, rw * 0.78);
+    if (switched) {
+      lcdBg.addColorStop(0, 'rgba(138,14,22,0.97)');
+      lcdBg.addColorStop(1, 'rgba(24,3,7,0.99)');
+    } else if (isBackOffice) {
+      lcdBg.addColorStop(0, 'rgba(42,28,18,0.97)');
+      lcdBg.addColorStop(1, 'rgba(10,8,8,0.99)');
+    } else {
+      lcdBg.addColorStop(0, 'rgba(98,60,12,0.96)');
+      lcdBg.addColorStop(1, 'rgba(22,14,4,0.99)');
+    }
+    ctx.fillStyle = lcdBg;
+    ctx.fillRect(rx, ry, rw, rh);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    if (switched) {
+      // Beat 11 (p >= 0.34): Blazing red Back Office intercom — HUGE mobile-legible text!
+      const flashOn = Math.sin(gt * 18) > -0.35;
+      ctx.fillStyle = flashOn ? '#dc2626' : '#991b1b';
+      ctx.fillRect(rx, ry, rw, rh * 0.24);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 ${Math.max(20, Math.round(rw * 0.068))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('● EXT 00 · INTERCOM', cx, ry + rh * 0.125, rw * 0.92);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(239,68,68,0.9)';
+      ctx.shadowBlur = 14;
+      ctx.font = `900 ${Math.max(34, Math.round(rw * 0.132))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('BACK OFFICE', cx, ry + rh * 0.47, rw * 0.92);
+      ctx.shadowBlur = 0;
+
+      // Bold high-contrast amber-coral secondary line (zero contradiction with still-closed staff door in Beat 12!)
+      ctx.fillStyle = '#fde047';
+      ctx.font = `900 ${Math.max(26, Math.round(rw * 0.088))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('INTERCOM · LIVE', cx, ry + rh * 0.72, rw * 0.92);
+
+      ctx.fillStyle = '#fecaca';
+      ctx.font = `800 ${Math.max(18, Math.round(rw * 0.060))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('LINE 302: DROPPED', cx, ry + rh * 0.90, rw * 0.90);
+    } else if (isBackOffice) {
+      // Beat 11 (p < 0.34): Line 302 drops cleanly BEFORE HUD or screen spoils Back Office!
+      ctx.fillStyle = 'rgba(148,163,184,0.28)';
+      ctx.fillRect(rx, ry, rw, rh * 0.24);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = `900 ${Math.max(20, Math.round(rw * 0.068))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('CRESTVIEW PBX', cx, ry + rh * 0.125, rw * 0.90);
+
+      ctx.fillStyle = '#fdba74';
+      ctx.font = `900 ${Math.max(34, Math.round(rw * 0.132))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('LINE 302', cx, ry + rh * 0.48, rw * 0.90);
+
+      ctx.fillStyle = '#fca5a5';
+      ctx.font = `900 ${Math.max(24, Math.round(rw * 0.084))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('CALL DROPPED', cx, ry + rh * 0.76, rw * 0.90);
+    } else {
+      // Beat 5: Live state switch (p < 0.35 INCOMING CALL/RINGING -> p >= 0.35 CONNECTED · 302 / LINE 302 · STATIC) + live ticking clock!
+      const ringPulse = pickedUp ? 1.0 : ((Math.sin(gt * 14) > 0) ? 1.0 : 0.72);
+      ctx.fillStyle = pickedUp ? '#d97706' : `rgba(245,158,11,${(0.95 * ringPulse).toFixed(3)})`;
+      ctx.fillRect(rx, ry, rw, rh * 0.24);
+      ctx.fillStyle = '#090602';
+      ctx.font = `900 ${Math.max(20, Math.round(rw * 0.068))}px Consolas, "Courier New", monospace`;
+      ctx.fillText(pickedUp ? '● CONNECTED · 302' : '● INCOMING CALL', cx, ry + rh * 0.125, rw * 0.92);
+
+      ctx.fillStyle = '#fef08a';
+      ctx.shadowColor = 'rgba(245,158,11,0.8)';
+      ctx.shadowBlur = 14;
+      ctx.font = `900 ${Math.max(36, Math.round(rw * 0.142))}px Consolas, "Courier New", monospace`;
+      ctx.fillText('ROOM 302', cx, ry + rh * 0.47, rw * 0.92);
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = `900 ${Math.max(24, Math.round(rw * 0.082))}px Consolas, "Courier New", monospace`;
+      ctx.fillText(pickedUp ? 'LINE 302 · STATIC' : 'LINE 302 · RINGING', cx, ry + rh * 0.72, rw * 0.92);
+
+      // Live advancing seconds counter (03:00:14 -> 15 -> 16)!
+      const liveSec = 14 + Math.min(2, Math.floor(p * 2.8));
+      ctx.fillStyle = '#fed7aa';
+      ctx.font = `900 ${Math.max(19, Math.round(rw * 0.064))}px Consolas, "Courier New", monospace`;
+      ctx.fillText(`03:00:${String(liveSec).padStart(2, '0')} · AUX LINE`, cx, ry + rh * 0.90, rw * 0.90);
+    }
+
+    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    for (let sy = ry; sy < ry + rh; sy += 4) ctx.fillRect(rx, sy, rw, 1);
+
+    const sheen = ctx.createLinearGradient(rx, ry, rx + rw * 0.85, ry + rh * 0.8);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.12)');
+    sheen.addColorStop(0.32, 'rgba(255,255,255,0.03)');
+    sheen.addColorStop(1, 'rgba(254,240,138,0.05)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(rx, ry, rw, rh);
+
+    ctx.strokeStyle = 'rgba(0,0,0,0.84)';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(rx, ry, rw, rh);
+    ctx.restore();
+
+    // Physical circular glass LED domes (u=0.494 LINE 302, u=0.669 EXT 00) + TWO wide mobile-readable backlit keys DIRECTLY above each dome!
+    const ledL = proj.toCanvas(0.494, 0.662);
+    const ledR = proj.toCanvas(0.669, 0.662);
+    const keyRowY = proj.toCanvas(0.50, 0.600).y;
+    const ledGap = Math.max(88, ledR.x - ledL.x);
+    const kw = Math.min(118, ledGap - 8);
+    const kh = 30;
+    const statusKeys = [
+      { label: 'LINE 302', cx: ledL.x, active: !isBackOffice, danger: false },
+      { label: 'EXT 00', cx: ledR.x, active: switched, danger: true },
+    ];
+    statusKeys.forEach((sk) => {
+      const kx = sk.cx - kw * 0.5;
+      const ky = keyRowY;
+      ctx.fillStyle = sk.active ? (sk.danger ? 'rgba(68,10,14,0.96)' : 'rgba(56,34,6,0.96)') : 'rgba(14,16,20,0.92)';
+      ctx.strokeStyle = sk.active ? (sk.danger ? '#ef4444' : '#f59e0b') : 'rgba(148,163,184,0.28)';
+      ctx.lineWidth = sk.active ? 2.5 : 1.4;
+      ctx.beginPath();
+      ctx.roundRect(kx, ky, kw, kh, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = sk.active ? (sk.danger ? '#fecaca' : '#fef08a') : 'rgba(148,163,184,0.58)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 17px Consolas, "Courier New", monospace';
+      ctx.fillText(sk.label, sk.cx, ky + kh * 0.52, kw - 10);
+    });
+
+    if (!isBackOffice) {
+      const aPulse = pickedUp ? 0.92 : (0.65 + 0.35 * Math.sin(gt * 14));
+      const lg = ctx.createRadialGradient(ledL.x, ledL.y, 3, ledL.x, ledL.y, 52);
+      lg.addColorStop(0, `rgba(255,255,255,${(0.95 * aPulse).toFixed(3)})`);
+      lg.addColorStop(0.25, `rgba(245,158,11,${(0.90 * aPulse).toFixed(3)})`);
+      lg.addColorStop(1, 'rgba(245,158,11,0)');
+      ctx.fillStyle = lg;
+      ctx.fillRect(ledL.x - 56, ledL.y - 56, 112, 112);
+    } else if (switched) {
+      const rPulse = 0.78 + 0.22 * Math.sin(gt * 18);
+      const rg = ctx.createRadialGradient(ledR.x, ledR.y, 3, ledR.x, ledR.y, 68 + snapJolt * 22);
+      rg.addColorStop(0, 'rgba(255,255,255,0.96)');
+      rg.addColorStop(0.24, `rgba(239,68,68,${(0.94 * rPulse).toFixed(3)})`);
+      rg.addColorStop(0.55, `rgba(220,38,38,${(0.36 * rPulse).toFixed(3)})`);
+      rg.addColorStop(1, 'rgba(220,38,38,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(ledR.x - 96, ledR.y - 96, 192, 192);
+    }
+    ctx.restore();
+
+    if (switched) {
+      const topRed = ctx.createLinearGradient(0, 0, 0, H * 0.45);
+      topRed.addColorStop(0, `rgba(185,28,28,${(0.24 + 0.14 * snapJolt).toFixed(3)})`);
+      topRed.addColorStop(1, 'rgba(185,28,28,0)');
+      ctx.fillStyle = topRed;
+      ctx.fillRect(0, 0, W, H * 0.45);
+    }
+
+    drawDarkVignette(ctx, 0.44, switched);
+    drawCaptionScrim(ctx, 0.24);
+  }
+
+  function drawHotelPbxCall(ctx, beat, p, gt) {
+    drawHotelPbxCore(ctx, p, gt, false);
+  }
+
+  function drawHotelPbxOffice(ctx, beat, p, gt) {
+    drawHotelPbxCore(ctx, p, gt, true);
+  }
+
+  function drawHotelLobbyCalm(ctx, beat, p, gt) {
+    // Distinct Beat 6 angle: looking past empty dark armchairs straight at the dead automatic glass street exit doors!
+    const proj = drawCoverPlate(ctx, 'hotel_exit_doors_dark', {
+      zoom: lerp(1.03, 1.08, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.42,
+      panX: Math.sin(gt * 0.5) * 3,
+      brightness: 0.96,
+      contrast: 1.18,
+    });
+
+    const eTL = proj.toCanvas(0.335, 0.258);
+    const eBR = proj.toCanvas(0.665, 0.292);
+    const ew = eBR.x - eTL.x;
+    const eh = eBR.y - eTL.y;
+    const ecx = eTL.x + ew * 0.5;
+    const ecy = eTL.y + eh * 0.52;
+    const ePulse = 0.88 + 0.12 * Math.sin(gt * 5.2);
+
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = `rgba(255,240,240,${(0.95 * ePulse).toFixed(3)})`;
+    ctx.shadowColor = 'rgba(255,60,60,0.95)';
+    ctx.shadowBlur = 16;
+    ctx.font = `900 ${Math.max(24, Math.round(eh * 0.72))}px "Montserrat", "Arial Black", sans-serif`;
+    ctx.fillText('E  X  I  T', ecx, ecy, ew * 0.82);
+    ctx.restore();
+
+    ctx.save();
+    const gTL = proj.toCanvas(0.27, 0.35);
+    const gBR = proj.toCanvas(0.73, 0.61);
+    ctx.beginPath();
+    ctx.rect(gTL.x, gTL.y, gBR.x - gTL.x, gBR.y - gTL.y);
+    ctx.clip();
+    drawGlassRainStreaks(ctx, gt, 36, 0.24);
+    ctx.restore();
+
+    // Subtle dark-red dead mag-lock sensor indicator above double glass doors so "Front doors killed." reads visually!
+    const sens = proj.toCanvas(0.50, 0.338);
+    ctx.save();
+    ctx.fillStyle = 'rgba(12,10,12,0.92)';
+    ctx.strokeStyle = 'rgba(148,163,184,0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(sens.x - 36, sens.y - 9, 72, 18, 4);
+    ctx.fill();
+    ctx.stroke();
+    const deadBlink = Math.sin(gt * 4.5) > 0.2 ? 0.85 : 0.30;
+    ctx.fillStyle = `rgba(239,68,68,${deadBlink.toFixed(2)})`;
+    ctx.shadowColor = 'rgba(239,68,68,0.85)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.arc(sens.x, sens.y, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    drawDarkVignette(ctx, 0.58, true);
+    drawCaptionScrim(ctx, 0.40);
+  }
+
+  function drawHotelAuditScreen(ctx, beat, p, gt) {
+    // Grounded PMS desktop monitor centered at true 50% (cx=540, screen x: 224..856 <= 888) with seamless mahogany desk surround!
+    const proj = drawInsetMacroPlate(ctx, 'hotel_audit_screen', {
+      scale: lerp(0.66, 0.68, easeOutCubic(p)),
+      cx: 540,
+      cy: 768,
+      brightness: 1.12,
+      contrast: 1.14,
+      bgBrightness: 0.34,
+      deskTint: 'rgba(72,26,20,0.18)',
+      maskRx: 0.48,
+      maskRy: 0.46,
+      maskCy: 0.55,
+    });
+
+    // Subtle rim-lit monitor stand highlight + grounded contact shadow + monitor screen bounce light onto real reception desk!
+    const standTop = proj.toCanvas(0.50, 0.695);
+    const standBase = proj.toCanvas(0.50, 0.775);
+    const deskL = proj.toCanvas(0.14, 0.805);
+    const deskR = proj.toCanvas(0.86, 0.805);
+
+    ctx.save();
+    // Soft blue-crimson screen glow bouncing onto the mahogany reception desk surface in front of the monitor base
+    const bounceG = ctx.createRadialGradient(standBase.x, standBase.y + 38, 18, standBase.x, standBase.y + 42, 300);
+    bounceG.addColorStop(0, 'rgba(248,113,113,0.22)');
+    bounceG.addColorStop(0.5, 'rgba(148,163,184,0.12)');
+    bounceG.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = bounceG;
+    ctx.fillRect(deskL.x - 40, standBase.y - 12, (deskR.x - deskL.x) + 80, 140);
+
+    // Crisp dark grounded contact shadow right under the flat monitor stand base
+    ctx.fillStyle = 'rgba(0,0,0,0.82)';
+    ctx.beginPath();
+    ctx.ellipse(standBase.x, standBase.y + 12, proj.drawW * 0.16, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle specular metallic rim highlight tracing the real monitor stand neck & flat rectangular base
+    ctx.strokeStyle = 'rgba(203,213,225,0.34)';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(standTop.x - 24, standTop.y);
+    ctx.lineTo(standTop.x - 24, standBase.y);
+    ctx.moveTo(standTop.x + 24, standTop.y);
+    ctx.lineTo(standTop.x + 24, standBase.y);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(30,36,44,0.86)';
+    ctx.strokeStyle = 'rgba(203,213,225,0.32)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(standBase.x - proj.drawW * 0.135, standBase.y - 6, proj.drawW * 0.27, 16, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Exact matte-black LCD monitor interior: u:[0.118..0.880], v:[0.322..0.654]
+    const pTL = proj.toCanvas(0.118, 0.322);
+    const pBR = proj.toCanvas(0.880, 0.654);
+    const rx = pTL.x;
+    const ry = pTL.y;
+    const rw = Math.max(200, pBR.x - pTL.x);
+    const rh = Math.max(150, pBR.y - pTL.y);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, rw, rh, 6);
+    ctx.clip();
+
+    const bg = ctx.createRadialGradient(rx + rw * 0.5, ry + rh * 0.42, 24, rx + rw * 0.5, ry + rh * 0.5, rw * 0.72);
+    bg.addColorStop(0, 'rgba(13,22,34,0.97)');
+    bg.addColorStop(1, 'rgba(4,8,14,0.99)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(rx, ry, rw, rh);
+
+    const padX = rw * 0.045;
+    const topY = ry + rh * 0.105;
+    ctx.fillStyle = 'rgba(30,41,59,0.94)';
+    ctx.fillRect(rx + padX * 0.5, topY - rh * 0.058, rw - padX, rh * 0.12);
+
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = `900 ${Math.max(16, Math.round(rw * 0.036))}px Consolas, "Courier New", monospace`;
+    ctx.fillText('CRESTVIEW PMS · AUDIT', rx + padX, topY, rw * 0.58);
+
+    const battBlink = Math.sin(gt * 8) > -0.2 ? '#fbbf24' : '#d97706';
+    ctx.textAlign = 'right';
+    ctx.fillStyle = battBlink;
+    ctx.font = `900 ${Math.max(16, Math.round(rw * 0.036))}px Consolas, "Courier New", monospace`;
+    ctx.fillText('UPS BATT 14%', rx + rw - padX, topY, rw * 0.34);
+
+    // Chilling occupancy hero box with bumped +25% secondary text legibility
+    const occY = ry + rh * 0.31;
+    ctx.fillStyle = 'rgba(127,29,29,0.34)';
+    ctx.strokeStyle = 'rgba(239,68,68,0.78)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(rx + padX, occY - rh * 0.10, rw - padX * 2, rh * 0.20, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#fecaca';
+    ctx.font = `900 ${Math.max(16, Math.round(rw * 0.034))}px Consolas, "Courier New", monospace`;
+    ctx.fillText('ACTIVE GUESTS', rx + padX * 1.35, occY - rh * 0.034, rw * 0.44);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `800 ${Math.max(14, Math.round(rw * 0.030))}px Consolas, "Courier New", monospace`;
+    ctx.fillText('FLOORS 1–3 VERIFIED', rx + padX * 1.35, occY + rh * 0.042, rw * 0.48);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ff6b72';
+    ctx.shadowColor = 'rgba(239,68,68,0.82)';
+    ctx.shadowBlur = 12;
+    ctx.font = `900 ${Math.max(26, Math.round(rw * 0.068))}px Consolas, "Courier New", monospace`;
+    ctx.fillText('0 / 48 ROOMS', rx + rw - padX * 1.35, occY + rh * 0.005, rw * 0.46);
+    ctx.shadowBlur = 0;
+
+    // Room ledger rows (+25% larger crisp mobile-readable text!)
+    const revealP = clamp((p - 0.14) / 0.34, 0, 1);
+    const rows = [
+      { rm: 'RM 301', status: 'VACANT', time: '--:--', hot: false },
+      { rm: 'RM 302', status: 'CHECKED OUT', time: '21:14', hot: true },
+      { rm: 'RM 303', status: 'VACANT', time: '--:--', hot: false },
+    ];
+    const rowFs = Math.max(19, Math.round(rw * 0.043));
+    rows.forEach((r, idx) => {
+      const yRow = ry + rh * (0.55 + idx * 0.145);
+      if (r.hot) {
+        const wFill = (rw - padX * 2) * easeOutCubic(Math.max(0.28, revealP));
+        ctx.fillStyle = `rgba(220,38,38,${(0.30 + 0.14 * revealP).toFixed(3)})`;
+        ctx.fillRect(rx + padX, yRow - rh * 0.060, wFill, rh * 0.120);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(rx + padX, yRow - rh * 0.060, 6, rh * 0.120);
+      }
+      ctx.textAlign = 'left';
+      ctx.font = `${r.hot ? '900' : '800'} ${rowFs}px Consolas, "Courier New", monospace`;
+      ctx.fillStyle = r.hot ? '#ffffff' : 'rgba(203,213,225,0.78)';
+      ctx.fillText(`${r.rm}  ${r.status}`, rx + padX * 1.35, yRow, rw * 0.64);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = r.hot ? '#fde047' : 'rgba(148,163,184,0.72)';
+      ctx.fillText(r.time, rx + rw - padX * 1.3, yRow, rw * 0.24);
+    });
+
+    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    for (let sy = ry; sy < ry + rh; sy += 4) ctx.fillRect(rx, sy, rw, 1);
+
+    const sheen = ctx.createLinearGradient(rx, ry, rx + rw * 0.75, ry + rh * 0.8);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.10)');
+    sheen.addColorStop(0.32, 'rgba(255,255,255,0.02)');
+    sheen.addColorStop(1, 'rgba(239,68,68,0.05)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(rx, ry, rw, rh);
+
+    ctx.strokeStyle = 'rgba(0,0,0,0.82)';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(rx, ry, rw, rh);
+    ctx.restore();
+
+    drawDarkVignette(ctx, 0.52, false);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawHotelKeyRack(ctx, beat, p, gt) {
+    // Centered cleanly at true 50% (cx=540, cy=832, scale=0.63..0.65): plaques x: 228..852 <= 888, clean breathing room above caption!
+    const dreadJolt = Math.max(0, 1 - p / 0.16);
+    const proj = drawInsetMacroPlate(ctx, 'hotel_key_rack', {
+      scale: lerp(0.63, 0.65, easeOutCubic(p)),
+      cx: 540,
+      cy: 832,
+      shakeX: Math.sin(gt * 58) * 4.5 * dreadJolt,
+      shakeY: Math.cos(gt * 46) * 2.2 * dreadJolt,
+      brightness: 1.12,
+      contrast: 1.15,
+      bgBrightness: 0.36,
+      deskTint: 'rgba(92,38,18,0.18)',
+      maskRx: 0.48,
+      maskRy: 0.45,
+      maskCy: 0.50,
+    });
+
+    const drawBrassPlaque = (u0, u1, v0, v1, label, isDanger) => {
+      const tl = proj.toCanvas(u0, v0);
+      const br = proj.toCanvas(u1, v1);
+      const pw = br.x - tl.x;
+      const ph = br.y - tl.y;
+      const pcx = tl.x + pw * 0.5;
+      const pcy = tl.y + ph * 0.52;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(tl.x, tl.y, pw, ph);
+      ctx.clip();
+      // Lift warm brass sheen on both engraved plaques so ROOM 302 and MASTER KEY gleam evenly!
+      ctx.fillStyle = isDanger ? 'rgba(254,230,150,0.18)' : 'rgba(254,230,150,0.22)';
+      ctx.fillRect(tl.x, tl.y, pw, ph);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const fs = Math.max(18, Math.round(ph * 0.52));
+      ctx.font = `900 ${fs}px Georgia, "Times New Roman", serif`;
+      ctx.fillStyle = 'rgba(255,244,200,0.52)';
+      ctx.fillText(label, pcx, pcy + 1.5, pw * 0.90);
+      ctx.fillStyle = isDanger ? 'rgba(110,16,16,0.95)' : 'rgba(22,12,6,0.96)';
+      ctx.fillText(label, pcx, pcy, pw * 0.90);
+      ctx.restore();
+    };
+
+    drawBrassPlaque(0.108, 0.398, 0.256, 0.304, 'ROOM 302', false);
+    drawBrassPlaque(0.602, 0.896, 0.256, 0.304, 'MASTER KEY', true);
+
+    // Subtle metallic brass specular glint highlighting the empty Master Key hook (u=0.75, v=0.39)
+    const hookPt = proj.toCanvas(0.75, 0.39);
+    const pulse = 0.72 + 0.28 * Math.sin(gt * 7.5);
+    const hg = ctx.createRadialGradient(hookPt.x, hookPt.y, 6, hookPt.x, hookPt.y, 175);
+    hg.addColorStop(0, `rgba(254,240,138,${(0.22 * pulse).toFixed(3)})`);
+    hg.addColorStop(0.32, `rgba(239,68,68,${(0.22 * pulse).toFixed(3)})`);
+    hg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = hg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDarkVignette(ctx, 0.56, true);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawHotelElevatorDialOverlay(ctx, proj, needleAngleDeg, glowStrength) {
+    const piv = proj.toCanvas(0.498, 0.250);
+    const R = proj.drawW * 0.114;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(piv.x, piv.y, R * 0.99, Math.PI, 0, false);
+    ctx.closePath();
+    ctx.clip();
+
+    if (glowStrength > 0.02) {
+      const dg = ctx.createRadialGradient(piv.x, piv.y, R * 0.08, piv.x, piv.y, R * 1.05);
+      dg.addColorStop(0, `rgba(245,158,11,${(0.26 * glowStrength).toFixed(3)})`);
+      dg.addColorStop(0.6, `rgba(180,68,20,${(0.14 * glowStrength).toFixed(3)})`);
+      dg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = dg;
+      ctx.fillRect(piv.x - R, piv.y - R, R * 2, R);
+    }
+
+    const stops = [
+      { label: '3', deg: -150 },
+      { label: '2', deg: -110 },
+      { label: '1', deg: -70 },
+      { label: 'L', deg: -30 },
+    ];
+    for (let a = -160; a <= -20; a += 10) {
+      const rad = a * Math.PI / 180;
+      const isMajor = (a === -150 || a === -110 || a === -70 || a === -30);
+      const r0 = R * (isMajor ? 0.84 : 0.90);
+      const r1 = R * 0.96;
+      ctx.strokeStyle = isMajor ? 'rgba(251,211,141,0.88)' : 'rgba(217,170,96,0.48)';
+      ctx.lineWidth = isMajor ? Math.max(2.2, R * 0.018) : Math.max(1.2, R * 0.010);
+      ctx.beginPath();
+      ctx.moveTo(piv.x + Math.cos(rad) * r0, piv.y + Math.sin(rad) * r0);
+      ctx.lineTo(piv.x + Math.cos(rad) * r1, piv.y + Math.sin(rad) * r1);
+      ctx.stroke();
+    }
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const numFs = Math.max(15, Math.round(R * 0.215));
+    ctx.font = `900 ${numFs}px Georgia, "Times New Roman", serif`;
+    stops.forEach((st) => {
+      const rad = st.deg * Math.PI / 180;
+      const tx = piv.x + Math.cos(rad) * (R * 0.65);
+      const ty = piv.y + Math.sin(rad) * (R * 0.65);
+      const isLit = Math.abs(needleAngleDeg - st.deg) < 12;
+      ctx.fillStyle = isLit ? '#fef08a' : 'rgba(229,190,120,0.82)';
+      if (isLit) {
+        ctx.shadowColor = 'rgba(251,191,36,0.9)';
+        ctx.shadowBlur = 12;
+      }
+      ctx.fillText(st.label, tx, ty);
+      ctx.shadowBlur = 0;
+    });
+
+    const nRad = needleAngleDeg * Math.PI / 180;
+    const tipX = piv.x + Math.cos(nRad) * (R * 0.84);
+    const tipY = piv.y + Math.sin(nRad) * (R * 0.84);
+    const perpX = -Math.sin(nRad);
+    const perpY = Math.cos(nRad);
+    const baseHalf = Math.max(4.5, R * 0.044);
+
+    ctx.fillStyle = 'rgba(0,0,0,0.62)';
+    ctx.beginPath();
+    ctx.moveTo(tipX + 4, tipY + 5);
+    ctx.lineTo(piv.x + perpX * baseHalf + 4, piv.y + perpY * baseHalf + 5);
+    ctx.lineTo(piv.x - perpX * baseHalf + 4, piv.y - perpY * baseHalf + 5);
+    ctx.closePath();
+    ctx.fill();
+
+    const ng = ctx.createLinearGradient(piv.x, piv.y, tipX, tipY);
+    ng.addColorStop(0, '#c89b52');
+    ng.addColorStop(0.55, '#fde68a');
+    ng.addColorStop(1, '#d97706');
+    ctx.fillStyle = ng;
+    ctx.beginPath();
+    ctx.moveTo(tipX, tipY);
+    ctx.lineTo(piv.x + perpX * baseHalf, piv.y + perpY * baseHalf);
+    ctx.lineTo(piv.x - perpX * baseHalf, piv.y - perpY * baseHalf);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(piv.x, piv.y, Math.max(7, R * 0.085), 0, Math.PI * 2);
+    ctx.fillStyle = '#e6c17a';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(42,24,8,0.85)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawHotelElevatorDial(ctx, beat, p, gt) {
+    let needleDeg = -150;
+    if (p < 0.14) {
+      needleDeg = -150;
+    } else if (p < 0.78) {
+      const t = (p - 0.14) / 0.64;
+      needleDeg = lerp(-150, -30, easeInOut(t));
+    } else {
+      const settle = (p - 0.78) / 0.22;
+      needleDeg = -30 + Math.sin(settle * Math.PI * 3.5) * 4.2 * (1 - settle);
+    }
+    const arriveFlash = (p >= 0.76 && p < 0.94) ? (1 - (p - 0.76) / 0.18) : 0;
+
+    const proj = drawCoverPlate(ctx, 'hotel_elevator_closed', {
+      zoom: lerp(1.48, 1.55, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.24,
+      shakeY: Math.sin(gt * 42) * 1.4 + arriveFlash * 2.5,
+      brightness: 0.96 + arriveFlash * 0.12,
+      contrast: 1.20,
+    });
+
+    drawHotelElevatorDialOverlay(ctx, proj, needleDeg, 0.72 + arriveFlash * 0.45);
+
+    if (arriveFlash > 0.02) {
+      const seamPt = proj.toCanvas(0.50, 0.48);
+      const sg = ctx.createRadialGradient(seamPt.x, seamPt.y, 10, seamPt.x, seamPt.y, 340);
+      sg.addColorStop(0, `rgba(251,191,36,${(0.28 * arriveFlash).toFixed(3)})`);
+      sg.addColorStop(1, 'rgba(251,191,36,0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    drawDarkVignette(ctx, 0.60, true);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawHotelElevatorOpen(ctx, beat, p, gt) {
+    // Crisp, unmistakably readable EMPTY vintage wood-paneled brass elevator cab:
+    // Live horizontally parting brass doors (p=0..0.34 synced to pneumatic_door!), flickering warm dome cone onto floor,
+    // glowing brass handrail highlight, and illuminated interior floor-button panel ('L' lit)!
+    const cabFlick = ((p > 0.42 && p < 0.47) || (p > 0.74 && p < 0.78)) ? 0.84 : 1.12;
+    const proj = drawCoverPlate(ctx, 'hotel_elevator_open', {
+      zoom: lerp(1.22, 1.28, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.60,
+      brightness: cabFlick,
+      contrast: 1.18,
+      saturate: 1.05,
+    });
+
+    const cabTL = proj.toCanvas(0.285, 0.362);
+    const cabBR = proj.toCanvas(0.715, 0.782);
+    const cabW = cabBR.x - cabTL.x;
+    const cabH = cabBR.y - cabTL.y;
+
+    // 1. Practical warm-amber overhead emergency dome cone spilling cleanly down onto the empty scuffed floor & rear brass handrail
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(cabTL.x, cabTL.y, cabW, cabH);
+    ctx.clip();
+
+    const dome = proj.toCanvas(0.50, 0.372);
+    const domeAlpha = cabFlick < 0.92 ? 0.16 : (0.34 + 0.06 * Math.sin(gt * 12));
+    const cone = ctx.createRadialGradient(dome.x, dome.y, 12, dome.x, dome.y + cabH * 0.46, cabH * 0.68);
+    cone.addColorStop(0, `rgba(254,230,138,${(domeAlpha * 1.15).toFixed(3)})`);
+    cone.addColorStop(0.45, `rgba(245,158,11,${(domeAlpha * 0.52).toFixed(3)})`);
+    cone.addColorStop(1, 'rgba(180,83,9,0)');
+    ctx.fillStyle = cone;
+    ctx.fillRect(cabTL.x, cabTL.y, cabW, cabH);
+
+    // Metallic specular glint tracing the horizontal rear brass handrail (u=0.34..0.66, v=0.575)
+    const railL = proj.toCanvas(0.34, 0.574);
+    const railR = proj.toCanvas(0.66, 0.574);
+    const railG = ctx.createLinearGradient(railL.x, railL.y, railR.x, railR.y);
+    railG.addColorStop(0, 'rgba(254,240,138,0.12)');
+    railG.addColorStop(0.5, 'rgba(254,240,138,0.68)');
+    railG.addColorStop(1, 'rgba(254,240,138,0.12)');
+    ctx.strokeStyle = railG;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(railL.x, railL.y);
+    ctx.lineTo(railR.x, railR.y);
+    ctx.stroke();
+
+    // Small illuminated interior brass floor-button panel on right inner wall ('L' glowing warm amber!)
+    const pnl = proj.toCanvas(0.682, 0.545);
+    ctx.fillStyle = 'rgba(24,18,12,0.92)';
+    ctx.strokeStyle = 'rgba(217,170,96,0.75)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(pnl.x - 16, pnl.y - 44, 32, 88, 4);
+    ctx.fill();
+    ctx.stroke();
+    [0, 1, 2, 3].forEach((bi) => {
+      const by = pnl.y - 28 + bi * 19;
+      const isL = bi === 3;
+      ctx.beginPath();
+      ctx.arc(pnl.x, by, isL ? 5.5 : 4, 0, Math.PI * 2);
+      ctx.fillStyle = isL ? '#fef08a' : 'rgba(148,163,184,0.38)';
+      if (isL) {
+        ctx.shadowColor = 'rgba(251,191,36,0.95)';
+        ctx.shadowBlur = 10;
+      }
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    // Warm brass rim edge highlights along the retracted brass door edges (left & right jambs)
+    ctx.fillStyle = 'rgba(251,191,36,0.28)';
+    ctx.fillRect(cabTL.x, cabTL.y, 7, cabH);
+    ctx.fillRect(cabBR.x - 7, cabTL.y, 7, cabH);
+
+    // 2. LIVE HORIZONTALLY PARTING BRASS DOUBLE DOORS (p=0.0..0.34 synced to pneumatic_door SFX!)
+    const openFrac = easeOutCubic(clamp(p / 0.34, 0, 1));
+    const closedImg = images['hotel_elevator_closed'];
+    if (openFrac < 0.995 && closedImg && closedImg.complete && closedImg.naturalWidth) {
+      const cw = closedImg.naturalWidth;
+      const ch = closedImg.naturalHeight;
+      const halfW = cabW * 0.5;
+      const slidePx = openFrac * (halfW - 10);
+      // Left sliding tarnished-brass door leaf
+      ctx.drawImage(closedImg, cw * 0.285, ch * 0.362, cw * 0.215, ch * 0.420, cabTL.x - slidePx, cabTL.y, halfW, cabH);
+      // Right sliding tarnished-brass door leaf
+      ctx.drawImage(closedImg, cw * 0.500, ch * 0.362, cw * 0.215, ch * 0.420, cabTL.x + halfW + slidePx, cabTL.y, halfW, cabH);
+      // Warm metallic center seam gleam as the doors part
+      ctx.fillStyle = 'rgba(254,240,138,0.45)';
+      ctx.fillRect(cabTL.x + halfW - slidePx - 3, cabTL.y, 3, cabH);
+      ctx.fillRect(cabTL.x + halfW + slidePx, cabTL.y, 3, cabH);
+    }
+    ctx.restore();
+
+    // 3. Dark mahogany + blackout crimson surround grade outside the open cab jambs so #10 matches #09's dark mahogany frame seamlessly!
+    ctx.save();
+    ctx.fillStyle = 'rgba(34,12,7,0.62)';
+    ctx.fillRect(0, 0, Math.max(0, cabTL.x), H);
+    ctx.fillRect(cabBR.x, 0, Math.max(0, W - cabBR.x), H);
+    ctx.fillRect(cabTL.x, 0, cabW, Math.max(0, cabTL.y));
+    ctx.restore();
+
+    drawDarkVignette(ctx, 0.54, true);
+    drawCaptionScrim(ctx, 0.40);
+  }
+
+  function drawHotelStaffDoorClosed(ctx, beat, p, gt) {
+    // Unobstructed behind-the-desk POV looking straight at walnut staff door with unmistakably glinting horizontal brass lever!
+    const proj = drawCoverPlate(ctx, 'hotel_staff_door_closed', {
+      zoom: lerp(1.01, 1.06, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.49,
+      brightness: 1.07,
+      contrast: 1.15,
+    });
+
+    // Crisp horizontal warm-gold rim highlight strictly tracing the horizontal brass lever bar (NO circular halo blob!)
+    const lTip = proj.toCanvas(0.598, 0.542);
+    const lHub = proj.toCanvas(0.688, 0.542);
+    ctx.save();
+    const barG = ctx.createLinearGradient(lTip.x, lTip.y, lHub.x, lHub.y);
+    barG.addColorStop(0, 'rgba(254,240,138,0.52)');
+    barG.addColorStop(0.55, 'rgba(254,240,138,0.34)');
+    barG.addColorStop(1, 'rgba(254,240,138,0.12)');
+    ctx.strokeStyle = barG;
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(lTip.x, lTip.y);
+    ctx.lineTo(lHub.x, lHub.y);
+    ctx.stroke();
+    ctx.restore();
+
+    const lamp = proj.toCanvas(0.50, 0.08);
+    const pulse = 0.80 + 0.20 * Math.sin(gt * 6.5);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 14, lamp.x, lamp.y + 90, 400);
+    lg.addColorStop(0, `rgba(255,65,65,${(0.28 * pulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDarkVignette(ctx, 0.52, true);
+    drawCaptionScrim(ctx, 0.22);
+  }
+
+  function drawHotelHandleTurn(ctx, beat, p, gt) {
+    let turnDeg = 0;
+    if (p < 0.14) {
+      turnDeg = 0;
+    } else if (p < 0.28) {
+      turnDeg = lerp(0, -9, easeInOut((p - 0.14) / 0.14));
+    } else if (p < 0.54) {
+      turnDeg = lerp(-9, -30, easeOutCubic((p - 0.28) / 0.26));
+    } else {
+      turnDeg = -30 + Math.sin(gt * 38) * 1.2;
+    }
+
+    let turnJolt = 0;
+    for (const kt of [0.27, 0.52]) {
+      const d = p - kt;
+      if (d >= 0 && d < 0.14) turnJolt = Math.max(turnJolt, (1 - d / 0.14) * 0.85);
+    }
+
+    const proj = drawCoverPlate(ctx, 'hotel_handle_bg', {
+      zoom: lerp(1.28, 1.32, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.68,
+      shakeX: Math.sin(gt * 58) * 4.5 * turnJolt,
+      shakeY: Math.cos(gt * 48) * 3.0 * turnJolt,
+      brightness: 1.06 + turnJolt * 0.05,
+      contrast: 1.15,
+    });
+
+    const leverImg = images['hotel_handle_lever'];
+    if (leverImg && leverImg.complete && leverImg.naturalWidth) {
+      const piv = proj.toCanvas(0.74008, 0.49963);
+      const lvW = proj.drawW * 0.74074;
+      const lvH = proj.drawH * 0.08854;
+      const pivOffX = lvW * 0.89196;
+      const pivOffY = lvH * 0.50840;
+      const canvasRad = (turnDeg) * Math.PI / 180;
+
+      ctx.save();
+      ctx.translate(piv.x + 4, piv.y + 30);
+      ctx.rotate(canvasRad);
+      ctx.fillStyle = 'rgba(4,2,2,0.56)';
+      ctx.shadowColor = 'rgba(0,0,0,0.88)';
+      ctx.shadowBlur = 24;
+      ctx.beginPath();
+      ctx.roundRect(-pivOffX + 12, -pivOffY + 14, lvW - 32, lvH * 0.66, 20);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(piv.x, piv.y);
+      ctx.rotate(canvasRad);
+      ctx.drawImage(leverImg, -pivOffX, -pivOffY, lvW, lvH);
+      ctx.restore();
+    }
+
+    const topRed = ctx.createLinearGradient(0, 0, 0, H * 0.42);
+    topRed.addColorStop(0, `rgba(185,28,28,${(0.18 + 0.08 * turnJolt).toFixed(3)})`);
+    topRed.addColorStop(1, 'rgba(185,28,28,0)');
+    ctx.fillStyle = topRed;
+    ctx.fillRect(0, 0, W, H * 0.42);
+
+    drawDarkVignette(ctx, 0.56, true);
+    drawCaptionScrim(ctx, 0.44);
+  }
+
+  function drawHotelStaffDoorAjar(ctx, beat, p, gt) {
+    // Progressive medium push-in + subtle creeping door-slit widening unmasking his crimson-lit peeking eye & cheekbone!
+    const creakTremor = Math.max(0, 1 - p / 0.55);
+    const proj = drawCoverPlate(ctx, 'hotel_staff_door_ajar', {
+      zoom: lerp(1.07, 1.13, easeOutCubic(p)),
+      focusX: 0.52,
+      focusY: 0.48,
+      shakeX: Math.sin(gt * 38) * 1.6 * creakTremor,
+      brightness: 1.09,
+      contrast: 1.15,
+    });
+
+    // Subtle crimson rim accent lifting the peeking eye, cheekbone & nose bridge inside the door slit (~+18% legibility on dim phones!)
+    const peekReveal = easeInOut(clamp((p - 0.08) / 0.45, 0, 1));
+    const facePt = proj.toCanvas(0.566, 0.452);
+    if (peekReveal > 0.05) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const fg = ctx.createRadialGradient(facePt.x, facePt.y, 4, facePt.x, facePt.y, 92);
+      fg.addColorStop(0, `rgba(215,58,52,${(0.24 * peekReveal).toFixed(3)})`);
+      fg.addColorStop(0.55, `rgba(145,26,26,${(0.12 * peekReveal).toFixed(3)})`);
+      fg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(facePt.x - 100, facePt.y - 100, 200, 200);
+      ctx.restore();
+    }
+
+    // Physical creeping shadow curtain retreating right-to-left across the ajar doorway crack (p=0..0.62) synced to rusted hinge groan!
+    const gapOpen = easeInOut(clamp(p / 0.62, 0, 1));
+    if (gapOpen < 0.99) {
+      const slitTop = proj.toCanvas(0.518, 0.215);
+      const slitBot = proj.toCanvas(0.628, 0.805);
+      const slitW = slitBot.x - slitTop.x;
+      const covW = slitW * (1 - gapOpen) * 0.88;
+      if (covW > 2) {
+        ctx.save();
+        const cg = ctx.createLinearGradient(slitTop.x, 0, slitTop.x + covW + 18, 0);
+        cg.addColorStop(0, 'rgba(18,9,6,0.96)');
+        cg.addColorStop(0.75, 'rgba(10,5,4,0.88)');
+        cg.addColorStop(1, 'rgba(10,5,4,0)');
+        ctx.fillStyle = cg;
+        ctx.fillRect(slitTop.x - 2, slitTop.y, covW + 18, slitBot.y - slitTop.y);
+        ctx.restore();
+      }
+    }
+
+    const lamp = proj.toCanvas(0.50, 0.08);
+    const pulse = 0.78 + 0.22 * Math.sin(gt * 8.5);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 12, lamp.x, lamp.y + 90, 380);
+    lg.addColorStop(0, `rgba(255,65,65,${(0.28 * pulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDarkVignette(ctx, 0.54, true);
+    drawCaptionScrim(ctx, 0.34);
+  }
+
+  function drawHotelStaffDoorOpen(ctx, beat, p, gt) {
+    // Tight imposing climax push (zoom 1.18 -> 1.25, focusY=0.520 -> 15%+ tighter escalation from #14!):
+    // Authentic overhead crimson bulkhead rim light matching #14 seamlessly — ZERO fake glowing yellow aura on the brass key!
+    const hitJolt = Math.max(0, 1 - p / 0.16);
+    const proj = drawCoverPlate(ctx, 'hotel_staff_door_open', {
+      zoom: lerp(1.18, 1.25, easeOutCubic(p)),
+      focusX: 0.50,
+      focusY: 0.520,
+      shakeX: Math.sin(gt * 52) * 5.0 * hitJolt,
+      shakeY: Math.cos(gt * 44) * 2.5 * hitJolt,
+      brightness: 1.12 + 0.03 * Math.sin(gt * 3.0),
+      contrast: 1.14,
+      saturate: 0.96,
+    });
+
+    // 1. Authentic downward crimson illumination cone from the overhead red bulkhead lamp onto his hair crown, brow & wool coat shoulders!
+    const headPt = proj.toCanvas(0.50, 0.32);
+    const shPt = proj.toCanvas(0.50, 0.44);
+    ctx.save();
+    ctx.globalCompositeOperation = 'color';
+    const tintG = ctx.createRadialGradient(headPt.x, headPt.y - 80, 20, headPt.x, shPt.y + 60, 440);
+    tintG.addColorStop(0, 'rgba(225,42,38,0.44)');
+    tintG.addColorStop(0.55, 'rgba(185,30,30,0.28)');
+    tintG.addColorStop(1, 'rgba(127,29,29,0)');
+    ctx.fillStyle = tintG;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    // Subtle overhead crimson specular rim wash tracing his crown, brow, shoulders & coat silhouette (prevents dark crush cleanly!)
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const rimG = ctx.createRadialGradient(headPt.x, headPt.y - 30, 16, headPt.x, shPt.y + 70, 380);
+    rimG.addColorStop(0, 'rgba(220,42,42,0.22)');
+    rimG.addColorStop(0.52, 'rgba(150,24,24,0.12)');
+    rimG.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rimG;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    // Subtle crimson carpet threshold glow grounding his boots inside the doorway
+    const floorPt = proj.toCanvas(0.50, 0.80);
+    const thG = ctx.createRadialGradient(floorPt.x, floorPt.y, 20, floorPt.x, floorPt.y, 340);
+    thG.addColorStop(0, 'rgba(200,34,34,0.18)');
+    thG.addColorStop(1, 'rgba(200,34,34,0)');
+    ctx.fillStyle = thG;
+    ctx.fillRect(0, floorPt.y - 260, W, 520);
+
+    const lamp = proj.toCanvas(0.50, 0.08);
+    const pulse = 0.80 + 0.20 * Math.sin(gt * 10.5);
+    const lg = ctx.createRadialGradient(lamp.x, lamp.y, 12, lamp.x, lamp.y + 90, 420);
+    lg.addColorStop(0, `rgba(255,68,68,${(0.32 * pulse).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(220,38,38,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDarkVignette(ctx, 0.46, true);
+    drawCaptionScrim(ctx, 0.20);
+  }
+
+  function drawHotelDilemmaBackdrop(ctx, beat, p, gt) {
+    drawCoverPlate(ctx, 'hotel_exit_doors_dark', {
+      zoom: lerp(1.04, 1.09, p),
+      focusX: 0.50,
+      focusY: 0.44,
+      brightness: 0.64,
+      contrast: 1.24,
+      saturate: 0.88,
+    });
+
+    const split = ctx.createLinearGradient(0, 0, W, 0);
+    split.addColorStop(0, 'rgba(14,42,74,0.34)');
+    split.addColorStop(0.5, 'rgba(6,4,8,0.52)');
+    split.addColorStop(1, 'rgba(153,27,27,0.38)');
+    ctx.fillStyle = split;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDriftingMist(ctx, gt, H * 0.66, 200, 0.12, '148,163,184');
+    drawRisingEmbers(ctx, gt, 18, 0.42, '248,113,113');
+    drawDarkVignette(ctx, 0.64, true);
+  }
+
   function drawShiftScene(ctx, scene, beat, clip, beatProgress, globalTime) {
     const p = clamp(beatProgress || 0, 0, 1);
     const gt = globalTime || 0;
@@ -2600,6 +3821,49 @@
         return true;
       case 'shift_morgue_dilemma_backdrop':
         drawMorgueDilemmaBackdrop(ctx, beat, p, gt);
+        return true;
+      // Episode 4: Hotel Front Desk x Power Out
+      case 'shift_hotel_lobby_lit':
+        drawHotelLobbyLit(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_blackout':
+        drawHotelBlackout(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_pbx_call':
+        drawHotelPbxCall(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_lobby_calm':
+        drawHotelLobbyCalm(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_audit_screen':
+        drawHotelAuditScreen(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_key_rack':
+        drawHotelKeyRack(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_elevator_dial':
+        drawHotelElevatorDial(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_elevator_open':
+        drawHotelElevatorOpen(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_pbx_office':
+        drawHotelPbxOffice(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_staff_door_closed':
+        drawHotelStaffDoorClosed(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_handle_turn':
+        drawHotelHandleTurn(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_staff_door_ajar':
+        drawHotelStaffDoorAjar(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_staff_door_open':
+        drawHotelStaffDoorOpen(ctx, beat, p, gt);
+        return true;
+      case 'shift_hotel_dilemma_backdrop':
+        drawHotelDilemmaBackdrop(ctx, beat, p, gt);
         return true;
       default:
         return false;
