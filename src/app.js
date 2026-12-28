@@ -108,6 +108,9 @@
     soundStemNames: new Map(),   // stemId -> filename
     soundStemRawBytes: new Map(), // stemId -> ArrayBuffer (for ZIP export & cache)
     muteSynthFallback: false,
+    lockBuiltInRoulette: (() => {
+      try { return localStorage.getItem('btl_lock_builtin_roulette') !== '0'; } catch (_) { return true; }
+    })(),
     singleAuditionCtx: null,
     strictClipLock: false,
     showSafeZoneGuide: false,
@@ -575,7 +578,8 @@
         sfxVolume: state.sfxVolume,
         voiceVolume: state.voiceVolume,
         soundStemMap: state.soundStemBuffers,
-        muteSynthFallback: state.muteSynthFallback
+        muteSynthFallback: state.muteSynthFallback,
+        lockBuiltInRoulette: state.lockBuiltInRoulette
       });
     } catch (e) {
       console.warn('Live audio could not start:', e);
@@ -801,6 +805,27 @@
     }
   }
 
+  function playBuiltInSfx(sfx, durSec, gainVal) {
+    if (!sfx || !global.HorrorAudio || !global.HorrorAudio.playBuiltInSfxPreview) return;
+    if (state.singleAuditionCtx) {
+      state.singleAuditionCtx.close().catch(() => {});
+      state.singleAuditionCtx = null;
+    }
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      state.singleAuditionCtx = ctx;
+      const totalSec = global.HorrorAudio.playBuiltInSfxPreview(ctx, sfx, durSec, gainVal);
+      setTimeout(() => {
+        if (state.singleAuditionCtx === ctx) {
+          ctx.close().catch(() => {});
+          state.singleAuditionCtx = null;
+        }
+      }, Math.ceil((totalSec + 0.2) * 1000));
+    } catch (e) {
+      console.warn('Built-in SFX audition failed:', e);
+    }
+  }
+
   async function assignSingleSoundStem(stemId, file) {
     const ab = await file.arrayBuffer();
     const buf = await attachSoundStemBytes(stemId, file.name, ab, true);
@@ -949,7 +974,8 @@
           sfxVolume: state.sfxVolume,
           voiceVolume: state.voiceVolume,
           soundStemMap: state.soundStemBuffers,
-          muteSynthFallback: state.muteSynthFallback
+          muteSynthFallback: state.muteSynthFallback,
+          lockBuiltInRoulette: state.lockBuiltInRoulette
         },
         onProgress: (p, txt) => {
           if (typeof progressMapper === 'function') progressMapper(p, txt);
@@ -1496,8 +1522,26 @@
         state.muteSynthFallback = e.target.checked;
         setStatus(
           state.muteSynthFallback
-            ? 'Real Stems Only ON — built-in Web Audio synth fallbacks muted.'
+            ? (state.lockBuiltInRoulette
+                ? 'Real Stems Only ON — built-in synth fallbacks muted (Built-In Roulette stays active while locked).'
+                : 'Real Stems Only ON — built-in Web Audio synth fallbacks muted.')
             : 'Real Stems Only OFF — missing stems use clean built-in fallbacks.',
+          0
+        );
+      };
+    }
+
+    const chkLockRoulette = document.getElementById('chkLockRouletteAudio');
+    if (chkLockRoulette) {
+      chkLockRoulette.checked = state.lockBuiltInRoulette;
+      chkLockRoulette.onchange = (e) => {
+        state.lockBuiltInRoulette = e.target.checked;
+        try { localStorage.setItem('btl_lock_builtin_roulette', state.lockBuiltInRoulette ? '1' : '0'); } catch (_) {}
+        if (global.HorrorElevenLabs) global.HorrorElevenLabs.refreshUI();
+        setStatus(
+          state.lockBuiltInRoulette
+            ? '🔒 Built-In Roulette Sound LOCKED as main (bongo + ta-ting/bling protected from bulk SFX & Real Stems Only).'
+            : '🔓 Built-In Roulette unlocked — custom or ElevenLabs roulette stems will now override the built-in sound.',
           0
         );
       };
@@ -1592,6 +1636,8 @@
           const b = state.soundStemBuffers.get(stemId);
           return b ? b.duration : null;
         },
+        getLockBuiltInRoulette: () => state.lockBuiltInRoulette,
+        playBuiltInSfx,
         attachSoundStemBytes,
         assignSingleSoundStem,
         clearSoundStem,
@@ -1679,6 +1725,14 @@
       if (chk) chk.checked = state.muteSynthFallback;
       return state.muteSynthFallback;
     },
+    setLockBuiltInRoulette: (flag) => {
+      state.lockBuiltInRoulette = !!flag;
+      try { localStorage.setItem('btl_lock_builtin_roulette', state.lockBuiltInRoulette ? '1' : '0'); } catch (_) {}
+      const chk = document.getElementById('chkLockRouletteAudio');
+      if (chk) chk.checked = state.lockBuiltInRoulette;
+      if (global.HorrorElevenLabs) global.HorrorElevenLabs.refreshUI();
+      return state.lockBuiltInRoulette;
+    },
     setRenderMode: (mode) => {
       state.renderMode = ['dither8', '3d', '2d'].includes(mode) ? mode : 'dither8';
       const sel = document.getElementById('selRenderMode');
@@ -1729,6 +1783,7 @@
         minimalHud: state.minimalHud,
         stalkerLook: state.stalkerLook,
         muteSynthFallback: state.muteSynthFallback,
+        lockBuiltInRoulette: state.lockBuiltInRoulette,
         hasSoundDesign: !!(state.timeline && state.timeline.soundDesign),
         soundBeds: beds.length,
         soundFoleyCues: foleyCues.length,

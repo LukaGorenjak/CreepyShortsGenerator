@@ -57,7 +57,7 @@ for sid, eps in extra_by_story.items():
     eps.sort(key=lambda e: int(e.get('episodeNumber', 1)))
     first = eps[0]
     slabel = 'YOUR 3 A.M. SHIFT' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storyLabel') or sid.upper())
-    ssub = f'v8.1.0 Dual-Reel Roulette × Photoreal + Audio Directors ({len(eps)} Shifts)' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)')
+    ssub = f'v8.1.1 Dual-Reel Roulette × Photoreal + Audio Directors ({len(eps)} Shifts)' if (sid == 'shift3am' and len(eps) > 1) else (first.get('storySubtitle') or f'Schema v3.0 Kinetic Action ({len(eps)} Ep)')
     stories_catalog.append({
         'id': sid,
         'label': slabel,
@@ -90,7 +90,7 @@ HTML = f"""<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>BEHIND THE LATCH — Horror Shorts Studio v8.1.0</title>
+  <title>BEHIND THE LATCH — Horror Shorts Studio v8.1.1</title>
   <style>
     :root {{
       --bg: #060911;
@@ -722,7 +722,7 @@ HTML = f"""<!DOCTYPE html>
         <div class="brand">
           <div class="brand-icon">🔒</div>
           <div>
-            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v8.1.0</span></h1>
+            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v8.1.1</span></h1>
             <div id="projectTitle" class="sub">Loading story bundle...</div>
           </div>
         </div>
@@ -738,7 +738,7 @@ HTML = f"""<!DOCTYPE html>
           </select>
           <label class="toggle-pill"><input id="chkMinimalHud" type="checkbox" checked /> Minimal HUD</label>
           <label class="toggle-pill"><input id="chkProMix" type="checkbox" checked /> Pro Audio</label>
-          <label class="toggle-pill" title="Mute all built-in Web Audio synth fallbacks so only your real Voices, Ambience &amp; Foley stems play"><input id="chkMuteSynthFallback" type="checkbox" /> Real Stems Only</label>
+          <label class="toggle-pill" title="Mute all built-in Web Audio synth fallbacks so only your real Voices, Ambience &amp; Foley stems play (Built-In Roulette stays active while locked)"><input id="chkMuteSynthFallback" type="checkbox" /> Real Stems Only</label>
           <label class="toggle-pill"><input id="chkScanlines" type="checkbox" checked /> VHS</label>
           <label class="toggle-pill"><input id="chkSafeZone" type="checkbox" /> Safe Zone</label>
           <label class="toggle-pill" title="Keep clips locked to exact 10.0s without auto-fitting long voice lines"><input id="chkStrictLock" type="checkbox" /> 10s Lock</label>
@@ -900,13 +900,16 @@ HTML = f"""<!DOCTYPE html>
               <button id="btnSfxGenAll" type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;">✨ Generate Real Ambience &amp; SFX</button>
               <button id="btnSfxCancel" type="button" class="btn" style="display:none;padding:7px 10px;font-size:12px;">⏹ Cancel</button>
               <button id="btnSfxDownloadZip" type="button" class="btn" style="padding:7px 10px;font-size:12px;">💾 Download Stems (.zip)</button>
+              <label style="font-size:11.5px;color:#86efac;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;" title="Always use the built-in frame-synced bongo-slap + ta-ting/bling roulette sound as the main audio (skips ElevenLabs override &amp; stays ON even with Real Stems Only)">
+                <input id="chkLockRouletteAudio" type="checkbox" checked /> 🔒 Keep Built-In Roulette (Main)
+              </label>
               <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;cursor:pointer;">
                 <input id="chkSfxOverwrite" type="checkbox" /> Overwrite
               </label>
               <button id="btnSfxClearEp" type="button" class="mini-btn" style="margin-left:auto;">🗑 Clear Stems</button>
             </div>
             <div class="progress-track"><div id="sfxProgressFill" class="progress-fill"></div></div>
-            <div id="sfxStatus" class="el-status">Ready. Uses your ElevenLabs key for Sound Effects (POST /v1/sound-generation) — or upload your own .mp3/.wav stems below!</div>
+            <div id="sfxStatus" class="el-status">Ready. Uses your ElevenLabs key for Sound Effects — built-in roulette bongo + ta-ting/bling stays locked as main by default!</div>
           </div>
           <div id="sfxDropZone" class="drop-zone">
             Drop real <code>.mp3</code> / <code>.wav</code> ambience or foley files here (click to browse) — auto-maps by stem ID (e.g. <code>amb_gas_interior_3am.mp3</code>, <code>sfx_b12_cooler_palm.mp3</code>).

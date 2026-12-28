@@ -905,13 +905,23 @@
       return;
     }
 
-    const totalStems = info.all.length;
-    const loadedCount = info.all.filter(s => host.hasSoundStem && host.hasSoundStem(s.id)).length;
+    const isRouletteBuiltInLocked = (entry) => {
+      if (!entry || entry._kind !== 'foley') return false;
+      const isR = entry.fallbackSfx === 'roulette_spin_lock' || entry.fallbackSfx === 'roulette_spin_lock_dark';
+      if (!isR) return false;
+      return !host.getLockBuiltInRoulette || !!host.getLockBuiltInRoulette();
+    };
+
+    const lockedEntries = info.all.filter(isRouletteBuiltInLocked);
+    const eligibleEntries = info.all.filter(s => !isRouletteBuiltInLocked(s));
+    const totalStems = eligibleEntries.length;
+    const loadedCount = eligibleEntries.filter(s => host.hasSoundStem && host.hasSoundStem(s.id)).length;
     const missingCount = totalStems - loadedCount;
     const quietBeats = tl.beats.filter(b => !Array.isArray(b.beat.foleyCues) || b.beat.foleyCues.length === 0).length;
 
     if (sumEl) {
-      sumEl.textContent = `${info.beds.length} Beds · ${info.foleyCues.length} Foley Cues (${quietBeats} quiet beats) · ${loadedCount}/${totalStems} Real · Ostinato ${info.ostinatoEnabled ? 'ON' : 'OFF'}`;
+      const lockNote = lockedEntries.length ? ` · 🔒 ${lockedEntries.length} Built-In Roulette` : '';
+      sumEl.textContent = `${info.beds.length} Beds · ${info.foleyCues.length} Foley (${quietBeats} quiet) · ${loadedCount}/${totalStems} Real${lockNote} · Ostinato ${info.ostinatoEnabled ? 'ON' : 'OFF'}`;
     }
     if (btnGen && !elState.isGeneratingSfx) {
       const overwrite = !!document.getElementById('chkSfxOverwrite')?.checked;
@@ -923,13 +933,14 @@
     }
 
     const buildStemCard = (entry) => {
+      const lockedRoulette = isRouletteBuiltInLocked(entry);
       const loaded = !!(host.hasSoundStem && host.hasSoundStem(entry.id));
       const fname = loaded && host.getSoundStemFilename ? host.getSoundStemFilename(entry.id) : '';
       const durLoaded = loaded && host.getSoundStemDuration ? host.getSoundStemDuration(entry.id) : null;
       const promptVal = getResolvedStemPrompt(storyId, entry);
 
       const row = document.createElement('div');
-      row.className = 'sfx-row' + (loaded ? ' loaded' : '');
+      row.className = 'sfx-row' + ((loaded || lockedRoulette) ? ' loaded' : '');
       row.dataset.stemId = entry.id;
 
       const isBed = entry._kind === 'bed';
@@ -939,14 +950,29 @@
       const fallbackLabel = isBed
         ? `Fallback: ${entry.fallbackPreset || 'room_air'}`
         : `Fallback: ${entry.fallbackSfx || 'none'}`;
-      const statusBadge = loaded
-        ? `<span class="audio-ok">✅ ${escapeHtml(fname)}${durLoaded ? ` (${durLoaded.toFixed(1)}s)` : ''}</span>`
-        : `<span class="sfx-chip">${escapeHtml(fallbackLabel)}</span>`;
-      const hearBtn = loaded ? `<button type="button" class="mini-btn sfx-hear-btn" title="Audition loaded audio stem">▶ Hear</button>` : '';
-      const clearBtn = loaded ? `<button type="button" class="mini-btn sfx-clear-btn" title="Remove this stem and revert to fallback">✕</button>` : '';
+      const statusBadge = lockedRoulette
+        ? `<span class="audio-ok" style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.45);padding:2px 7px;border-radius:999px;">🔒 BUILT-IN MAIN (Bongo + Ta-Ting)</span>`
+        : (loaded
+            ? `<span class="audio-ok">✅ ${escapeHtml(fname)}${durLoaded ? ` (${durLoaded.toFixed(1)}s)` : ''}</span>`
+            : `<span class="sfx-chip">${escapeHtml(fallbackLabel)}</span>`);
+      const hearBtn = lockedRoulette
+        ? `<button type="button" class="mini-btn sfx-hear-builtin-btn" title="Audition the built-in frame-synced bongo + ta-ting/bling roulette sound">▶ Hear Built-In</button>`
+        : (loaded ? `<button type="button" class="mini-btn sfx-hear-btn" title="Audition loaded audio stem">▶ Hear</button>` : '');
+      const clearBtn = loaded
+        ? `<button type="button" class="mini-btn sfx-clear-btn" title="${lockedRoulette ? 'Delete ignored cached AI stem from browser storage' : 'Remove this stem and revert to fallback'}">✕</button>`
+        : '';
+      const genBtnHtml = lockedRoulette
+        ? `<button type="button" class="mini-btn sfx-gen-btn" disabled style="opacity:0.45;cursor:not-allowed;" title="Built-in roulette sound is locked as main — uncheck 'Keep Built-In Roulette (Main)' above to override with ElevenLabs">🔒 Protected</button>`
+        : `<button type="button" class="mini-btn sfx-gen-btn" title="Generate with ElevenLabs Sound Effects API (POST /v1/sound-generation)">✨ Gen</button>`;
+      const uploadHtml = lockedRoulette
+        ? ''
+        : `<label class="mini-btn" title="Upload your own local .mp3 or .wav file for this stem">📂 Upload<input type="file" accept="audio/*" style="display:none"></label>`;
       const jumpSec = isBed ? entry._startSec + 0.05 : entry._hitSec;
       const motiveHtml = entry.motivation
         ? `<div class="sfx-motivation">👁 <strong>Visible Trigger:</strong> ${escapeHtml(entry.motivation)}</div>`
+        : '';
+      const lockHintHtml = lockedRoulette
+        ? `<div class="sfx-motivation" style="color:#86efac;">🔒 <strong>Locked as Main:</strong> Uses the built-in frame-synced bongo-slap + metallic ta-ting/bling audio (skipped by bulk SFX &amp; stays ON even with Real Stems Only).${loaded ? ' <em>(Old cached AI stem is ignored.)</em>' : ''}</div>`
         : '';
 
       row.innerHTML = `
@@ -958,13 +984,14 @@
           ${statusBadge}
         </div>
         ${motiveHtml}
-        <input type="text" class="sfx-prompt-input" value="${escapeHtml(promptVal)}" placeholder="ElevenLabs Sound Effects prompt..." />
+        ${lockHintHtml}
+        <input type="text" class="sfx-prompt-input" value="${escapeHtml(promptVal)}" placeholder="ElevenLabs Sound Effects prompt..." ${lockedRoulette ? 'disabled style="opacity:0.5;"' : ''} />
         <div class="beat-actions">
           <span class="beat-meta">Gain ${Number(entry.gain ?? (isBed ? 0.42 : 0.85)).toFixed(2)} · Gen ${entry._genDurSec.toFixed(1)}s</span>
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
             ${hearBtn}
-            <button type="button" class="mini-btn sfx-gen-btn" title="Generate with ElevenLabs Sound Effects API (POST /v1/sound-generation)">✨ Gen</button>
-            <label class="mini-btn" title="Upload your own local .mp3 or .wav file for this stem">📂 Upload<input type="file" accept="audio/*" style="display:none"></label>
+            ${genBtnHtml}
+            ${uploadHtml}
             ${clearBtn}
           </div>
         </div>
@@ -980,12 +1007,16 @@
       if (jumpBtn && host.seekToSec) {
         jumpBtn.onclick = () => host.seekToSec(jumpSec);
       }
+      const hearBuiltInEl = row.querySelector('.sfx-hear-builtin-btn');
+      if (hearBuiltInEl && host.playBuiltInSfx) {
+        hearBuiltInEl.onclick = () => host.playBuiltInSfx(entry.fallbackSfx, entry._genDurSec, entry.gain);
+      }
       const hearEl = row.querySelector('.sfx-hear-btn');
       if (hearEl && host.playSingleSoundStem) {
         hearEl.onclick = () => host.playSingleSoundStem(entry.id);
       }
       const genEl = row.querySelector('.sfx-gen-btn');
-      if (genEl) {
+      if (genEl && !lockedRoulette) {
         genEl.onclick = () => generateSingleSoundStem(entry.id);
       }
       const upInp = row.querySelector('input[type="file"]');
@@ -1001,7 +1032,7 @@
       if (clrEl && host.clearSoundStem) {
         clrEl.onclick = async () => {
           await host.clearSoundStem(entry.id, true);
-          setSfxStatus(`Cleared stem ${entry.id} (reverted to clean fallback).`, '');
+          setSfxStatus(`Cleared stem ${entry.id} (reverted to clean built-in audio).`, '');
         };
       }
       return row;
@@ -1013,10 +1044,26 @@
     info.foleyCues.forEach(c => cuesWrap.appendChild(buildStemCard(c)));
   }
 
+  function isEntryRouletteLocked(entry) {
+    if (!entry || entry._kind !== 'foley') return false;
+    const isR = entry.fallbackSfx === 'roulette_spin_lock' || entry.fallbackSfx === 'roulette_spin_lock_dark';
+    if (!isR) return false;
+    return !boundHost || !boundHost.getLockBuiltInRoulette || !!boundHost.getLockBuiltInRoulette();
+  }
+
   async function generateSingleSoundStem(stemId) {
     if (!boundHost) return;
     if (elState.isGeneratingSfx) {
       setSfxStatus('Wait for the current SFX batch to finish or click Cancel.', 'warn');
+      return;
+    }
+    const tl = boundHost.getTimeline();
+    const storyId = boundHost.getStoryId();
+    const info = getSoundDesignEntries(tl);
+    const entry = info.all.find(s => s.id === stemId);
+    if (!entry) return;
+    if (isEntryRouletteLocked(entry)) {
+      setSfxStatus('🔒 Built-In Roulette Sound is locked as main — uncheck "Keep Built-In Roulette (Main)" above to override it.', 'warn');
       return;
     }
     const apiKey = getApiKeyFromUI();
@@ -1026,11 +1073,6 @@
       setTimeout(() => document.getElementById('elApiKey')?.focus(), 60);
       return;
     }
-    const tl = boundHost.getTimeline();
-    const storyId = boundHost.getStoryId();
-    const info = getSoundDesignEntries(tl);
-    const entry = info.all.find(s => s.id === stemId);
-    if (!entry) return;
 
     const promptText = getResolvedStemPrompt(storyId, entry);
     elState.isGeneratingSfx = true;
@@ -1071,9 +1113,18 @@
     if (!info.hasDesign) return;
 
     const overwrite = !!document.getElementById('chkSfxOverwrite')?.checked;
-    const queue = info.all.filter(entry => overwrite || !(boundHost.hasSoundStem && boundHost.hasSoundStem(entry.id)));
+    const skippedRouletteCount = info.all.filter(isEntryRouletteLocked).length;
+    const queue = info.all.filter(entry =>
+      !isEntryRouletteLocked(entry)
+      && (overwrite || !(boundHost.hasSoundStem && boundHost.hasSoundStem(entry.id)))
+    );
     if (!queue.length) {
-      setSfxStatus('All Ambience & Foley stems are already loaded! Check "Overwrite" to regenerate.', 'ok');
+      setSfxStatus(
+        skippedRouletteCount
+          ? `All eligible Ambience & Foley stems are already loaded (${skippedRouletteCount} built-in roulette cue(s) stayed locked as main). Check "Overwrite" to redo.`
+          : 'All Ambience & Foley stems are already loaded! Check "Overwrite" to regenerate.',
+        'ok'
+      );
       return;
     }
 
@@ -1100,7 +1151,8 @@
         }
       }
       if (!elState.abortSfxRequested) {
-        setSfxStatus(`✅ Done! Generated & cached ${done} real Ambience & Foley stem(s) — press Play or Export MP4 to hear the cinematic mix!`, 'ok');
+        const lockTail = skippedRouletteCount ? ` (${skippedRouletteCount} built-in roulette sound(s) kept locked as main!)` : '';
+        setSfxStatus(`✅ Done! Generated & cached ${done} real Ambience & Foley stem(s)${lockTail} — press Play or Export MP4!`, 'ok');
       }
     } catch (err) {
       console.error(err);

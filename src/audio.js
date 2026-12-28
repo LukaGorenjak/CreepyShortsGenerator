@@ -2481,6 +2481,7 @@
     const voiceVolume = opts?.voiceVolume ?? 1.0;
     const soundStemMap = (opts && opts.soundStemMap) || null;
     const muteSynthFallback = !!(opts && opts.muteSynthFallback);
+    const lockBuiltInRoulette = (opts && opts.lockBuiltInRoulette !== undefined) ? !!opts.lockBuiltInRoulette : true;
 
     const soundDesign = (timeline && timeline.soundDesign)
       || (timeline && timeline.clips && timeline.clips[0] && timeline.clips[0].soundDesign)
@@ -2490,13 +2491,13 @@
       ? Math.min(baseDroneVolume, Number(soundDesign.droneGain ?? 0.18))
       : baseDroneVolume;
 
-    // Master limiter to guarantee crisp non-clipping export
+    // Master limiter to guarantee crisp non-clipping export without pumping voices against roulette hits
     const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -8;
-    comp.knee.value = 12;
-    comp.ratio.value = 6;
+    comp.threshold.value = -5.5;
+    comp.knee.value = 10;
+    comp.ratio.value = 4.5;
     comp.attack.value = 0.003;
-    comp.release.value = 0.15;
+    comp.release.value = 0.14;
     comp.connect(destNode);
 
     const noiseBuf = createNoiseBuffer(ctx, Math.min(4.0, Math.max(1.5, duration)));
@@ -2917,13 +2918,16 @@
       let hasManualTick = false;
 
       if (hasBeatFoleyList) {
+        const hasBeatVoice = !!(voiceMap && voiceMap.get(item.beat.id));
         for (const fc of item.beat.foleyCues) {
           if (fc.fallbackSfx === 'countdown_tick') hasManualTick = true;
           const hitGlobal = bStart + (Number(fc.offsetSec) || 0);
           if (hitGlobal >= windowStartSec - 0.02 && hitGlobal < windowEndSec) {
             const localHit = Math.max(0, hitGlobal - windowStartSec);
             const hitTime = ctxStart + localHit;
-            const stemBuf = soundStemMap && soundStemMap.get(fc.id);
+            const isRouletteFallback = fc.fallbackSfx === 'roulette_spin_lock' || fc.fallbackSfx === 'roulette_spin_lock_dark';
+            const forceBuiltInRoulette = isRouletteFallback && lockBuiltInRoulette;
+            const stemBuf = forceBuiltInRoulette ? null : (soundStemMap && soundStemMap.get(fc.id));
             if (stemBuf) {
               const src = ctx.createBufferSource();
               src.buffer = stemBuf;
@@ -2933,12 +2937,12 @@
               cg.connect(sfxBus);
               const maxDur = Math.min(stemBuf.duration, Math.max(0.25, windowEndSec - hitGlobal));
               src.start(hitTime, 0, maxDur);
-            } else if (!muteSynthFallback && fc.fallbackSfx && fc.fallbackSfx !== 'none') {
+            } else if ((!muteSynthFallback || forceBuiltInRoulette) && fc.fallbackSfx && fc.fallbackSfx !== 'none') {
               const fbGain = ctx.createGain();
-              fbGain.gain.value = Math.max(0.05, Math.min(1.2, Number(fc.gain ?? 0.90)));
+              const baseCueGain = Math.max(0.05, Math.min(1.2, Number(fc.gain ?? 0.90)));
+              fbGain.gain.value = (isRouletteFallback && hasBeatVoice) ? Math.min(1.0, baseCueGain * 0.85) : baseCueGain;
               fbGain.connect(sfxBus);
               const remDur = Math.max(0.4, item.dur - (Number(fc.offsetSec) || 0));
-              const isRouletteFallback = fc.fallbackSfx === 'roulette_spin_lock' || fc.fallbackSfx === 'roulette_spin_lock_dark';
               const cueDur = (!isRouletteFallback && typeof fc.durationSec === 'number' && fc.durationSec > 0)
                 ? Math.min(fc.durationSec, remDur + 0.35)
                 : remDur;
@@ -3140,6 +3144,21 @@
     return { comp };
   }
 
+  function playBuiltInSfxPreview(ctx, sfx, durSec, gainVal) {
+    const dur = Math.max(0.5, Number(durSec) || 2.5);
+    const noiseBuf = createNoiseBuffer(ctx, Math.min(4.0, Math.max(1.5, dur + 0.5)));
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -5.5;
+    comp.knee.value = 10;
+    comp.ratio.value = 4.5;
+    comp.connect(ctx.destination);
+    const g = ctx.createGain();
+    g.gain.value = Math.max(0.05, Math.min(1.1, Number(gainVal ?? 0.90)));
+    g.connect(comp);
+    triggerSfx(ctx, g, noiseBuf, sfx, ctx.currentTime + 0.03, dur);
+    return dur + 0.6;
+  }
+
   async function renderOfflineAudioBuffer(timeline, windowStartSec, windowEndSec, voiceMap, opts) {
     const sampleRate = 48000;
     const dur = Math.max(0.1, windowEndSec - windowStartSec);
@@ -3153,6 +3172,7 @@
 
   global.HorrorAudio = {
     scheduleAudioSegment,
-    renderOfflineAudioBuffer
+    renderOfflineAudioBuffer,
+    playBuiltInSfxPreview
   };
 })(window);
