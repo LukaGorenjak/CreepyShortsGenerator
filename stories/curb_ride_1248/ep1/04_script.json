@@ -1,0 +1,499 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "cr_b01",
+          "dur": 2.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Your best friend pulls up outside.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_driveway_car",
+          "hudCounters": [
+            {
+              "label": "DRIVER",
+              "value": "DEVON",
+              "tone": "warn"
+            },
+            {
+              "label": "WEATHER",
+              "value": "DOWNPOUR",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CURB",
+            "value": "SILVER SEDAN",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "cr_b02",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Ten seconds after texting he's twenty minutes away.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "hudCounters": [
+            {
+              "label": "TEXT",
+              "value": "10 SEC AGO",
+              "tone": "info"
+            },
+            {
+              "label": "DEVONS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "12:47 AM",
+            "value": "20 MIN AWAY",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "cr_b03",
+          "dur": 2.7,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Same silver sedan. Same bumper dent. Engine still idling.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_driveway_car",
+          "hudCounters": [
+            {
+              "label": "MODEL",
+              "value": "EXACT MATCH",
+              "tone": "info"
+            },
+            {
+              "label": "DOORS",
+              "value": "SHUT",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "ENGINE",
+            "value": "IDLING",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: DEAD WIPERS",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "cr_b04",
+          "dur": 2.9,
+          "speakerCharacterId": "car_friend",
+          "speakerTag": "DEVON (CAR)",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Signal lagged, man! Hop in, you're getting soaked.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "hudCounters": [
+            {
+              "label": "DRIVER",
+              "value": "CALLING OUT",
+              "tone": "warn"
+            },
+            {
+              "label": "WINDOW",
+              "value": "HALF DOWN",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAR",
+            "value": "DEVON",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "cr_b05",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Pouring rain. Yet his wipers are completely off.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_windshield_macro",
+          "hudCounters": [
+            {
+              "label": "WIPERS",
+              "value": "CHECKING",
+              "tone": "warn"
+            },
+            {
+              "label": "WEATHER",
+              "value": "DOWNPOUR",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GLASS",
+            "value": "RAIN-BLIND",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "cr_b06",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "He drove blind. Eyes locked on you.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_windshield_macro",
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "WIPERS OFF",
+              "tone": "danger"
+            },
+            {
+              "label": "GAZE",
+              "value": "UNBLINKING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAR",
+            "value": "BLIND DRIVE",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "cr_b07",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "You step back and hit call on Devon.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "hudCounters": [
+            {
+              "label": "CALL",
+              "value": "DIALING",
+              "tone": "info"
+            },
+            {
+              "label": "DEVONS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PHONE",
+            "value": "RINGING",
+            "tone": "info"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE PLAYLIST TEST",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "cr_b08",
+          "dur": 3.2,
+          "speakerCharacterId": "phone_friend",
+          "speakerTag": "DEVON (PHONE)",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Don't get in! I'm still on Highway Nine!",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "hudCounters": [
+            {
+              "label": "CALL",
+              "value": "CONNECTED",
+              "tone": "info"
+            },
+            {
+              "label": "DEVONS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "AUDIO",
+            "value": "SPEAKER ON",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "cr_b09",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You test them. Name our playlist.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "hudCounters": [
+            {
+              "label": "TEST",
+              "value": "PLAYLIST?",
+              "tone": "warn"
+            },
+            {
+              "label": "DEVONS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAR DEVON",
+            "value": "SILENT",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "cr_b10",
+          "dur": 3.0,
+          "speakerCharacterId": "car_friend",
+          "speakerTag": "DEVON (CAR)",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Quit stalling. Get in right now.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "hudCounters": [
+            {
+              "label": "CAR TEST",
+              "value": "WAITING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "WIPERS OFF",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAR",
+            "value": "DEFLECTING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "cr_b11",
+          "dur": 2.9,
+          "speakerCharacterId": "phone_friend",
+          "speakerTag": "DEVON (PHONE)",
+          "rule": "",
+          "highlightColor": "#22C55E",
+          "text": "Midnight Static! Back away and lock your door!",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "hudCounters": [
+            {
+              "label": "PHONE TEST",
+              "value": "PASSED",
+              "tone": "ok"
+            },
+            {
+              "label": "CAR TEST",
+              "value": "DODGED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SAFE?",
+            "value": "RUN HOME",
+            "tone": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "cr_b12",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your hands shake. Your keys hit wet grass.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_grass_keys",
+          "hudCounters": [
+            {
+              "label": "HOUSE KEYS",
+              "value": "SHAKING",
+              "tone": "warn"
+            },
+            {
+              "label": "PHONE",
+              "value": "LIVE",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GRIP",
+            "value": "SLIPPING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "cr_b13",
+          "dur": 3.5,
+          "speakerCharacterId": "phone_friend",
+          "speakerTag": "DEVON (PHONE)",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Wait. Why'd you drop your keys in the grass?",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "hudCounters": [
+            {
+              "label": "PHONE",
+              "value": "LIVE",
+              "tone": "info"
+            },
+            {
+              "label": "HOUSE KEYS",
+              "value": "DROPPED",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PHONE",
+            "value": "LIVE",
+            "tone": "info"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "cr_b14",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Right behind you, your bedroom window snaps dark.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_house_window",
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "LIT",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "SAW KEYS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "UPSTAIRS",
+            "value": "WINDOW LIT",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "cr_b15",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Inside the sedan, he shoves the door wide.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "hudCounters": [
+            {
+              "label": "DOORS",
+              "value": "SHUT",
+              "tone": "warn"
+            },
+            {
+              "label": "HOUSE",
+              "value": "DARK",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SEDAN",
+            "value": "IDLING",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 CURB DILEMMA",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "cr_b16",
+          "dur": 3.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Car door left. Dark house right. Choose fast.",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_driveway_car",
+          "hudCounters": [
+            {
+              "label": "OPT A",
+              "value": "OPEN CAR",
+              "tone": "info"
+            },
+            {
+              "label": "OPT B",
+              "value": "DARK HOUSE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KEYS",
+            "value": "ON LAWN",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "cr_b17",
+          "dur": 5.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. A or B?",
+          "visualNote": "v8.3 2D Graphic-Novel curbride_dilemma_backdrop",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "beats": {
+    "cr_b01": {
+      "scene": "curbride_driveway_car",
+      "environment": {
+        "ref": "curb_wide"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "variant": "wide_pullup"
+      }
+    },
+    "cr_b02": {
+      "scene": "curbride_phone_text",
+      "environment": {
+        "ref": "phone_pov"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "text_20min"
+      }
+    },
+    "cr_b03": {
+      "scene": "curbride_driveway_car",
+      "environment": {
+        "ref": "curb_wide"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "variant": "bumper_dent_macro",
+        "captionYOffset": 68,
+        "hudMidSwitch": {
+          "at": 0.35,
+          "hudCounters": [
+            {
+              "label": "BUMPER",
+              "value": "SAME DENT",
+              "tone": "warn"
+            },
+            {
+              "label": "DOORS",
+              "value": "SHUT",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "ENGINE",
+            "value": "IDLING",
+            "tone": "warn"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "SAME DENT",
+          "x": 736,
+          "y": 792,
+          "scale": 0.64,
+          "angleDeg": -3,
+          "tone": "warn",
+          "startProg": 0.35,
+          "endProg": 1.0
+        }
+      ]
+    },
+    "cr_b04": {
+      "scene": "curbride_driver_seat",
+      "environment": {
+        "ref": "car_cabin"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "waving_in",
+        "captionYOffset": 34
+      }
+    },
+    "cr_b05": {
+      "scene": "curbride_windshield_macro",
+      "environment": {
+        "ref": "windshield"
+      },
+      "cameraMove": "window_pan_reflection",
+      "actions": [],
+      "sceneProps": {
+        "framing": "rain_blind",
+        "captionYOffset": 72,
+        "hudMidSwitch": {
+          "at": 0.36,
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "WIPERS OFF",
+              "tone": "danger"
+            },
+            {
+              "label": "WEATHER",
+              "value": "DOWNPOUR",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "WIPERS",
+            "value": "DEAD FLAT",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "WIPERS: OFF",
+          "x": 716,
+          "y": 968,
+          "scale": 0.68,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.36,
+          "endProg": 1.0
+        }
+      ]
+    },
+    "cr_b06": {
+      "scene": "curbride_windshield_macro",
+      "environment": {
+        "ref": "windshield"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "framing": "tight_eyes",
+        "captionYOffset": 46
+      },
+      "dreadHold": true
+    },
+    "cr_b07": {
+      "scene": "curbride_phone_text",
+      "environment": {
+        "ref": "phone_pov"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "state": "calling"
+      }
+    },
+    "cr_b08": {
+      "scene": "curbride_phone_text",
+      "environment": {
+        "ref": "phone_pov"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "state": "connected_hwy",
+        "subtitle": "00:02 \u00b7 LIVE",
+        "captionYOffset": 44,
+        "hudMidSwitch": {
+          "at": 0.42,
+          "hudCounters": [
+            {
+              "label": "CLAIM",
+              "value": "HWY 9",
+              "tone": "info"
+            },
+            {
+              "label": "DEVONS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "AUDIO",
+            "value": "SPEAKER ON",
+            "tone": "info"
+          }
+        }
+      }
+    },
+    "cr_b09": {
+      "scene": "curbride_driver_seat",
+      "environment": {
+        "ref": "car_cabin"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "listening_test"
+      }
+    },
+    "cr_b10": {
+      "scene": "curbride_driver_seat",
+      "environment": {
+        "ref": "car_cabin"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "freeze_dodge",
+        "captionYOffset": 64,
+        "hudMidSwitch": {
+          "at": 0.45,
+          "hudCounters": [
+            {
+              "label": "CAR TEST",
+              "value": "DODGED",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "WIPERS OFF",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAR",
+            "value": "EVADED",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "cr_b11": {
+      "scene": "curbride_phone_text",
+      "environment": {
+        "ref": "phone_pov"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "passed_test",
+        "subtitle": "00:11 \u00b7 VERIFIED",
+        "captionYOffset": 44
+      }
+    },
+    "cr_b12": {
+      "scene": "curbride_grass_keys",
+      "environment": {
+        "ref": "wet_lawn"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "hudMidSwitch": {
+          "at": 0.44,
+          "hudCounters": [
+            {
+              "label": "HOUSE KEYS",
+              "value": "DROPPED",
+              "tone": "danger"
+            },
+            {
+              "label": "PHONE",
+              "value": "LIVE",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LAWN",
+            "value": "WET GRASS",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "cr_b13": {
+      "scene": "curbride_phone_text",
+      "environment": {
+        "ref": "phone_pov"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "knew_keys",
+        "subtitle": "00:15 \u00b7 LIVE",
+        "captionYOffset": 44,
+        "hudMidSwitch": {
+          "at": 0.42,
+          "hudCounters": [
+            {
+              "label": "CLUE 2",
+              "value": "SAW KEYS",
+              "tone": "danger"
+            },
+            {
+              "label": "SIGNAL",
+              "value": "LOCAL?",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PHONE",
+            "value": "WATCHING",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "curbride_phone_text",
+          "zoom": [
+            1.0,
+            1.015
+          ],
+          "shake": 5,
+          "sceneProps": {
+            "state": "knew_keys",
+            "dangerPhase": false,
+            "subtitle": "00:15 \u00b7 LIVE",
+            "captionYOffset": 44
+          }
+        },
+        {
+          "at": 0.42,
+          "scene": "curbride_phone_text",
+          "zoom": [
+            1.015,
+            1.035
+          ],
+          "shake": 6,
+          "sceneProps": {
+            "state": "knew_keys",
+            "dangerPhase": true,
+            "subtitle": "00:16 \u00b7 LIVE",
+            "captionYOffset": 44
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "cr_b14": {
+      "scene": "curbride_house_window",
+      "environment": {
+        "ref": "house_ext"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "snapAt": 0.72,
+        "hudMidSwitch": {
+          "at": 0.72,
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "DARK",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "SAW KEYS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "UPSTAIRS",
+            "value": "LIGHTS OUT",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "cr_b15": {
+      "scene": "curbride_driver_seat",
+      "environment": {
+        "ref": "car_cabin"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "door_shove",
+        "hudMidSwitch": {
+          "at": 0.28,
+          "hudCounters": [
+            {
+              "label": "DOOR",
+              "value": "SHOVED WIDE",
+              "tone": "danger"
+            },
+            {
+              "label": "HOUSE",
+              "value": "DARK",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STATUS",
+            "value": "BOTH SUSPECT",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "cr_b16": {
+      "scene": "curbride_driveway_car",
+      "environment": {
+        "ref": "curb_wide"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "variant": "split_house_car",
+        "captionYOffset": 56
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "curbride_driveway_car",
+          "zoom": [
+            1.0,
+            1.015
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_house_car",
+            "splitPhase": 0,
+            "captionYOffset": 56
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "curbride_driveway_car",
+          "zoom": [
+            1.015,
+            1.03
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_house_car",
+            "splitPhase": 1,
+            "captionYOffset": 56
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "cr_b17": {
+      "scene": "curbride_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "WHO DO YOU TRUST?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "car",
+            "title": "GET IN THE CAR",
+            "riskLabel": "CAR CLUES:",
+            "badges": [
+              "\u2713 EXACT SEDAN",
+              "\u2717 WIPERS OFF",
+              "\u2717 DODGED TEST"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "house",
+            "title": "RUN INSIDE HOUSE",
+            "riskLabel": "CALLER / HOUSE:",
+            "badges": [
+              "\u2713 KNEW PLAYLIST",
+              "\u2717 SAW YOUR KEYS",
+              "\u2717 LIGHTS OUT"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  }
+}

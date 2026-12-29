@@ -66,11 +66,19 @@
     'shift_gas_cooler_hand',
     'shift_gas_door_ajar',
     'shift_gas_door_open',
-    'shift_gas_dilemma_backdrop'
+    'shift_gas_dilemma_backdrop',
+    'curbride_driveway_car',
+    'curbride_phone_text',
+    'curbride_driver_seat',
+    'curbride_windshield_macro',
+    'curbride_grass_keys',
+    'curbride_house_window',
+    'curbride_dilemma_backdrop'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
   const STORY_DEFAULT_RENDER_MODE = {
+    curbride1248: '2d',
     shift3am: '2d',
     frontdoor142: '2d',
     fittingroom6: '2d',
@@ -80,6 +88,7 @@
     nightbus: 'dither8'
   };
   const STORY_DEFAULT_STALKER_LOOK = {
+    curbride1248: 'classic',
     shift3am: 'classic',
     frontdoor142: 'classic',
     fittingroom6: 'classic',
@@ -90,7 +99,7 @@
   };
 
   const state = {
-    activeStoryId: 'shift3am',
+    activeStoryId: 'curbride1248',
     lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,

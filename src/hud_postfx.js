@@ -109,8 +109,9 @@
     const baseS = (clockStart && clockStart[2] != null) ? clockStart[2] : 0;
     const totalSec = Math.floor(baseH * 3600 + baseM * 60 + baseS + elapsedSec);
     const hh = Math.floor(totalSec / 3600) % 24;
+    const dispH = hh === 0 ? 12 : hh;
     const mm = Math.floor((totalSec % 3600) / 60);
-    return `${hh}:${String(mm).padStart(2, '0')}`;
+    return `${dispH}:${String(mm).padStart(2, '0')}`;
   }
 
   function splitWordsWeighted(text) {
@@ -135,10 +136,35 @@
   function groupWordChunks(weightedWords, maxPerChunk) {
     const chunks = [];
     let current = [];
-    for (const w of weightedWords) {
+    for (let i = 0; i < weightedWords.length; i++) {
+      const w = weightedWords[i];
       current.push(w);
       const endsSentence = /[.!?]["']?$/.test(w.word);
       const endsClause = /[,;:—–-]["']?$/.test(w.word);
+
+      // Keep compact 3-4 word standalone sentences (e.g. "Eyes locked on you.", "Get in right now.")
+      // intact as ONE readable 2-line chunk instead of flashing sub-second 2+2 fragments!
+      if (!endsSentence && current.length >= maxPerChunk && current.length <= 3) {
+        let sentEnd = -1;
+        let charLen = current.map(x => x.word).join(' ').length;
+        for (let j = i + 1; j < Math.min(weightedWords.length, i + (5 - current.length)); j++) {
+          charLen += 1 + weightedWords[j].word.length;
+          if (/[.!?]["']?$/.test(weightedWords[j].word)) {
+            sentEnd = j;
+            break;
+          }
+          if (/[,;:—–-]["']?$/.test(weightedWords[j].word)) break;
+        }
+        const totalWords = sentEnd >= 0 ? (current.length + (sentEnd - i)) : 0;
+        if (sentEnd >= 0 && totalWords <= 4 && charLen <= 22) {
+          for (let j = i + 1; j <= sentEnd; j++) current.push(weightedWords[j]);
+          chunks.push(current);
+          current = [];
+          i = sentEnd;
+          continue;
+        }
+      }
+
       if (endsSentence) {
         if (current.length === 1 && chunks.length > 0 && chunks[chunks.length - 1].length >= 2) {
           const prev = chunks[chunks.length - 1];
@@ -462,6 +488,48 @@
       ctx.beginPath();
       ctx.moveTo(cx + 2, cy - 35); ctx.lineTo(cx + 14, cy - 35); ctx.lineTo(cx + 8, cy - 27);
       ctx.closePath(); ctx.fill();
+    } else if (icon === 'car') {
+      // Crisp front-view sedan silhouette with glowing headlights & dead flat wipers
+      ctx.globalAlpha = 0.22;
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, cy + 12); ctx.lineTo(cx - 24, cy - 2);
+      ctx.lineTo(cx - 16, cy - 20); ctx.lineTo(cx + 16, cy - 20);
+      ctx.lineTo(cx + 24, cy - 2); ctx.lineTo(cx + 24, cy + 12);
+      ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.stroke();
+      // Windshield cutout
+      ctx.fillStyle = '#020617';
+      ctx.beginPath();
+      ctx.moveTo(cx - 13, cy - 16); ctx.lineTo(cx + 13, cy - 16);
+      ctx.lineTo(cx + 18, cy - 3); ctx.lineTo(cx - 18, cy - 3);
+      ctx.closePath(); ctx.fill();
+      // Headlights & tires
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(cx - 15, cy + 5, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 15, cy + 5, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(cx - 22, cy + 12, 9, 8);
+      ctx.fillRect(cx + 13, cy + 12, 9, 8);
+    } else if (icon === 'house') {
+      // Crisp gabled two-story house with dark upstairs bedroom window & front door
+      ctx.globalAlpha = 0.22;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 27);
+      ctx.lineTo(cx + 26, cy - 6);
+      ctx.lineTo(cx + 21, cy - 6);
+      ctx.lineTo(cx + 21, cy + 23);
+      ctx.lineTo(cx - 21, cy + 23);
+      ctx.lineTo(cx - 21, cy - 6);
+      ctx.lineTo(cx - 26, cy - 6);
+      ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.stroke();
+      // Upstairs bedroom window + front door cutouts
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(cx - 8, cy - 11, 16, 11);
+      ctx.fillRect(cx - 6, cy + 6, 12, 17);
+      ctx.strokeStyle = col; ctx.lineWidth = 2.2;
+      ctx.strokeRect(cx - 8, cy - 11, 16, 11);
     }
     ctx.restore();
   }
@@ -996,17 +1064,17 @@
       const tickPulse = isZero
         ? (1.10 + 0.06 * Math.sin(globalTime * 22))
         : (1 + (urgent ? 0.12 : 0.08) * Math.pow(Math.max(0, Math.cos((elapsedSec % 1) * Math.PI * 2)), 4));
-      const centerX = 540;
+      const centerX = 468;
 
       ctx.save();
-      // Subtle localized dim only — preserve atmospheric background photography!
-      ctx.fillStyle = 'rgba(3, 6, 12, 0.22)';
+      // Subtle localized dim only — preserve atmospheric background art!
+      ctx.fillStyle = 'rgba(3, 6, 12, 0.16)';
       ctx.fillRect(0, 0, W, H);
 
-      // 1. Bold mobile-legible topLabel banner + countdown ring (100% symmetric at centerX=540 strictly inside x: 192..888, y: 288..1108!)
+      // 1. Bold mobile-legible topLabel banner + countdown ring strictly inside TikTok/Reels safe zone (x: 64..872, 16px clear inside x=48..888!)
       const hasTopLabel = !!cfg.topLabel;
       if (hasTopLabel) {
-        const lblW = 696, lblH = 52;
+        const lblW = 808, lblH = 54;
         ctx.save();
         ctx.fillStyle = 'rgba(7, 11, 20, 0.96)';
         ctx.strokeStyle = '#ef4444';
@@ -1019,56 +1087,62 @@
         ctx.font = '900 30px "Montserrat", "Arial Black", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(cfg.topLabel).toUpperCase(), centerX, 315, lblW - 36);
+        ctx.fillText(String(cfg.topLabel).toUpperCase(), centerX, 316, lblW - 44);
         ctx.restore();
       }
-      const rCy = hasTopLabel ? 398 : 358;
-      const rR = hasTopLabel ? 40 : 46;
+      const rCy = hasTopLabel ? 392 : 356;
+      const rR = hasTopLabel ? 38 : 44;
       ctx.save();
       ctx.translate(centerX, rCy);
       ctx.scale(tickPulse, tickPulse);
       ctx.fillStyle = isZero ? 'rgba(127, 29, 29, 0.97)' : 'rgba(7, 11, 20, 0.97)';
       ctx.beginPath(); ctx.arc(0, 0, rR, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = isZero ? '#ef4444' : 'rgba(239,68,68,0.34)';
-      ctx.lineWidth = 8.5;
+      ctx.lineWidth = 8;
       ctx.beginPath(); ctx.arc(0, 0, rR - 5, 0, Math.PI * 2); ctx.stroke();
       if (frac > 0.005) {
         ctx.strokeStyle = urgent ? '#ef4444' : '#facc15';
-        ctx.lineWidth = 8.5;
+        ctx.lineWidth = 8;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.arc(0, 0, rR - 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
         ctx.stroke();
       }
       ctx.fillStyle = isZero ? '#fef08a' : '#ffffff';
-      ctx.font = hasTopLabel ? '900 40px "Montserrat", "Arial Black", sans-serif' : '900 46px "Montserrat", "Arial Black", sans-serif';
+      ctx.font = hasTopLabel ? '900 38px "Montserrat", "Arial Black", sans-serif' : '900 44px "Montserrat", "Arial Black", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(String(secsLeft), 0, 2);
       ctx.restore();
 
-      // Center vertical divider cleanly between countdown ring bottom (438) and card top (460)
+      // Center vertical divider cleanly between countdown ring bottom (430) and card top
       ctx.strokeStyle = 'rgba(248,250,252,0.22)';
+      const maxBadges = Math.max(
+        Array.isArray(cfg.left && cfg.left.badges) ? cfg.left.badges.length : 0,
+        Array.isArray(cfg.right && cfg.right.badges) ? cfg.right.badges.length : 0
+      );
+      const hasThree = maxBadges >= 3;
+      const cardY = hasThree ? 454 : 468;
+      const cardH = hasThree ? 556 : 508;
+
       ctx.lineWidth = 3;
       ctx.setLineDash([12, 10]);
-      ctx.beginPath(); ctx.moveTo(centerX, 460); ctx.lineTo(centerX, 974); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(centerX, cardY); ctx.lineTo(centerX, cardY + cardH); ctx.stroke();
       ctx.setLineDash([]);
 
-      // 2. Symmetrically centered Side-by-Side Cards strictly inside x: 192..888 (true 50% center, 17.8% balanced margins!)
+      // 2. Symmetrically balanced Side-by-Side Cards strictly inside safe span x: 64..872 (center = 468, 16px clear inside x=48..888!)
       const cards = [
-        { side: cfg.left || {}, x: 192, w: 338, accent: '#38bdf8', keyDef: 'A' },
-        { side: cfg.right || {}, x: 550, w: 338, accent: '#ef4444', keyDef: 'B' },
+        { side: cfg.left || {}, x: 64, w: 390, accent: '#38bdf8', keyDef: 'A' },
+        { side: cfg.right || {}, x: 482, w: 390, accent: '#ef4444', keyDef: 'B' },
       ];
       cards.forEach(({ side, x, w, accent, keyDef }) => {
-        const y = 460, h = 514, cx = x + w / 2;
-        const borderPulse = urgent && keyDef === 'B' ? (0.78 + 0.22 * Math.sin(globalTime * 14)) : 1;
+        const y = cardY, h = cardH, cx = x + w / 2;
         ctx.save();
         ctx.fillStyle = 'rgba(7, 11, 20, 0.94)';
         ctx.strokeStyle = accent;
-        ctx.lineWidth = urgent ? 5.5 : 4.5;
+        ctx.lineWidth = urgent ? 5.2 : 4.5;
         ctx.shadowColor = accent;
-        ctx.shadowBlur = urgent ? 22 : 14;
-        ctx.globalAlpha = borderPulse;
+        ctx.shadowBlur = urgent ? 18 : 14;
         ctx.beginPath(); ctx.roundRect(x, y, w, h, 20); ctx.fill();
         ctx.shadowBlur = 0;
         ctx.stroke();
@@ -1076,48 +1150,89 @@
 
         // Key circle badge (A / B)
         ctx.fillStyle = accent;
-        ctx.beginPath(); ctx.arc(cx, y + 52, 35, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, y + 48, 34, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#020617';
-        ctx.font = '900 44px "Montserrat", "Arial Black", sans-serif';
+        ctx.font = '900 42px "Montserrat", "Arial Black", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(side.key || keyDef).toUpperCase(), cx, y + 54);
+        ctx.fillText(String(side.key || keyDef).toUpperCase(), cx, y + 50);
 
         // Crisp duotone emblem icon
-        drawDilemmaIcon(ctx, side.icon || (keyDef === 'A' ? 'door' : 'lock'), cx, y + 138, accent);
+        drawDilemmaIcon(ctx, side.icon || (keyDef === 'A' ? 'door' : 'lock'), cx, y + 128, accent);
 
         // Bold choice title with generous horizontal padding
         ctx.fillStyle = '#ffffff';
         ctx.font = '900 30px "Montserrat", "Poppins", "Arial Black", sans-serif';
         const titleLines = wrapHudLines(ctx, String(side.title || '').toUpperCase(), w - 44);
-        const titleBaseY = titleLines.length >= 2 ? (y + 210) : (y + 226);
+        const titleBaseY = titleLines.length >= 2 ? (y + 196) : (y + 214);
         titleLines.slice(0, 2).forEach((ln, li) => {
-          ctx.fillText(ln, cx, titleBaseY + li * 35, w - 40);
+          ctx.fillText(ln, cx, titleBaseY + li * 34, w - 42);
         });
 
-        // Clean high-contrast RISK header + divider
+        // Clean high-contrast header + divider
+        const hdrY = hasThree ? (y + 272) : (y + 292);
         ctx.fillStyle = '#cbd5e1';
-        ctx.font = '900 24px Consolas, "Courier New", monospace';
-        ctx.fillText(String(side.riskLabel || 'RISK:').toUpperCase(), cx, y + 298, w - 36);
-        ctx.fillStyle = 'rgba(148,163,184,0.28)';
-        ctx.fillRect(x + 24, y + 318, w - 48, 2);
+        ctx.font = '900 23px Consolas, "Courier New", monospace';
+        ctx.fillText(String(side.riskLabel || 'RISK:').toUpperCase(), cx, hdrY, w - 44);
+        ctx.fillStyle = 'rgba(148,163,184,0.30)';
+        ctx.fillRect(x + 20, hdrY + 20, w - 40, 2);
 
-        // Crisp tinted strip rows with generous inner horizontal padding
-        const badges = Array.isArray(side.badges) ? side.badges.slice(0, 2) : [];
+        // Crisp mobile-legible stacked clue pills (1 clue per row, 28px bold, balanced horizontal margins!)
+        const badges = Array.isArray(side.badges) ? side.badges.slice(0, 3) : [];
+        const rowStart = hasThree ? (y + 340) : (y + 362);
+        const rowStep = hasThree ? 74 : 78;
+        const pillH = hasThree ? 60 : 62;
+        const pillFont = hasThree ? '900 27px Consolas, "Courier New", monospace' : '900 26px Consolas, "Courier New", monospace';
         badges.forEach((bTxt, bi) => {
-          const by = y + 368 + bi * 76;
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.90)';
-          ctx.beginPath(); ctx.roundRect(x + 18, by - 28, w - 36, 56, 10); ctx.fill();
-          ctx.fillStyle = accent;
-          ctx.beginPath(); ctx.roundRect(x + 18, by - 28, 8, 56, [10, 0, 0, 10]); ctx.fill();
-          ctx.fillStyle = '#fef08a';
-          ctx.font = '900 26px Consolas, "Courier New", monospace';
-          ctx.fillText(String(bTxt).toUpperCase(), cx + 5, by + 1, w - 44);
+          const raw = String(bTxt || '').trim();
+          const isPro = raw.startsWith('✓') || raw.startsWith('+');
+          const isCon = raw.startsWith('✗') || raw.startsWith('✕') || raw.startsWith('-');
+          const labelTxt = (isPro || isCon) ? raw.slice(1).trim().toUpperCase() : raw.toUpperCase();
+          const barCol = isPro ? '#22c55e' : (isCon ? '#ef4444' : accent);
+          const txtCol = isPro ? '#bbf7d0' : (isCon ? '#fecaca' : '#fef08a');
+          const by = rowStart + bi * rowStep;
+          ctx.fillStyle = isPro ? 'rgba(12, 34, 26, 0.94)' : (isCon ? 'rgba(42, 11, 18, 0.94)' : 'rgba(15, 23, 42, 0.92)');
+          ctx.beginPath(); ctx.roundRect(x + 16, by - pillH / 2, w - 32, pillH, 10); ctx.fill();
+          ctx.fillStyle = barCol;
+          ctx.beginPath(); ctx.roundRect(x + 16, by - pillH / 2, 9, pillH, [10, 0, 0, 10]); ctx.fill();
+
+          if (isPro || isCon) {
+            const icX = x + 46;
+            const icY = by;
+            ctx.save();
+            ctx.strokeStyle = barCol;
+            ctx.lineWidth = 4.4;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            if (isPro) {
+              ctx.moveTo(icX - 9, icY + 1);
+              ctx.lineTo(icX - 2, icY + 8);
+              ctx.lineTo(icX + 10, icY - 8);
+            } else {
+              ctx.moveTo(icX - 8, icY - 8);
+              ctx.lineTo(icX + 8, icY + 8);
+              ctx.moveTo(icX + 8, icY - 8);
+              ctx.lineTo(icX - 8, icY + 8);
+            }
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = txtCol;
+            ctx.font = pillFont;
+            ctx.textAlign = 'left';
+            ctx.fillText(labelTxt, x + 68, by + 1, w - 92);
+            ctx.textAlign = 'center';
+          } else {
+            ctx.fillStyle = txtCol;
+            ctx.font = pillFont;
+            ctx.fillText(labelTxt, cx + 6, by + 1, w - 48);
+          }
         });
       });
 
-      // 3. Bottom-center pulsing Comment CTA Pill spanning x: 192..888 (bottom y = 1108 — 140px clear above y=1248!)
-      const ctaY = 1054;
+      // 3. Bottom-center pulsing Comment CTA Pill spanning x: 52..860 (center = 456, 28px clear inside x=888 rail & 96px clear above y=1248!)
+      const ctaY = hasThree ? 1094 : 1054;
       ctx.save();
       ctx.translate(centerX, ctaY);
       ctx.scale(1 + 0.022 * Math.sin(globalTime * 8), 1 + 0.022 * Math.sin(globalTime * 8));
@@ -1126,7 +1241,7 @@
       ctx.lineWidth = 4.5;
       ctx.shadowColor = urgent ? 'rgba(239,68,68,0.55)' : 'rgba(250,204,21,0.45)';
       ctx.shadowBlur = 18;
-      ctx.beginPath(); ctx.roundRect(-348, -54, 696, 108, 18); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-404, -54, 808, 108, 18); ctx.fill();
       ctx.shadowBlur = 0;
       ctx.stroke();
 
@@ -1134,11 +1249,11 @@
       ctx.font = '900 42px "Montserrat", "Poppins", "Arial Black", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(String(cfg.prompt || 'COMMENT A OR B').toUpperCase(), 0, -14, 650);
+      ctx.fillText(String(cfg.prompt || 'COMMENT A OR B').toUpperCase(), 0, -14, 710);
 
       ctx.fillStyle = '#fef08a';
       ctx.font = '900 26px Consolas, monospace';
-      ctx.fillText(String(cfg.subprompt || '@BEHINDTHELATCH').toUpperCase(), 0, 28, 650);
+      ctx.fillText(String(cfg.subprompt || '@BEHINDTHELATCH').toUpperCase(), 0, 28, 710);
       ctx.restore();
 
       ctx.restore();
@@ -1192,25 +1307,25 @@
 
     if (!hideCornerHud) {
       if (isMinimal) {
-        // Mobile-readable Minimal HUD cleanly inside y=304..468 universal YT Shorts/TikTok safe zone!
+        // Compact mobile-readable Minimal HUD anchored cleanly at y=286..424 inside universal safe zone (ZERO face/hair clipping!)
         ctx.save();
         const clockStr = formatClockMinimal(clip.clockStart, clipLocalTime);
-        const unitLbl = ((beat && beat.hudUnitLabel) || clip.hudUnitLabel || '').toUpperCase().slice(0, 14);
-        const baseH = unitLbl ? 82 : 58;
-        const counterRowsH = liveCounters ? (liveCounters.length * 34 + 12) : 0;
+        const unitLbl = ((beat && beat.hudUnitLabel) || clip.hudUnitLabel || '').toUpperCase().slice(0, 18);
+        const baseH = unitLbl ? 68 : 50;
+        const counterRowsH = liveCounters ? (liveCounters.length * 30 + 10) : 0;
         const pillH = baseH + counterRowsH;
         const longestCounter = liveCounters
           ? liveCounters.reduce((m, c) => Math.max(m, `${c.label || ''}: ${c.value || ''}`.length), 0)
           : 0;
-        const pillW = Math.max(304, longestCounter > 11 ? 344 : 308);
+        const pillW = Math.max(296, longestCounter > 11 || unitLbl.length > 12 ? 338 : 306);
         const pillX = 52;
-        const pillY = 304;
+        const pillY = 286;
 
-        ctx.fillStyle = 'rgba(5,7,14,0.96)';
+        ctx.fillStyle = 'rgba(5,7,14,0.95)';
         ctx.strokeStyle = 'rgba(239,68,68,0.62)';
-        ctx.lineWidth = 2.8;
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
-        ctx.roundRect(pillX, pillY, pillW, pillH, 14);
+        ctx.roundRect(pillX, pillY, pillW, pillH, 13);
         ctx.fill();
         ctx.stroke();
 
@@ -1218,75 +1333,75 @@
         const recPulse = Math.sin(globalTime * 4.8) > -0.25 ? 0.95 : 0.30;
         ctx.fillStyle = `rgba(239,68,68,${recPulse})`;
         ctx.shadowColor = 'rgba(239,68,68,0.85)';
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 9;
         ctx.beginPath();
-        ctx.arc(pillX + 24, pillY + 28, 8, 0, Math.PI * 2);
+        ctx.arc(pillX + 22, pillY + 24, 7, 0, Math.PI * 2);
         ctx.fill();
 
-        // Glowing red digital time centered cleanly at pillY + 29
+        // Glowing red digital time centered cleanly at pillY + 25
         ctx.fillStyle = '#ff4b4b';
-        ctx.font = '900 40px "Courier New", monospace';
+        ctx.font = '900 35px "Courier New", monospace';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(clockStr, pillX + 44, pillY + 29);
+        ctx.fillText(clockStr, pillX + 40, pillY + 25);
         ctx.shadowBlur = 0;
 
         if (unitLbl) {
           ctx.fillStyle = '#f8fafc';
-          ctx.font = '900 24px Consolas, "Courier New", monospace';
-          ctx.fillText(unitLbl, pillX + 44, pillY + 62);
+          ctx.font = '900 21px Consolas, "Courier New", monospace';
+          ctx.fillText(unitLbl, pillX + 40, pillY + 52, pillW - 54);
         }
 
-        // Crisp mobile-legible mystery counter rows (25px bold labels + 27px bold values!)
+        // Crisp mobile-legible mystery counter rows (22px bold labels + 24px bold values!)
         if (liveCounters) {
           ctx.strokeStyle = 'rgba(148,163,184,0.30)';
-          ctx.lineWidth = 1.6;
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.moveTo(pillX + 16, pillY + baseH + 2);
-          ctx.lineTo(pillX + pillW - 16, pillY + baseH + 2);
+          ctx.moveTo(pillX + 14, pillY + baseH + 1);
+          ctx.lineTo(pillX + pillW - 14, pillY + baseH + 1);
           ctx.stroke();
 
           liveCounters.forEach((ctr, ci) => {
-            const ry = pillY + baseH + 23 + ci * 34;
-            ctx.font = '900 24px Consolas, "Courier New", monospace';
+            const ry = pillY + baseH + 20 + ci * 30;
+            ctx.font = '900 22px Consolas, "Courier New", monospace';
             ctx.textAlign = 'left';
             ctx.fillStyle = '#f1f5f9';
-            ctx.fillText(String(ctr.label || '').toUpperCase(), pillX + 18, ry, pillW * 0.48);
+            ctx.fillText(String(ctr.label || '').toUpperCase(), pillX + 16, ry, pillW * 0.46);
             ctx.textAlign = 'right';
             const vCol = ctr.tone === 'danger' ? '#ff6b72'
               : (ctr.tone === 'warn' ? '#facc15' : (ctr.tone === 'ok' ? '#4ade80' : '#38bdf8'));
             ctx.fillStyle = vCol;
-            ctx.font = '900 26px Consolas, "Courier New", monospace';
-            ctx.fillText(String(ctr.value ?? '').toUpperCase(), pillX + pillW - 18, ry, pillW * 0.46);
+            ctx.font = '900 24px Consolas, "Courier New", monospace';
+            ctx.fillText(String(ctr.value ?? '').toUpperCase(), pillX + pillW - 16, ry, pillW * 0.49);
           });
         }
         ctx.restore();
 
-        // Crisp mobile-legible top-right threat badge (x: 582..878, y: 304..388, opaque dark backdrop!)
+        // Crisp compact top-right threat badge (x: 576..852, y: 286..358 — well clear of close-up hair/ears!)
         if (liveRightBadge && !(beat && beat.showTelemetry === true)) {
-          const rbW = 296, rbH = 82, rbX = (SAFE_X + SAFE_W - 10) - rbW, rbY = 304;
+          const rbW = 276, rbH = 72, rbX = 852 - rbW, rbY = 286;
           const rbCol = liveRightBadge.tone === 'danger' ? '#ff646e'
             : (liveRightBadge.tone === 'warn' ? '#facc15' : (liveRightBadge.tone === 'ok' ? '#4ade80' : '#38bdf8'));
           ctx.save();
-          ctx.fillStyle = 'rgba(5,7,14,0.96)';
+          ctx.fillStyle = 'rgba(5,7,14,0.95)';
           ctx.strokeStyle = rbCol;
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 2.8;
           ctx.beginPath();
-          ctx.roundRect(rbX, rbY, rbW, rbH, 14);
+          ctx.roundRect(rbX, rbY, rbW, rbH, 13);
           ctx.fill();
           ctx.stroke();
 
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillStyle = '#f1f5f9';
-          ctx.font = '900 22px Consolas, "Courier New", monospace';
-          ctx.fillText(String(liveRightBadge.top || '').toUpperCase(), rbX + rbW / 2, rbY + 25, rbW - 28);
+          ctx.font = '900 20px Consolas, "Courier New", monospace';
+          ctx.fillText(String(liveRightBadge.top || '').toUpperCase(), rbX + rbW / 2, rbY + 22, rbW - 24);
 
           const blink = liveRightBadge.tone === 'danger' ? (0.86 + 0.14 * Math.sin(globalTime * 9)) : 1;
           ctx.globalAlpha = blink;
           ctx.fillStyle = rbCol;
-          ctx.font = '900 30px "Montserrat", "Courier New", monospace';
-          ctx.fillText(String(liveRightBadge.value || '').toUpperCase(), rbX + rbW / 2, rbY + 57, rbW - 28);
+          ctx.font = '900 27px "Montserrat", "Courier New", monospace';
+          ctx.fillText(String(liveRightBadge.value || '').toUpperCase(), rbX + rbW / 2, rbY + 50, rbW - 24);
           ctx.restore();
         }
       } else {
@@ -1491,12 +1606,27 @@
           }
         }
         if (line.length) lines.push({ words: line, width: lineW });
+        if (lines.length === 2 && activeChunk.length === 4 && lines[0].words.length === 3 && lines[1].words.length === 1) {
+          const moved = lines[0].words[2];
+          const w1 = lines[0].words[0].width + spaceW + lines[0].words[1].width;
+          const w2 = moved.width + spaceW + lines[1].words[0].width;
+          if (w1 <= maxLineW && w2 <= maxLineW) {
+            lines[0] = { words: [lines[0].words[0], lines[0].words[1]], width: w1 };
+            lines[1] = { words: [moved, lines[1].words[0]], width: w2 };
+          }
+        }
         ctx.restore();
       }
 
+      // Compute optional captionYOffset once so speakerTag and karaoke lines stay tightly paired!
+      const maxCapOff = lines.length === 1 ? 88 : 76;
+      const capYOff = (beat && beat.sceneProps && typeof beat.sceneProps.captionYOffset === 'number')
+        ? Math.max(-40, Math.min(maxCapOff, beat.sceneProps.captionYOffset))
+        : 0;
+
       // ---- 4. SPEAKER TAG (lifted cleanly above locked caption band: y=986 for 2-line, y=1012 for 1-line) ----
       if (beat.speakerTag) {
-        const speakerY = lines.length >= 2 ? 986 : 1012;
+        const speakerY = (lines.length >= 2 ? 986 : 1012) + capYOff;
         ctx.save();
         const label = beat.speakerTag.toUpperCase().slice(0, 18);
         if (isMinimal) {
@@ -1540,10 +1670,6 @@
         ctx.lineJoin = 'round';
         ctx.miterLimit = 2;
 
-        const maxCapOff = lines.length === 1 ? 88 : 76;
-        const capYOff = (beat && beat.sceneProps && typeof beat.sceneProps.captionYOffset === 'number')
-          ? Math.max(-40, Math.min(maxCapOff, beat.sceneProps.captionYOffset))
-          : 0;
         const startY = (lines.length === 1 ? 1094 : 1058) + capYOff;
         const lineH = 70;
         const maxLineW = 640;

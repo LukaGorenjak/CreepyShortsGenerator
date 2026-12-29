@@ -1,0 +1,64 @@
+{
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    },
+    {
+      "id": "car_friend",
+      "name": "DEVON (CAR)",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Overly casual, breezy best friend calling out from an idling car cabin in pouring midnight rain; subtly deflective impatience when pressed",
+      "elevenLabsSettings": {
+        "stability": 0.34,
+        "similarity_boost": 0.78,
+        "style": 0.56,
+        "speed": 1.03,
+        "use_speaker_boost": true
+      },
+      "appearance": {
+        "skinTone": "#c99c80",
+        "hairStyle": "short",
+        "hairColor": "#13161f",
+        "outfitType": "jacket",
+        "outfitColor": "#171d29",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#cbd5e1",
+        "stalkerLook": "classic"
+      }
+    },
+    {
+      "id": "phone_friend",
+      "name": "DEVON (PHONE)",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "telephone",
+      "elevenLabsPersona": "Urgent, panicked best friend shouting over phone speaker from Highway 9, flipping suddenly into an eerily calm close-by question on Beat 13",
+      "elevenLabsSettings": {
+        "stability": 0.3,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "speed": 1.06,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    }
+  ]
+}

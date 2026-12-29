@@ -1,0 +1,223 @@
+{
+  "clips": {
+    "1": {
+      "ceilingOffsetPx": [
+        4,
+        6
+      ]
+    },
+    "2": {
+      "ceilingOffsetPx": [
+        8,
+        12
+      ]
+    },
+    "3": {
+      "ceilingOffsetPx": [
+        12,
+        18
+      ]
+    },
+    "4": {
+      "ceilingOffsetPx": [
+        16,
+        24
+      ]
+    },
+    "5": {
+      "ceilingOffsetPx": [
+        20,
+        30
+      ]
+    }
+  },
+  "beats": {
+    "cr_b01": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.035
+      ]
+    },
+    "cr_b02": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.03
+      ]
+    },
+    "cr_b03": {
+      "lighting": {
+        "preset": "bus_cabin_amber"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.035
+      ]
+    },
+    "cr_b04": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "cr_b05": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "cr_b06": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "cr_b07": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.03
+      ]
+    },
+    "cr_b08": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.03
+      ]
+    },
+    "cr_b09": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "cr_b10": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "cr_b11": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.03
+      ]
+    },
+    "cr_b12": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.035
+      ]
+    },
+    "cr_b13": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.035
+      ]
+    },
+    "cr_b14": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 7,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "cr_b15": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    "cr_b16": {
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.03
+      ]
+    },
+    "cr_b17": {
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

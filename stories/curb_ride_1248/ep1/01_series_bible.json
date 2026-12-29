@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "curbride1248",
+  "storyLabel": "THE CURB RIDE (12:48 A.M.)",
+  "storySubtitle": "v8.3 2D Graphic-Novel Domestic Dilemma + Audio Directors",
+  "hudUnitLabel": "CURBSIDE",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "THE CURB RIDE (12:48 A.M.)",
+  "title": "The Curb Ride (12:48 A.M.)",
+  "description": "Your best friend pulls up outside your house at 12:48 a.m. \u2014 ten seconds after texting he's twenty minutes away. His wipers are off in pouring rain, he dodges your playlist test, and then your friend on the phone asks why you dropped your keys in the grass right as your bedroom light snaps dark. A: Get in the Car or B: Run Inside House? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "clockStart": [
+    0,
+    48,
+    0
+  ],
+  "look": {
+    "style": "2D Graphic-Novel Noir + v8.3 Audio Directors",
+    "bgHex": "#060b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.52,
+    "grainOpacity": 0.032
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: DEAD WIPERS",
+      "hudMode": "pulse",
+      "hudStart": 124,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE PLAYLIST TEST",
+      "hudMode": "pulse",
+      "hudStart": 130,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "hudMode": "pulse",
+      "hudStart": 136,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 CURB DILEMMA",
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

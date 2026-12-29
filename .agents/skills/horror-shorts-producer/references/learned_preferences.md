@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.40", "totalLearnings": 44, "lastUpdated": "2026-12-28"} -->
+<!-- SKILL_META: {"version": "1.41", "totalLearnings": 45, "lastUpdated": "2026-12-28"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -27,6 +27,7 @@
 - **[2026-12-17 | v1.16 | PROMOTED] Viral Tower-Block Horror Blueprint (Spatial Math, Silence Vacuum & Wordless Climax)**: Use shrinking spatial countdown math, 2-3 false relief dips, mundane tech betrayal, silent visual breadcrumbs, rhythmic ~110 BPM thriller pulse with 2-5s silence vacuums, a single hushed polite antagonist line, and a 4-5s wordless rapid-cut hard-cut climax. *(Context: User approved all 3 tiers from the viral TikTok horror teardown.)*
 - **[2026-12-22 | v1.27 | PROMOTED] Standalone ~90s Single-Video Horror Format & Voiced Runtime Calibration**: For future new horror stories, default to complete standalone ~1:30 (85-95s voiced) single-video stories (~18-20 beats / ~175-195 spoken words at native 1.0x ElevenLabs pace + 0.24s Auto-Fit gaps) instead of stretching a 3-part series into 3x90s episodes; when targeting a strict 60s voiced clip, cap spoken script to ~115-125 words (~13-14 spoken beats). Preserve all existing finished series as-is. *(Context: User disliked a single voiced episode stretching to ~90s and wants newer releases planned as complete ~1m30s standalone videos while keeping existing series intact.)*
 - **[2026-12-24 | v1.29] v6.0 Modern Standalone 45-75s Cold-Paradox Architecture, Snappy Cuts & Dual Ending Engines**: Default new stories to Schema v4.0 standalone 45-75s episodes (115-165 words, <=11 words/beat, <=2.6s avg shot cadence, snappy voiceDur+0.09s pacing with zero dead-air floor). Open at 0-3.5s with a Cold Paradox or visual shock (never slow scene setup), build around 1 primal human fear and max 2 clear clues using diegetic HUD elements (live counters, PiP cards, stamps, speech bubbles), allow flexible 2nd/1st-person POV and optional rules, and end on either an Impossible 50/50 A/B Countdown Dilemma (dilemma_ab) or a Complete Twist Sting (twist_sting). *(Context: Analytics showed 0-3s swipe-away and mid-video drop-off; 5 uploaded viral reference clips confirmed 45-75s standalone / A-B dilemma structure, 1.9-2.6s cut cadence, and instant paradox hooks.)*
+- **[2026-12-28 | v1.41] Double Down on Intimate Domestic Cold-Paradox Impostor Dilemmas Over Roulette Shifts**: Prioritize instant 0-3s intimate domestic Cold-Paradox stories featuring someone you love/trust (partner, parent, sibling, best friend), two competing voices, a human memory test, a double-flip betrayal exposing BOTH sides, and a true 50/50 A/B deduction war (like The Front Door 1:42 A.M.) — avoid slow 5s slot-machine roulette shift menus which underperform on cold feeds. *(Context: User reported YOUR 3 A.M. SHIFT roulette videos are not getting much traction while The Front Door (your partner banging on your door at 1:42 a.m.) is their best-performing video so far.)*
 
 ### Audio (`audio`)
 - **[2026-12-06 | v1.0 | PROMOTED] Continuous Cross-Seam Horror Drone + Diegetic Voice Filters**: Run a continuous detuned sub-bass drone seamlessly across all 6 × 10s clip boundaries with zero pops, paired with character-specific DSP filters (`door_muffle`, `telephone`, `pipe_echo`, `bluetooth_tinny`) and bulk ElevenLabs MP3 auto-mapping by beat ID. *(Context: Approved in Episode 1–7 production pipeline.)*
@@ -102,3 +103,4 @@
 - `v1.38` (2026-12-27): [LIKE/audio] High-Energy Expressive ElevenLabs Narration (Zero Monotone Delivery).
 - `v1.39` (2026-12-27): [PATTERN/audio] Lock Built-In Bongo + Ta-Ting Roulette Sound as Main (Never Overridden by Bulk SFX or Real-Stems-Only).
 - `v1.40` (2026-12-28): [PATTERN/pipeline] Re-Enable Dual Blind Self-Critic Pre-Delivery Gate.
+- `v1.41` (2026-12-28): [PATTERN/story] Double Down on Intimate Domestic Cold-Paradox Impostor Dilemmas Over Roulette Shifts.

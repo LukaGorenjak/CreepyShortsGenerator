@@ -1,0 +1,261 @@
+{
+  "episode": "THE CURB RIDE (12:48 A.M.) \u2014 Episode 1 (THE CURB RIDE (12:48 A.M.))",
+  "totalUnvoicedSec": 53.4,
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.14,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_curb_midnight_rain",
+        "fromBeat": "cr_b01",
+        "toBeat": "cr_b16",
+        "gain": 0.4,
+        "fadeInSec": 0.25,
+        "fadeOutSec": 0.55,
+        "loop": true,
+        "fallbackPreset": "curb_rain_night",
+        "soundPrompt": "12:48 AM warm suburban residential street in steady midnight rain pattering on wet asphalt and front-yard grass, faint low steady idling car sedan engine humming at the curb, subtle rising psychological thriller tension, realistic atmospheric field recording, no voices, no music",
+        "startSec": 0.0,
+        "endSec": 47.9
+      },
+      {
+        "id": "amb_curb_dilemma_rain",
+        "fromBeat": "cr_b17",
+        "toBeat": "cr_b17",
+        "leadInSec": 0.3,
+        "gain": 0.34,
+        "fadeInSec": 0.4,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "curb_rain_night",
+        "soundPrompt": "Tense midnight rainstorm on a suburban curb with soft idling car engine hum and restrained deep low-end suspense pressure, no music, no voices",
+        "startSec": 47.9,
+        "endSec": 53.4
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_cr_b01_cold_boom",
+        "beatId": "cr_b01",
+        "offsetSec": 0.0,
+        "durationSec": 0.85,
+        "gain": 0.82,
+        "fallbackSfx": "cold_open_boom",
+        "motivation": "Instant 0.0s cold-paradox hook impact as headlights cut across the dark midnight rain",
+        "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero cheesy screech",
+        "startSec": 0.0
+      },
+      {
+        "id": "sfx_cr_b01_car_pullup",
+        "beatId": "cr_b01",
+        "offsetSec": 0.2,
+        "durationSec": 1.65,
+        "gain": 0.84,
+        "fallbackSfx": "car_pullup_brakes",
+        "motivation": "Silver sedan tires rolling across wet rain-slick suburban asphalt and braking gently to an idle stop right at the curb",
+        "soundPrompt": "Car tires rolling over wet rainy asphalt slowing to a smooth halt at a suburban curb with soft damp brake settle and low idling sedan engine hum, realistic outdoor night foley",
+        "startSec": 0.2
+      },
+      {
+        "id": "sfx_cr_b02_screen_wake",
+        "beatId": "cr_b02",
+        "offsetSec": 0.25,
+        "durationSec": 1.25,
+        "gain": 0.7,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Subtle tense psychological realization pulse as you stare down at Devon's text sent ten seconds earlier",
+        "soundPrompt": "Restrained cold psychological realization sub-bass pulse as you look down at a glowing phone message sent ten seconds ago, realistic thriller sound design, no vibration buzz",
+        "startSec": 2.55
+      },
+      {
+        "id": "sfx_cr_b03_door_ajar",
+        "beatId": "cr_b03",
+        "offsetSec": 0.18,
+        "durationSec": 0.95,
+        "gain": 0.96,
+        "fallbackSfx": "car_door_open",
+        "motivation": "Front passenger car door unlatching from inside and swinging ajar into the rainy street with cabin dome light clicking on",
+        "soundPrompt": "Sedan passenger car door latch clicking open from inside, rubber weatherstrip releasing and heavy car door swinging ajar in midnight rain, crisp grounded automotive foley",
+        "startSec": 5.88
+      },
+      {
+        "id": "sfx_cr_b05_wipers_stamp",
+        "beatId": "cr_b05",
+        "offsetSec": 1.04,
+        "durationSec": 0.7,
+        "gain": 0.84,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp WIPERS: OFF slamming in exact sync as the motionless rubber blades are revealed on rain-blind glass",
+        "soundPrompt": "Heavy crisp forensic evidence stamp slam impact synchronized with a sudden chilling realization reveal, punchy low thud with dry mechanical snap",
+        "startSec": 12.34
+      },
+      {
+        "id": "sfx_cr_b05_dread_drop",
+        "beatId": "cr_b05",
+        "offsetSec": 1.08,
+        "durationSec": 1.55,
+        "gain": 0.78,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Cold A24 low sub-bass drop beneath pouring rain as you realize he drove blind with zero wipers",
+        "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop beneath rain pattering on a car windshield, cold ominous dread, no screech",
+        "startSec": 12.38
+      },
+      {
+        "id": "sfx_cr_b06_tight_heartbeat",
+        "beatId": "cr_b06",
+        "offsetSec": 0.15,
+        "durationSec": 2.2,
+        "gain": 0.72,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Close muffled adrenaline pulse as unblinking eyes stare straight through the wet glass",
+        "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly three times beneath midnight rain on glass, grounded suspense foley",
+        "startSec": 14.35
+      },
+      {
+        "id": "sfx_cr_b07_phone_ringback",
+        "beatId": "cr_b07",
+        "offsetSec": 0.08,
+        "durationSec": 2.2,
+        "gain": 0.86,
+        "fallbackSfx": "phone_ringback",
+        "motivation": "Thumb tapping Call on smartphone glass followed by authentic muted cellular speakerphone ringback tone",
+        "soundPrompt": "Soft modern smartphone screen tap followed by one authentic muted outgoing cellular speakerphone ringback tone outdoors in midnight rain, zero harsh landline beeps",
+        "startSec": 17.08
+      },
+      {
+        "id": "sfx_cr_b08_call_connect",
+        "beatId": "cr_b08",
+        "offsetSec": 0.06,
+        "durationSec": 0.55,
+        "gain": 0.66,
+        "fallbackSfx": "static_beep",
+        "motivation": "Cellular call connecting cleanly over speakerphone",
+        "soundPrompt": "Short subtle modern mobile phone call connect click with brief gentle speakerphone air rush, clean grounded foley",
+        "startSec": 19.66
+      },
+      {
+        "id": "sfx_cr_b09_test_riser",
+        "beatId": "cr_b09",
+        "offsetSec": 0.2,
+        "durationSec": 2.2,
+        "gain": 0.64,
+        "fallbackSfx": "riser",
+        "motivation": "Tightening psychological silence pressure while Driver Devon stares without answering the playlist question",
+        "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for two seconds, restrained A24 suspense, no high siren",
+        "startSec": 22.7
+      },
+      {
+        "id": "sfx_cr_b10_dodge_stamp",
+        "beatId": "cr_b10",
+        "offsetSec": 1.35,
+        "durationSec": 0.75,
+        "gain": 0.84,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp DODGED slamming cleanly right as Car Devon deflects naming the playlist",
+        "soundPrompt": "Crisp heavy forensic case stamp slam thud marking an evasive lie in a suspense thriller, punchy dry impact",
+        "startSec": 26.95
+      },
+      {
+        "id": "sfx_cr_b11_verified_chime",
+        "beatId": "cr_b11",
+        "offsetSec": 0.28,
+        "durationSec": 0.45,
+        "gain": 0.56,
+        "fallbackSfx": "phone_confirm_soft",
+        "motivation": "Warm muted single low-mid smartphone UI confirmation tone as Phone Devon correctly names Midnight Static",
+        "soundPrompt": "Single soft muted warm low-mid smartphone confirmation chime, understated psychological thriller sound design, zero harsh scanner beep",
+        "startSec": 28.88
+      },
+      {
+        "id": "sfx_cr_b12_keys_grass",
+        "beatId": "cr_b12",
+        "offsetSec": 0.45,
+        "durationSec": 0.95,
+        "gain": 0.94,
+        "fallbackSfx": "keys_drop_grass",
+        "motivation": "Brass house keys on a silver keyring slipping from trembling fingers, crisp metallic jingle mid-air, and bouncing into wet midnight grass",
+        "soundPrompt": "Cluster of real brass house keys on a steel keyring slipping from fingers, crisp realistic metallic jingle in air, then bouncing softly with a damp thud into wet midnight grass, realistic close-up foley",
+        "startSec": 31.95
+      },
+      {
+        "id": "sfx_cr_b13_saw_keys_drop",
+        "beatId": "cr_b13",
+        "offsetSec": 1.45,
+        "durationSec": 1.75,
+        "gain": 0.88,
+        "fallbackSfx": "cam4_dread_drop",
+        "motivation": "Stomach-drop psychological dread slam the exact instant Phone Devon reveals he saw your keys drop in the grass",
+        "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting with faint cold metallic shimmer as a caller proves they are watching you right now, no screech",
+        "startSec": 35.85
+      },
+      {
+        "id": "sfx_cr_b13_saw_stamp",
+        "beatId": "cr_b13",
+        "offsetSec": 1.6,
+        "durationSec": 0.65,
+        "gain": 0.82,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp SAW YOUR KEYS hitting cleanly as the phone flips crimson",
+        "soundPrompt": "Punchy dark forensic stamp impact locking onto an incriminating clue, tight low thud",
+        "startSec": 36.0
+      },
+      {
+        "id": "sfx_cr_b14_bedroom_snap",
+        "beatId": "cr_b14",
+        "offsetSec": 1.72,
+        "durationSec": 1.25,
+        "gain": 0.92,
+        "fallbackSfx": "light_switch_snap",
+        "motivation": "Single crisp bedroom light-switch CLACK + instant deep sub-bass drop synced to p=0.56 ('SNAPS DARK.')",
+        "soundPrompt": "Single crisp electrical bedroom wall light-switch clack turning off sharply followed by a cold deep cinematic sub-bass drop, realistic thriller foley",
+        "startSec": 39.62
+      },
+      {
+        "id": "sfx_cr_b15_door_wide_sting",
+        "beatId": "cr_b15",
+        "offsetSec": 0.25,
+        "durationSec": 1.1,
+        "gain": 0.88,
+        "fallbackSfx": "car_door_open",
+        "motivation": "Car passenger door shoved wide open in pouring rain as dead-eyed Devon leans across from inside the dark cabin",
+        "soundPrompt": "Sedan passenger door shoved firmly wide open on wet hinges in heavy midnight rain with hollow metal door-check thud, unsettling close automotive foley",
+        "startSec": 41.25
+      },
+      {
+        "id": "sfx_cr_b15_cold_sting",
+        "beatId": "cr_b15",
+        "offsetSec": 1.35,
+        "durationSec": 1.65,
+        "gain": 0.84,
+        "fallbackSfx": "sting",
+        "motivation": "Dark A24 horror reveal slam synced cleanly as the passenger door hits full stop wide open",
+        "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam with hollow metallic car-chassis resonance, no cheap screech",
+        "startSec": 42.35
+      },
+      {
+        "id": "sfx_cr_b16_choice_pulse",
+        "beatId": "cr_b16",
+        "offsetSec": 0.15,
+        "durationSec": 2.4,
+        "gain": 0.72,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Pounding urgent pulse as camera frames open car door left and pitch-dark house right",
+        "soundPrompt": "Urgent racing muffled heartbeat thumping beneath heavy rain as a choice closes in, grounded thriller foley",
+        "startSec": 44.45
+      },
+      {
+        "id": "sfx_cr_b17_countdown",
+        "beatId": "cr_b17",
+        "offsetSec": 0.0,
+        "durationSec": 5.5,
+        "gain": 0.78,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "5-second A/B survival dilemma stopwatch countdown ticking 5..1 into heavy 0-second sub slam",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a heavy dark bass hit at five seconds",
+        "startSec": 47.9
+      }
+    ]
+  }
+}

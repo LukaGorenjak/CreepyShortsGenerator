@@ -2565,6 +2565,455 @@
         }
         break;
       }
+
+      case 'car_pullup_brakes': {
+        // Wet tires rolling on midnight rain asphalt slowing to a stop + damped hydraulic brake settle + soft sedan idle purr
+        const dur = Math.min(1.85, Math.max(0.95, beatDur || 1.4));
+        const tire = ctx.createBufferSource();
+        tire.buffer = noiseBuf; tire.loop = true;
+        const tireHp = ctx.createBiquadFilter(); tireHp.type = 'highpass'; tireHp.frequency.value = 340;
+        const tireLp = ctx.createBiquadFilter(); tireLp.type = 'lowpass';
+        tireLp.frequency.setValueAtTime(1680, t);
+        tireLp.frequency.exponentialRampToValueAtTime(420, t + dur * 0.78);
+        const tireG = ctx.createGain();
+        tireG.gain.setValueAtTime(0.001, t);
+        tireG.gain.linearRampToValueAtTime(0.32, t + 0.14);
+        tireG.gain.linearRampToValueAtTime(0.24, t + dur * 0.56);
+        tireG.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.85);
+        tire.connect(tireHp); tireHp.connect(tireLp); tireLp.connect(tireG); tireG.connect(dest);
+        tire.start(t); tire.stop(t + dur + 0.05);
+
+        // Restrained damp brake-pad groan right as sedan halts at curb
+        const brkT = t + dur * 0.44;
+        const brkOsc = ctx.createOscillator();
+        const brkBp = ctx.createBiquadFilter();
+        const brkG = ctx.createGain();
+        brkOsc.type = 'triangle';
+        brkOsc.frequency.setValueAtTime(310, brkT);
+        brkOsc.frequency.exponentialRampToValueAtTime(185, brkT + 0.34);
+        brkBp.type = 'bandpass'; brkBp.frequency.value = 260; brkBp.Q.value = 2.4;
+        brkG.gain.setValueAtTime(0.001, brkT);
+        brkG.gain.linearRampToValueAtTime(0.16, brkT + 0.05);
+        brkG.gain.exponentialRampToValueAtTime(0.001, brkT + 0.36);
+        brkOsc.connect(brkBp); brkBp.connect(brkG); brkG.connect(dest);
+        brkOsc.start(brkT); brkOsc.stop(brkT + 0.40);
+
+        // Low suspension settle thump + brief warm idling exhaust hum
+        const thump = ctx.createOscillator();
+        const thG = ctx.createGain();
+        thump.type = 'sine';
+        thump.frequency.setValueAtTime(76, brkT + 0.24);
+        thump.frequency.exponentialRampToValueAtTime(34, brkT + 0.48);
+        thG.gain.setValueAtTime(0.001, brkT + 0.24);
+        thG.gain.linearRampToValueAtTime(0.36, brkT + 0.26);
+        thG.gain.exponentialRampToValueAtTime(0.001, brkT + 0.52);
+        thump.connect(thG); thG.connect(dest);
+        thump.start(brkT + 0.24); thump.stop(brkT + 0.56);
+        break;
+      }
+
+      case 'car_door_open': {
+        // Automotive exterior handle unlatch click + rubber weatherstrip seal release + damped heavy sedan door swing
+        const click = ctx.createBufferSource();
+        click.buffer = noiseBuf;
+        const cBp = ctx.createBiquadFilter(); cBp.type = 'bandpass'; cBp.frequency.value = 1480; cBp.Q.value = 3.6;
+        const cG = ctx.createGain();
+        cG.gain.setValueAtTime(0.46, t);
+        cG.gain.exponentialRampToValueAtTime(0.001, t + 0.048);
+        click.connect(cBp); cBp.connect(cG); cG.connect(dest);
+        click.start(t); click.stop(t + 0.06);
+
+        // Mechanical latch unhook secondary clack (+0.075s)
+        const unhook = ctx.createBufferSource();
+        unhook.buffer = noiseBuf;
+        const uBp = ctx.createBiquadFilter(); uBp.type = 'bandpass'; uBp.frequency.value = 760; uBp.Q.value = 2.4;
+        const uG = ctx.createGain();
+        uG.gain.setValueAtTime(0.42, t + 0.075);
+        uG.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        unhook.connect(uBp); uBp.connect(uG); uG.connect(dest);
+        unhook.start(t + 0.075); unhook.stop(t + 0.18);
+
+        // Heavy hollow door body thump + weatherstrip air peel (+0.11s -> +0.58s)
+        const body = ctx.createOscillator();
+        const bG = ctx.createGain();
+        body.type = 'sine';
+        body.frequency.setValueAtTime(118, t + 0.08);
+        body.frequency.exponentialRampToValueAtTime(44, t + 0.26);
+        bG.gain.setValueAtTime(0.001, t + 0.08);
+        bG.gain.linearRampToValueAtTime(0.38, t + 0.095);
+        bG.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        body.connect(bG); bG.connect(dest);
+        body.start(t + 0.08); body.stop(t + 0.30);
+
+        const swing = ctx.createBufferSource();
+        swing.buffer = noiseBuf;
+        const sBp = ctx.createBiquadFilter(); sBp.type = 'bandpass';
+        sBp.frequency.setValueAtTime(340, t + 0.12);
+        sBp.frequency.linearRampToValueAtTime(560, t + 0.44);
+        sBp.Q.value = 2.8;
+        const sG = ctx.createGain();
+        sG.gain.setValueAtTime(0.001, t + 0.12);
+        sG.gain.linearRampToValueAtTime(0.18, t + 0.24);
+        sG.gain.exponentialRampToValueAtTime(0.001, t + 0.56);
+        swing.connect(sBp); sBp.connect(sG); sG.connect(dest);
+        swing.start(t + 0.12); swing.stop(t + 0.60);
+
+        // Warm muffled sedan engine idle rumble audible once door cracks ajar (+0.18s -> +1.55s)
+        const idleDur = Math.min(1.65, Math.max(0.95, beatDur || 1.25));
+        const idleBus = ctx.createGain();
+        idleBus.gain.setValueAtTime(0.001, t + 0.16);
+        idleBus.gain.linearRampToValueAtTime(0.32, t + 0.34);
+        idleBus.gain.setValueAtTime(0.28, t + idleDur * 0.72);
+        idleBus.gain.exponentialRampToValueAtTime(0.001, t + idleDur + 0.25);
+        const idleLp = ctx.createBiquadFilter();
+        idleLp.type = 'lowpass'; idleLp.frequency.value = 180;
+        const idleLfo = ctx.createOscillator();
+        const idleLfoG = ctx.createGain();
+        idleLfo.type = 'sine'; idleLfo.frequency.value = 13.5;
+        idleLfoG.gain.value = 0.08;
+        idleLfo.connect(idleLfoG); idleLfoG.connect(idleBus.gain);
+        idleLfo.start(t + 0.16); idleLfo.stop(t + idleDur + 0.30);
+        for (const [itype, ihz, iamp] of [['sawtooth', 54, 0.36], ['triangle', 108, 0.22]]) {
+          const io = ctx.createOscillator();
+          const iog = ctx.createGain();
+          io.type = itype; io.frequency.value = ihz;
+          iog.gain.value = iamp;
+          io.connect(iog); iog.connect(idleLp);
+          io.start(t + 0.16); io.stop(t + idleDur + 0.30);
+        }
+        idleLp.connect(idleBus); idleBus.connect(dest);
+        break;
+      }
+
+      case 'car_door_shove': {
+        // Interior passenger door shove: crisp latch pop (0.00s) -> wet metallic hinge creak & air sweep (0.06s..0.44s) -> crisp hollow door-check stop clunk (0.45s)!
+        const pop = ctx.createBufferSource();
+        pop.buffer = noiseBuf;
+        const pBp = ctx.createBiquadFilter(); pBp.type = 'bandpass'; pBp.frequency.value = 1650; pBp.Q.value = 4.2;
+        const pG = ctx.createGain();
+        pG.gain.setValueAtTime(0.38, t);
+        pG.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+        pop.connect(pBp); pBp.connect(pG); pG.connect(dest);
+        pop.start(t); pop.stop(t + 0.055);
+
+        // Wet metallic door hinge creak-groan sweeping smoothly across 0.06s..0.42s
+        const crk = ctx.createOscillator();
+        const crkFm = ctx.createOscillator();
+        const crkFmG = ctx.createGain();
+        const crkBp = ctx.createBiquadFilter();
+        const crkG = ctx.createGain();
+        crk.type = 'sawtooth';
+        crk.frequency.setValueAtTime(225, t + 0.06);
+        crk.frequency.linearRampToValueAtTime(340, t + 0.24);
+        crk.frequency.linearRampToValueAtTime(270, t + 0.43);
+        crkFm.type = 'sine'; crkFm.frequency.value = 31;
+        crkFmG.gain.value = 26;
+        crkFm.connect(crkFmG); crkFmG.connect(crk.frequency);
+        crkBp.type = 'bandpass'; crkBp.frequency.value = 620; crkBp.Q.value = 4.5;
+        crkG.gain.setValueAtTime(0.001, t + 0.06);
+        crkG.gain.linearRampToValueAtTime(0.16, t + 0.14);
+        crkG.gain.exponentialRampToValueAtTime(0.001, t + 0.44);
+        crk.connect(crkBp); crkBp.connect(crkG); crkG.connect(dest);
+        crk.start(t + 0.06); crk.stop(t + 0.46);
+        crkFm.start(t + 0.06); crkFm.stop(t + 0.46);
+
+        // Fast swinging wet rain/air whoosh (0.08s..0.44s)
+        const sw = ctx.createBufferSource();
+        sw.buffer = noiseBuf;
+        const swBp = ctx.createBiquadFilter(); swBp.type = 'bandpass';
+        swBp.frequency.setValueAtTime(320, t + 0.08);
+        swBp.frequency.linearRampToValueAtTime(720, t + 0.42);
+        swBp.Q.value = 2.4;
+        const swG = ctx.createGain();
+        swG.gain.setValueAtTime(0.001, t + 0.08);
+        swG.gain.linearRampToValueAtTime(0.24, t + 0.24);
+        swG.gain.exponentialRampToValueAtTime(0.001, t + 0.46);
+        sw.connect(swBp); swBp.connect(swG); swG.connect(dest);
+        sw.start(t + 0.08); sw.stop(t + 0.48);
+
+        // Crisp metallic door-check full-open stop clunk at +0.44s (hollow chassis stop, NOT heavy closing slam!)
+        const chk = ctx.createBufferSource();
+        chk.buffer = noiseBuf;
+        const chkBp = ctx.createBiquadFilter(); chkBp.type = 'bandpass'; chkBp.frequency.value = 920; chkBp.Q.value = 5.5;
+        const chkG = ctx.createGain();
+        chkG.gain.setValueAtTime(0.46, t + 0.44);
+        chkG.gain.exponentialRampToValueAtTime(0.001, t + 0.56);
+        chk.connect(chkBp); chkBp.connect(chkG); chkG.connect(dest);
+        chk.start(t + 0.44); chk.stop(t + 0.58);
+
+        const stopBody = ctx.createOscillator();
+        const sbG = ctx.createGain();
+        stopBody.type = 'triangle';
+        stopBody.frequency.setValueAtTime(148, t + 0.44);
+        stopBody.frequency.exponentialRampToValueAtTime(66, t + 0.58);
+        sbG.gain.setValueAtTime(0.32, t + 0.44);
+        sbG.gain.exponentialRampToValueAtTime(0.001, t + 0.60);
+        stopBody.connect(sbG); sbG.connect(dest);
+        stopBody.start(t + 0.44); stopBody.stop(t + 0.62);
+        break;
+      }
+
+      case 'car_idle_rumble': {
+        // Warm realistic outdoor low-end idling sedan engine purr audible beneath midnight rain (Beat #03 'Engine still idling.')
+        const dur = Math.min(2.6, Math.max(1.4, beatDur || 2.2));
+        const bus = ctx.createGain();
+        bus.gain.setValueAtTime(0.001, t);
+        bus.gain.linearRampToValueAtTime(0.46, t + 0.25);
+        bus.gain.setValueAtTime(0.42, t + dur * 0.78);
+        bus.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 165;
+        const lfo = ctx.createOscillator();
+        const lfoG = ctx.createGain();
+        lfo.type = 'sine'; lfo.frequency.value = 13.8; // ~830 RPM 4-cyl firing cadence
+        lfoG.gain.value = 0.11;
+        lfo.connect(lfoG); lfoG.connect(bus.gain);
+        lfo.start(t); lfo.stop(t + dur + 0.05);
+        for (const [otype, hz, amp] of [['sawtooth', 55, 0.42], ['triangle', 110, 0.26], ['sine', 38, 0.34]]) {
+          const o = ctx.createOscillator();
+          const og = ctx.createGain();
+          o.type = otype; o.frequency.value = hz;
+          og.gain.value = amp;
+          o.connect(og); og.connect(lp);
+          o.start(t); o.stop(t + dur + 0.05);
+        }
+        lp.connect(bus); bus.connect(dest);
+        break;
+      }
+
+      case 'keys_drop_grass': {
+        // Authentic dampened metallic house-key cluster slipping from trembling fingers into soft wet midnight grass (muted metallic clink + deep wet turf thud!)
+        const bursts = [
+          [0.00, 0.026, 0.24, [3840, 5420, 7910]],       // brief slip clink
+          [0.06, 0.020, 0.18, [4120, 6180]],             // mid-air key click
+          [0.18, 0.036, 0.36, [3420, 4880, 6950]],       // dampened landing in wet grass
+          [0.24, 0.024, 0.20, [3950, 5620]],             // muted settle tick
+        ];
+        const keyBp = ctx.createBiquadFilter();
+        keyBp.type = 'bandpass'; keyBp.frequency.value = 4600; keyBp.Q.value = 1.2;
+        keyBp.connect(dest);
+        for (const [off, dec, amp, freqs] of bursts) {
+          const ht = t + off;
+          const n = ctx.createBufferSource();
+          n.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = freqs[1] || 5200; bp.Q.value = 4.2;
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.001, ht);
+          ng.gain.linearRampToValueAtTime(amp * 0.52, ht + 0.002);
+          ng.gain.exponentialRampToValueAtTime(0.001, ht + dec * 0.68);
+          n.connect(bp); bp.connect(ng); ng.connect(keyBp);
+          n.start(ht); n.stop(ht + dec + 0.02);
+
+          freqs.forEach((hz, idx) => {
+            const osc = ctx.createOscillator();
+            const og = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(hz, ht);
+            const pAmp = (amp * 0.22) / (1 + idx * 0.60);
+            og.gain.setValueAtTime(0.001, ht);
+            og.gain.linearRampToValueAtTime(pAmp, ht + 0.0015);
+            og.gain.exponentialRampToValueAtTime(0.001, ht + dec * (1 - idx * 0.16));
+            osc.connect(og); og.connect(keyBp);
+            osc.start(ht); osc.stop(ht + dec + 0.02);
+          });
+        }
+        // Distinct soft damp wet-grass turf thud + wet blade rustle at landing (+0.17s)
+        const turf = ctx.createBufferSource();
+        turf.buffer = noiseBuf;
+        const tLp = ctx.createBiquadFilter(); tLp.type = 'lowpass'; tLp.frequency.value = 420;
+        const tG = ctx.createGain();
+        tG.gain.setValueAtTime(0.001, t + 0.16);
+        tG.gain.linearRampToValueAtTime(0.62, t + 0.18);
+        tG.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+        turf.connect(tLp); tLp.connect(tG); tG.connect(dest);
+        turf.start(t + 0.16); turf.stop(t + 0.38);
+
+        const bodyThud = ctx.createOscillator();
+        const btG = ctx.createGain();
+        bodyThud.type = 'sine';
+        bodyThud.frequency.setValueAtTime(115, t + 0.17);
+        bodyThud.frequency.exponentialRampToValueAtTime(48, t + 0.28);
+        btG.gain.setValueAtTime(0.34, t + 0.17);
+        btG.gain.exponentialRampToValueAtTime(0.001, t + 0.30);
+        bodyThud.connect(btG); btG.connect(dest);
+        bodyThud.start(t + 0.17); bodyThud.stop(t + 0.32);
+        break;
+      }
+
+      case 'phone_ringback': {
+        // Subtle modern smartphone screen tap followed by authentic muted speakerphone cellular ringback (440+480 Hz bandpassed, zero shrill DTMF!)
+        const tap = ctx.createBufferSource();
+        tap.buffer = noiseBuf;
+        const tapBp = ctx.createBiquadFilter(); tapBp.type = 'bandpass'; tapBp.frequency.value = 1850; tapBp.Q.value = 3.2;
+        const tapG = ctx.createGain();
+        tapG.gain.setValueAtTime(0.32, t + 0.02);
+        tapG.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+        tap.connect(tapBp); tapBp.connect(tapG); tapG.connect(dest);
+        tap.start(t + 0.02); tap.stop(t + 0.07);
+
+        // Speakerphone telephone bandpass for realistic muted ringback cadence (0.45s -> 1.95s)
+        const spkHp = ctx.createBiquadFilter(); spkHp.type = 'highpass'; spkHp.frequency.value = 380;
+        const spkLp = ctx.createBiquadFilter(); spkLp.type = 'lowpass'; spkLp.frequency.value = 1950;
+        spkHp.connect(spkLp); spkLp.connect(dest);
+
+        const rt = t + 0.42;
+        const rDur = Math.min(1.65, Math.max(0.95, (beatDur || 2.2) - 0.55));
+        for (const hz of [440, 480]) {
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(hz, rt);
+          og.gain.setValueAtTime(0.001, rt);
+          og.gain.linearRampToValueAtTime(0.14, rt + 0.03);
+          og.gain.setValueAtTime(0.14, rt + rDur - 0.05);
+          og.gain.exponentialRampToValueAtTime(0.001, rt + rDur);
+          osc.connect(og); og.connect(spkHp);
+          osc.start(rt); osc.stop(rt + rDur + 0.04);
+        }
+        break;
+      }
+
+      case 'light_switch_snap': {
+        // Single crisp bedroom light-switch CLACK + subtle quick Venetian blind rustle + cold A24 sub-bass drop (ZERO repeating knocking!)
+        const sw = ctx.createBufferSource();
+        sw.buffer = noiseBuf;
+        const swBp = ctx.createBiquadFilter(); swBp.type = 'bandpass'; swBp.frequency.value = 2350; swBp.Q.value = 2.8;
+        const swG = ctx.createGain();
+        swG.gain.setValueAtTime(0.68, t);
+        swG.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+        sw.connect(swBp); swBp.connect(swG); swG.connect(dest);
+        sw.start(t); sw.stop(t + 0.045);
+
+        // Plastic toggle body click
+        const body = ctx.createOscillator();
+        const bG = ctx.createGain();
+        body.type = 'triangle';
+        body.frequency.setValueAtTime(420, t);
+        body.frequency.exponentialRampToValueAtTime(140, t + 0.028);
+        bG.gain.setValueAtTime(0.42, t);
+        bG.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+        body.connect(bG); bG.connect(dest);
+        body.start(t); body.stop(t + 0.04);
+
+        // Soft brief window blind drop whisper (+0.08s..+0.34s)
+        const blind = ctx.createBufferSource();
+        blind.buffer = noiseBuf;
+        const blBp = ctx.createBiquadFilter(); blBp.type = 'bandpass'; blBp.frequency.value = 920; blBp.Q.value = 1.6;
+        const blG = ctx.createGain();
+        blG.gain.setValueAtTime(0.001, t + 0.08);
+        blG.gain.linearRampToValueAtTime(0.18, t + 0.14);
+        blG.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+        blind.connect(blBp); blBp.connect(blG); blG.connect(dest);
+        blind.start(t + 0.08); blind.stop(t + 0.40);
+
+        // Instant chilling A24 sub-bass drop (+0.02s..+1.10s)
+        const sub = ctx.createOscillator();
+        const sG = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(68, t + 0.02);
+        sub.frequency.exponentialRampToValueAtTime(28, t + 0.85);
+        sG.gain.setValueAtTime(0.001, t + 0.02);
+        sG.gain.linearRampToValueAtTime(0.62, t + 0.045);
+        sG.gain.exponentialRampToValueAtTime(0.001, t + 1.15);
+        sub.connect(sG); sG.connect(dest);
+        sub.start(t + 0.02); sub.stop(t + 1.20);
+        break;
+      }
+
+      case 'phone_confirm_soft': {
+        // Warm muted single low-mid smartphone UI confirmation chime (zero shrill scanner double-beep!)
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 1150;
+        const bus = ctx.createGain();
+        bus.gain.setValueAtTime(0.001, t);
+        bus.gain.linearRampToValueAtTime(0.28, t + 0.018);
+        bus.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+        for (const [hz, amp] of [[523.25, 0.72], [783.99, 0.28]]) {
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = hz;
+          og.gain.value = amp;
+          osc.connect(og); og.connect(lp);
+          osc.start(t); osc.stop(t + 0.38);
+        }
+        lp.connect(bus); bus.connect(dest);
+        break;
+      }
+
+      case 'speakerphone_air': {
+        // Ultra-subtle brief 0.14s muted cellular mic-gate click ONLY (ZERO sustained broadband white-noise static!)
+        const click = ctx.createBufferSource();
+        click.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 1150; bp.Q.value = 2.8;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.045, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+        click.connect(bp); bp.connect(g); g.connect(dest);
+        click.start(t); click.stop(t + 0.15);
+        break;
+      }
+
+      case 'window_roll_down': {
+        // Crisp realistic electric sedan power-window switch click + servo motor rolling halfway down + wet rubber glass seal zip + stop thump (0.58s)
+        const dur = 0.58;
+        // Brief tactile window-switch relay click at onset
+        const sw = ctx.createBufferSource();
+        sw.buffer = noiseBuf;
+        const swBp = ctx.createBiquadFilter();
+        swBp.type = 'bandpass'; swBp.frequency.value = 2600; swBp.Q.value = 3.2;
+        const swG = ctx.createGain();
+        swG.gain.setValueAtTime(0.001, t);
+        swG.gain.linearRampToValueAtTime(0.28, t + 0.004);
+        swG.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+        sw.connect(swBp); swBp.connect(swG); swG.connect(dest);
+        sw.start(t); sw.stop(t + 0.04);
+
+        const mot = ctx.createOscillator();
+        mot.type = 'sawtooth';
+        mot.frequency.setValueAtTime(215, t + 0.015);
+        mot.frequency.linearRampToValueAtTime(168, t + dur);
+        const mlp = ctx.createBiquadFilter();
+        mlp.type = 'bandpass'; mlp.frequency.value = 480; mlp.Q.value = 1.4;
+        const mg = ctx.createGain();
+        mg.gain.setValueAtTime(0.001, t + 0.015);
+        mg.gain.linearRampToValueAtTime(0.32, t + 0.06);
+        mg.gain.setValueAtTime(0.27, t + dur - 0.10);
+        mg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        mot.connect(mlp); mlp.connect(mg); mg.connect(dest);
+        mot.start(t + 0.015); mot.stop(t + dur + 0.03);
+
+        // Wet rubber weatherstrip glass-slide zip cutting crisply over downpour
+        const rub = ctx.createBufferSource();
+        rub.buffer = noiseBuf;
+        const rbp = ctx.createBiquadFilter();
+        rbp.type = 'bandpass';
+        rbp.frequency.setValueAtTime(1580, t + 0.02);
+        rbp.frequency.linearRampToValueAtTime(1180, t + dur);
+        rbp.Q.value = 2.6;
+        const rg = ctx.createGain();
+        rg.gain.setValueAtTime(0.001, t + 0.02);
+        rg.gain.linearRampToValueAtTime(0.19, t + 0.06);
+        rg.gain.setValueAtTime(0.15, t + dur - 0.10);
+        rg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        rub.connect(rbp); rbp.connect(rg); rg.connect(dest);
+        rub.start(t + 0.02); rub.stop(t + dur + 0.03);
+
+        const stopThump = ctx.createOscillator();
+        const stg = ctx.createGain();
+        stopThump.type = 'sine';
+        stopThump.frequency.setValueAtTime(124, t + dur - 0.06);
+        stopThump.frequency.exponentialRampToValueAtTime(48, t + dur + 0.05);
+        stg.gain.setValueAtTime(0.001, t + dur - 0.06);
+        stg.gain.linearRampToValueAtTime(0.28, t + dur - 0.045);
+        stg.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.06);
+        stopThump.connect(stg); stg.connect(dest);
+        stopThump.start(t + dur - 0.06); stopThump.stop(t + dur + 0.08);
+        break;
+      }
     }
   }
 
@@ -2774,6 +3223,99 @@
       const g = ctx.createGain(); g.gain.value = 0.22;
       wind.connect(bp); bp.connect(g); g.connect(bus);
       wind.start(t0); wind.stop(t1 + 0.04);
+    } else if (preset === 'curb_rain_night') {
+      // 12:48 A.M. continuous rich suburban midnight downpour on wet asphalt, windshield & lawn (warm 1260Hz lowpass leaving clean 2-5kHz vocal pocket!) + steady idling engine
+      const rain = ctx.createBufferSource();
+      rain.buffer = noiseBuf; rain.loop = true;
+      const rHp = ctx.createBiquadFilter(); rHp.type = 'highpass'; rHp.frequency.value = 180;
+      const rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 1260; rLp.Q.value = 0.45;
+      const rG = ctx.createGain(); rG.gain.value = 0.195;
+      rain.connect(rHp); rHp.connect(rLp); rLp.connect(rG); rG.connect(bus);
+      rain.start(t0); rain.stop(t1 + 0.04);
+
+      // Rich rain body pattering steadily on wet asphalt, glass & front-yard grass (420Hz..720Hz)
+      const rainBody = ctx.createBufferSource();
+      rainBody.buffer = noiseBuf; rainBody.loop = true;
+      const rbBp = ctx.createBiquadFilter(); rbBp.type = 'bandpass'; rbBp.frequency.value = 540; rbBp.Q.value = 0.78;
+      const rbG = ctx.createGain(); rbG.gain.value = 0.135;
+      rainBody.connect(rbBp); rbBp.connect(rbG); rbG.connect(bus);
+      rainBody.start(t0); rainBody.stop(t1 + 0.04);
+
+      // Organic wet raindrop patter taps on car roof, windshield & tarmac puddles (780..1580Hz — crisp rain, zero white-noise glare!)
+      const dropCount = Math.min(340, Math.max(16, Math.floor(dur * 6.5)));
+      for (let dk = 0; dk < dropCount; dk++) {
+        const dt = t0 + 0.06 + ((dk * 0.149 + ((dk * 7) % 11) * 0.023) % Math.max(0.2, dur - 0.14));
+        const tap = ctx.createBufferSource();
+        tap.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 780 + ((dk * 211) % 780); bp.Q.value = 2.0;
+        const tg = ctx.createGain();
+        tg.gain.setValueAtTime(0.048 + (dk % 3) * 0.014, dt);
+        tg.gain.exponentialRampToValueAtTime(0.001, dt + 0.024);
+        tap.connect(bp); bp.connect(tg); tg.connect(bus);
+        tap.start(dt); tap.stop(dt + 0.032);
+      }
+
+      // Warm steady sedan idling engine purr (46Hz + 92Hz heavily low-passed, authentic suburban curb presence)
+      const engLp = ctx.createBiquadFilter();
+      engLp.type = 'lowpass'; engLp.frequency.value = 165;
+      engLp.connect(bus);
+      for (const [type, hz, amp] of [['sine', 46, 0.155], ['triangle', 92, 0.050]]) {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = hz;
+        og.gain.value = amp;
+        osc.connect(og); og.connect(engLp);
+        osc.start(t0); osc.stop(t1 + 0.04);
+      }
+
+      // Escalating dark A24 sub-pulse + muffled double-thump thriller heartbeat bridging Act 2-3 foley stings!
+      if (dur > 6.0) {
+        const subOsc = ctx.createOscillator();
+        const subLfo = ctx.createOscillator();
+        const subLfoG = ctx.createGain();
+        const subG = ctx.createGain();
+        const subLp = ctx.createBiquadFilter();
+        subOsc.type = 'triangle';
+        subOsc.frequency.setValueAtTime(42, t0);
+        subOsc.frequency.linearRampToValueAtTime(32, t1);
+        subLp.type = 'lowpass'; subLp.frequency.value = 104;
+        subG.gain.setValueAtTime(0.020, t0);
+        subG.gain.linearRampToValueAtTime(0.09, t0 + Math.min(18.0, dur * 0.40));
+        subG.gain.linearRampToValueAtTime(0.30, t1 - Math.min(1.5, dur * 0.10));
+        subLfo.type = 'sine';
+        subLfo.frequency.setValueAtTime(0.55, t0);
+        subLfo.frequency.linearRampToValueAtTime(1.65, t1);
+        subLfoG.gain.value = 0.075;
+        subLfo.connect(subLfoG); subLfoG.connect(subG.gain);
+        subOsc.connect(subLp); subLp.connect(subG); subG.connect(bus);
+        subOsc.start(t0); subOsc.stop(t1 + 0.04);
+        subLfo.start(t0); subLfo.stop(t1 + 0.04);
+
+        let ht = t0 + Math.min(16.0, dur * 0.36);
+        const endHb = t1 - 0.8;
+        while (ht < endHb) {
+          const prog = Math.max(0, Math.min(1, (ht - (t0 + 14.0)) / Math.max(4.0, dur - 14.0)));
+          const stepSec = 0.96 - prog * 0.30;
+          const baseAmp = 0.14 + prog * 0.22;
+          for (const [off, f0, amp] of [[0, 62, baseAmp], [0.15, 50, baseAmp * 0.66]]) {
+            const bt = ht + off;
+            if (bt >= endHb) break;
+            const hb = ctx.createOscillator();
+            const hbg = ctx.createGain();
+            hb.type = 'sine';
+            hb.frequency.setValueAtTime(f0, bt);
+            hb.frequency.exponentialRampToValueAtTime(32, bt + 0.13);
+            hbg.gain.setValueAtTime(0.001, bt);
+            hbg.gain.linearRampToValueAtTime(amp, bt + 0.012);
+            hbg.gain.exponentialRampToValueAtTime(0.001, bt + 0.16);
+            hb.connect(hbg); hbg.connect(bus);
+            hb.start(bt); hb.stop(bt + 0.18);
+          }
+          ht += stepSec;
+        }
+      }
     } else {
       // Quiet dark cinema room air
       const air = ctx.createBufferSource();

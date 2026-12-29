@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.14,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 41
+    },
+    "3": {
+      "droneFreqHz": 38
+    },
+    "4": {
+      "droneFreqHz": 35
+    },
+    "5": {
+      "droneFreqHz": 33
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_curb_midnight_rain",
+      "fromBeat": "cr_b01",
+      "toBeat": "cr_b16",
+      "gain": 0.56,
+      "fadeInSec": 0.2,
+      "fadeOutSec": 0.5,
+      "loop": true,
+      "fallbackPreset": "curb_rain_night",
+      "soundPrompt": "12:48 AM warm suburban residential street in steady midnight rain pattering continuously on wet asphalt, windshield glass, and front-yard grass, faint low steady idling car sedan engine humming at the curb, subtle rising psychological thriller tension, realistic atmospheric field recording, no voices, no music"
+    },
+    {
+      "id": "amb_curb_dilemma_rain",
+      "fromBeat": "cr_b17",
+      "toBeat": "cr_b17",
+      "leadInSec": 0.3,
+      "gain": 0.44,
+      "fadeInSec": 0.35,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "curb_rain_night",
+      "soundPrompt": "Tense midnight rainstorm on a suburban curb with soft idling car engine hum and restrained deep low-end suspense pressure, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "cr_b13": {
+      "audioMode": "hush_drop"
+    },
+    "cr_b15": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

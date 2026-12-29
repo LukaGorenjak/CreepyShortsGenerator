@@ -68,6 +68,9 @@ ALLOWED_SFX = {
     "fluorescent_flicker", "dread_sub_drop", "badge_beep_unlock",
     # v8.2 Episode 4 hotel blackout foley
     "power_breaker_drop", "phone_ring_desk", "elevator_bell_ding",
+    # v8.3 THE CURB RIDE (12:48 A.M.) suburban driveway & car foley
+    "car_pullup_brakes", "car_idle_rumble", "car_door_open", "car_door_shove", "keys_drop_grass",
+    "phone_ringback", "light_switch_snap", "phone_confirm_soft", "speakerphone_air", "window_roll_down",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}
@@ -381,7 +384,7 @@ def compile_directors(story_dir: pathlib.Path):
 
             # ANTI-REPETITION & KINETIC ACTION AUDIT (v1.7 + v1.13 dread holds + v8.0 photoreal shift_* plates)
             has_overlay = bool(ov_list)
-            is_photoreal_plate = isinstance(scene_name, str) and scene_name.startswith("shift_")
+            is_photoreal_plate = isinstance(scene_name, str) and scene_name.startswith(("shift_", "curbride_"))
             is_dread_hold = (
                 audio_mode in ("silence_vacuum", "hush_drop")
                 or dread_hold

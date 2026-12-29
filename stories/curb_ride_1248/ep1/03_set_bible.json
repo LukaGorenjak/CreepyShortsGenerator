@@ -1,0 +1,32 @@
+{
+  "locations": {
+    "curb_wide": {
+      "type": "alley_street",
+      "label": "Suburban Curb \u2014 Rainy Midnight Driveway"
+    },
+    "phone_pov": {
+      "type": "small_room",
+      "label": "Sidewalk \u2014 Wet OLED Smartphone POV"
+    },
+    "car_cabin": {
+      "type": "vehicle_cabin",
+      "label": "Silver Sedan \u2014 Driver Seat Across Open Door"
+    },
+    "windshield": {
+      "type": "vehicle_cabin",
+      "label": "Silver Sedan \u2014 Rain-Blind Windshield Macro"
+    },
+    "wet_lawn": {
+      "type": "alley_street",
+      "label": "Front Yard \u2014 Fallen Brass Keys in Wet Grass"
+    },
+    "house_ext": {
+      "type": "alley_street",
+      "label": "Two-Story House \u2014 2nd-Floor Bedroom Window"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split Cyan Car vs Crimson House Backdrop"
+    }
+  }
+}
