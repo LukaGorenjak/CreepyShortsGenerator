@@ -15,7 +15,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Your best friend pulls up outside.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driveway_car",
+          "visualNote": "v8.4 2D Animated Vector curbride_driveway_car",
           "hudCounters": [
             {
               "label": "DRIVER",
@@ -42,7 +42,7 @@
           "rule": "",
           "highlightColor": "#38BDF8",
           "text": "Ten seconds after texting he's twenty minutes away.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "hudCounters": [
             {
               "label": "TEXT",
@@ -50,7 +50,7 @@
               "tone": "info"
             },
             {
-              "label": "DEVONS",
+              "label": "SUSPECTS",
               "value": "2",
               "tone": "danger"
             }
@@ -69,7 +69,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Same silver sedan. Same bumper dent. Engine still idling.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driveway_car",
+          "visualNote": "v8.4 2D Animated Vector curbride_driveway_car",
           "hudCounters": [
             {
               "label": "MODEL",
@@ -105,7 +105,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Signal lagged, man! Hop in, you're getting soaked.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "visualNote": "v8.4 2D Animated Vector curbride_driver_seat",
           "hudCounters": [
             {
               "label": "DRIVER",
@@ -132,7 +132,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Pouring rain. Yet his wipers are completely off.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_windshield_macro",
+          "visualNote": "v8.4 2D Animated Vector curbride_windshield_macro",
           "hudCounters": [
             {
               "label": "WIPERS",
@@ -159,7 +159,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "He drove blind. Eyes locked on you.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_windshield_macro",
+          "visualNote": "v8.4 2D Animated Vector curbride_windshield_macro",
           "hudCounters": [
             {
               "label": "CLUE 1",
@@ -174,7 +174,7 @@
           ],
           "hudRightBadge": {
             "top": "CAR",
-            "value": "BLIND DRIVE",
+            "value": "NO WIPERS",
             "tone": "danger"
           },
           "dreadHold": true
@@ -187,7 +187,7 @@
           "rule": "",
           "highlightColor": "#38BDF8",
           "text": "You step back and hit call on Devon.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "hudCounters": [
             {
               "label": "CALL",
@@ -195,7 +195,7 @@
               "tone": "info"
             },
             {
-              "label": "DEVONS",
+              "label": "SUSPECTS",
               "value": "2",
               "tone": "danger"
             }
@@ -223,7 +223,7 @@
           "rule": "",
           "highlightColor": "#38BDF8",
           "text": "Don't get in! I'm still on Highway Nine!",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "hudCounters": [
             {
               "label": "CALL",
@@ -231,7 +231,7 @@
               "tone": "info"
             },
             {
-              "label": "DEVONS",
+              "label": "SUSPECTS",
               "value": "2",
               "tone": "danger"
             }
@@ -250,7 +250,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "You test them. Name our playlist.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "visualNote": "v8.4 2D Animated Vector curbride_driver_seat",
           "hudCounters": [
             {
               "label": "TEST",
@@ -258,7 +258,7 @@
               "tone": "warn"
             },
             {
-              "label": "DEVONS",
+              "label": "SUSPECTS",
               "value": "2",
               "tone": "danger"
             }
@@ -277,7 +277,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Quit stalling. Get in right now.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "visualNote": "v8.4 2D Animated Vector curbride_driver_seat",
           "hudCounters": [
             {
               "label": "CAR TEST",
@@ -304,7 +304,7 @@
           "rule": "",
           "highlightColor": "#22C55E",
           "text": "Midnight Static! Back away and lock your door!",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "hudCounters": [
             {
               "label": "PHONE TEST",
@@ -340,7 +340,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Your hands shake. Your keys hit wet grass.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_grass_keys",
+          "visualNote": "v8.4 2D Animated Vector curbride_grass_keys",
           "hudCounters": [
             {
               "label": "HOUSE KEYS",
@@ -367,7 +367,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Wait. Why'd you drop your keys in the grass?",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "hudCounters": [
             {
               "label": "PHONE",
@@ -395,7 +395,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Right behind you, your bedroom window snaps dark.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_house_window",
+          "visualNote": "v8.4 2D Animated Vector curbride_house_window",
           "hudCounters": [
             {
               "label": "BEDROOM",
@@ -423,7 +423,7 @@
           "rule": "",
           "highlightColor": "#FF6B6B",
           "text": "Inside the sedan, he shoves the door wide.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "visualNote": "v8.4 2D Animated Vector curbride_driver_seat",
           "hudCounters": [
             {
               "label": "DOORS",
@@ -460,7 +460,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Car door left. Dark house right. Choose fast.",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driveway_car",
+          "visualNote": "v8.4 2D Animated Vector curbride_driveway_car",
           "hudCounters": [
             {
               "label": "OPT A",
@@ -488,7 +488,7 @@
           "rule": "",
           "highlightColor": "#FACC15",
           "text": "Five seconds. A or B?",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_dilemma_backdrop",
+          "visualNote": "v8.4 2D Animated Vector curbride_dilemma_backdrop",
           "dreadHold": true,
           "hideCornerHud": true,
           "hideCaptions": true

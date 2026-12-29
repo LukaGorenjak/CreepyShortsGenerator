@@ -2,7 +2,7 @@
   "schemaVersion": "4.0",
   "storyId": "curbride1248",
   "storyLabel": "THE CURB RIDE (12:48 A.M.)",
-  "storySubtitle": "v8.3 2D Graphic-Novel Domestic Dilemma + Audio Directors",
+  "storySubtitle": "v8.4 2D Animated Graphic-Novel Vector + Audio Directors",
   "hudUnitLabel": "CURBSIDE",
   "preferredRenderMode": "2d",
   "preferredStalkerLook": "classic",
@@ -21,7 +21,7 @@
     0
   ],
   "look": {
-    "style": "2D Graphic-Novel Noir + v8.3 Audio Directors",
+    "style": "2D Animated Graphic-Novel Vector + v8.4 Audio Directors",
     "bgHex": "#060b14",
     "accentHex": "#ef4444",
     "captionColor": "#FFFFFF",

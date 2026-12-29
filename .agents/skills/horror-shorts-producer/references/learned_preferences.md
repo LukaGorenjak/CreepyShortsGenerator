@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.41", "totalLearnings": 45, "lastUpdated": "2026-12-28"} -->
+<!-- SKILL_META: {"version": "1.42", "totalLearnings": 46, "lastUpdated": "2026-12-29"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -60,6 +60,7 @@
 - **[2026-12-26 | v1.31 | PROMOTED] No Repetitive Same-Subject Double/Triple Zooms**: Never put same-scene dummy shots[] inside a beat (which resets renderBeatProgress to 0 mid-beat and snaps/re-zooms into the same image 2-3x), and never stack outer canvas app.js zoom on top of internal scene drawCoverPlate zoom. Each shot gets ONE single smooth motivated camera move (or cuts to a genuinely distinct angle/subject). *(Context: User flagged jarring 2-3x zooms into the same subject (e.g., 9.6s-13.0s in YOUR 3 A.M. SHIFT Ep 2))*
 - **[2026-12-26 | v1.32 | PROMOTED] No Random Synthetic Beeps — Dedicated Ambience & Foley Directors**: Never fire random Web Audio oscillator beeps or unmotivated per-beat filler SFX. Split sound design into dedicated Ambience/Atmosphere and Diegetic Foley/SFX directors where observation beats may have sfx='none', every SFX must match a real visible on-screen action, and real audio samples (ElevenLabs Sound Effects API /v1/sound-generation or custom audio stems cached in IndexedDB) replace synthetic oscillator beeps. *(Context: User flagged ambient sounds and SFX sounding like random beeps making no sense and requested dedicated audio directors)*
 - **[2026-12-27 | v1.34] Pause Dual Blind Self-Critic Until User Re-Enables**: Do NOT run the Dual Blind Critic (horror-blind-critic) subagents automatically; keep it paused until the user explicitly asks to re-enable or run it. Rely on compile validation, node --check, and direct verification only. *(Context: User explicitly requested: dont use the self critic till i say you can use it)*
+- **[2026-12-29 | v1.42] Use Pure 2D Animated Graphic-Novel Vectors (Front Door Standard), Not Static AI Plates, for Domestic Dilemmas**: For intimate domestic Cold-Paradox horror dilemmas like The Front Door (1:42 A.M.) and The Curb Ride (12:48 A.M.), build 100% hand-crafted 2D animated canvas vector scenes (bold #06080f ink outlines, crosshatching, directional gradients, kinetic multi-angle shots[], and real 30fps physical movement: rolling cars, rolling windows, speaking mouths, waving hands, falling keys, snapping window silhouettes, swinging doors) rather than static AI-generated JPEG plates with subtle pan/zoom. *(Context: User uploaded The Front Door (1:42 A.M.) thumbnail to clarify they wanted the animated vector style and live movement of that episode for The Curb Ride (12:48 A.M.), not static photoreal/AI comic plates.)*
 
 ## Versioned Evolution Log
 - `v1.0` (2026-12-06): Initial 9:16 modular 6×10s-clip horror Shorts skill (`SKILL.md`, Schema v2.0, validator script).
@@ -104,3 +105,4 @@
 - `v1.39` (2026-12-27): [PATTERN/audio] Lock Built-In Bongo + Ta-Ting Roulette Sound as Main (Never Overridden by Bulk SFX or Real-Stems-Only).
 - `v1.40` (2026-12-28): [PATTERN/pipeline] Re-Enable Dual Blind Self-Critic Pre-Delivery Gate.
 - `v1.41` (2026-12-28): [PATTERN/story] Double Down on Intimate Domestic Cold-Paradox Impostor Dilemmas Over Roulette Shifts.
+- `v1.42` (2026-12-29): [AVOID/visual] Use Pure 2D Animated Graphic-Novel Vectors (Front Door Standard), Not Static AI Plates, for Domestic Dilemmas.

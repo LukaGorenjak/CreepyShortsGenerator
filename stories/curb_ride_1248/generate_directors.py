@@ -111,15 +111,21 @@ CLIPS = [
         B("cr_b01", 2.1, "Your best friend pulls up outside.",
           "curbride_driveway_car", {"variant": "wide_pullup"},
           pulse=116, hi="#FF6B6B", cam="snap_zoom_scare", env="curb_wide",
-          preset="moonlit_fog", shake=5, zoom=(1.0, 1.035),
+          preset="moonlit_fog", shake=5, zoom=(1.0, 1.05),
+          shots=[
+              {"at": 0.0, "scene": "curbride_driveway_car", "zoom": [1.0, 1.05], "shake": 5,
+               "sceneProps": {"variant": "wide_pullup"}},
+              {"at": 0.70, "scene": "curbride_driver_seat", "zoom": [1.0, 1.06], "shake": 2,
+               "sceneProps": {"state": "pullup_glimpse"}}
+          ],
           hud_counters=[{"label": "DRIVER", "value": "DEVON", "tone": "warn"}, {"label": "WEATHER", "value": "DOWNPOUR", "tone": "info"}],
           hud_right={"top": "CURB", "value": "SILVER SEDAN", "tone": "warn"}),
 
         B("cr_b02", 3.0, "Ten seconds after texting he's twenty minutes away.",
-          "curbride_phone_text", {"state": "text_20min"},
+          "curbride_phone_text", {"state": "text_20min", "angle": "low_left"},
           pulse=120, hi="#38BDF8", cam="crouch_peek", env="phone_pov",
-          preset="moonlit_fog", shake=2, zoom=(1.0, 1.03),
-          hud_counters=[{"label": "TEXT", "value": "10 SEC AGO", "tone": "info"}, {"label": "DEVONS", "value": "2", "tone": "danger"}],
+          preset="moonlit_fog", shake=2, zoom=(1.0, 1.05),
+          hud_counters=[{"label": "TEXT", "value": "10 SEC AGO", "tone": "info"}, {"label": "SUSPECTS", "value": "2", "tone": "danger"}],
           hud_right={"top": "12:47 AM", "value": "20 MIN AWAY", "tone": "info"}),
 
         B("cr_b03", 2.7, "Same silver sedan. Same bumper dent. Engine still idling.",
@@ -136,8 +142,14 @@ CLIPS = [
               }
           },
           pulse=122, hi="#FACC15", cam="handheld_walk", env="curb_wide",
-          preset="bus_cabin_amber", shake=2, zoom=(1.0, 1.035),
-          overlay=[{"type": "evidence_stamp", "text": "SAME DENT", "x": 736, "y": 792, "scale": 0.64, "angleDeg": -3, "tone": "warn", "startProg": 0.35, "endProg": 1.0}],
+          preset="bus_cabin_amber", shake=2, zoom=(1.0, 1.05),
+          overlay=[{"type": "evidence_stamp", "text": "SAME DENT", "x": 736, "y": 792, "scale": 0.64, "angleDeg": -3, "tone": "warn", "startProg": 0.35, "endProg": 0.65}],
+          shots=[
+              {"at": 0.0, "scene": "curbride_driveway_car", "zoom": [1.0, 1.05], "shake": 2,
+               "sceneProps": {"variant": "bumper_dent_macro", "captionYOffset": 68}},
+              {"at": 0.66, "scene": "curbride_driveway_car", "zoom": [1.0, 1.05], "shake": 2,
+               "sceneProps": {"variant": "sidewalk_ots", "phoneInRightHand": True, "phoneGlow": "cyan", "captionYOffset": 68}}
+          ],
           hud_counters=[{"label": "MODEL", "value": "EXACT MATCH", "tone": "info"}, {"label": "DOORS", "value": "SHUT", "tone": "info"}],
           hud_right={"top": "ENGINE", "value": "IDLING", "tone": "warn"}),
     ]),
@@ -147,7 +159,7 @@ CLIPS = [
           "curbride_driver_seat", {"state": "waving_in", "captionYOffset": 34},
           pulse=120, hi="#FACC15", speaker="car_friend", speaker_tag="DEVON (CAR)",
           cam="slow_creep_push", env="car_cabin", preset="moonlit_fog",
-          shake=1, zoom=(1.0, 1.0),
+          shake=1, zoom=(1.0, 1.05),
           hud_counters=[{"label": "DRIVER", "value": "CALLING OUT", "tone": "warn"}, {"label": "WINDOW", "value": "HALF DOWN", "tone": "info"}],
           hud_right={"top": "CAR", "value": "DEVON", "tone": "warn"}),
 
@@ -165,23 +177,35 @@ CLIPS = [
               }
           },
           pulse=128, hi="#FF6B6B", cam="window_pan_reflection", env="windshield",
-          preset="moonlit_fog", shake=3, zoom=(1.0, 1.0),
-          overlay=[{"type": "evidence_stamp", "text": "WIPERS: OFF", "x": 716, "y": 968, "scale": 0.68, "angleDeg": -3, "tone": "danger", "startProg": 0.36, "endProg": 1.0}],
+          preset="moonlit_fog", shake=3, zoom=(1.0, 1.05),
+          overlay=[{"type": "evidence_stamp", "text": "WIPERS: OFF", "x": 716, "y": 968, "scale": 0.68, "angleDeg": -3, "tone": "danger", "startProg": 0.36, "endProg": 0.65}],
+          shots=[
+              {"at": 0.0, "scene": "curbride_windshield_macro", "zoom": [1.0, 1.05], "shake": 3,
+               "sceneProps": {"framing": "rain_blind", "captionYOffset": 72}},
+              {"at": 0.66, "scene": "curbride_windshield_macro", "zoom": [1.0, 1.07], "shake": 2,
+               "sceneProps": {"framing": "glass_rivulets_macro", "captionYOffset": 72}}
+          ],
           hud_counters=[{"label": "WIPERS", "value": "CHECKING", "tone": "warn"}, {"label": "WEATHER", "value": "DOWNPOUR", "tone": "info"}],
           hud_right={"top": "GLASS", "value": "RAIN-BLIND", "tone": "warn"}),
 
         B("cr_b06", 2.9, "He drove blind. Eyes locked on you.",
           "curbride_windshield_macro", {"framing": "tight_eyes", "captionYOffset": 46},
           pulse=130, hi="#FF6B6B", cam="dolly_zoom_vertigo", env="windshield",
-          preset="moonlit_fog", shake=2, zoom=(1.0, 1.0), dread=True,
+          preset="moonlit_fog", shake=2, zoom=(1.0, 1.07), dread=True,
           hud_counters=[{"label": "CLUE 1", "value": "WIPERS OFF", "tone": "danger"}, {"label": "GAZE", "value": "UNBLINKING", "tone": "danger"}],
-          hud_right={"top": "CAR", "value": "BLIND DRIVE", "tone": "danger"}),
+          hud_right={"top": "CAR", "value": "NO WIPERS", "tone": "danger"}),
 
         B("cr_b07", 2.6, "You step back and hit call on Devon.",
-          "curbride_phone_text", {"state": "calling"},
+          "curbride_phone_text", {"state": "calling", "angle": "dial_right"},
           pulse=126, hi="#38BDF8", cam="whip_pan_behind", env="phone_pov",
-          preset="moonlit_fog", shake=2, zoom=(1.0, 1.03),
-          hud_counters=[{"label": "CALL", "value": "DIALING", "tone": "info"}, {"label": "DEVONS", "value": "2", "tone": "danger"}],
+          preset="moonlit_fog", shake=2, zoom=(1.0, 1.05),
+          shots=[
+              {"at": 0.0, "scene": "curbride_driveway_car", "zoom": [1.0, 1.05], "shake": 2,
+               "sceneProps": {"variant": "sidewalk_ots", "stepBack": True, "phoneInRightHand": True, "phoneUp": True}},
+              {"at": 0.42, "scene": "curbride_phone_text", "zoom": [1.0, 1.06], "shake": 2,
+               "sceneProps": {"state": "calling", "angle": "dial_right"}}
+          ],
+          hud_counters=[{"label": "CALL", "value": "DIALING", "tone": "info"}, {"label": "SUSPECTS", "value": "2", "tone": "danger"}],
           hud_right={"top": "PHONE", "value": "RINGING", "tone": "info"}),
     ]),
 
@@ -189,28 +213,41 @@ CLIPS = [
         B("cr_b08", 3.2, "Don't get in! I'm still on Highway Nine!",
           "curbride_phone_text", {
               "state": "connected_hwy",
+              "angle": "speaker_left",
               "subtitle": "00:02 · LIVE",
               "captionYOffset": 44,
               "hudMidSwitch": {
                   "at": 0.42,
                   "hudCounters": [
                       {"label": "CLAIM", "value": "HWY 9", "tone": "info"},
-                      {"label": "DEVONS", "value": "2", "tone": "danger"}
+                      {"label": "SUSPECTS", "value": "2", "tone": "danger"}
                   ],
                   "hudRightBadge": {"top": "AUDIO", "value": "SPEAKER ON", "tone": "info"}
               }
           },
           pulse=132, hi="#38BDF8", speaker="phone_friend", speaker_tag="DEVON (PHONE)",
           cam="handheld_walk", env="phone_pov", preset="moonlit_fog",
-          shake=4, zoom=(1.0, 1.03),
-          hud_counters=[{"label": "CALL", "value": "CONNECTED", "tone": "info"}, {"label": "DEVONS", "value": "2", "tone": "danger"}],
+          shake=4, zoom=(1.0, 1.05),
+          shots=[
+              {"at": 0.0, "scene": "curbride_phone_text", "zoom": [1.0, 1.05], "shake": 4,
+               "sceneProps": {"state": "connected_hwy", "angle": "speaker_left", "subtitle": "00:02 · LIVE", "captionYOffset": 44}},
+              {"at": 0.62, "scene": "curbride_driver_seat", "zoom": [1.0, 1.06], "shake": 2, "speakerTag": "",
+               "sceneProps": {"state": "listening_outside", "captionYOffset": 44}}
+          ],
+          hud_counters=[{"label": "CALL", "value": "CONNECTED", "tone": "info"}, {"label": "SUSPECTS", "value": "2", "tone": "danger"}],
           hud_right={"top": "AUDIO", "value": "SPEAKER ON", "tone": "info"}),
 
         B("cr_b09", 3.1, "You test them. Name our playlist.",
           "curbride_driver_seat", {"state": "listening_test"},
           pulse=130, hi="#FACC15", cam="slow_creep_push", env="car_cabin",
-          preset="moonlit_fog", shake=2, zoom=(1.0, 1.0),
-          hud_counters=[{"label": "TEST", "value": "PLAYLIST?", "tone": "warn"}, {"label": "DEVONS", "value": "2", "tone": "danger"}],
+          preset="moonlit_fog", shake=2, zoom=(1.0, 1.05),
+          shots=[
+              {"at": 0.0, "scene": "curbride_driveway_car", "zoom": [1.0, 1.05], "shake": 2,
+               "sceneProps": {"variant": "sidewalk_ots", "framing": "close_ots", "phoneInRightHand": True, "phoneUp": True, "speakingTest": True}},
+              {"at": 0.50, "scene": "curbride_driver_seat", "zoom": [1.0, 1.06], "shake": 2,
+               "sceneProps": {"state": "listening_test"}}
+          ],
+          hud_counters=[{"label": "TEST", "value": "PLAYLIST?", "tone": "warn"}, {"label": "SUSPECTS", "value": "2", "tone": "danger"}],
           hud_right={"top": "CAR DEVON", "value": "SILENT", "tone": "warn"}),
 
         B("cr_b10", 3.0, "Quit stalling. Get in right now.",
@@ -228,15 +265,21 @@ CLIPS = [
           },
           pulse=134, hi="#FF6B6B", speaker="car_friend", speaker_tag="DEVON (CAR)",
           cam="driver_mirror_peek", env="car_cabin", preset="emergency_red",
-          shake=4, zoom=(1.0, 1.0),
+          shake=4, zoom=(1.0, 1.06),
           hud_counters=[{"label": "CAR TEST", "value": "WAITING", "tone": "warn"}, {"label": "CLUE 1", "value": "WIPERS OFF", "tone": "danger"}],
           hud_right={"top": "CAR", "value": "DEFLECTING", "tone": "warn"}),
 
         B("cr_b11", 2.9, "Midnight Static! Back away and lock your door!",
-          "curbride_phone_text", {"state": "passed_test", "subtitle": "00:11 · VERIFIED", "captionYOffset": 44},
+          "curbride_phone_text", {"state": "passed_test", "angle": "relief_green", "subtitle": "00:11 · VERIFIED", "captionYOffset": 44},
           pulse=122, hi="#22C55E", speaker="phone_friend", speaker_tag="DEVON (PHONE)",
           cam="crouch_peek", env="phone_pov", preset="moonlit_fog",
-          shake=2, zoom=(1.0, 1.03),
+          shake=2, zoom=(1.0, 1.05),
+          shots=[
+              {"at": 0.0, "scene": "curbride_phone_text", "zoom": [1.0, 1.05], "shake": 2,
+               "sceneProps": {"state": "passed_test", "angle": "relief_green", "subtitle": "00:11 · VERIFIED", "captionYOffset": 44}},
+              {"at": 0.60, "scene": "curbride_driveway_car", "zoom": [1.0, 1.05], "shake": 2, "speakerTag": "",
+               "sceneProps": {"variant": "sidewalk_ots", "stepBack": True, "onGrass": True, "phoneInRightHand": True, "phoneGlow": "green", "captionYOffset": 44}}
+          ],
           hud_counters=[{"label": "PHONE TEST", "value": "PASSED", "tone": "ok"}, {"label": "CAR TEST", "value": "DODGED", "tone": "danger"}],
           hud_right={"top": "SAFE?", "value": "RUN HOME", "tone": "ok"}),
     ]),
@@ -254,13 +297,14 @@ CLIPS = [
               }
           },
           pulse=132, hi="#FACC15", cam="crouch_peek", env="wet_lawn",
-          preset="moonlit_fog", shake=4, zoom=(1.0, 1.035),
+          preset="moonlit_fog", shake=4, zoom=(1.0, 1.05),
           hud_counters=[{"label": "HOUSE KEYS", "value": "SHAKING", "tone": "warn"}, {"label": "PHONE", "value": "LIVE", "tone": "info"}],
           hud_right={"top": "GRIP", "value": "SLIPPING", "tone": "warn"}),
 
         B("cr_b13", 3.5, "Wait. Why'd you drop your keys in the grass?",
           "curbride_phone_text", {
               "state": "knew_keys",
+              "angle": "crimson_dutch",
               "subtitle": "00:15 · LIVE",
               "captionYOffset": 44,
               "hudMidSwitch": {
@@ -274,12 +318,12 @@ CLIPS = [
           },
           pulse=144, hi="#FF6B6B", speaker="phone_friend", speaker_tag="DEVON (PHONE)",
           cam="snap_zoom_scare", env="phone_pov", preset="emergency_red",
-          shake=6, zoom=(1.0, 1.035), audio_mode="hush_drop", dread=True,
+          shake=6, zoom=(1.0, 1.06), audio_mode="hush_drop", dread=True,
           shots=[
-              {"at": 0.0, "scene": "curbride_phone_text", "zoom": [1.0, 1.015], "shake": 5,
-               "sceneProps": {"state": "knew_keys", "dangerPhase": False, "subtitle": "00:15 · LIVE", "captionYOffset": 44}},
-              {"at": 0.42, "scene": "curbride_phone_text", "zoom": [1.015, 1.035], "shake": 6,
-               "sceneProps": {"state": "knew_keys", "dangerPhase": True, "subtitle": "00:16 · LIVE", "captionYOffset": 44}}
+              {"at": 0.0, "scene": "curbride_phone_text", "zoom": [1.0, 1.04], "shake": 5,
+               "sceneProps": {"state": "knew_keys", "angle": "crimson_dutch", "dangerPhase": False, "subtitle": "00:15 · LIVE", "captionYOffset": 44}},
+              {"at": 0.42, "scene": "curbride_phone_text", "zoom": [1.04, 1.08], "shake": 6,
+               "sceneProps": {"state": "knew_keys", "angle": "crimson_dutch", "dangerPhase": True, "subtitle": "00:16 · LIVE", "captionYOffset": 44}}
           ],
           hud_counters=[{"label": "PHONE", "value": "LIVE", "tone": "info"}, {"label": "HOUSE KEYS", "value": "DROPPED", "tone": "warn"}],
           hud_right={"top": "PHONE", "value": "LIVE", "tone": "info"}),
@@ -297,7 +341,7 @@ CLIPS = [
               }
           },
           pulse=148, hi="#FF6B6B", cam="look_up_reveal", env="house_ext",
-          preset="emergency_red", shake=7, zoom=(1.0, 1.0), dread=True,
+          preset="emergency_red", shake=7, zoom=(1.0, 1.06), dread=True,
           hud_counters=[{"label": "BEDROOM", "value": "LIT", "tone": "warn"}, {"label": "CLUE 2", "value": "SAW KEYS", "tone": "danger"}],
           hud_right={"top": "UPSTAIRS", "value": "WINDOW LIT", "tone": "warn"}),
 
@@ -314,7 +358,7 @@ CLIPS = [
               }
           },
           pulse=152, hi="#FF6B6B", cam="dolly_zoom_vertigo", env="car_cabin",
-          preset="emergency_red", shake=5, zoom=(1.0, 1.0), audio_mode="hush_drop", dread=True,
+          preset="emergency_red", shake=5, zoom=(1.0, 1.05), audio_mode="hush_drop", dread=True,
           hud_counters=[{"label": "DOORS", "value": "SHUT", "tone": "warn"}, {"label": "HOUSE", "value": "DARK", "tone": "danger"}],
           hud_right={"top": "SEDAN", "value": "IDLING", "tone": "warn"}),
     ]),
@@ -323,11 +367,11 @@ CLIPS = [
         B("cr_b16", 3.6, "Car door left. Dark house right. Choose fast.",
           "curbride_driveway_car", {"variant": "split_house_car", "captionYOffset": 56},
           pulse=146, hi="#FACC15", cam="whip_pan_behind", env="curb_wide",
-          preset="moonlit_fog", shake=2, zoom=(1.0, 1.03), dread=True,
+          preset="moonlit_fog", shake=2, zoom=(1.0, 1.05), dread=True,
           shots=[
-              {"at": 0.0, "scene": "curbride_driveway_car", "zoom": [1.0, 1.015], "shake": 2,
+              {"at": 0.0, "scene": "curbride_driveway_car", "zoom": [1.0, 1.03], "shake": 2,
                "sceneProps": {"variant": "split_house_car", "splitPhase": 0, "captionYOffset": 56}},
-              {"at": 0.50, "scene": "curbride_driveway_car", "zoom": [1.015, 1.03], "shake": 2,
+              {"at": 0.50, "scene": "curbride_driveway_car", "zoom": [1.03, 1.06], "shake": 2,
                "sceneProps": {"variant": "split_house_car", "splitPhase": 1, "captionYOffset": 56}}
           ],
           hud_counters=[{"label": "OPT A", "value": "OPEN CAR", "tone": "info"}, {"label": "OPT B", "value": "DARK HOUSE", "tone": "danger"}],
@@ -686,7 +730,7 @@ def build():
             sb = {
                 "id": b["id"], "dur": b["dur"], "speakerCharacterId": b["speaker"],
                 "speakerTag": b["speakerTag"], "rule": "", "highlightColor": b["hi"],
-                "text": b["text"], "visualNote": f"v8.3 2D Graphic-Novel {b['scene']}"
+                "text": b["text"], "visualNote": f"v8.4 2D Animated Vector {b['scene']}"
             }
             if b["hudCounters"] is not None:
                 sb["hudCounters"] = b["hudCounters"]
@@ -738,7 +782,7 @@ def build():
         "schemaVersion": "4.0",
         "storyId": "curbride1248",
         "storyLabel": "THE CURB RIDE (12:48 A.M.)",
-        "storySubtitle": "v8.3 2D Graphic-Novel Domestic Dilemma + Audio Directors",
+        "storySubtitle": "v8.4 2D Animated Graphic-Novel Vector + Audio Directors",
         "hudUnitLabel": "CURBSIDE",
         "preferredRenderMode": "2d",
         "preferredStalkerLook": "classic",
@@ -753,7 +797,7 @@ def build():
         "mode": "cliffhanger",
         "clockStart": [0, 48, 0],
         "look": {
-            "style": "2D Graphic-Novel Noir + v8.3 Audio Directors",
+            "style": "2D Animated Graphic-Novel Vector + v8.4 Audio Directors",
             "bgHex": "#060b14",
             "accentHex": "#ef4444",
             "captionColor": "#FFFFFF",

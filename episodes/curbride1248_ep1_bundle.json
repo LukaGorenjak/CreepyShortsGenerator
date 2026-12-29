@@ -2,7 +2,7 @@
   "schemaVersion": "4.0",
   "storyId": "curbride1248",
   "storyLabel": "THE CURB RIDE (12:48 A.M.)",
-  "storySubtitle": "v8.3 2D Graphic-Novel Domestic Dilemma + Audio Directors",
+  "storySubtitle": "v8.4 2D Animated Graphic-Novel Vector + Audio Directors",
   "hudUnitLabel": "CURBSIDE",
   "episodeNumber": 1,
   "episodeTitle": "THE CURB RIDE (12:48 A.M.)",
@@ -30,7 +30,7 @@
       ],
       "droneFreqHz": 44,
       "look": {
-        "style": "2D Graphic-Novel Noir + v8.3 Audio Directors",
+        "style": "2D Animated Graphic-Novel Vector + v8.4 Audio Directors",
         "bgHex": "#060b14",
         "accentHex": "#ef4444",
         "captionColor": "#FFFFFF",
@@ -115,7 +115,7 @@
           "dur": 2.1,
           "scene": "curbride_driveway_car",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driveway_car",
+          "visualNote": "v8.4 2D Animated Vector curbride_driveway_car",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -155,7 +155,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.035
+            1.05
           ],
           "sfx": "cold_open_boom",
           "sfxOffsetSec": 0.0,
@@ -192,6 +192,32 @@
               "soundPrompt": "Car tires rolling over wet rainy asphalt slowing to a smooth halt at a suburban curb with soft damp brake settle and low idling sedan engine hum, realistic outdoor night foley"
             }
           ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "curbride_driveway_car",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 5,
+              "sceneProps": {
+                "variant": "wide_pullup"
+              }
+            },
+            {
+              "at": 0.7,
+              "scene": "curbride_driver_seat",
+              "zoom": [
+                1.0,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "state": "pullup_glimpse"
+              }
+            }
+          ],
           "hudCounters": [
             {
               "label": "DRIVER",
@@ -216,7 +242,7 @@
           "dur": 3.0,
           "scene": "curbride_phone_text",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -256,14 +282,15 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.03
+            1.05
           ],
           "sfx": "dread_sub_drop",
           "sfxOffsetSec": 0.22,
           "actionSfx": [],
           "pulse": 116,
           "sceneProps": {
-            "state": "text_20min"
+            "state": "text_20min",
+            "angle": "low_left"
           },
           "foleyCues": [
             {
@@ -284,7 +311,7 @@
               "tone": "info"
             },
             {
-              "label": "DEVONS",
+              "label": "SUSPECTS",
               "value": "2",
               "tone": "danger"
             }
@@ -301,7 +328,7 @@
           "dur": 2.7,
           "scene": "curbride_driveway_car",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driveway_car",
+          "visualNote": "v8.4 2D Animated Vector curbride_driveway_car",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -341,7 +368,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.035
+            1.05
           ],
           "sfx": "car_idle_rumble",
           "sfxOffsetSec": 0.1,
@@ -393,7 +420,37 @@
               "angleDeg": -3,
               "tone": "warn",
               "startProg": 0.35,
-              "endProg": 1.0
+              "endProg": 0.65
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "curbride_driveway_car",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "bumper_dent_macro",
+                "captionYOffset": 68
+              }
+            },
+            {
+              "at": 0.66,
+              "scene": "curbride_driveway_car",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "sidewalk_ots",
+                "phoneInRightHand": true,
+                "phoneGlow": "cyan",
+                "captionYOffset": 68
+              }
             }
           ],
           "hudCounters": [
@@ -731,7 +788,7 @@
       ],
       "droneFreqHz": 41,
       "look": {
-        "style": "2D Graphic-Novel Noir + v8.3 Audio Directors",
+        "style": "2D Animated Graphic-Novel Vector + v8.4 Audio Directors",
         "bgHex": "#060b14",
         "accentHex": "#ef4444",
         "captionColor": "#FFFFFF",
@@ -816,7 +873,7 @@
           "dur": 2.9,
           "scene": "curbride_driver_seat",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "visualNote": "v8.4 2D Animated Vector curbride_driver_seat",
           "cast": [],
           "speakerCharacterId": "car_friend",
           "speakerTag": "DEVON (CAR)",
@@ -856,7 +913,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.0
+            1.05
           ],
           "sfx": "window_roll_down",
           "sfxOffsetSec": 0.04,
@@ -918,7 +975,7 @@
           "dur": 2.9,
           "scene": "curbride_windshield_macro",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_windshield_macro",
+          "visualNote": "v8.4 2D Animated Vector curbride_windshield_macro",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -958,7 +1015,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.0
+            1.05
           ],
           "sfx": "stamp_slam",
           "sfxOffsetSec": 1.04,
@@ -1026,7 +1083,35 @@
               "angleDeg": -3,
               "tone": "danger",
               "startProg": 0.36,
-              "endProg": 1.0
+              "endProg": 0.65
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "curbride_windshield_macro",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 3,
+              "sceneProps": {
+                "framing": "rain_blind",
+                "captionYOffset": 72
+              }
+            },
+            {
+              "at": 0.66,
+              "scene": "curbride_windshield_macro",
+              "zoom": [
+                1.0,
+                1.07
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "framing": "glass_rivulets_macro",
+                "captionYOffset": 72
+              }
             }
           ],
           "hudCounters": [
@@ -1053,7 +1138,7 @@
           "dur": 2.9,
           "scene": "curbride_windshield_macro",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_windshield_macro",
+          "visualNote": "v8.4 2D Animated Vector curbride_windshield_macro",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -1093,7 +1178,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.0
+            1.07
           ],
           "sfx": "heartbeat",
           "sfxOffsetSec": 0.12,
@@ -1146,7 +1231,7 @@
           ],
           "hudRightBadge": {
             "top": "CAR",
-            "value": "BLIND DRIVE",
+            "value": "NO WIPERS",
             "tone": "danger"
           },
           "captionMode": "punch"
@@ -1156,7 +1241,7 @@
           "dur": 2.6,
           "scene": "curbride_phone_text",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -1196,14 +1281,15 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.03
+            1.05
           ],
           "sfx": "phone_ringback",
           "sfxOffsetSec": 0.08,
           "actionSfx": [],
           "pulse": 124,
           "sceneProps": {
-            "state": "calling"
+            "state": "calling",
+            "angle": "dial_right"
           },
           "foleyCues": [
             {
@@ -1217,6 +1303,36 @@
               "soundPrompt": "Soft modern smartphone screen tap followed by one authentic muted outgoing cellular speakerphone ringback tone outdoors in midnight rain, zero harsh landline beeps"
             }
           ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "curbride_driveway_car",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "sidewalk_ots",
+                "stepBack": true,
+                "phoneInRightHand": true,
+                "phoneUp": true
+              }
+            },
+            {
+              "at": 0.42,
+              "scene": "curbride_phone_text",
+              "zoom": [
+                1.0,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "state": "calling",
+                "angle": "dial_right"
+              }
+            }
+          ],
           "hudCounters": [
             {
               "label": "CALL",
@@ -1224,7 +1340,7 @@
               "tone": "info"
             },
             {
-              "label": "DEVONS",
+              "label": "SUSPECTS",
               "value": "2",
               "tone": "danger"
             }
@@ -1552,7 +1668,7 @@
       ],
       "droneFreqHz": 38,
       "look": {
-        "style": "2D Graphic-Novel Noir + v8.3 Audio Directors",
+        "style": "2D Animated Graphic-Novel Vector + v8.4 Audio Directors",
         "bgHex": "#060b14",
         "accentHex": "#ef4444",
         "captionColor": "#FFFFFF",
@@ -1637,7 +1753,7 @@
           "dur": 3.2,
           "scene": "curbride_phone_text",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "cast": [],
           "speakerCharacterId": "phone_friend",
           "speakerTag": "DEVON (PHONE)",
@@ -1677,7 +1793,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.03
+            1.05
           ],
           "sfx": "phone_confirm_soft",
           "sfxOffsetSec": 0.05,
@@ -1685,6 +1801,7 @@
           "pulse": 130,
           "sceneProps": {
             "state": "connected_hwy",
+            "angle": "speaker_left",
             "subtitle": "00:02 \u00b7 LIVE",
             "captionYOffset": 44,
             "hudMidSwitch": {
@@ -1696,7 +1813,7 @@
                   "tone": "info"
                 },
                 {
-                  "label": "DEVONS",
+                  "label": "SUSPECTS",
                   "value": "2",
                   "tone": "danger"
                 }
@@ -1720,6 +1837,37 @@
               "soundPrompt": "Short clean subtle modern mobile phone call connect pip, crisp grounded foley with zero background static"
             }
           ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "curbride_phone_text",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 4,
+              "sceneProps": {
+                "state": "connected_hwy",
+                "angle": "speaker_left",
+                "subtitle": "00:02 \u00b7 LIVE",
+                "captionYOffset": 44
+              }
+            },
+            {
+              "at": 0.62,
+              "scene": "curbride_driver_seat",
+              "zoom": [
+                1.0,
+                1.06
+              ],
+              "shake": 2,
+              "speakerTag": "",
+              "sceneProps": {
+                "state": "listening_outside",
+                "captionYOffset": 44
+              }
+            }
+          ],
           "hudCounters": [
             {
               "label": "CALL",
@@ -1727,7 +1875,7 @@
               "tone": "info"
             },
             {
-              "label": "DEVONS",
+              "label": "SUSPECTS",
               "value": "2",
               "tone": "danger"
             }
@@ -1744,7 +1892,7 @@
           "dur": 3.1,
           "scene": "curbride_driver_seat",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "visualNote": "v8.4 2D Animated Vector curbride_driver_seat",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -1784,7 +1932,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.0
+            1.05
           ],
           "sfx": "riser",
           "sfxOffsetSec": 0.2,
@@ -1805,6 +1953,36 @@
               "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for two seconds, restrained A24 suspense, no high siren"
             }
           ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "curbride_driveway_car",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "sidewalk_ots",
+                "framing": "close_ots",
+                "phoneInRightHand": true,
+                "phoneUp": true,
+                "speakingTest": true
+              }
+            },
+            {
+              "at": 0.5,
+              "scene": "curbride_driver_seat",
+              "zoom": [
+                1.0,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "state": "listening_test"
+              }
+            }
+          ],
           "hudCounters": [
             {
               "label": "TEST",
@@ -1812,7 +1990,7 @@
               "tone": "warn"
             },
             {
-              "label": "DEVONS",
+              "label": "SUSPECTS",
               "value": "2",
               "tone": "danger"
             }
@@ -1829,7 +2007,7 @@
           "dur": 3.0,
           "scene": "curbride_driver_seat",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "visualNote": "v8.4 2D Animated Vector curbride_driver_seat",
           "cast": [],
           "speakerCharacterId": "car_friend",
           "speakerTag": "DEVON (CAR)",
@@ -1869,7 +2047,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.0
+            1.06
           ],
           "sfx": "dread_sub_drop",
           "sfxOffsetSec": 1.35,
@@ -1935,7 +2113,7 @@
           "dur": 2.9,
           "scene": "curbride_phone_text",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "cast": [],
           "speakerCharacterId": "phone_friend",
           "speakerTag": "DEVON (PHONE)",
@@ -1975,7 +2153,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.03
+            1.05
           ],
           "sfx": "phone_confirm_soft",
           "sfxOffsetSec": 0.28,
@@ -1983,6 +2161,7 @@
           "pulse": 130,
           "sceneProps": {
             "state": "passed_test",
+            "angle": "relief_green",
             "subtitle": "00:11 \u00b7 VERIFIED",
             "captionYOffset": 44
           },
@@ -1996,6 +2175,41 @@
               "fallbackSfx": "phone_confirm_soft",
               "motivation": "Warm muted single low-mid smartphone UI confirmation tone as Phone Devon correctly names Midnight Static",
               "soundPrompt": "Single soft muted warm low-mid smartphone confirmation chime, understated psychological thriller sound design, zero harsh scanner beep"
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "curbride_phone_text",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "state": "passed_test",
+                "angle": "relief_green",
+                "subtitle": "00:11 \u00b7 VERIFIED",
+                "captionYOffset": 44
+              }
+            },
+            {
+              "at": 0.6,
+              "scene": "curbride_driveway_car",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "speakerTag": "",
+              "sceneProps": {
+                "variant": "sidewalk_ots",
+                "stepBack": true,
+                "onGrass": true,
+                "phoneInRightHand": true,
+                "phoneGlow": "green",
+                "captionYOffset": 44
+              }
             }
           ],
           "hudCounters": [
@@ -2333,7 +2547,7 @@
       ],
       "droneFreqHz": 35,
       "look": {
-        "style": "2D Graphic-Novel Noir + v8.3 Audio Directors",
+        "style": "2D Animated Graphic-Novel Vector + v8.4 Audio Directors",
         "bgHex": "#060b14",
         "accentHex": "#ef4444",
         "captionColor": "#FFFFFF",
@@ -2418,7 +2632,7 @@
           "dur": 3.1,
           "scene": "curbride_grass_keys",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_grass_keys",
+          "visualNote": "v8.4 2D Animated Vector curbride_grass_keys",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -2458,7 +2672,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.035
+            1.05
           ],
           "sfx": "keys_drop_grass",
           "sfxOffsetSec": 1.36,
@@ -2522,7 +2736,7 @@
           "dur": 3.5,
           "scene": "curbride_phone_text",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_phone_text",
+          "visualNote": "v8.4 2D Animated Vector curbride_phone_text",
           "cast": [],
           "speakerCharacterId": "phone_friend",
           "speakerTag": "DEVON (PHONE)",
@@ -2562,7 +2776,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.035
+            1.06
           ],
           "sfx": "cam4_dread_drop",
           "sfxOffsetSec": 1.45,
@@ -2570,6 +2784,7 @@
           "pulse": 136,
           "sceneProps": {
             "state": "knew_keys",
+            "angle": "crimson_dutch",
             "subtitle": "00:15 \u00b7 LIVE",
             "captionYOffset": 44,
             "hudMidSwitch": {
@@ -2612,11 +2827,12 @@
               "scene": "curbride_phone_text",
               "zoom": [
                 1.0,
-                1.015
+                1.04
               ],
               "shake": 5,
               "sceneProps": {
                 "state": "knew_keys",
+                "angle": "crimson_dutch",
                 "dangerPhase": false,
                 "subtitle": "00:15 \u00b7 LIVE",
                 "captionYOffset": 44
@@ -2626,12 +2842,13 @@
               "at": 0.42,
               "scene": "curbride_phone_text",
               "zoom": [
-                1.015,
-                1.035
+                1.04,
+                1.08
               ],
               "shake": 6,
               "sceneProps": {
                 "state": "knew_keys",
+                "angle": "crimson_dutch",
                 "dangerPhase": true,
                 "subtitle": "00:16 \u00b7 LIVE",
                 "captionYOffset": 44
@@ -2663,7 +2880,7 @@
           "dur": 3.1,
           "scene": "curbride_house_window",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_house_window",
+          "visualNote": "v8.4 2D Animated Vector curbride_house_window",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -2703,7 +2920,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.0
+            1.06
           ],
           "sfx": "light_switch_snap",
           "sfxOffsetSec": 2.22,
@@ -2769,7 +2986,7 @@
           "dur": 3.3,
           "scene": "curbride_driver_seat",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driver_seat",
+          "visualNote": "v8.4 2D Animated Vector curbride_driver_seat",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -2809,7 +3026,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.0
+            1.05
           ],
           "sfx": "car_door_shove",
           "sfxOffsetSec": 0.86,
@@ -3203,7 +3420,7 @@
       ],
       "droneFreqHz": 33,
       "look": {
-        "style": "2D Graphic-Novel Noir + v8.3 Audio Directors",
+        "style": "2D Animated Graphic-Novel Vector + v8.4 Audio Directors",
         "bgHex": "#060b14",
         "accentHex": "#ef4444",
         "captionColor": "#FFFFFF",
@@ -3288,7 +3505,7 @@
           "dur": 3.6,
           "scene": "curbride_driveway_car",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_driveway_car",
+          "visualNote": "v8.4 2D Animated Vector curbride_driveway_car",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",
@@ -3328,7 +3545,7 @@
           "flash": false,
           "zoom": [
             1.0,
-            1.03
+            1.05
           ],
           "sfx": "heartbeat",
           "sfxOffsetSec": 0.12,
@@ -3372,7 +3589,7 @@
               "scene": "curbride_driveway_car",
               "zoom": [
                 1.0,
-                1.015
+                1.03
               ],
               "shake": 2,
               "sceneProps": {
@@ -3385,8 +3602,8 @@
               "at": 0.5,
               "scene": "curbride_driveway_car",
               "zoom": [
-                1.015,
-                1.03
+                1.03,
+                1.06
               ],
               "shake": 2,
               "sceneProps": {
@@ -3421,7 +3638,7 @@
           "dur": 5.5,
           "scene": "curbride_dilemma_backdrop",
           "schemaVersion": "4.0",
-          "visualNote": "v8.3 2D Graphic-Novel curbride_dilemma_backdrop",
+          "visualNote": "v8.4 2D Animated Vector curbride_dilemma_backdrop",
           "cast": [],
           "speakerCharacterId": "narrator",
           "speakerTag": "",

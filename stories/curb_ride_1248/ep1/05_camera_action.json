@@ -9,7 +9,33 @@
       "actions": [],
       "sceneProps": {
         "variant": "wide_pullup"
-      }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "curbride_driveway_car",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 5,
+          "sceneProps": {
+            "variant": "wide_pullup"
+          }
+        },
+        {
+          "at": 0.7,
+          "scene": "curbride_driver_seat",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "pullup_glimpse"
+          }
+        }
+      ]
     },
     "cr_b02": {
       "scene": "curbride_phone_text",
@@ -19,7 +45,8 @@
       "cameraMove": "crouch_peek",
       "actions": [],
       "sceneProps": {
-        "state": "text_20min"
+        "state": "text_20min",
+        "angle": "low_left"
       }
     },
     "cr_b03": {
@@ -63,7 +90,37 @@
           "angleDeg": -3,
           "tone": "warn",
           "startProg": 0.35,
-          "endProg": 1.0
+          "endProg": 0.65
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "curbride_driveway_car",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "bumper_dent_macro",
+            "captionYOffset": 68
+          }
+        },
+        {
+          "at": 0.66,
+          "scene": "curbride_driveway_car",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "sidewalk_ots",
+            "phoneInRightHand": true,
+            "phoneGlow": "cyan",
+            "captionYOffset": 68
+          }
         }
       ]
     },
@@ -120,7 +177,35 @@
           "angleDeg": -3,
           "tone": "danger",
           "startProg": 0.36,
-          "endProg": 1.0
+          "endProg": 0.65
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "curbride_windshield_macro",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 3,
+          "sceneProps": {
+            "framing": "rain_blind",
+            "captionYOffset": 72
+          }
+        },
+        {
+          "at": 0.66,
+          "scene": "curbride_windshield_macro",
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "framing": "glass_rivulets_macro",
+            "captionYOffset": 72
+          }
         }
       ]
     },
@@ -145,8 +230,39 @@
       "cameraMove": "whip_pan_behind",
       "actions": [],
       "sceneProps": {
-        "state": "calling"
-      }
+        "state": "calling",
+        "angle": "dial_right"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "curbride_driveway_car",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "sidewalk_ots",
+            "stepBack": true,
+            "phoneInRightHand": true,
+            "phoneUp": true
+          }
+        },
+        {
+          "at": 0.42,
+          "scene": "curbride_phone_text",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "calling",
+            "angle": "dial_right"
+          }
+        }
+      ]
     },
     "cr_b08": {
       "scene": "curbride_phone_text",
@@ -157,6 +273,7 @@
       "actions": [],
       "sceneProps": {
         "state": "connected_hwy",
+        "angle": "speaker_left",
         "subtitle": "00:02 \u00b7 LIVE",
         "captionYOffset": 44,
         "hudMidSwitch": {
@@ -168,7 +285,7 @@
               "tone": "info"
             },
             {
-              "label": "DEVONS",
+              "label": "SUSPECTS",
               "value": "2",
               "tone": "danger"
             }
@@ -179,7 +296,38 @@
             "tone": "info"
           }
         }
-      }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "curbride_phone_text",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "connected_hwy",
+            "angle": "speaker_left",
+            "subtitle": "00:02 \u00b7 LIVE",
+            "captionYOffset": 44
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "curbride_driver_seat",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "speakerTag": "",
+          "sceneProps": {
+            "state": "listening_outside",
+            "captionYOffset": 44
+          }
+        }
+      ]
     },
     "cr_b09": {
       "scene": "curbride_driver_seat",
@@ -190,7 +338,37 @@
       "actions": [],
       "sceneProps": {
         "state": "listening_test"
-      }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "curbride_driveway_car",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "sidewalk_ots",
+            "framing": "close_ots",
+            "phoneInRightHand": true,
+            "phoneUp": true,
+            "speakingTest": true
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "curbride_driver_seat",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "listening_test"
+          }
+        }
+      ]
     },
     "cr_b10": {
       "scene": "curbride_driver_seat",
@@ -233,9 +411,45 @@
       "actions": [],
       "sceneProps": {
         "state": "passed_test",
+        "angle": "relief_green",
         "subtitle": "00:11 \u00b7 VERIFIED",
         "captionYOffset": 44
-      }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "curbride_phone_text",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "passed_test",
+            "angle": "relief_green",
+            "subtitle": "00:11 \u00b7 VERIFIED",
+            "captionYOffset": 44
+          }
+        },
+        {
+          "at": 0.6,
+          "scene": "curbride_driveway_car",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "speakerTag": "",
+          "sceneProps": {
+            "variant": "sidewalk_ots",
+            "stepBack": true,
+            "onGrass": true,
+            "phoneInRightHand": true,
+            "phoneGlow": "green",
+            "captionYOffset": 44
+          }
+        }
+      ]
     },
     "cr_b12": {
       "scene": "curbride_grass_keys",
@@ -276,6 +490,7 @@
       "actions": [],
       "sceneProps": {
         "state": "knew_keys",
+        "angle": "crimson_dutch",
         "subtitle": "00:15 \u00b7 LIVE",
         "captionYOffset": 44,
         "hudMidSwitch": {
@@ -305,11 +520,12 @@
           "scene": "curbride_phone_text",
           "zoom": [
             1.0,
-            1.015
+            1.04
           ],
           "shake": 5,
           "sceneProps": {
             "state": "knew_keys",
+            "angle": "crimson_dutch",
             "dangerPhase": false,
             "subtitle": "00:15 \u00b7 LIVE",
             "captionYOffset": 44
@@ -319,12 +535,13 @@
           "at": 0.42,
           "scene": "curbride_phone_text",
           "zoom": [
-            1.015,
-            1.035
+            1.04,
+            1.08
           ],
           "shake": 6,
           "sceneProps": {
             "state": "knew_keys",
+            "angle": "crimson_dutch",
             "dangerPhase": true,
             "subtitle": "00:16 \u00b7 LIVE",
             "captionYOffset": 44
@@ -414,7 +631,7 @@
           "scene": "curbride_driveway_car",
           "zoom": [
             1.0,
-            1.015
+            1.03
           ],
           "shake": 2,
           "sceneProps": {
@@ -427,8 +644,8 @@
           "at": 0.5,
           "scene": "curbride_driveway_car",
           "zoom": [
-            1.015,
-            1.03
+            1.03,
+            1.06
           ],
           "shake": 2,
           "sceneProps": {
