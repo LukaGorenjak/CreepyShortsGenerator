@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "garage118",
+  "storyLabel": "THE GARAGE DOOR (1:18 A.M.)",
+  "storySubtitle": "v8.8 2D Animated Graphic-Novel Vector + Audio Directors",
+  "hudUnitLabel": "MUDROOM",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "THE GARAGE DOOR (1:18 A.M.)",
+  "title": "The Garage Door (1:18 A.M.)",
+  "description": "Your brother bangs on the locked garage door at 1:18 a.m. claiming his car died pulling straight in \u2014 right as knuckles tap your frozen kitchen window. The wall console says the garage stayed shut nine hours, yet the brother outside passes the knee stitches test while the fresh snow beneath him has zero footprints and he pushes your window upward. A: Let In Garage Marcus or B: Let In Window Marcus? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "clockStart": [
+    1,
+    18,
+    0
+  ],
+  "look": {
+    "style": "2D Animated Graphic-Novel Vector + v8.8 Audio Directors",
+    "bgHex": "#060b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.52,
+    "grainOpacity": 0.032
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: CLOSED 9 HOURS",
+      "hudMode": "pulse",
+      "hudStart": 124,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE STITCHES TEST",
+      "hudMode": "pulse",
+      "hudStart": 130,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "hudMode": "pulse",
+      "hudStart": 138,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 GARAGE DILEMMA",
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

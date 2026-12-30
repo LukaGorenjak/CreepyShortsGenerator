@@ -1,0 +1,73 @@
+{
+  "characterOverrides": {},
+  "beatDirection": {
+    "gr_b01": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Your brother bangs... on the locked garage door!"
+    },
+    "gr_b02": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Right as knuckles tap... your frozen kitchen window!"
+    },
+    "gr_b03": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "One brother. Two doors. BOTH freezing outside!"
+    },
+    "gr_b04": {
+      "deliveryNote": "Mid-20s brother calling urgently through a locked garage door \u2014 turns flat and impatient when deflecting",
+      "elevenLabsPromptText": "Open up! My car died pulling straight in!"
+    },
+    "gr_b05": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You check the wall console... shut NINE hours!"
+    },
+    "gr_b06": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Cobwebs coat his mirror \u2014 nobody drove inside tonight."
+    },
+    "gr_b07": {
+      "deliveryNote": "Breathless shivering brother outside a frosted winter window in falling snow",
+      "elevenLabsPromptText": "DON'T open it! I walked home through snow!"
+    },
+    "gr_b08": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Your hand stops on the knob... test them!"
+    },
+    "gr_b09": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Which knee took six stitches... on the ramp?"
+    },
+    "gr_b10": {
+      "deliveryNote": "Mid-20s brother calling urgently through a locked garage door \u2014 turns flat and impatient when deflecting",
+      "elevenLabsPromptText": "Quit messing around! Unlock this door NOW!"
+    },
+    "gr_b11": {
+      "deliveryNote": "Breathless shivering brother outside a frosted winter window in falling snow",
+      "elevenLabsPromptText": "Right knee! Sixth grade! Unlock the back door!"
+    },
+    "gr_b12": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You step to the glass \u2014 and check below!"
+    },
+    "gr_b13": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Not ONE footprint in snow. Yet he's here."
+    },
+    "gr_b14": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Outside the sill \u2014 he slides the sash UPWARD!"
+    },
+    "gr_b15": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Behind you... the garage keypad beeps UNLOCKED!"
+    },
+    "gr_b16": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Garage LEFT \u2014 snow window RIGHT \u2014 choose fast!"
+    },
+    "gr_b17": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Five seconds! A... or B?!"
+    }
+  }
+}

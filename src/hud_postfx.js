@@ -607,6 +607,46 @@
       for (const [x1, y1, x2, y2] of [[-24, -2, -19, -2], [19, -2, 24, -2], [-18, -18, -14, -14], [14, -14, 18, -18]]) {
         ctx.beginPath(); ctx.moveTo(cx + x1, cy + y1); ctx.lineTo(cx + x2, cy + y2); ctx.stroke();
       }
+    } else if (icon === 'garage') {
+      // Crisp gabled attached garage silhouette with sectional roll-up door slats
+      ctx.globalAlpha = 0.24;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 26);
+      ctx.lineTo(cx + 26, cy - 6);
+      ctx.lineTo(cx + 22, cy - 6);
+      ctx.lineTo(cx + 22, cy + 22);
+      ctx.lineTo(cx - 22, cy + 22);
+      ctx.lineTo(cx - 22, cy - 6);
+      ctx.lineTo(cx - 26, cy - 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.stroke();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(cx - 14, cy - 1, 28, 23);
+      for (const dy of [5, 11, 17]) {
+        ctx.beginPath(); ctx.moveTo(cx - 14, cy + dy); ctx.lineTo(cx + 14, cy + dy); ctx.stroke();
+      }
+    } else if (icon === 'snow') {
+      // Crisp 6-branch geometric winter snowflake crystal
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i++) {
+        const ang = (i * Math.PI) / 3;
+        const dx = Math.cos(ang) * 22, dy = Math.sin(ang) * 22;
+        ctx.beginPath(); ctx.moveTo(cx - dx, cy - dy); ctx.lineTo(cx + dx, cy + dy); ctx.stroke();
+      }
+      for (let i = 0; i < 6; i++) {
+        const ang = (i * Math.PI) / 3;
+        const px = cx + Math.cos(ang) * 14, py = cy + Math.sin(ang) * 14;
+        for (const s of [-0.65, 0.65]) {
+          ctx.beginPath(); ctx.moveTo(px, py);
+          ctx.lineTo(px + Math.cos(ang + Math.PI + s) * 7, py + Math.sin(ang + Math.PI + s) * 7);
+          ctx.stroke();
+        }
+      }
     }
     ctx.restore();
   }

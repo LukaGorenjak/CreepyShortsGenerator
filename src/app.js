@@ -95,11 +95,20 @@
     'basement_breaker_macro',
     'basement_driveway_macro',
     'basement_patio_latch_macro',
-    'basement_dilemma_backdrop'
+    'basement_dilemma_backdrop',
+    'garage_mudroom_door',
+    'garage_window_face',
+    'garage_snow_window',
+    'garage_mudroom_ots',
+    'garage_console_macro',
+    'garage_snow_prints_macro',
+    'garage_sash_pry_macro',
+    'garage_dilemma_backdrop'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
   const STORY_DEFAULT_RENDER_MODE = {
+    garage118: '2d',
     basement312: '2d',
     bathroom155: '2d',
     staircase236: '2d',
@@ -113,6 +122,7 @@
     nightbus: 'dither8'
   };
   const STORY_DEFAULT_STALKER_LOOK = {
+    garage118: 'classic',
     basement312: 'classic',
     bathroom155: 'classic',
     staircase236: 'classic',
@@ -127,7 +137,7 @@
   };
 
   const state = {
-    activeStoryId: 'basement312',
+    activeStoryId: 'garage118',
     lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,

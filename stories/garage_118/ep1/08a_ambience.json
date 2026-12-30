@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.14,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 41
+    },
+    "3": {
+      "droneFreqHz": 38
+    },
+    "4": {
+      "droneFreqHz": 34
+    },
+    "5": {
+      "droneFreqHz": 32
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_winter_house",
+      "fromBeat": "gr_b01",
+      "toBeat": "gr_b13",
+      "gain": 0.54,
+      "fadeInSec": 0.2,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "winter_house_hum",
+      "soundPrompt": "1:18 AM silent snowbound house mudroom with soft low furnace duct hum and faint muffled winter wind outside a frosted window, restrained psychological thriller tension, no voices, no music"
+    },
+    {
+      "id": "amb_winter_crack",
+      "fromBeat": "gr_b14",
+      "toBeat": "gr_b16",
+      "leadInSec": 0.2,
+      "gain": 0.56,
+      "fadeInSec": 0.35,
+      "fadeOutSec": 0.4,
+      "loop": true,
+      "fallbackPreset": "winter_wind_dread",
+      "soundPrompt": "Cold freezing winter draft whistling softly through a cracked-open wooden kitchen window in a quiet dark house paired with restrained low psychological dread, no voices, no music"
+    },
+    {
+      "id": "amb_garage_dilemma",
+      "fromBeat": "gr_b17",
+      "toBeat": "gr_b17",
+      "leadInSec": 0.2,
+      "gain": 0.44,
+      "fadeInSec": 0.35,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "winter_wind_dread",
+      "soundPrompt": "Cold muffled midnight snow wind draft with deep low-end psychological dread tension, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "gr_b13": {
+      "audioMode": "hush_drop"
+    },
+    "gr_b15": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

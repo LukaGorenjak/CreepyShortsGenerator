@@ -3323,6 +3323,112 @@
         pop.start(pt); pop.stop(pt + 0.16);
         break;
       }
+
+      case 'glass_knuckle_tap': {
+        // Three crisp cold bare-knuckle taps against frosted double-pane glass (0.90s)
+        const dur = Math.max(0.4, Number(beatDur) || 0.90);
+        const taps = [0.0, Math.min(0.26, dur * 0.29), Math.min(0.54, dur * 0.60)];
+        taps.forEach((off, idx) => {
+          const tt = t + off;
+          const ping = ctx.createOscillator();
+          const pBp = ctx.createBiquadFilter(); pBp.type = 'bandpass'; pBp.frequency.value = 1120 + idx * 80; pBp.Q.value = 4.2;
+          const pg = ctx.createGain();
+          ping.type = 'triangle';
+          ping.frequency.setValueAtTime(760 + idx * 35, tt);
+          ping.frequency.exponentialRampToValueAtTime(340, tt + 0.065);
+          pg.gain.setValueAtTime(0.001, tt);
+          pg.gain.linearRampToValueAtTime(0.36, tt + 0.004);
+          pg.gain.exponentialRampToValueAtTime(0.001, tt + 0.085);
+          ping.connect(pBp); pBp.connect(pg); pg.connect(dest);
+          ping.start(tt); ping.stop(tt + 0.10);
+
+          const th = ctx.createOscillator();
+          const tg = ctx.createGain();
+          th.type = 'sine';
+          th.frequency.setValueAtTime(190, tt);
+          th.frequency.exponentialRampToValueAtTime(84, tt + 0.055);
+          tg.gain.setValueAtTime(0.001, tt);
+          tg.gain.linearRampToValueAtTime(0.28, tt + 0.005);
+          tg.gain.exponentialRampToValueAtTime(0.001, tt + 0.075);
+          th.connect(tg); tg.connect(dest);
+          th.start(tt); th.stop(tt + 0.09);
+        });
+        break;
+      }
+
+      case 'window_sash_slide': {
+        // Frozen wooden kitchen window sash grinding slowly upward 4 inches -> cold winter draft (1.35s)
+        const dur = Math.max(0.6, Number(beatDur) || 1.35);
+        const scr = ctx.createBufferSource();
+        scr.buffer = noiseBuf; scr.loop = true;
+        const sBp = ctx.createBiquadFilter();
+        sBp.type = 'bandpass';
+        sBp.frequency.setValueAtTime(420, t);
+        sBp.frequency.linearRampToValueAtTime(680, t + dur * 0.55);
+        sBp.frequency.linearRampToValueAtTime(360, t + dur);
+        sBp.Q.value = 2.6;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.24, t + 0.12);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        scr.connect(sBp); sBp.connect(sg); sg.connect(dest);
+        scr.start(t); scr.stop(t + dur + 0.04);
+
+        const cr = ctx.createOscillator();
+        const crg = ctx.createGain();
+        cr.type = 'sawtooth';
+        const cLp = ctx.createBiquadFilter(); cLp.type = 'lowpass'; cLp.frequency.value = 340;
+        cr.frequency.setValueAtTime(118, t + 0.08);
+        cr.frequency.linearRampToValueAtTime(164, t + dur * 0.5);
+        cr.frequency.linearRampToValueAtTime(92, t + dur * 0.85);
+        crg.gain.setValueAtTime(0.001, t + 0.08);
+        crg.gain.linearRampToValueAtTime(0.11, t + 0.18);
+        crg.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.90);
+        cr.connect(cLp); cLp.connect(crg); crg.connect(dest);
+        cr.start(t + 0.08); cr.stop(t + dur + 0.02);
+        break;
+      }
+
+      case 'keypad_unlock_beep': {
+        // Two muted electronic door keypad confirmation beeps + motorized deadbolt click (0.85s)
+        const dur = Math.max(0.45, Number(beatDur) || 0.85);
+        for (const [off, hz] of [[0.0, 1240], [0.16, 1560]]) {
+          const bt = t + off;
+          const b = ctx.createOscillator();
+          const bg = ctx.createGain();
+          b.type = 'sine';
+          b.frequency.setValueAtTime(hz, bt);
+          bg.gain.setValueAtTime(0.001, bt);
+          bg.gain.linearRampToValueAtTime(0.16, bt + 0.006);
+          bg.gain.exponentialRampToValueAtTime(0.001, bt + 0.085);
+          b.connect(bg); bg.connect(dest);
+          b.start(bt); b.stop(bt + 0.10);
+        }
+        const wt = t + Math.min(0.34, dur * 0.40);
+        const wh = ctx.createOscillator();
+        const wLp = ctx.createBiquadFilter(); wLp.type = 'lowpass'; wLp.frequency.value = 420;
+        const wg = ctx.createGain();
+        wh.type = 'sawtooth';
+        wh.frequency.setValueAtTime(145, wt);
+        wh.frequency.linearRampToValueAtTime(112, wt + 0.28);
+        wg.gain.setValueAtTime(0.001, wt);
+        wg.gain.linearRampToValueAtTime(0.20, wt + 0.02);
+        wg.gain.exponentialRampToValueAtTime(0.001, wt + 0.32);
+        wh.connect(wLp); wLp.connect(wg); wg.connect(dest);
+        wh.start(wt); wh.stop(wt + 0.35);
+
+        const cl = ctx.createOscillator();
+        const clg = ctx.createGain();
+        cl.type = 'triangle';
+        cl.frequency.setValueAtTime(280, wt + 0.26);
+        cl.frequency.exponentialRampToValueAtTime(64, wt + 0.38);
+        clg.gain.setValueAtTime(0.001, wt + 0.26);
+        clg.gain.linearRampToValueAtTime(0.46, wt + 0.268);
+        clg.gain.exponentialRampToValueAtTime(0.001, wt + 0.40);
+        cl.connect(clg); clg.connect(dest);
+        cl.start(wt + 0.26); cl.stop(wt + 0.42);
+        break;
+      }
     }
   }
 
@@ -3734,6 +3840,43 @@
       const sg = ctx.createGain();
       sub.type = 'sine'; sub.frequency.setValueAtTime(42, t0); sub.frequency.linearRampToValueAtTime(34, t1);
       sg.gain.value = 0.085;
+      sub.connect(sg); sg.connect(bus);
+      sub.start(t0); sub.stop(t1 + 0.04);
+    } else if (preset === 'winter_house_hum') {
+      // 1:18 AM snowbound house mudroom: soft furnace hum (55Hz/110Hz) + muffled 520Hz winter wind outside glass
+      const wind = ctx.createBufferSource();
+      wind.buffer = noiseBuf; wind.loop = true;
+      const wLp = ctx.createBiquadFilter(); wLp.type = 'lowpass'; wLp.frequency.value = 520; wLp.Q.value = 0.6;
+      const wg = ctx.createGain(); wg.gain.value = 0.13;
+      wind.connect(wLp); wLp.connect(wg); wg.connect(bus);
+      wind.start(t0); wind.stop(t1 + 0.04);
+
+      const fLp = ctx.createBiquadFilter(); fLp.type = 'lowpass'; fLp.frequency.value = 170;
+      fLp.connect(bus);
+      for (const [type, hz, amp] of [['sine', 55, 0.088], ['triangle', 110, 0.028]]) {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = type; osc.frequency.value = hz; og.gain.value = amp;
+        osc.connect(og); og.connect(fLp);
+        osc.start(t0); osc.stop(t1 + 0.04);
+      }
+    } else if (preset === 'winter_wind_dread') {
+      // Cold freezing draft whistling through cracked wooden sash + deep low psychological dread
+      const draft = ctx.createBufferSource();
+      draft.buffer = noiseBuf; draft.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(340, t0);
+      bp.frequency.linearRampToValueAtTime(520, t0 + dur * 0.5);
+      bp.frequency.linearRampToValueAtTime(290, t1);
+      bp.Q.value = 2.4;
+      const dg = ctx.createGain(); dg.gain.value = 0.16;
+      draft.connect(bp); bp.connect(dg); dg.connect(bus);
+      draft.start(t0); draft.stop(t1 + 0.04);
+
+      const sub = ctx.createOscillator();
+      const sg = ctx.createGain();
+      sub.type = 'sine'; sub.frequency.setValueAtTime(40, t0); sub.frequency.linearRampToValueAtTime(32, t1);
+      sg.gain.value = 0.09;
       sub.connect(sg); sg.connect(bus);
       sub.start(t0); sub.stop(t1 + 0.04);
     } else {

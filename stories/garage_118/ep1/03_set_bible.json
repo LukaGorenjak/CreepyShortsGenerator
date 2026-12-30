@@ -1,0 +1,36 @@
+{
+  "locations": {
+    "mudroom": {
+      "type": "corridor",
+      "label": "Winter Mudroom \u2014 Between Garage Door & Snow Window"
+    },
+    "garage_door": {
+      "type": "threshold_peephole",
+      "label": "Attached Garage Mudroom Door \u2014 Electronic PIN Deadbolt"
+    },
+    "door_pane": {
+      "type": "threshold_peephole",
+      "label": "Rectangular Garage Door Window Lite \u2014 Sodium Glow"
+    },
+    "wall_console": {
+      "type": "small_room",
+      "label": "Mudroom Drywall \u2014 Electronic Garage Opener Wall Console"
+    },
+    "snow_window": {
+      "type": "threshold_peephole",
+      "label": "Frost-Rimmed Kitchen Window \u2014 Midnight Snowfall"
+    },
+    "snowfield": {
+      "type": "corridor",
+      "label": "Backyard Snowbank Beneath Window \u2014 Zero Footprints"
+    },
+    "window_sash": {
+      "type": "threshold_peephole",
+      "label": "Double-Hung Window Sill \u2014 Wooden Sash Lifting Up"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split Amber Garage vs Icy Blue Snow Window Backdrop"
+    }
+  }
+}

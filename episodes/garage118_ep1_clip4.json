@@ -1,0 +1,903 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "garage118",
+  "hudUnitLabel": "MUDROOM",
+  "episodeNumber": 1,
+  "episodeTitle": "THE GARAGE DOOR (1:18 A.M.)",
+  "clipIndex": 4,
+  "totalClips": 5,
+  "clipTitle": "THE DOUBLE-FLIP",
+  "title": "The Garage Door (1:18 A.M.)",
+  "description": "Your brother bangs on the locked garage door at 1:18 a.m. claiming his car died pulling straight in \u2014 right as knuckles tap your frozen kitchen window. The wall console says the garage stayed shut nine hours, yet the brother outside passes the knee stitches test while the fresh snow beneath him has zero footprints and he pushes your window upward. A: Let In Garage Marcus or B: Let In Window Marcus? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    16,
+    24
+  ],
+  "droneFreqHz": 34,
+  "look": {
+    "style": "2D Animated Graphic-Novel Vector + v8.8 Audio Directors",
+    "bgHex": "#060b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.52,
+    "grainOpacity": 0.032
+  },
+  "clockStart": [
+    1,
+    18,
+    31
+  ],
+  "hudMode": "pulse",
+  "hudStart": 138,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    },
+    {
+      "id": "garage_bro",
+      "name": "GARAGE MARCUS",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Mid-20s older brother calling urgently through a solid interior garage mudroom door, turning flat, tense, and commanding when pressed on a childhood memory",
+      "elevenLabsSettings": {
+        "stability": 0.34,
+        "similarity_boost": 0.78,
+        "style": 0.62,
+        "speed": 1.04,
+        "use_speaker_boost": true
+      },
+      "appearance": {
+        "skinTone": "#cfa287",
+        "hairStyle": "short_dark_waves",
+        "hairColor": "#221a17",
+        "outfitType": "quilted_vest",
+        "outfitColor": "#252c36",
+        "expression": "stare",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8eb4b2",
+        "stalkerLook": "classic"
+      }
+    },
+    {
+      "id": "window_bro",
+      "name": "WINDOW MARCUS",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Breathless, shivering mid-20s brother outside a frosted winter kitchen window at 1:18 AM, pleading quietly to be let in through the back door",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "speed": 1.06,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "gr_b12",
+      "dur": 3.2,
+      "scene": "garage_snow_prints_macro",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.8 2D Animated Vector garage_snow_prints_macro",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "You step to the glass\u2014and check below.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "You step to the glass \u2014 and check below!",
+      "environment": {
+        "type": "corridor",
+        "label": "Backyard Snowbank Beneath Window \u2014 Zero Footprints"
+      },
+      "cameraMove": "crouch_peek",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 4,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "stamp_slam",
+      "sfxOffsetSec": 1.41,
+      "actionSfx": [
+        {
+          "sfx": "dread_sub_drop",
+          "offsetSec": 1.46,
+          "cueId": "sfx_gr_b12_drop"
+        }
+      ],
+      "pulse": 138,
+      "sceneProps": {
+        "state": "untouched_snow_reveal",
+        "captionYOffset": 54,
+        "hudMidSwitch": {
+          "at": 0.44,
+          "hudCounters": [
+            {
+              "label": "CLUE 2",
+              "value": "NO PRINTS",
+              "tone": "danger"
+            },
+            {
+              "label": "SNOW",
+              "value": "UNTOUCHED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "YARD",
+            "value": "FRESH SNOW",
+            "tone": "danger"
+          }
+        }
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_gr_b12_stamp",
+          "beatId": "gr_b12",
+          "offsetSec": 1.41,
+          "durationSec": 0.68,
+          "gain": 0.86,
+          "fallbackSfx": "stamp_slam",
+          "motivation": "Evidence stamp NO PRINTS slamming over the untouched winter snowbank",
+          "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with an empty snow reveal"
+        },
+        {
+          "id": "sfx_gr_b12_drop",
+          "beatId": "gr_b12",
+          "offsetSec": 1.46,
+          "durationSec": 1.4,
+          "gain": 0.76,
+          "fallbackSfx": "dread_sub_drop",
+          "motivation": "Cold sub-bass pulse proving nobody walked through the snow outside",
+          "soundPrompt": "Cold restrained psychological horror low sub drop"
+        }
+      ],
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "NO PRINTS",
+          "x": 704,
+          "y": 944,
+          "scale": 0.66,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.44,
+          "endProg": 1.0
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "WINDOW",
+          "value": "CHECKING",
+          "tone": "ok"
+        },
+        {
+          "label": "CLAIM",
+          "value": "WALKED?",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "SNOW",
+        "value": "LOOKING",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gr_b13",
+      "dur": 3.0,
+      "scene": "garage_snow_window",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.8 2D Animated Vector garage_snow_window",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Not one footprint in snow. Yet he's here.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Not ONE footprint in snow. Yet he's here.",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "Frost-Rimmed Kitchen Window \u2014 Midnight Snowfall"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "cam4_dread_drop",
+      "sfxOffsetSec": 1.26,
+      "actionSfx": [],
+      "pulse": 138,
+      "sceneProps": {
+        "state": "caught_cold",
+        "dangerPhase": false,
+        "hudMidSwitch": {
+          "at": 0.42,
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "IMPOSSIBLE",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "NO PRINTS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "OUTSIDE",
+            "value": "NO TRACKS",
+            "tone": "danger"
+          }
+        }
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_gr_b13_lied_slam",
+          "beatId": "gr_b13",
+          "offsetSec": 1.26,
+          "durationSec": 1.6,
+          "gain": 0.9,
+          "fallbackSfx": "cam4_dread_drop",
+          "motivation": "Stomach-drop psychological slam as Window Marcus freezes unblinking",
+          "soundPrompt": "Bone-chilling low sub-bass stomach-drop reveal sting"
+        }
+      ],
+      "audioMode": "hush_drop",
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "garage_snow_window",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "caught_cold",
+            "dangerPhase": false
+          }
+        },
+        {
+          "at": 0.42,
+          "scene": "garage_snow_window",
+          "zoom": [
+            1.04,
+            1.08
+          ],
+          "shake": 6,
+          "sceneProps": {
+            "state": "caught_cold",
+            "dangerPhase": true
+          }
+        }
+      ],
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "PRINTS",
+          "value": "ZERO",
+          "tone": "danger"
+        },
+        {
+          "label": "GAZE",
+          "value": "FROZEN",
+          "tone": "warn"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "WINDOW",
+        "value": "UNBLINKING",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gr_b14",
+      "dur": 3.1,
+      "scene": "garage_sash_pry_macro",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.8 2D Animated Vector garage_sash_pry_macro",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Outside the sill, he slides the sash upward.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Outside the sill \u2014 he slides the sash UPWARD!",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "Double-Hung Window Sill \u2014 Wooden Sash Lifting Up"
+      },
+      "cameraMove": "look_up_reveal",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "window_sash_slide",
+      "sfxOffsetSec": 0.72,
+      "actionSfx": [],
+      "pulse": 138,
+      "sceneProps": {
+        "state": "sash_push_open",
+        "hudMidSwitch": {
+          "at": 0.46,
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "OPEN 4 IN",
+              "tone": "danger"
+            },
+            {
+              "label": "COLD AIR",
+              "value": "POURING IN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SASH",
+            "value": "LIFTING",
+            "tone": "danger"
+          }
+        }
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_gr_b14_sash_slide",
+          "beatId": "gr_b14",
+          "offsetSec": 0.72,
+          "durationSec": 1.35,
+          "gain": 0.88,
+          "fallbackSfx": "window_sash_slide",
+          "motivation": "Frozen wooden kitchen window sash grinding slowly upward 4 inches",
+          "soundPrompt": "Stiff frosted wooden double-hung window sash creaking and sliding slowly upward letting cold winter wind draft inside"
+        }
+      ],
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "SASH",
+          "value": "MOVING",
+          "tone": "warn"
+        },
+        {
+          "label": "CLUE 2",
+          "value": "NO PRINTS",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "GLASS",
+        "value": "SLIDING",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "gr_b15",
+      "dur": 3.4,
+      "scene": "garage_mudroom_door",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.8 2D Animated Vector garage_mudroom_door",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Behind you, the garage keypad beeps unlocked.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Behind you... the garage keypad beeps UNLOCKED!",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "Attached Garage Mudroom Door \u2014 Electronic PIN Deadbolt"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 6,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "keypad_unlock_beep",
+      "sfxOffsetSec": 0.42,
+      "actionSfx": [
+        {
+          "sfx": "creak",
+          "offsetSec": 1.38,
+          "cueId": "sfx_gr_b15_creak"
+        },
+        {
+          "sfx": "sting",
+          "offsetSec": 2.08,
+          "cueId": "sfx_gr_b15_cold_sting"
+        }
+      ],
+      "pulse": 138,
+      "sceneProps": {
+        "state": "keypad_unlock_open",
+        "hudMidSwitch": {
+          "at": 0.3,
+          "hudCounters": [
+            {
+              "label": "GARAGE",
+              "value": "UNLOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "STATUS",
+              "value": "BOTH LYING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KEYPAD",
+            "value": "GREEN LED",
+            "tone": "danger"
+          }
+        }
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_gr_b15_keypad_beep",
+          "beatId": "gr_b15",
+          "offsetSec": 0.42,
+          "durationSec": 0.85,
+          "gain": 0.86,
+          "fallbackSfx": "keypad_unlock_beep",
+          "motivation": "Electronic mudroom deadbolt keypad accepting a PIN and whirring unlocked",
+          "soundPrompt": "Two muted electronic door keypad confirmation beeps followed by a crisp motorized deadbolt unlocking click"
+        },
+        {
+          "id": "sfx_gr_b15_creak",
+          "beatId": "gr_b15",
+          "offsetSec": 1.38,
+          "durationSec": 1.35,
+          "gain": 0.88,
+          "fallbackSfx": "creak",
+          "motivation": "Mudroom garage door slowly creaking ajar into warm sodium garage light",
+          "soundPrompt": "Slow eerie interior wooden mudroom door hinge creaking open at night"
+        },
+        {
+          "id": "sfx_gr_b15_cold_sting",
+          "beatId": "gr_b15",
+          "offsetSec": 2.08,
+          "durationSec": 1.25,
+          "gain": 0.82,
+          "fallbackSfx": "sting",
+          "motivation": "Dark horror sting synced to Garage Marcus standing inside the glowing doorway",
+          "soundPrompt": "Restrained dark low sub-bass horror reveal slam, zero screech"
+        }
+      ],
+      "audioMode": "hush_drop",
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "KEYPAD",
+          "value": "BEEPING",
+          "tone": "warn"
+        },
+        {
+          "label": "WINDOW",
+          "value": "OPEN 4 IN",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "GARAGE",
+        "value": "AJAR",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.14,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_winter_house",
+        "fromBeat": "gr_b01",
+        "toBeat": "gr_b13",
+        "gain": 0.54,
+        "fadeInSec": 0.2,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "winter_house_hum",
+        "soundPrompt": "1:18 AM silent snowbound house mudroom with soft low furnace duct hum and faint muffled winter wind outside a frosted window, restrained psychological thriller tension, no voices, no music",
+        "startSec": 0.0,
+        "endSec": 36.8
+      },
+      {
+        "id": "amb_winter_crack",
+        "fromBeat": "gr_b14",
+        "toBeat": "gr_b16",
+        "leadInSec": 0.2,
+        "gain": 0.56,
+        "fadeInSec": 0.35,
+        "fadeOutSec": 0.4,
+        "loop": true,
+        "fallbackPreset": "winter_wind_dread",
+        "soundPrompt": "Cold freezing winter draft whistling softly through a cracked-open wooden kitchen window in a quiet dark house paired with restrained low psychological dread, no voices, no music",
+        "startSec": 36.8,
+        "endSec": 46.7
+      },
+      {
+        "id": "amb_garage_dilemma",
+        "fromBeat": "gr_b17",
+        "toBeat": "gr_b17",
+        "leadInSec": 0.2,
+        "gain": 0.44,
+        "fadeInSec": 0.35,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "winter_wind_dread",
+        "soundPrompt": "Cold muffled midnight snow wind draft with deep low-end psychological dread tension, no music, no voices",
+        "startSec": 46.7,
+        "endSec": 52.2
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_gr_b01_cold_boom",
+        "beatId": "gr_b01",
+        "offsetSec": 0.0,
+        "durationSec": 0.78,
+        "gain": 0.82,
+        "fallbackSfx": "cold_open_boom",
+        "motivation": "Instant 0.0s cold-paradox bass hit as the mudroom garage door shakes",
+        "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit, crisp dark sub drop, zero screech",
+        "startSec": 0.0
+      },
+      {
+        "id": "sfx_gr_b01_pound",
+        "beatId": "gr_b01",
+        "offsetSec": 0.24,
+        "durationSec": 1.05,
+        "gain": 0.86,
+        "fallbackSfx": "cellar_door_pound",
+        "motivation": "Heavy muffled fist pounding on a locked steel-core garage mudroom door",
+        "soundPrompt": "Three urgent heavy muffled fist pounds against a locked solid interior garage door at night",
+        "startSec": 0.24
+      },
+      {
+        "id": "sfx_gr_b02_tap",
+        "beatId": "gr_b02",
+        "offsetSec": 0.22,
+        "durationSec": 0.9,
+        "gain": 0.84,
+        "fallbackSfx": "glass_knuckle_tap",
+        "motivation": "Cold bare knuckles tapping sharply against a frozen kitchen windowpane",
+        "soundPrompt": "Three crisp cold knuckle taps on a thick frosted double-pane glass window at night",
+        "startSec": 2.52
+      },
+      {
+        "id": "sfx_gr_b03_voices_pulse",
+        "beatId": "gr_b03",
+        "offsetSec": 0.25,
+        "durationSec": 1.25,
+        "gain": 0.68,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Realization pulse framing both voices freezing outside",
+        "soundPrompt": "Subtle dark thriller sub-bass swell between distant winter wind",
+        "startSec": 5.35
+      },
+      {
+        "id": "sfx_gr_b05_stamp",
+        "beatId": "gr_b05",
+        "offsetSec": 1.12,
+        "durationSec": 0.65,
+        "gain": 0.86,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp CLOSED 9 HRS slamming onto the digital wall console",
+        "soundPrompt": "Crisp heavy forensic evidence stamp slam impact, punchy low thud with dry mechanical snap",
+        "startSec": 11.72
+      },
+      {
+        "id": "sfx_gr_b05_drop",
+        "beatId": "gr_b05",
+        "offsetSec": 1.18,
+        "durationSec": 1.45,
+        "gain": 0.76,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Low sub-bass drop confirming the garage bay door stayed shut all night",
+        "soundPrompt": "Restrained chilling psychological horror low sub-bass drop",
+        "startSec": 11.78
+      },
+      {
+        "id": "sfx_gr_b06_heartbeat",
+        "beatId": "gr_b06",
+        "offsetSec": 0.14,
+        "durationSec": 2.35,
+        "gain": 0.84,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Close muffled adrenaline heartbeat as cobwebs glint on the sedan mirror",
+        "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet winter mudroom",
+        "startSec": 13.84
+      },
+      {
+        "id": "sfx_gr_b09_shout_echo",
+        "beatId": "gr_b09",
+        "offsetSec": 0.14,
+        "durationSec": 0.9,
+        "gain": 0.72,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Low mudroom resonance thud anchoring the shouted stitches test",
+        "soundPrompt": "Subtle hollow hallway acoustic thud synced to a tense shouted question",
+        "startSec": 22.14
+      },
+      {
+        "id": "sfx_gr_b09_silence_riser",
+        "beatId": "gr_b09",
+        "offsetSec": 0.35,
+        "durationSec": 1.95,
+        "gain": 0.64,
+        "fallbackSfx": "riser",
+        "motivation": "Tightening psychological silence while Garage Marcus stalls",
+        "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell",
+        "startSec": 22.35
+      },
+      {
+        "id": "sfx_gr_b10_pound",
+        "beatId": "gr_b10",
+        "offsetSec": 0.16,
+        "durationSec": 1.15,
+        "gain": 0.9,
+        "fallbackSfx": "cellar_door_pound",
+        "motivation": "Violent fist pounding shaking the mudroom door and frame",
+        "soundPrompt": "Heavy aggressive fists slamming a locked garage mudroom door",
+        "startSec": 24.76
+      },
+      {
+        "id": "sfx_gr_b10_dodge_drop",
+        "beatId": "gr_b10",
+        "offsetSec": 1.38,
+        "durationSec": 0.85,
+        "gain": 0.8,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Ominous low thud marking Garage Marcus dodging the knee stitches test",
+        "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+        "startSec": 25.98
+      },
+      {
+        "id": "sfx_gr_b12_stamp",
+        "beatId": "gr_b12",
+        "offsetSec": 1.41,
+        "durationSec": 0.68,
+        "gain": 0.86,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp NO PRINTS slamming over the untouched winter snowbank",
+        "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with an empty snow reveal",
+        "startSec": 32.01
+      },
+      {
+        "id": "sfx_gr_b12_drop",
+        "beatId": "gr_b12",
+        "offsetSec": 1.46,
+        "durationSec": 1.4,
+        "gain": 0.76,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Cold sub-bass pulse proving nobody walked through the snow outside",
+        "soundPrompt": "Cold restrained psychological horror low sub drop",
+        "startSec": 32.06
+      },
+      {
+        "id": "sfx_gr_b13_lied_slam",
+        "beatId": "gr_b13",
+        "offsetSec": 1.26,
+        "durationSec": 1.6,
+        "gain": 0.9,
+        "fallbackSfx": "cam4_dread_drop",
+        "motivation": "Stomach-drop psychological slam as Window Marcus freezes unblinking",
+        "soundPrompt": "Bone-chilling low sub-bass stomach-drop reveal sting",
+        "startSec": 35.06
+      },
+      {
+        "id": "sfx_gr_b14_sash_slide",
+        "beatId": "gr_b14",
+        "offsetSec": 0.72,
+        "durationSec": 1.35,
+        "gain": 0.88,
+        "fallbackSfx": "window_sash_slide",
+        "motivation": "Frozen wooden kitchen window sash grinding slowly upward 4 inches",
+        "soundPrompt": "Stiff frosted wooden double-hung window sash creaking and sliding slowly upward letting cold winter wind draft inside",
+        "startSec": 37.52
+      },
+      {
+        "id": "sfx_gr_b15_keypad_beep",
+        "beatId": "gr_b15",
+        "offsetSec": 0.42,
+        "durationSec": 0.85,
+        "gain": 0.86,
+        "fallbackSfx": "keypad_unlock_beep",
+        "motivation": "Electronic mudroom deadbolt keypad accepting a PIN and whirring unlocked",
+        "soundPrompt": "Two muted electronic door keypad confirmation beeps followed by a crisp motorized deadbolt unlocking click",
+        "startSec": 40.32
+      },
+      {
+        "id": "sfx_gr_b15_creak",
+        "beatId": "gr_b15",
+        "offsetSec": 1.38,
+        "durationSec": 1.35,
+        "gain": 0.88,
+        "fallbackSfx": "creak",
+        "motivation": "Mudroom garage door slowly creaking ajar into warm sodium garage light",
+        "soundPrompt": "Slow eerie interior wooden mudroom door hinge creaking open at night",
+        "startSec": 41.28
+      },
+      {
+        "id": "sfx_gr_b15_cold_sting",
+        "beatId": "gr_b15",
+        "offsetSec": 2.08,
+        "durationSec": 1.25,
+        "gain": 0.82,
+        "fallbackSfx": "sting",
+        "motivation": "Dark horror sting synced to Garage Marcus standing inside the glowing doorway",
+        "soundPrompt": "Restrained dark low sub-bass horror reveal slam, zero screech",
+        "startSec": 41.98
+      },
+      {
+        "id": "sfx_gr_b16_choice_pulse",
+        "beatId": "gr_b16",
+        "offsetSec": 0.12,
+        "durationSec": 2.7,
+        "gain": 0.86,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Urgent racing heartbeat framing garage left vs cracked snow window right",
+        "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark mudroom",
+        "startSec": 43.42
+      },
+      {
+        "id": "sfx_gr_b16_choice_riser",
+        "beatId": "gr_b16",
+        "offsetSec": 0.45,
+        "durationSec": 2.9,
+        "gain": 0.72,
+        "fallbackSfx": "riser",
+        "motivation": "Dark tension riser carrying cleanly into the 5-second countdown",
+        "soundPrompt": "Escalating dark low-end psychological thriller tension riser",
+        "startSec": 43.75
+      },
+      {
+        "id": "sfx_gr_b17_countdown",
+        "beatId": "gr_b17",
+        "offsetSec": 0.0,
+        "durationSec": 5.5,
+        "gain": 0.78,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart landing on a dark bass hit",
+        "startSec": 46.7
+      }
+    ]
+  }
+}

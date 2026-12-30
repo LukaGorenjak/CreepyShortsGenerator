@@ -1,0 +1,499 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "gr_b01",
+          "dur": 2.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your brother bangs on the locked garage door.",
+          "visualNote": "v8.8 2D Animated Vector garage_mudroom_door",
+          "hudCounters": [
+            {
+              "label": "CALLER",
+              "value": "MARCUS",
+              "tone": "warn"
+            },
+            {
+              "label": "ROOM",
+              "value": "GARAGE",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GARAGE",
+            "value": "LOCKED",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gr_b02",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Right as knuckles tap your frozen kitchen window.",
+          "visualNote": "v8.8 2D Animated Vector garage_snow_window",
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "FROSTED",
+              "tone": "info"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "1",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "WINDOW",
+            "value": "SNOWING",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "gr_b03",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "One brother. Two doors. Both freezing outside.",
+          "visualNote": "v8.8 2D Animated Vector garage_mudroom_ots",
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "MUDROOM",
+            "value": "2 VOICES",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: CLOSED 9 HOURS",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "gr_b04",
+          "dur": 2.9,
+          "speakerCharacterId": "garage_bro",
+          "speakerTag": "GARAGE MARCUS",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Open up! My car died pulling straight in!",
+          "visualNote": "v8.8 2D Animated Vector garage_window_face",
+          "hudCounters": [
+            {
+              "label": "GARAGE",
+              "value": "SHOUTING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "DROVE IN",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GARAGE",
+            "value": "MARCUS",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gr_b05",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "You check the wall console. Shut nine hours.",
+          "visualNote": "v8.8 2D Animated Vector garage_console_macro",
+          "hudCounters": [
+            {
+              "label": "CONSOLE",
+              "value": "CHECKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "DROVE IN",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "WALL",
+            "value": "TIMER",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gr_b06",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Cobwebs coat his mirror. Nobody drove inside tonight.",
+          "visualNote": "v8.8 2D Animated Vector garage_window_face",
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "SHUT 9 HRS",
+              "tone": "danger"
+            },
+            {
+              "label": "MIRROR",
+              "value": "COBWEBS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GARAGE",
+            "value": "LYING?",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "gr_b07",
+          "dur": 2.9,
+          "speakerCharacterId": "window_bro",
+          "speakerTag": "WINDOW MARCUS",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Don't open it! I walked home through snow!",
+          "visualNote": "v8.8 2D Animated Vector garage_snow_window",
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "PLEADING",
+              "tone": "info"
+            },
+            {
+              "label": "CLAIM",
+              "value": "WALKED HOME",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "OUTSIDE",
+            "value": "SNOWING",
+            "tone": "info"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE STITCHES TEST",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "gr_b08",
+          "dur": 2.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your hand stops on the knob. Test them.",
+          "visualNote": "v8.8 2D Animated Vector garage_mudroom_ots",
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "TEST",
+              "value": "READY",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "MUDROOM",
+            "value": "FROZEN",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gr_b09",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Which knee took six stitches on the ramp?",
+          "visualNote": "v8.8 2D Animated Vector garage_mudroom_ots",
+          "hudCounters": [
+            {
+              "label": "TEST",
+              "value": "STITCHES?",
+              "tone": "warn"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GARAGE",
+            "value": "SILENT",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gr_b10",
+          "dur": 3.0,
+          "speakerCharacterId": "garage_bro",
+          "speakerTag": "GARAGE MARCUS",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Quit messing around! Unlock this door now!",
+          "visualNote": "v8.8 2D Animated Vector garage_mudroom_door",
+          "hudCounters": [
+            {
+              "label": "GARAGE",
+              "value": "SHAKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "SHUT 9 HRS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GARAGE",
+            "value": "DEFLECTING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gr_b11",
+          "dur": 3.0,
+          "speakerCharacterId": "window_bro",
+          "speakerTag": "WINDOW MARCUS",
+          "rule": "",
+          "highlightColor": "#22C55E",
+          "text": "Right knee! Sixth grade! Unlock the back door!",
+          "visualNote": "v8.8 2D Animated Vector garage_snow_window",
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "PASSED",
+              "tone": "ok"
+            },
+            {
+              "label": "GARAGE",
+              "value": "DODGED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "TEST",
+            "value": "PASSED",
+            "tone": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "gr_b12",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You step to the glass\u2014and check below.",
+          "visualNote": "v8.8 2D Animated Vector garage_snow_prints_macro",
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "CHECKING",
+              "tone": "ok"
+            },
+            {
+              "label": "CLAIM",
+              "value": "WALKED?",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SNOW",
+            "value": "LOOKING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "gr_b13",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Not one footprint in snow. Yet he's here.",
+          "visualNote": "v8.8 2D Animated Vector garage_snow_window",
+          "hudCounters": [
+            {
+              "label": "PRINTS",
+              "value": "ZERO",
+              "tone": "danger"
+            },
+            {
+              "label": "GAZE",
+              "value": "FROZEN",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "WINDOW",
+            "value": "UNBLINKING",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "gr_b14",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Outside the sill, he slides the sash upward.",
+          "visualNote": "v8.8 2D Animated Vector garage_sash_pry_macro",
+          "hudCounters": [
+            {
+              "label": "SASH",
+              "value": "MOVING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "NO PRINTS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GLASS",
+            "value": "SLIDING",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "gr_b15",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Behind you, the garage keypad beeps unlocked.",
+          "visualNote": "v8.8 2D Animated Vector garage_mudroom_door",
+          "hudCounters": [
+            {
+              "label": "KEYPAD",
+              "value": "BEEPING",
+              "tone": "warn"
+            },
+            {
+              "label": "WINDOW",
+              "value": "OPEN 4 IN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GARAGE",
+            "value": "AJAR",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 GARAGE DILEMMA",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "gr_b16",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Garage left. Snow window right. Choose fast.",
+          "visualNote": "v8.8 2D Animated Vector garage_mudroom_ots",
+          "hudCounters": [
+            {
+              "label": "OPT A",
+              "value": "GARAGE",
+              "tone": "warn"
+            },
+            {
+              "label": "OPT B",
+              "value": "WINDOW",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DECIDE",
+            "value": "NOW",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "gr_b17",
+          "dur": 5.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. A or B?",
+          "visualNote": "v8.8 2D Animated Vector garage_dilemma_backdrop",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ]
+    }
+  ]
+}

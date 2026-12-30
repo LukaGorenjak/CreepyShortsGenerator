@@ -69,6 +69,9 @@ ALLOWED_SCENES = {
     "basement_cellar_door", "basement_keyhole_face", "basement_patio_glass",
     "basement_kitchen_ots", "basement_breaker_macro", "basement_driveway_macro",
     "basement_patio_latch_macro", "basement_dilemma_backdrop",
+    "garage_mudroom_door", "garage_window_face", "garage_snow_window",
+    "garage_mudroom_ots", "garage_console_macro", "garage_snow_prints_macro",
+    "garage_sash_pry_macro", "garage_dilemma_backdrop",
     # Spatial infographics
     "building_grid_counter", "wall_split_blueprint", "vertical_floor_distance",
     "under_door_shadows",
@@ -91,7 +94,7 @@ ALLOWED_SFX = {
     "power_breaker_drop", "phone_ring_desk", "elevator_bell_ding",
     "car_pullup_brakes", "car_idle_rumble", "car_door_open", "car_door_shove", "keys_drop_grass",
     "phone_ringback", "light_switch_snap", "phone_confirm_soft", "speakerphone_air", "window_roll_down",
-    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow", "cellar_door_pound", "breaker_panel_clack", "patio_latch_pry",
+    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow", "cellar_door_pound", "breaker_panel_clack", "patio_latch_pry", "glass_knuckle_tap", "window_sash_slide", "keypad_unlock_beep",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",
@@ -228,7 +231,7 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
                 or b.get("cutaway2d") is not None
                 or len(rapid_cuts) > 0
                 or len(shots) > 0
-                or (isinstance(sc, str) and sc.startswith(("shift_", "curbride_", "staircase_", "bathroom_", "basement_")))
+                or (isinstance(sc, str) and sc.startswith(("shift_", "curbride_", "staircase_", "bathroom_", "basement_", "garage_")))
             )
 
             # Schema v3.0 / v4.0 Kinetic Action & Anti-Repetition Audit

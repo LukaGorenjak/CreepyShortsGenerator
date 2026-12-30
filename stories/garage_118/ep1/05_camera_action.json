@@ -1,0 +1,570 @@
+{
+  "beats": {
+    "gr_b01": {
+      "scene": "garage_mudroom_door",
+      "environment": {
+        "ref": "garage_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "pounding_wide"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "garage_mudroom_door",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "pounding_wide"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "garage_window_face",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "pane_glimpse"
+          }
+        }
+      ]
+    },
+    "gr_b02": {
+      "scene": "garage_snow_window",
+      "environment": {
+        "ref": "snow_window"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "state": "tap_arrive",
+        "hudMidSwitch": {
+          "at": 0.36,
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "TAPPING",
+              "tone": "danger"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "WINDOW",
+            "value": "OUTSIDE",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "gr_b03": {
+      "scene": "garage_mudroom_ots",
+      "environment": {
+        "ref": "mudroom"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_split"
+      }
+    },
+    "gr_b04": {
+      "scene": "garage_window_face",
+      "environment": {
+        "ref": "door_pane"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "pleading_pane",
+        "captionYOffset": 36
+      }
+    },
+    "gr_b05": {
+      "scene": "garage_console_macro",
+      "environment": {
+        "ref": "wall_console"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "console_9hrs",
+        "captionYOffset": 68,
+        "hudMidSwitch": {
+          "at": 0.36,
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "SHUT 9 HRS",
+              "tone": "danger"
+            },
+            {
+              "label": "CONSOLE",
+              "value": "LOCKED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BAY DOOR",
+            "value": "SEALED",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "CLOSED 9 HRS",
+          "x": 696,
+          "y": 944,
+          "scale": 0.66,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.36,
+          "endProg": 0.65
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "garage_console_macro",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 3,
+          "sceneProps": {
+            "state": "console_9hrs",
+            "captionYOffset": 68
+          }
+        },
+        {
+          "at": 0.66,
+          "scene": "garage_mudroom_door",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "cobweb_car_pane",
+            "captionYOffset": 68
+          }
+        }
+      ]
+    },
+    "gr_b06": {
+      "scene": "garage_window_face",
+      "environment": {
+        "ref": "door_pane"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "unblinking_pane",
+        "captionYOffset": 44
+      },
+      "dreadHold": true
+    },
+    "gr_b07": {
+      "scene": "garage_snow_window",
+      "environment": {
+        "ref": "snow_window"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "state": "pleading_snow",
+        "captionYOffset": 36
+      }
+    },
+    "gr_b08": {
+      "scene": "garage_mudroom_ots",
+      "environment": {
+        "ref": "mudroom"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_hand_knob"
+      }
+    },
+    "gr_b09": {
+      "scene": "garage_mudroom_ots",
+      "environment": {
+        "ref": "mudroom"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_shout_test"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "garage_mudroom_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "ots_shout_test"
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "garage_window_face",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "listening_freeze"
+          }
+        }
+      ]
+    },
+    "gr_b10": {
+      "scene": "garage_mudroom_door",
+      "environment": {
+        "ref": "garage_door"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "slam_rattle",
+        "captionYOffset": 52,
+        "hudMidSwitch": {
+          "at": 0.45,
+          "hudCounters": [
+            {
+              "label": "GARAGE",
+              "value": "DODGED",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "SHUT 9 HRS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "GARAGE",
+            "value": "EVADED",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "gr_b11": {
+      "scene": "garage_snow_window",
+      "environment": {
+        "ref": "snow_window"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "passed_relief",
+        "captionYOffset": 40
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "garage_snow_window",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "passed_relief",
+            "captionYOffset": 40
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "garage_mudroom_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "speakerTag": "WINDOW MARCUS",
+          "sceneProps": {
+            "variant": "ots_step_window",
+            "captionYOffset": 40
+          }
+        }
+      ]
+    },
+    "gr_b12": {
+      "scene": "garage_snow_prints_macro",
+      "environment": {
+        "ref": "snowfield"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "untouched_snow_reveal",
+        "captionYOffset": 54,
+        "hudMidSwitch": {
+          "at": 0.44,
+          "hudCounters": [
+            {
+              "label": "CLUE 2",
+              "value": "NO PRINTS",
+              "tone": "danger"
+            },
+            {
+              "label": "SNOW",
+              "value": "UNTOUCHED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "YARD",
+            "value": "FRESH SNOW",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "NO PRINTS",
+          "x": 704,
+          "y": 944,
+          "scale": 0.66,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.44,
+          "endProg": 1.0
+        }
+      ]
+    },
+    "gr_b13": {
+      "scene": "garage_snow_window",
+      "environment": {
+        "ref": "snow_window"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "caught_cold",
+        "dangerPhase": false,
+        "hudMidSwitch": {
+          "at": 0.42,
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "IMPOSSIBLE",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "NO PRINTS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "OUTSIDE",
+            "value": "NO TRACKS",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "garage_snow_window",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "caught_cold",
+            "dangerPhase": false
+          }
+        },
+        {
+          "at": 0.42,
+          "scene": "garage_snow_window",
+          "zoom": [
+            1.04,
+            1.08
+          ],
+          "shake": 6,
+          "sceneProps": {
+            "state": "caught_cold",
+            "dangerPhase": true
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "gr_b14": {
+      "scene": "garage_sash_pry_macro",
+      "environment": {
+        "ref": "window_sash"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "state": "sash_push_open",
+        "hudMidSwitch": {
+          "at": 0.46,
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "OPEN 4 IN",
+              "tone": "danger"
+            },
+            {
+              "label": "COLD AIR",
+              "value": "POURING IN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SASH",
+            "value": "LIFTING",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "gr_b15": {
+      "scene": "garage_mudroom_door",
+      "environment": {
+        "ref": "garage_door"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "keypad_unlock_open",
+        "hudMidSwitch": {
+          "at": 0.3,
+          "hudCounters": [
+            {
+              "label": "GARAGE",
+              "value": "UNLOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "STATUS",
+              "value": "BOTH LYING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KEYPAD",
+            "value": "GREEN LED",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "gr_b16": {
+      "scene": "garage_mudroom_ots",
+      "environment": {
+        "ref": "mudroom"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "variant": "split_standoff",
+        "captionYOffset": 56
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "garage_mudroom_ots",
+          "zoom": [
+            1.0,
+            1.03
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 0,
+            "captionYOffset": 56
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "garage_mudroom_ots",
+          "zoom": [
+            1.03,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 1,
+            "captionYOffset": 56
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "gr_b17": {
+      "scene": "garage_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "WHO DO YOU TRUST?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "garage",
+            "title": "LET IN GARAGE MARCUS",
+            "riskLabel": "GARAGE CLUES:",
+            "badges": [
+              "\u2713 CAR IS INSIDE",
+              "\u2717 CLOSED 9 HRS AGO",
+              "\u2717 DODGED KNEE TEST"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "snow",
+            "title": "LET IN WINDOW MARCUS",
+            "riskLabel": "WINDOW CLUES:",
+            "badges": [
+              "\u2713 KNEW \"RIGHT KNEE\"",
+              "\u2717 ZERO SNOW PRINTS",
+              "\u2717 PUSHED WINDOW UP"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  }
+}
