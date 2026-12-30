@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "staircase236",
+  "storyLabel": "THE STAIRCASE (2:36 A.M.)",
+  "storySubtitle": "v8.5 2D Animated Graphic-Novel Vector + Audio Directors",
+  "hudUnitLabel": "LANDING",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "THE STAIRCASE (2:36 A.M.)",
+  "title": "The Staircase (2:36 A.M.)",
+  "description": "Your mom calls you downstairs for groceries at 2:36 a.m. \u2014 right as her bedroom door cracks open behind you. The front door chain is still locked solid from the inside, the mom upstairs passes the dog test, and then you spot soaking muddy boots under her bathrobe and the bedroom window hanging wide open. A: Go Down the Stairs or B: Step Into Bedroom? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "clockStart": [
+    2,
+    36,
+    0
+  ],
+  "look": {
+    "style": "2D Animated Graphic-Novel Vector + v8.5 Audio Directors",
+    "bgHex": "#060b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.52,
+    "grainOpacity": 0.032
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: LOCKED CHAIN",
+      "hudMode": "pulse",
+      "hudStart": 124,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE DOG TEST",
+      "hudMode": "pulse",
+      "hudStart": 130,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "hudMode": "pulse",
+      "hudStart": 138,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 STAIRCASE DILEMMA",
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

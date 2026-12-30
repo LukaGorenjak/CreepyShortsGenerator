@@ -3014,6 +3014,92 @@
         stopThump.start(t + dur - 0.06); stopThump.stop(t + dur + 0.08);
         break;
       }
+
+      case 'stair_creak_step': {
+        // Aged dry oak stair tread creaking under shifted foot weight + muted heel thud (0.72s)
+        const dur = 0.72;
+        const heel = ctx.createOscillator();
+        const hg = ctx.createGain();
+        heel.type = 'sine';
+        heel.frequency.setValueAtTime(118, t);
+        heel.frequency.exponentialRampToValueAtTime(44, t + 0.14);
+        hg.gain.setValueAtTime(0.001, t);
+        hg.gain.linearRampToValueAtTime(0.32, t + 0.015);
+        hg.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        heel.connect(hg); hg.connect(dest);
+        heel.start(t); heel.stop(t + 0.20);
+
+        const crk = ctx.createOscillator();
+        const crkMod = ctx.createOscillator();
+        const crkModG = ctx.createGain();
+        const crkBp = ctx.createBiquadFilter();
+        const cg = ctx.createGain();
+        crk.type = 'sawtooth';
+        crk.frequency.setValueAtTime(195, t + 0.04);
+        crk.frequency.linearRampToValueAtTime(148, t + dur * 0.65);
+        crk.frequency.linearRampToValueAtTime(172, t + dur);
+        crkMod.type = 'sine'; crkMod.frequency.value = 18;
+        crkModG.gain.value = 16;
+        crkMod.connect(crkModG); crkModG.connect(crk.frequency);
+        crkBp.type = 'bandpass'; crkBp.frequency.value = 620; crkBp.Q.value = 5.2;
+        cg.gain.setValueAtTime(0.001, t + 0.04);
+        cg.gain.linearRampToValueAtTime(0.20, t + 0.14);
+        cg.gain.setValueAtTime(0.16, t + dur * 0.68);
+        cg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        crk.connect(crkBp); crkBp.connect(cg); cg.connect(dest);
+        crk.start(t + 0.04); crk.stop(t + dur + 0.04);
+        crkMod.start(t + 0.04); crkMod.stop(t + dur + 0.04);
+        break;
+      }
+
+      case 'grocery_bag_drop': {
+        // Brown paper grocery bag crinkle rustle + hollow plastic milk-jug floor thump & bounce (0.90s)
+        const bag = ctx.createBufferSource();
+        bag.buffer = noiseBuf;
+        const bBp = ctx.createBiquadFilter();
+        bBp.type = 'bandpass'; bBp.frequency.setValueAtTime(1650, t); bBp.frequency.linearRampToValueAtTime(980, t + 0.34); bBp.Q.value = 1.6;
+        const bg = ctx.createGain();
+        bg.gain.setValueAtTime(0.001, t);
+        bg.gain.linearRampToValueAtTime(0.28, t + 0.05);
+        bg.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+        bag.connect(bBp); bBp.connect(bg); bg.connect(dest);
+        bag.start(t); bag.stop(t + 0.40);
+
+        for (const [off, f0, amp] of [[0.14, 152, 0.56], [0.34, 118, 0.28], [0.48, 96, 0.14]]) {
+          const jt = t + off;
+          const th = ctx.createOscillator();
+          const tg = ctx.createGain();
+          th.type = 'triangle';
+          th.frequency.setValueAtTime(f0, jt);
+          th.frequency.exponentialRampToValueAtTime(36, jt + 0.18);
+          tg.gain.setValueAtTime(0.001, jt);
+          tg.gain.linearRampToValueAtTime(amp, jt + 0.012);
+          tg.gain.exponentialRampToValueAtTime(0.001, jt + 0.22);
+          th.connect(tg); tg.connect(dest);
+          th.start(jt); th.stop(jt + 0.24);
+        }
+        break;
+      }
+
+      case 'curtain_wind_gust': {
+        // Cool storm wind gust rushing through open bedroom window + light cloth flutter (2.40s)
+        const dur = Math.max(0.8, Number(beatDur) || 2.40);
+        const w = ctx.createBufferSource();
+        w.buffer = noiseBuf; w.loop = true;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(210, t);
+        bp.frequency.linearRampToValueAtTime(520, t + dur * 0.42);
+        bp.frequency.linearRampToValueAtTime(240, t + dur);
+        bp.Q.value = 1.8;
+        const wg = ctx.createGain();
+        wg.gain.setValueAtTime(0.001, t);
+        wg.gain.linearRampToValueAtTime(0.32, t + dur * 0.30);
+        wg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        w.connect(bp); bp.connect(wg); wg.connect(dest);
+        w.start(t); w.stop(t + dur + 0.05);
+        break;
+      }
     }
   }
 
@@ -3316,6 +3402,43 @@
           ht += stepSec;
         }
       }
+    } else if (preset === 'house_night_fridge') {
+      // 2:36 AM quiet suburban house interior: soft muffled downstairs fridge hum (116Hz) + gentle distant rain on glass
+      const air = ctx.createBufferSource();
+      air.buffer = noiseBuf; air.loop = true;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 680;
+      const ag = ctx.createGain(); ag.gain.value = 0.14;
+      air.connect(lp); lp.connect(ag); ag.connect(bus);
+      air.start(t0); air.stop(t1 + 0.04);
+
+      const fLp = ctx.createBiquadFilter(); fLp.type = 'lowpass'; fLp.frequency.value = 185;
+      fLp.connect(bus);
+      for (const [type, hz, amp] of [['sine', 58, 0.085], ['triangle', 116, 0.032]]) {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = type; osc.frequency.value = hz; og.gain.value = amp;
+        osc.connect(og); og.connect(fLp);
+        osc.start(t0); osc.stop(t1 + 0.04);
+      }
+    } else if (preset === 'bedroom_wind_gust') {
+      // Open 2nd-floor bedroom window midnight storm breeze + distant rain patter
+      const wind = ctx.createBufferSource();
+      wind.buffer = noiseBuf; wind.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(220, t0);
+      bp.frequency.linearRampToValueAtTime(360, t0 + dur * 0.48);
+      bp.frequency.linearRampToValueAtTime(195, t1);
+      bp.Q.value = 1.5;
+      const wg = ctx.createGain(); wg.gain.value = 0.24;
+      wind.connect(bp); bp.connect(wg); wg.connect(bus);
+      wind.start(t0); wind.stop(t1 + 0.04);
+
+      const rain = ctx.createBufferSource();
+      rain.buffer = noiseBuf; rain.loop = true;
+      const rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 980;
+      const rg = ctx.createGain(); rg.gain.value = 0.14;
+      rain.connect(rLp); rLp.connect(rg); rg.connect(bus);
+      rain.start(t0); rain.stop(t1 + 0.04);
     } else {
       // Quiet dark cinema room air
       const air = ctx.createBufferSource();

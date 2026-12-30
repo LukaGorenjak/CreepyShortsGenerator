@@ -1,0 +1,73 @@
+{
+  "characterOverrides": {},
+  "beatDirection": {
+    "sc_b01": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Your mom calls you downstairs... for groceries!"
+    },
+    "sc_b02": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Right as her bedroom door cracks open... BEHIND you!"
+    },
+    "sc_b03": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "One house. One mom. TWO voices calling you..."
+    },
+    "sc_b04": {
+      "deliveryNote": "Warm affectionate mother calling up from downstairs \u2014 turns flat, cold, and commanding when deflecting",
+      "elevenLabsPromptText": "Honey, grab the milk! I just got home!"
+    },
+    "sc_b05": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You glance at the front door... the chain's STILL locked!"
+    },
+    "sc_b06": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Nobody walked inside \u2014 yet she's staring UP at you!"
+    },
+    "sc_b07": {
+      "deliveryNote": "Hushed, trembling, terrified whisper through a cracked door \u2014 urgent protective panic",
+      "elevenLabsPromptText": "DON'T go down! I never left bed!"
+    },
+    "sc_b08": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You freeze on the landing... test them both!"
+    },
+    "sc_b09": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "What did we name... our first dog?"
+    },
+    "sc_b10": {
+      "deliveryNote": "Warm affectionate mother calling up from downstairs \u2014 turns flat, cold, and commanding when deflecting",
+      "elevenLabsPromptText": "Stop playing games, sweetheart... come down right now."
+    },
+    "sc_b11": {
+      "deliveryNote": "Hushed, trembling, terrified whisper through a cracked door \u2014 urgent protective panic",
+      "elevenLabsPromptText": "Biscuit! Hurry \u2014 get in and LOCK the door!"
+    },
+    "sc_b12": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You step toward her \u2014 and see WET muddy boots!"
+    },
+    "sc_b13": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "She swore... she never left bed."
+    },
+    "sc_b14": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Behind her... the bedroom window hangs WIDE open!"
+    },
+    "sc_b15": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Downstairs, the groceries DROP \u2014 she starts climbing!"
+    },
+    "sc_b16": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Stairs LEFT \u2014 bedroom RIGHT \u2014 choose fast!"
+    },
+    "sc_b17": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Five seconds! A... or B?!"
+    }
+  }
+}

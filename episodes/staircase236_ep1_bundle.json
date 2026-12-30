@@ -1,0 +1,4100 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "staircase236",
+  "storyLabel": "THE STAIRCASE (2:36 A.M.)",
+  "storySubtitle": "v8.5 2D Animated Graphic-Novel Vector + Audio Directors",
+  "hudUnitLabel": "LANDING",
+  "episodeNumber": 1,
+  "episodeTitle": "THE STAIRCASE (2:36 A.M.)",
+  "title": "The Staircase (2:36 A.M.)",
+  "description": "Your mom calls you downstairs for groceries at 2:36 a.m. \u2014 right as her bedroom door cracks open behind you. The front door chain is still locked solid from the inside, the mom upstairs passes the dog test, and then you spot soaking muddy boots under her bathrobe and the bedroom window hanging wide open. A: Go Down the Stairs or B: Step Into Bedroom? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "episodeBundle": [
+    {
+      "schemaVersion": "4.0",
+      "storyId": "staircase236",
+      "hudUnitLabel": "LANDING",
+      "episodeNumber": 1,
+      "episodeTitle": "THE STAIRCASE (2:36 A.M.)",
+      "clipIndex": 1,
+      "totalClips": 5,
+      "clipTitle": "COLD PARADOX",
+      "title": "The Staircase (2:36 A.M.)",
+      "description": "Your mom calls you downstairs for groceries at 2:36 a.m. \u2014 right as her bedroom door cracks open behind you. The front door chain is still locked solid from the inside, the mom upstairs passes the dog test, and then you spot soaking muddy boots under her bathrobe and the bedroom window hanging wide open. A: Go Down the Stairs or B: Step Into Bedroom? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        4,
+        6
+      ],
+      "droneFreqHz": 44,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.5 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        2,
+        36,
+        0
+      ],
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "kitchen_mom",
+          "name": "MOM (KITCHEN)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Warm affectionate mother calling up from a downstairs amber-lit kitchen, shifting suddenly to flat impatient control when questioned about the family dog",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.6,
+            "speed": 1.03,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d9b098",
+            "hairStyle": "wavy",
+            "hairColor": "#4a2c20",
+            "outfitType": "cardigan",
+            "outfitColor": "#b47c24",
+            "expression": "smile",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "bedroom_mom",
+          "name": "MOM (BEDROOM)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Hushed, urgent, trembling mother whispering through a cracked upstairs bedroom door at 2:36 AM, trying hard to sound calm and protective",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.06,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "sc_b01",
+          "dur": 2.3,
+          "scene": "staircase_landing_view",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your mom calls you downstairs for groceries.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Your mom calls you downstairs... for groceries!",
+          "environment": {
+            "type": "stairwell",
+            "label": "Upstairs Oak Landing \u2014 Between Stairs & Bedroom"
+          },
+          "cameraMove": "snap_zoom_scare",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 4,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "cold_open_boom",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 116,
+          "sceneProps": {
+            "variant": "wide_glow"
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b01_cold_boom",
+              "beatId": "sc_b01",
+              "offsetSec": 0.0,
+              "durationSec": 0.78,
+              "gain": 0.82,
+              "fallbackSfx": "cold_open_boom",
+              "motivation": "Instant 0.0s cold-paradox hook impact looking down the amber-lit stairwell at 2:36 AM",
+              "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech"
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "staircase_landing_view",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 4,
+              "sceneProps": {
+                "variant": "wide_glow"
+              }
+            },
+            {
+              "at": 0.66,
+              "scene": "staircase_kitchen_mom",
+              "zoom": [
+                1.0,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "state": "calling_glimpse"
+              }
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "CALLER",
+              "value": "MOM",
+              "tone": "warn"
+            },
+            {
+              "label": "FLOOR",
+              "value": "KITCHEN",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "2:36 AM",
+            "value": "DOWNSTAIRS",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b02",
+          "dur": 2.8,
+          "scene": "staircase_bedroom_door",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_bedroom_door",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Right as her bedroom door cracks open behind you.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Right as her bedroom door cracks open... BEHIND you!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Master Bedroom Doorway \u2014 Cracked Threshold"
+          },
+          "cameraMove": "whip_pan_behind",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "moonlit_fog"
+          },
+          "shake": 3,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "creak",
+          "sfxOffsetSec": 0.18,
+          "actionSfx": [],
+          "pulse": 116,
+          "sceneProps": {
+            "state": "crack_open"
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b02_door_creak",
+              "beatId": "sc_b02",
+              "offsetSec": 0.18,
+              "durationSec": 1.35,
+              "gain": 0.84,
+              "fallbackSfx": "creak",
+              "motivation": "Heavy wooden master bedroom door hinge slowly creaking open behind you in the dark hall",
+              "soundPrompt": "Slow eerie interior wooden bedroom door hinge creaking ajar seven inches in a silent house at night, realistic close foley"
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "UPSTAIRS",
+              "value": "DOOR AJAR",
+              "tone": "warn"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BEDROOM",
+            "value": "BEHIND YOU",
+            "tone": "danger"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b03",
+          "dur": 2.7,
+          "scene": "staircase_landing_view",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "One house. One mom. Two voices calling you.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "One house. One mom. TWO voices calling you...",
+          "environment": {
+            "type": "stairwell",
+            "label": "Upstairs Oak Landing \u2014 Between Stairs & Bedroom"
+          },
+          "cameraMove": "handheld_walk",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "dread_sub_drop",
+          "sfxOffsetSec": 0.25,
+          "actionSfx": [],
+          "pulse": 116,
+          "sceneProps": {
+            "variant": "ots_split"
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b03_dread_pulse",
+              "beatId": "sc_b03",
+              "offsetSec": 0.25,
+              "durationSec": 1.25,
+              "gain": 0.68,
+              "fallbackSfx": "dread_sub_drop",
+              "motivation": "Subtle psychological realization pulse as both voices trap you on the landing",
+              "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight house stillness"
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LANDING",
+            "value": "TRAPPED",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_house_236am",
+            "fromBeat": "sc_b01",
+            "toBeat": "sc_b13",
+            "gain": 0.54,
+            "fadeInSec": 0.2,
+            "fadeOutSec": 0.55,
+            "loop": true,
+            "fallbackPreset": "house_night_fridge",
+            "soundPrompt": "2:36 AM quiet dark two-story suburban house interior room tone with faint low muffled kitchen refrigerator hum downstairs and soft distant midnight rain against window glass, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 37.3
+          },
+          {
+            "id": "amb_bedroom_open_wind",
+            "fromBeat": "sc_b14",
+            "toBeat": "sc_b16",
+            "leadInSec": 0.25,
+            "gain": 0.56,
+            "fadeInSec": 0.45,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Midnight storm wind rushing softly through a wide-open second-floor bedroom window flapping sheer curtains in a dark quiet house with distant outdoor rain, eerie A24 psychological suspense, no voices, no music",
+            "startSec": 37.3,
+            "endSec": 47.2
+          },
+          {
+            "id": "amb_staircase_dilemma",
+            "fromBeat": "sc_b17",
+            "toBeat": "sc_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Cool midnight wind through an open upstairs window paired with restrained deep low-end psychological dread tension, no music, no voices",
+            "startSec": 47.2,
+            "endSec": 52.7
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_sc_b01_cold_boom",
+            "beatId": "sc_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact looking down the amber-lit stairwell at 2:36 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_sc_b02_door_creak",
+            "beatId": "sc_b02",
+            "offsetSec": 0.18,
+            "durationSec": 1.35,
+            "gain": 0.84,
+            "fallbackSfx": "creak",
+            "motivation": "Heavy wooden master bedroom door hinge slowly creaking open behind you in the dark hall",
+            "soundPrompt": "Slow eerie interior wooden bedroom door hinge creaking ajar seven inches in a silent house at night, realistic close foley",
+            "startSec": 2.48
+          },
+          {
+            "id": "sfx_sc_b03_dread_pulse",
+            "beatId": "sc_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you on the landing",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight house stillness",
+            "startSec": 5.35
+          },
+          {
+            "id": "sfx_sc_b05_chain_stamp",
+            "beatId": "sc_b05",
+            "offsetSec": 1.08,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp CHAIN: LOCKED slamming in exact sync as the taut brass security chain is exposed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.88
+          },
+          {
+            "id": "sfx_sc_b05_chain_drop",
+            "beatId": "sc_b05",
+            "offsetSec": 1.12,
+            "durationSec": 1.5,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving nobody could have walked through the locked front door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet house at night",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_sc_b06_heartbeat",
+            "beatId": "sc_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as Kitchen Mom stares straight up unblinkingly",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 13.94
+          },
+          {
+            "id": "sfx_sc_b08_step_creak",
+            "beatId": "sc_b08",
+            "offsetSec": 0.22,
+            "durationSec": 0.85,
+            "gain": 0.78,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Oak landing floorboard softly groaning as you freeze in place before calling out the dog test",
+            "soundPrompt": "Dry aged wooden staircase landing plank creaking once subtly under shifted foot weight in a silent house",
+            "startSec": 19.82
+          },
+          {
+            "id": "sfx_sc_b09_silence_riser",
+            "beatId": "sc_b09",
+            "offsetSec": 0.35,
+            "durationSec": 2.1,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological silence pressure while Kitchen Mom stares blankly without answering",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for two seconds, no harsh siren",
+            "startSec": 22.65
+          },
+          {
+            "id": "sfx_sc_b10_dodge_drop",
+            "beatId": "sc_b10",
+            "offsetSec": 1.38,
+            "durationSec": 0.8,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Kitchen Mom deflects naming the family dog",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.38
+          },
+          {
+            "id": "sfx_sc_b11_relief_step",
+            "beatId": "sc_b11",
+            "offsetSec": 1.88,
+            "durationSec": 0.75,
+            "gain": 0.72,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Soft wooden floorboard step as you exhale and step toward Bedroom Mom after she says Biscuit",
+            "soundPrompt": "Soft cautious socked footstep creaking lightly on an upstairs oak hallway plank",
+            "startSec": 29.98
+          },
+          {
+            "id": "sfx_sc_b12_boots_stamp",
+            "beatId": "sc_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BOOTS: MUDDY slamming right as the dripping wet rubber boots are exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.51
+          },
+          {
+            "id": "sfx_sc_b12_boots_drip",
+            "beatId": "sc_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as muddy rainwater drips onto the pale bedroom carpet",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.56
+          },
+          {
+            "id": "sfx_sc_b13_lied_slam",
+            "beatId": "sc_b13",
+            "offsetSec": 1.26,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Bedroom Mom freezes completely when caught lying",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted parent freezes in silence",
+            "startSec": 35.56
+          },
+          {
+            "id": "sfx_sc_b14_window_wind",
+            "beatId": "sc_b14",
+            "offsetSec": 0.12,
+            "durationSec": 2.45,
+            "gain": 0.86,
+            "fallbackSfx": "curtain_wind_gust",
+            "motivation": "Cold midnight storm wind gust sweeping inward through the wide-open bedroom window and whipping curtains",
+            "soundPrompt": "Cool midnight wind gust surging inside through an open second-floor bedroom window snapping light sheer curtains in storm air",
+            "startSec": 37.42
+          },
+          {
+            "id": "sfx_sc_b15_bag_drop",
+            "beatId": "sc_b15",
+            "offsetSec": 0.35,
+            "durationSec": 0.92,
+            "gain": 0.92,
+            "fallbackSfx": "grocery_bag_drop",
+            "motivation": "Brown paper grocery bag and milk jug tipping and slamming hard onto the kitchen tile floor (p=0.10..0.30)",
+            "soundPrompt": "Heavy brown paper grocery bag rustling briefly and dropping with a dull plastic milk-jug thud onto a tiled kitchen floor",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_sc_b15_climb_step1",
+            "beatId": "sc_b15",
+            "offsetSec": 1.18,
+            "durationSec": 0.72,
+            "gain": 0.88,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "First heavy creaking wooden stair step as Kitchen Mom begins climbing toward you",
+            "soundPrompt": "Deliberate heavy wooden stair tread creaking loudly from downstairs as someone climbs upward in a dark house",
+            "startSec": 41.68
+          },
+          {
+            "id": "sfx_sc_b15_climb_step2",
+            "beatId": "sc_b15",
+            "offsetSec": 1.92,
+            "durationSec": 0.78,
+            "gain": 0.9,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Second closer creaking stair step accelerating upward into the climax",
+            "soundPrompt": "Closer urgent heavy wooden stair tread creak and muted heel thump moving up a quiet staircase",
+            "startSec": 42.42
+          },
+          {
+            "id": "sfx_sc_b15_cold_sting",
+            "beatId": "sc_b15",
+            "offsetSec": 2.02,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to Kitchen Mom climbing with a chilling unblinking stare",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam with hollow wooden staircase resonance, zero screech",
+            "startSec": 42.52
+          },
+          {
+            "id": "sfx_sc_b16_choice_pulse",
+            "beatId": "sc_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing stairs left vs cracked bedroom door right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark upstairs hallway",
+            "startSec": 43.92
+          },
+          {
+            "id": "sfx_sc_b16_choice_riser",
+            "beatId": "sc_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.25
+          },
+          {
+            "id": "sfx_sc_b17_countdown",
+            "beatId": "sc_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.2
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "4.0",
+      "storyId": "staircase236",
+      "hudUnitLabel": "LANDING",
+      "episodeNumber": 1,
+      "episodeTitle": "THE STAIRCASE (2:36 A.M.)",
+      "clipIndex": 2,
+      "totalClips": 5,
+      "clipTitle": "CLUE 1: LOCKED CHAIN",
+      "title": "The Staircase (2:36 A.M.)",
+      "description": "Your mom calls you downstairs for groceries at 2:36 a.m. \u2014 right as her bedroom door cracks open behind you. The front door chain is still locked solid from the inside, the mom upstairs passes the dog test, and then you spot soaking muddy boots under her bathrobe and the bedroom window hanging wide open. A: Go Down the Stairs or B: Step Into Bedroom? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        8,
+        12
+      ],
+      "droneFreqHz": 41,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.5 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        2,
+        36,
+        8
+      ],
+      "hudMode": "pulse",
+      "hudStart": 124,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "kitchen_mom",
+          "name": "MOM (KITCHEN)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Warm affectionate mother calling up from a downstairs amber-lit kitchen, shifting suddenly to flat impatient control when questioned about the family dog",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.6,
+            "speed": 1.03,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d9b098",
+            "hairStyle": "wavy",
+            "hairColor": "#4a2c20",
+            "outfitType": "cardigan",
+            "outfitColor": "#b47c24",
+            "expression": "smile",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "bedroom_mom",
+          "name": "MOM (BEDROOM)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Hushed, urgent, trembling mother whispering through a cracked upstairs bedroom door at 2:36 AM, trying hard to sound calm and protective",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.06,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "sc_b04",
+          "dur": 3.0,
+          "scene": "staircase_kitchen_mom",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_kitchen_mom",
+          "cast": [],
+          "speakerCharacterId": "kitchen_mom",
+          "speakerTag": "MOM (KITCHEN)",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Honey, grab the milk! I just got home.",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.6,
+            "speed": 1.03,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Honey, grab the milk! I just got home!",
+          "environment": {
+            "type": "small_room",
+            "label": "Downstairs Amber Kitchen \u2014 Base of Staircase"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 124,
+          "sceneProps": {
+            "state": "calling_up",
+            "captionYOffset": 36
+          },
+          "hudCounters": [
+            {
+              "label": "KITCHEN",
+              "value": "CALLING UP",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "JUST HOME",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STAIRS",
+            "value": "MOM",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b05",
+          "dur": 3.0,
+          "scene": "staircase_front_chain",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_front_chain",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "You glance at the front door. The chain's still locked.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "You glance at the front door... the chain's STILL locked!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Front Entry Door \u2014 Locked Brass Security Chain"
+          },
+          "cameraMove": "crouch_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 3,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "stamp_slam",
+          "sfxOffsetSec": 1.08,
+          "actionSfx": [
+            {
+              "sfx": "dread_sub_drop",
+              "offsetSec": 1.12,
+              "cueId": "sfx_sc_b05_chain_drop"
+            }
+          ],
+          "pulse": 124,
+          "sceneProps": {
+            "framing": "chain_locked_macro",
+            "captionYOffset": 68,
+            "hudMidSwitch": {
+              "at": 0.36,
+              "hudCounters": [
+                {
+                  "label": "CLUE 1",
+                  "value": "CHAIN LOCKED",
+                  "tone": "danger"
+                },
+                {
+                  "label": "ENTRY",
+                  "value": "IMPOSSIBLE",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "FRONT DOOR",
+                "value": "LOCKED",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b05_chain_stamp",
+              "beatId": "sc_b05",
+              "offsetSec": 1.08,
+              "durationSec": 0.65,
+              "gain": 0.84,
+              "fallbackSfx": "stamp_slam",
+              "motivation": "Evidence stamp CHAIN: LOCKED slamming in exact sync as the taut brass security chain is exposed",
+              "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap"
+            },
+            {
+              "id": "sfx_sc_b05_chain_drop",
+              "beatId": "sc_b05",
+              "offsetSec": 1.12,
+              "durationSec": 1.5,
+              "gain": 0.76,
+              "fallbackSfx": "dread_sub_drop",
+              "motivation": "Cold low sub-bass drop proving nobody could have walked through the locked front door",
+              "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet house at night"
+            }
+          ],
+          "overlay": [
+            {
+              "type": "evidence_stamp",
+              "text": "CHAIN: LOCKED",
+              "x": 702,
+              "y": 944,
+              "scale": 0.66,
+              "angleDeg": -3,
+              "tone": "danger",
+              "startProg": 0.36,
+              "endProg": 0.65
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "staircase_front_chain",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 3,
+              "sceneProps": {
+                "framing": "chain_locked_macro",
+                "captionYOffset": 68
+              }
+            },
+            {
+              "at": 0.66,
+              "scene": "staircase_front_chain",
+              "zoom": [
+                1.0,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "framing": "groceries_beside_door",
+                "captionYOffset": 68
+              }
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "FRONT DOOR",
+              "value": "CHECKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "JUST HOME",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOOR",
+            "value": "CHAIN?",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b06",
+          "dur": 2.8,
+          "scene": "staircase_kitchen_mom",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_kitchen_mom",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Nobody walked inside. Yet she's staring up at you.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Nobody walked inside \u2014 yet she's staring UP at you!",
+          "environment": {
+            "type": "small_room",
+            "label": "Downstairs Amber Kitchen \u2014 Base of Staircase"
+          },
+          "cameraMove": "dolly_zoom_vertigo",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.14,
+          "actionSfx": [],
+          "pulse": 124,
+          "sceneProps": {
+            "state": "unblinking_below",
+            "captionYOffset": 44
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b06_heartbeat",
+              "beatId": "sc_b06",
+              "offsetSec": 0.14,
+              "durationSec": 2.35,
+              "gain": 0.84,
+              "fallbackSfx": "heartbeat",
+              "motivation": "Close muffled adrenaline heartbeat as Kitchen Mom stares straight up unblinkingly",
+              "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway"
+            }
+          ],
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "CHAIN LOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "GAZE",
+              "value": "UNBLINKING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KITCHEN",
+            "value": "WATCHING",
+            "tone": "danger"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b07",
+          "dur": 3.0,
+          "scene": "staircase_bedroom_door",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_bedroom_door",
+          "cast": [],
+          "speakerCharacterId": "bedroom_mom",
+          "speakerTag": "MOM (BEDROOM)",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Don't go down! I never left bed!",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.06,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "DON'T go down! I never left bed!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Master Bedroom Doorway \u2014 Cracked Threshold"
+          },
+          "cameraMove": "handheld_walk",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "moonlit_fog"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 124,
+          "sceneProps": {
+            "state": "pleading_mom",
+            "captionYOffset": 36
+          },
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "PLEADING",
+              "tone": "info"
+            },
+            {
+              "label": "CLAIM",
+              "value": "IN BED",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOOR",
+            "value": "CRACKED",
+            "tone": "info"
+          },
+          "captionMode": "punch"
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_house_236am",
+            "fromBeat": "sc_b01",
+            "toBeat": "sc_b13",
+            "gain": 0.54,
+            "fadeInSec": 0.2,
+            "fadeOutSec": 0.55,
+            "loop": true,
+            "fallbackPreset": "house_night_fridge",
+            "soundPrompt": "2:36 AM quiet dark two-story suburban house interior room tone with faint low muffled kitchen refrigerator hum downstairs and soft distant midnight rain against window glass, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 37.3
+          },
+          {
+            "id": "amb_bedroom_open_wind",
+            "fromBeat": "sc_b14",
+            "toBeat": "sc_b16",
+            "leadInSec": 0.25,
+            "gain": 0.56,
+            "fadeInSec": 0.45,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Midnight storm wind rushing softly through a wide-open second-floor bedroom window flapping sheer curtains in a dark quiet house with distant outdoor rain, eerie A24 psychological suspense, no voices, no music",
+            "startSec": 37.3,
+            "endSec": 47.2
+          },
+          {
+            "id": "amb_staircase_dilemma",
+            "fromBeat": "sc_b17",
+            "toBeat": "sc_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Cool midnight wind through an open upstairs window paired with restrained deep low-end psychological dread tension, no music, no voices",
+            "startSec": 47.2,
+            "endSec": 52.7
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_sc_b01_cold_boom",
+            "beatId": "sc_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact looking down the amber-lit stairwell at 2:36 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_sc_b02_door_creak",
+            "beatId": "sc_b02",
+            "offsetSec": 0.18,
+            "durationSec": 1.35,
+            "gain": 0.84,
+            "fallbackSfx": "creak",
+            "motivation": "Heavy wooden master bedroom door hinge slowly creaking open behind you in the dark hall",
+            "soundPrompt": "Slow eerie interior wooden bedroom door hinge creaking ajar seven inches in a silent house at night, realistic close foley",
+            "startSec": 2.48
+          },
+          {
+            "id": "sfx_sc_b03_dread_pulse",
+            "beatId": "sc_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you on the landing",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight house stillness",
+            "startSec": 5.35
+          },
+          {
+            "id": "sfx_sc_b05_chain_stamp",
+            "beatId": "sc_b05",
+            "offsetSec": 1.08,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp CHAIN: LOCKED slamming in exact sync as the taut brass security chain is exposed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.88
+          },
+          {
+            "id": "sfx_sc_b05_chain_drop",
+            "beatId": "sc_b05",
+            "offsetSec": 1.12,
+            "durationSec": 1.5,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving nobody could have walked through the locked front door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet house at night",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_sc_b06_heartbeat",
+            "beatId": "sc_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as Kitchen Mom stares straight up unblinkingly",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 13.94
+          },
+          {
+            "id": "sfx_sc_b08_step_creak",
+            "beatId": "sc_b08",
+            "offsetSec": 0.22,
+            "durationSec": 0.85,
+            "gain": 0.78,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Oak landing floorboard softly groaning as you freeze in place before calling out the dog test",
+            "soundPrompt": "Dry aged wooden staircase landing plank creaking once subtly under shifted foot weight in a silent house",
+            "startSec": 19.82
+          },
+          {
+            "id": "sfx_sc_b09_silence_riser",
+            "beatId": "sc_b09",
+            "offsetSec": 0.35,
+            "durationSec": 2.1,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological silence pressure while Kitchen Mom stares blankly without answering",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for two seconds, no harsh siren",
+            "startSec": 22.65
+          },
+          {
+            "id": "sfx_sc_b10_dodge_drop",
+            "beatId": "sc_b10",
+            "offsetSec": 1.38,
+            "durationSec": 0.8,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Kitchen Mom deflects naming the family dog",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.38
+          },
+          {
+            "id": "sfx_sc_b11_relief_step",
+            "beatId": "sc_b11",
+            "offsetSec": 1.88,
+            "durationSec": 0.75,
+            "gain": 0.72,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Soft wooden floorboard step as you exhale and step toward Bedroom Mom after she says Biscuit",
+            "soundPrompt": "Soft cautious socked footstep creaking lightly on an upstairs oak hallway plank",
+            "startSec": 29.98
+          },
+          {
+            "id": "sfx_sc_b12_boots_stamp",
+            "beatId": "sc_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BOOTS: MUDDY slamming right as the dripping wet rubber boots are exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.51
+          },
+          {
+            "id": "sfx_sc_b12_boots_drip",
+            "beatId": "sc_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as muddy rainwater drips onto the pale bedroom carpet",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.56
+          },
+          {
+            "id": "sfx_sc_b13_lied_slam",
+            "beatId": "sc_b13",
+            "offsetSec": 1.26,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Bedroom Mom freezes completely when caught lying",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted parent freezes in silence",
+            "startSec": 35.56
+          },
+          {
+            "id": "sfx_sc_b14_window_wind",
+            "beatId": "sc_b14",
+            "offsetSec": 0.12,
+            "durationSec": 2.45,
+            "gain": 0.86,
+            "fallbackSfx": "curtain_wind_gust",
+            "motivation": "Cold midnight storm wind gust sweeping inward through the wide-open bedroom window and whipping curtains",
+            "soundPrompt": "Cool midnight wind gust surging inside through an open second-floor bedroom window snapping light sheer curtains in storm air",
+            "startSec": 37.42
+          },
+          {
+            "id": "sfx_sc_b15_bag_drop",
+            "beatId": "sc_b15",
+            "offsetSec": 0.35,
+            "durationSec": 0.92,
+            "gain": 0.92,
+            "fallbackSfx": "grocery_bag_drop",
+            "motivation": "Brown paper grocery bag and milk jug tipping and slamming hard onto the kitchen tile floor (p=0.10..0.30)",
+            "soundPrompt": "Heavy brown paper grocery bag rustling briefly and dropping with a dull plastic milk-jug thud onto a tiled kitchen floor",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_sc_b15_climb_step1",
+            "beatId": "sc_b15",
+            "offsetSec": 1.18,
+            "durationSec": 0.72,
+            "gain": 0.88,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "First heavy creaking wooden stair step as Kitchen Mom begins climbing toward you",
+            "soundPrompt": "Deliberate heavy wooden stair tread creaking loudly from downstairs as someone climbs upward in a dark house",
+            "startSec": 41.68
+          },
+          {
+            "id": "sfx_sc_b15_climb_step2",
+            "beatId": "sc_b15",
+            "offsetSec": 1.92,
+            "durationSec": 0.78,
+            "gain": 0.9,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Second closer creaking stair step accelerating upward into the climax",
+            "soundPrompt": "Closer urgent heavy wooden stair tread creak and muted heel thump moving up a quiet staircase",
+            "startSec": 42.42
+          },
+          {
+            "id": "sfx_sc_b15_cold_sting",
+            "beatId": "sc_b15",
+            "offsetSec": 2.02,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to Kitchen Mom climbing with a chilling unblinking stare",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam with hollow wooden staircase resonance, zero screech",
+            "startSec": 42.52
+          },
+          {
+            "id": "sfx_sc_b16_choice_pulse",
+            "beatId": "sc_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing stairs left vs cracked bedroom door right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark upstairs hallway",
+            "startSec": 43.92
+          },
+          {
+            "id": "sfx_sc_b16_choice_riser",
+            "beatId": "sc_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.25
+          },
+          {
+            "id": "sfx_sc_b17_countdown",
+            "beatId": "sc_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.2
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "4.0",
+      "storyId": "staircase236",
+      "hudUnitLabel": "LANDING",
+      "episodeNumber": 1,
+      "episodeTitle": "THE STAIRCASE (2:36 A.M.)",
+      "clipIndex": 3,
+      "totalClips": 5,
+      "clipTitle": "THE DOG TEST",
+      "title": "The Staircase (2:36 A.M.)",
+      "description": "Your mom calls you downstairs for groceries at 2:36 a.m. \u2014 right as her bedroom door cracks open behind you. The front door chain is still locked solid from the inside, the mom upstairs passes the dog test, and then you spot soaking muddy boots under her bathrobe and the bedroom window hanging wide open. A: Go Down the Stairs or B: Step Into Bedroom? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        12,
+        18
+      ],
+      "droneFreqHz": 38,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.5 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        2,
+        36,
+        20
+      ],
+      "hudMode": "pulse",
+      "hudStart": 130,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "kitchen_mom",
+          "name": "MOM (KITCHEN)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Warm affectionate mother calling up from a downstairs amber-lit kitchen, shifting suddenly to flat impatient control when questioned about the family dog",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.6,
+            "speed": 1.03,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d9b098",
+            "hairStyle": "wavy",
+            "hairColor": "#4a2c20",
+            "outfitType": "cardigan",
+            "outfitColor": "#b47c24",
+            "expression": "smile",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "bedroom_mom",
+          "name": "MOM (BEDROOM)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Hushed, urgent, trembling mother whispering through a cracked upstairs bedroom door at 2:36 AM, trying hard to sound calm and protective",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.06,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "sc_b08",
+          "dur": 2.7,
+          "scene": "staircase_landing_view",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You freeze on the landing. Test them both.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "You freeze on the landing... test them both!",
+          "environment": {
+            "type": "stairwell",
+            "label": "Upstairs Oak Landing \u2014 Between Stairs & Bedroom"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "stair_creak_step",
+          "sfxOffsetSec": 0.22,
+          "actionSfx": [],
+          "pulse": 130,
+          "sceneProps": {
+            "variant": "ots_railing_close"
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b08_step_creak",
+              "beatId": "sc_b08",
+              "offsetSec": 0.22,
+              "durationSec": 0.85,
+              "gain": 0.78,
+              "fallbackSfx": "stair_creak_step",
+              "motivation": "Oak landing floorboard softly groaning as you freeze in place before calling out the dog test",
+              "soundPrompt": "Dry aged wooden staircase landing plank creaking once subtly under shifted foot weight in a silent house"
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "TEST",
+              "value": "READY",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LANDING",
+            "value": "FROZEN",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b09",
+          "dur": 2.7,
+          "scene": "staircase_landing_view",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "What did we name our first dog?",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "What did we name... our first dog?",
+          "environment": {
+            "type": "stairwell",
+            "label": "Upstairs Oak Landing \u2014 Between Stairs & Bedroom"
+          },
+          "cameraMove": "look_up_reveal",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "riser",
+          "sfxOffsetSec": 0.35,
+          "actionSfx": [],
+          "pulse": 130,
+          "sceneProps": {
+            "variant": "ots_shouting_test"
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b09_silence_riser",
+              "beatId": "sc_b09",
+              "offsetSec": 0.35,
+              "durationSec": 2.1,
+              "gain": 0.64,
+              "fallbackSfx": "riser",
+              "motivation": "Tightening psychological silence pressure while Kitchen Mom stares blankly without answering",
+              "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for two seconds, no harsh siren"
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "staircase_landing_view",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "ots_shouting_test"
+              }
+            },
+            {
+              "at": 0.5,
+              "scene": "staircase_kitchen_mom",
+              "zoom": [
+                1.0,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "state": "listening_freeze"
+              }
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "TEST",
+              "value": "DOG NAME?",
+              "tone": "warn"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KITCHEN",
+            "value": "SILENT",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b10",
+          "dur": 3.1,
+          "scene": "staircase_kitchen_mom",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_kitchen_mom",
+          "cast": [],
+          "speakerCharacterId": "kitchen_mom",
+          "speakerTag": "MOM (KITCHEN)",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Stop playing games, sweetheart. Come down right now.",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.6,
+            "speed": 1.03,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Stop playing games, sweetheart... come down right now.",
+          "environment": {
+            "type": "small_room",
+            "label": "Downstairs Amber Kitchen \u2014 Base of Staircase"
+          },
+          "cameraMove": "driver_mirror_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 4,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "dread_sub_drop",
+          "sfxOffsetSec": 1.38,
+          "actionSfx": [],
+          "pulse": 130,
+          "sceneProps": {
+            "state": "snarl_dodge",
+            "captionYOffset": 54,
+            "hudMidSwitch": {
+              "at": 0.45,
+              "hudCounters": [
+                {
+                  "label": "KITCHEN",
+                  "value": "DODGED",
+                  "tone": "danger"
+                },
+                {
+                  "label": "CLUE 1",
+                  "value": "CHAIN LOCKED",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "STAIRS",
+                "value": "EVADED",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b10_dodge_drop",
+              "beatId": "sc_b10",
+              "offsetSec": 1.38,
+              "durationSec": 0.8,
+              "gain": 0.8,
+              "fallbackSfx": "dread_sub_drop",
+              "motivation": "Ominous low thud as Kitchen Mom deflects naming the family dog",
+              "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie"
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "KITCHEN",
+              "value": "WAITING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "CHAIN LOCKED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STAIRS",
+            "value": "DEFLECTING",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b11",
+          "dur": 3.0,
+          "scene": "staircase_bedroom_door",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_bedroom_door",
+          "cast": [],
+          "speakerCharacterId": "bedroom_mom",
+          "speakerTag": "MOM (BEDROOM)",
+          "rule": "",
+          "highlightColor": "#22C55E",
+          "text": "Biscuit! Hurry\u2014get in and lock the door!",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.06,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Biscuit! Hurry \u2014 get in and LOCK the door!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Master Bedroom Doorway \u2014 Cracked Threshold"
+          },
+          "cameraMove": "crouch_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "moonlit_fog"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "stair_creak_step",
+          "sfxOffsetSec": 1.88,
+          "actionSfx": [],
+          "pulse": 130,
+          "sceneProps": {
+            "state": "passed_relief",
+            "captionYOffset": 40
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b11_relief_step",
+              "beatId": "sc_b11",
+              "offsetSec": 1.88,
+              "durationSec": 0.75,
+              "gain": 0.72,
+              "fallbackSfx": "stair_creak_step",
+              "motivation": "Soft wooden floorboard step as you exhale and step toward Bedroom Mom after she says Biscuit",
+              "soundPrompt": "Soft cautious socked footstep creaking lightly on an upstairs oak hallway plank"
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "staircase_bedroom_door",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "state": "passed_relief",
+                "captionYOffset": 40
+              }
+            },
+            {
+              "at": 0.62,
+              "scene": "staircase_landing_view",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "speakerTag": "",
+              "sceneProps": {
+                "variant": "ots_step_bedroom",
+                "captionYOffset": 40
+              }
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "PASSED",
+              "tone": "ok"
+            },
+            {
+              "label": "KITCHEN",
+              "value": "DODGED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SAFE?",
+            "value": "GO INSIDE",
+            "tone": "ok"
+          },
+          "captionMode": "punch"
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_house_236am",
+            "fromBeat": "sc_b01",
+            "toBeat": "sc_b13",
+            "gain": 0.54,
+            "fadeInSec": 0.2,
+            "fadeOutSec": 0.55,
+            "loop": true,
+            "fallbackPreset": "house_night_fridge",
+            "soundPrompt": "2:36 AM quiet dark two-story suburban house interior room tone with faint low muffled kitchen refrigerator hum downstairs and soft distant midnight rain against window glass, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 37.3
+          },
+          {
+            "id": "amb_bedroom_open_wind",
+            "fromBeat": "sc_b14",
+            "toBeat": "sc_b16",
+            "leadInSec": 0.25,
+            "gain": 0.56,
+            "fadeInSec": 0.45,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Midnight storm wind rushing softly through a wide-open second-floor bedroom window flapping sheer curtains in a dark quiet house with distant outdoor rain, eerie A24 psychological suspense, no voices, no music",
+            "startSec": 37.3,
+            "endSec": 47.2
+          },
+          {
+            "id": "amb_staircase_dilemma",
+            "fromBeat": "sc_b17",
+            "toBeat": "sc_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Cool midnight wind through an open upstairs window paired with restrained deep low-end psychological dread tension, no music, no voices",
+            "startSec": 47.2,
+            "endSec": 52.7
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_sc_b01_cold_boom",
+            "beatId": "sc_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact looking down the amber-lit stairwell at 2:36 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_sc_b02_door_creak",
+            "beatId": "sc_b02",
+            "offsetSec": 0.18,
+            "durationSec": 1.35,
+            "gain": 0.84,
+            "fallbackSfx": "creak",
+            "motivation": "Heavy wooden master bedroom door hinge slowly creaking open behind you in the dark hall",
+            "soundPrompt": "Slow eerie interior wooden bedroom door hinge creaking ajar seven inches in a silent house at night, realistic close foley",
+            "startSec": 2.48
+          },
+          {
+            "id": "sfx_sc_b03_dread_pulse",
+            "beatId": "sc_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you on the landing",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight house stillness",
+            "startSec": 5.35
+          },
+          {
+            "id": "sfx_sc_b05_chain_stamp",
+            "beatId": "sc_b05",
+            "offsetSec": 1.08,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp CHAIN: LOCKED slamming in exact sync as the taut brass security chain is exposed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.88
+          },
+          {
+            "id": "sfx_sc_b05_chain_drop",
+            "beatId": "sc_b05",
+            "offsetSec": 1.12,
+            "durationSec": 1.5,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving nobody could have walked through the locked front door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet house at night",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_sc_b06_heartbeat",
+            "beatId": "sc_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as Kitchen Mom stares straight up unblinkingly",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 13.94
+          },
+          {
+            "id": "sfx_sc_b08_step_creak",
+            "beatId": "sc_b08",
+            "offsetSec": 0.22,
+            "durationSec": 0.85,
+            "gain": 0.78,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Oak landing floorboard softly groaning as you freeze in place before calling out the dog test",
+            "soundPrompt": "Dry aged wooden staircase landing plank creaking once subtly under shifted foot weight in a silent house",
+            "startSec": 19.82
+          },
+          {
+            "id": "sfx_sc_b09_silence_riser",
+            "beatId": "sc_b09",
+            "offsetSec": 0.35,
+            "durationSec": 2.1,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological silence pressure while Kitchen Mom stares blankly without answering",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for two seconds, no harsh siren",
+            "startSec": 22.65
+          },
+          {
+            "id": "sfx_sc_b10_dodge_drop",
+            "beatId": "sc_b10",
+            "offsetSec": 1.38,
+            "durationSec": 0.8,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Kitchen Mom deflects naming the family dog",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.38
+          },
+          {
+            "id": "sfx_sc_b11_relief_step",
+            "beatId": "sc_b11",
+            "offsetSec": 1.88,
+            "durationSec": 0.75,
+            "gain": 0.72,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Soft wooden floorboard step as you exhale and step toward Bedroom Mom after she says Biscuit",
+            "soundPrompt": "Soft cautious socked footstep creaking lightly on an upstairs oak hallway plank",
+            "startSec": 29.98
+          },
+          {
+            "id": "sfx_sc_b12_boots_stamp",
+            "beatId": "sc_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BOOTS: MUDDY slamming right as the dripping wet rubber boots are exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.51
+          },
+          {
+            "id": "sfx_sc_b12_boots_drip",
+            "beatId": "sc_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as muddy rainwater drips onto the pale bedroom carpet",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.56
+          },
+          {
+            "id": "sfx_sc_b13_lied_slam",
+            "beatId": "sc_b13",
+            "offsetSec": 1.26,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Bedroom Mom freezes completely when caught lying",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted parent freezes in silence",
+            "startSec": 35.56
+          },
+          {
+            "id": "sfx_sc_b14_window_wind",
+            "beatId": "sc_b14",
+            "offsetSec": 0.12,
+            "durationSec": 2.45,
+            "gain": 0.86,
+            "fallbackSfx": "curtain_wind_gust",
+            "motivation": "Cold midnight storm wind gust sweeping inward through the wide-open bedroom window and whipping curtains",
+            "soundPrompt": "Cool midnight wind gust surging inside through an open second-floor bedroom window snapping light sheer curtains in storm air",
+            "startSec": 37.42
+          },
+          {
+            "id": "sfx_sc_b15_bag_drop",
+            "beatId": "sc_b15",
+            "offsetSec": 0.35,
+            "durationSec": 0.92,
+            "gain": 0.92,
+            "fallbackSfx": "grocery_bag_drop",
+            "motivation": "Brown paper grocery bag and milk jug tipping and slamming hard onto the kitchen tile floor (p=0.10..0.30)",
+            "soundPrompt": "Heavy brown paper grocery bag rustling briefly and dropping with a dull plastic milk-jug thud onto a tiled kitchen floor",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_sc_b15_climb_step1",
+            "beatId": "sc_b15",
+            "offsetSec": 1.18,
+            "durationSec": 0.72,
+            "gain": 0.88,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "First heavy creaking wooden stair step as Kitchen Mom begins climbing toward you",
+            "soundPrompt": "Deliberate heavy wooden stair tread creaking loudly from downstairs as someone climbs upward in a dark house",
+            "startSec": 41.68
+          },
+          {
+            "id": "sfx_sc_b15_climb_step2",
+            "beatId": "sc_b15",
+            "offsetSec": 1.92,
+            "durationSec": 0.78,
+            "gain": 0.9,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Second closer creaking stair step accelerating upward into the climax",
+            "soundPrompt": "Closer urgent heavy wooden stair tread creak and muted heel thump moving up a quiet staircase",
+            "startSec": 42.42
+          },
+          {
+            "id": "sfx_sc_b15_cold_sting",
+            "beatId": "sc_b15",
+            "offsetSec": 2.02,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to Kitchen Mom climbing with a chilling unblinking stare",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam with hollow wooden staircase resonance, zero screech",
+            "startSec": 42.52
+          },
+          {
+            "id": "sfx_sc_b16_choice_pulse",
+            "beatId": "sc_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing stairs left vs cracked bedroom door right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark upstairs hallway",
+            "startSec": 43.92
+          },
+          {
+            "id": "sfx_sc_b16_choice_riser",
+            "beatId": "sc_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.25
+          },
+          {
+            "id": "sfx_sc_b17_countdown",
+            "beatId": "sc_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.2
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "4.0",
+      "storyId": "staircase236",
+      "hudUnitLabel": "LANDING",
+      "episodeNumber": 1,
+      "episodeTitle": "THE STAIRCASE (2:36 A.M.)",
+      "clipIndex": 4,
+      "totalClips": 5,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "title": "The Staircase (2:36 A.M.)",
+      "description": "Your mom calls you downstairs for groceries at 2:36 a.m. \u2014 right as her bedroom door cracks open behind you. The front door chain is still locked solid from the inside, the mom upstairs passes the dog test, and then you spot soaking muddy boots under her bathrobe and the bedroom window hanging wide open. A: Go Down the Stairs or B: Step Into Bedroom? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        16,
+        24
+      ],
+      "droneFreqHz": 34,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.5 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        2,
+        36,
+        31
+      ],
+      "hudMode": "pulse",
+      "hudStart": 138,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "kitchen_mom",
+          "name": "MOM (KITCHEN)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Warm affectionate mother calling up from a downstairs amber-lit kitchen, shifting suddenly to flat impatient control when questioned about the family dog",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.6,
+            "speed": 1.03,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d9b098",
+            "hairStyle": "wavy",
+            "hairColor": "#4a2c20",
+            "outfitType": "cardigan",
+            "outfitColor": "#b47c24",
+            "expression": "smile",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "bedroom_mom",
+          "name": "MOM (BEDROOM)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Hushed, urgent, trembling mother whispering through a cracked upstairs bedroom door at 2:36 AM, trying hard to sound calm and protective",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.06,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "sc_b12",
+          "dur": 3.2,
+          "scene": "staircase_muddy_boots",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_muddy_boots",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You step toward her\u2014and see wet muddy boots.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "You step toward her \u2014 and see WET muddy boots!",
+          "environment": {
+            "type": "corridor",
+            "label": "Bedroom Carpet Threshold \u2014 Wet Muddy Boots"
+          },
+          "cameraMove": "crouch_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "moonlit_fog"
+          },
+          "shake": 4,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "stamp_slam",
+          "sfxOffsetSec": 1.41,
+          "actionSfx": [
+            {
+              "sfx": "dread_sub_drop",
+              "offsetSec": 1.46,
+              "cueId": "sfx_sc_b12_boots_drip"
+            }
+          ],
+          "pulse": 138,
+          "sceneProps": {
+            "state": "step_and_boots_reveal",
+            "captionYOffset": 52,
+            "hudMidSwitch": {
+              "at": 0.44,
+              "hudCounters": [
+                {
+                  "label": "CLUE 2",
+                  "value": "MUDDY BOOTS",
+                  "tone": "danger"
+                },
+                {
+                  "label": "CARPET",
+                  "value": "WET TRACKS",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "THRESHOLD",
+                "value": "DRIPPING",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b12_boots_stamp",
+              "beatId": "sc_b12",
+              "offsetSec": 1.41,
+              "durationSec": 0.68,
+              "gain": 0.86,
+              "fallbackSfx": "stamp_slam",
+              "motivation": "Evidence stamp BOOTS: MUDDY slamming right as the dripping wet rubber boots are exposed",
+              "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal"
+            },
+            {
+              "id": "sfx_sc_b12_boots_drip",
+              "beatId": "sc_b12",
+              "offsetSec": 1.46,
+              "durationSec": 1.4,
+              "gain": 0.76,
+              "fallbackSfx": "dread_sub_drop",
+              "motivation": "Sub-bass dread pulse as muddy rainwater drips onto the pale bedroom carpet",
+              "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction"
+            }
+          ],
+          "overlay": [
+            {
+              "type": "evidence_stamp",
+              "text": "BOOTS: MUDDY",
+              "x": 696,
+              "y": 944,
+              "scale": 0.66,
+              "angleDeg": -3,
+              "tone": "danger",
+              "startProg": 0.44,
+              "endProg": 1.0
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "SAFE?",
+              "tone": "ok"
+            },
+            {
+              "label": "FLOOR",
+              "value": "STEPPING",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "HALLWAY",
+            "value": "RUG WET",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b13",
+          "dur": 3.0,
+          "scene": "staircase_bedroom_door",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_bedroom_door",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "She swore she never left bed.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "She swore... she never left bed.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Master Bedroom Doorway \u2014 Cracked Threshold"
+          },
+          "cameraMove": "snap_zoom_scare",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "cam4_dread_drop",
+          "sfxOffsetSec": 1.26,
+          "actionSfx": [],
+          "pulse": 138,
+          "sceneProps": {
+            "state": "caught_freeze",
+            "dangerPhase": false,
+            "hudMidSwitch": {
+              "at": 0.42,
+              "hudCounters": [
+                {
+                  "label": "BEDROOM",
+                  "value": "LIED",
+                  "tone": "danger"
+                },
+                {
+                  "label": "CLUE 2",
+                  "value": "MUDDY BOOTS",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "UPSTAIRS",
+                "value": "OUTSIDE?",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b13_lied_slam",
+              "beatId": "sc_b13",
+              "offsetSec": 1.26,
+              "durationSec": 1.6,
+              "gain": 0.9,
+              "fallbackSfx": "cam4_dread_drop",
+              "motivation": "Stomach-drop psychological slam as Bedroom Mom freezes completely when caught lying",
+              "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted parent freezes in silence"
+            }
+          ],
+          "audioMode": "hush_drop",
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "staircase_bedroom_door",
+              "zoom": [
+                1.0,
+                1.04
+              ],
+              "shake": 4,
+              "sceneProps": {
+                "state": "caught_freeze",
+                "dangerPhase": false
+              }
+            },
+            {
+              "at": 0.42,
+              "scene": "staircase_bedroom_door",
+              "zoom": [
+                1.04,
+                1.08
+              ],
+              "shake": 6,
+              "sceneProps": {
+                "state": "caught_freeze",
+                "dangerPhase": true
+              }
+            }
+          ],
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "CLAIM: BED",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "MUDDY BOOTS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "UPSTAIRS",
+            "value": "SILENT",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b14",
+          "dur": 3.2,
+          "scene": "staircase_open_window",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_open_window",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Behind her, the bedroom window hangs wide open.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Behind her... the bedroom window hangs WIDE open!",
+          "environment": {
+            "type": "small_room",
+            "label": "Master Bedroom \u2014 Open 2nd-Floor Storm Window"
+          },
+          "cameraMove": "look_up_reveal",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "curtain_wind_gust",
+          "sfxOffsetSec": 0.12,
+          "actionSfx": [],
+          "pulse": 138,
+          "sceneProps": {
+            "state": "wind_curtains_tracks",
+            "hudMidSwitch": {
+              "at": 0.45,
+              "hudCounters": [
+                {
+                  "label": "WINDOW",
+                  "value": "WIDE OPEN",
+                  "tone": "danger"
+                },
+                {
+                  "label": "TRACKS",
+                  "value": "FROM SILL",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "STORM",
+                "value": "CLIMBED IN?",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b14_window_wind",
+              "beatId": "sc_b14",
+              "offsetSec": 0.12,
+              "durationSec": 2.45,
+              "gain": 0.86,
+              "fallbackSfx": "curtain_wind_gust",
+              "motivation": "Cold midnight storm wind gust sweeping inward through the wide-open bedroom window and whipping curtains",
+              "soundPrompt": "Cool midnight wind gust surging inside through an open second-floor bedroom window snapping light sheer curtains in storm air"
+            }
+          ],
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "CHECKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "MUDDY BOOTS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BEDROOM",
+            "value": "COLD WIND",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b15",
+          "dur": 3.3,
+          "scene": "staircase_kitchen_mom",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_kitchen_mom",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Downstairs, the groceries drop. She starts climbing.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Downstairs, the groceries DROP \u2014 she starts climbing!",
+          "environment": {
+            "type": "small_room",
+            "label": "Downstairs Amber Kitchen \u2014 Base of Staircase"
+          },
+          "cameraMove": "dolly_zoom_vertigo",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "grocery_bag_drop",
+          "sfxOffsetSec": 0.35,
+          "actionSfx": [
+            {
+              "sfx": "stair_creak_step",
+              "offsetSec": 1.18,
+              "cueId": "sfx_sc_b15_climb_step1"
+            },
+            {
+              "sfx": "stair_creak_step",
+              "offsetSec": 1.92,
+              "cueId": "sfx_sc_b15_climb_step2"
+            },
+            {
+              "sfx": "sting",
+              "offsetSec": 2.02,
+              "cueId": "sfx_sc_b15_cold_sting"
+            }
+          ],
+          "pulse": 138,
+          "sceneProps": {
+            "state": "bag_drop_climb",
+            "hudMidSwitch": {
+              "at": 0.3,
+              "hudCounters": [
+                {
+                  "label": "STAIRS",
+                  "value": "CLIMBING",
+                  "tone": "danger"
+                },
+                {
+                  "label": "STATUS",
+                  "value": "BOTH LYING",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "KITCHEN",
+                "value": "BAG DROPPED",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b15_bag_drop",
+              "beatId": "sc_b15",
+              "offsetSec": 0.35,
+              "durationSec": 0.92,
+              "gain": 0.92,
+              "fallbackSfx": "grocery_bag_drop",
+              "motivation": "Brown paper grocery bag and milk jug tipping and slamming hard onto the kitchen tile floor (p=0.10..0.30)",
+              "soundPrompt": "Heavy brown paper grocery bag rustling briefly and dropping with a dull plastic milk-jug thud onto a tiled kitchen floor"
+            },
+            {
+              "id": "sfx_sc_b15_climb_step1",
+              "beatId": "sc_b15",
+              "offsetSec": 1.18,
+              "durationSec": 0.72,
+              "gain": 0.88,
+              "fallbackSfx": "stair_creak_step",
+              "motivation": "First heavy creaking wooden stair step as Kitchen Mom begins climbing toward you",
+              "soundPrompt": "Deliberate heavy wooden stair tread creaking loudly from downstairs as someone climbs upward in a dark house"
+            },
+            {
+              "id": "sfx_sc_b15_climb_step2",
+              "beatId": "sc_b15",
+              "offsetSec": 1.92,
+              "durationSec": 0.78,
+              "gain": 0.9,
+              "fallbackSfx": "stair_creak_step",
+              "motivation": "Second closer creaking stair step accelerating upward into the climax",
+              "soundPrompt": "Closer urgent heavy wooden stair tread creak and muted heel thump moving up a quiet staircase"
+            },
+            {
+              "id": "sfx_sc_b15_cold_sting",
+              "beatId": "sc_b15",
+              "offsetSec": 2.02,
+              "durationSec": 1.25,
+              "gain": 0.82,
+              "fallbackSfx": "sting",
+              "motivation": "Dark A24 horror sting synced to Kitchen Mom climbing with a chilling unblinking stare",
+              "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam with hollow wooden staircase resonance, zero screech"
+            }
+          ],
+          "audioMode": "hush_drop",
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "GROCERIES",
+              "value": "DROPPING",
+              "tone": "warn"
+            },
+            {
+              "label": "WINDOW",
+              "value": "OPEN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STAIRS",
+            "value": "FOOTSTEPS",
+            "tone": "danger"
+          },
+          "captionMode": "punch"
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_house_236am",
+            "fromBeat": "sc_b01",
+            "toBeat": "sc_b13",
+            "gain": 0.54,
+            "fadeInSec": 0.2,
+            "fadeOutSec": 0.55,
+            "loop": true,
+            "fallbackPreset": "house_night_fridge",
+            "soundPrompt": "2:36 AM quiet dark two-story suburban house interior room tone with faint low muffled kitchen refrigerator hum downstairs and soft distant midnight rain against window glass, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 37.3
+          },
+          {
+            "id": "amb_bedroom_open_wind",
+            "fromBeat": "sc_b14",
+            "toBeat": "sc_b16",
+            "leadInSec": 0.25,
+            "gain": 0.56,
+            "fadeInSec": 0.45,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Midnight storm wind rushing softly through a wide-open second-floor bedroom window flapping sheer curtains in a dark quiet house with distant outdoor rain, eerie A24 psychological suspense, no voices, no music",
+            "startSec": 37.3,
+            "endSec": 47.2
+          },
+          {
+            "id": "amb_staircase_dilemma",
+            "fromBeat": "sc_b17",
+            "toBeat": "sc_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Cool midnight wind through an open upstairs window paired with restrained deep low-end psychological dread tension, no music, no voices",
+            "startSec": 47.2,
+            "endSec": 52.7
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_sc_b01_cold_boom",
+            "beatId": "sc_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact looking down the amber-lit stairwell at 2:36 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_sc_b02_door_creak",
+            "beatId": "sc_b02",
+            "offsetSec": 0.18,
+            "durationSec": 1.35,
+            "gain": 0.84,
+            "fallbackSfx": "creak",
+            "motivation": "Heavy wooden master bedroom door hinge slowly creaking open behind you in the dark hall",
+            "soundPrompt": "Slow eerie interior wooden bedroom door hinge creaking ajar seven inches in a silent house at night, realistic close foley",
+            "startSec": 2.48
+          },
+          {
+            "id": "sfx_sc_b03_dread_pulse",
+            "beatId": "sc_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you on the landing",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight house stillness",
+            "startSec": 5.35
+          },
+          {
+            "id": "sfx_sc_b05_chain_stamp",
+            "beatId": "sc_b05",
+            "offsetSec": 1.08,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp CHAIN: LOCKED slamming in exact sync as the taut brass security chain is exposed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.88
+          },
+          {
+            "id": "sfx_sc_b05_chain_drop",
+            "beatId": "sc_b05",
+            "offsetSec": 1.12,
+            "durationSec": 1.5,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving nobody could have walked through the locked front door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet house at night",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_sc_b06_heartbeat",
+            "beatId": "sc_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as Kitchen Mom stares straight up unblinkingly",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 13.94
+          },
+          {
+            "id": "sfx_sc_b08_step_creak",
+            "beatId": "sc_b08",
+            "offsetSec": 0.22,
+            "durationSec": 0.85,
+            "gain": 0.78,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Oak landing floorboard softly groaning as you freeze in place before calling out the dog test",
+            "soundPrompt": "Dry aged wooden staircase landing plank creaking once subtly under shifted foot weight in a silent house",
+            "startSec": 19.82
+          },
+          {
+            "id": "sfx_sc_b09_silence_riser",
+            "beatId": "sc_b09",
+            "offsetSec": 0.35,
+            "durationSec": 2.1,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological silence pressure while Kitchen Mom stares blankly without answering",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for two seconds, no harsh siren",
+            "startSec": 22.65
+          },
+          {
+            "id": "sfx_sc_b10_dodge_drop",
+            "beatId": "sc_b10",
+            "offsetSec": 1.38,
+            "durationSec": 0.8,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Kitchen Mom deflects naming the family dog",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.38
+          },
+          {
+            "id": "sfx_sc_b11_relief_step",
+            "beatId": "sc_b11",
+            "offsetSec": 1.88,
+            "durationSec": 0.75,
+            "gain": 0.72,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Soft wooden floorboard step as you exhale and step toward Bedroom Mom after she says Biscuit",
+            "soundPrompt": "Soft cautious socked footstep creaking lightly on an upstairs oak hallway plank",
+            "startSec": 29.98
+          },
+          {
+            "id": "sfx_sc_b12_boots_stamp",
+            "beatId": "sc_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BOOTS: MUDDY slamming right as the dripping wet rubber boots are exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.51
+          },
+          {
+            "id": "sfx_sc_b12_boots_drip",
+            "beatId": "sc_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as muddy rainwater drips onto the pale bedroom carpet",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.56
+          },
+          {
+            "id": "sfx_sc_b13_lied_slam",
+            "beatId": "sc_b13",
+            "offsetSec": 1.26,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Bedroom Mom freezes completely when caught lying",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted parent freezes in silence",
+            "startSec": 35.56
+          },
+          {
+            "id": "sfx_sc_b14_window_wind",
+            "beatId": "sc_b14",
+            "offsetSec": 0.12,
+            "durationSec": 2.45,
+            "gain": 0.86,
+            "fallbackSfx": "curtain_wind_gust",
+            "motivation": "Cold midnight storm wind gust sweeping inward through the wide-open bedroom window and whipping curtains",
+            "soundPrompt": "Cool midnight wind gust surging inside through an open second-floor bedroom window snapping light sheer curtains in storm air",
+            "startSec": 37.42
+          },
+          {
+            "id": "sfx_sc_b15_bag_drop",
+            "beatId": "sc_b15",
+            "offsetSec": 0.35,
+            "durationSec": 0.92,
+            "gain": 0.92,
+            "fallbackSfx": "grocery_bag_drop",
+            "motivation": "Brown paper grocery bag and milk jug tipping and slamming hard onto the kitchen tile floor (p=0.10..0.30)",
+            "soundPrompt": "Heavy brown paper grocery bag rustling briefly and dropping with a dull plastic milk-jug thud onto a tiled kitchen floor",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_sc_b15_climb_step1",
+            "beatId": "sc_b15",
+            "offsetSec": 1.18,
+            "durationSec": 0.72,
+            "gain": 0.88,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "First heavy creaking wooden stair step as Kitchen Mom begins climbing toward you",
+            "soundPrompt": "Deliberate heavy wooden stair tread creaking loudly from downstairs as someone climbs upward in a dark house",
+            "startSec": 41.68
+          },
+          {
+            "id": "sfx_sc_b15_climb_step2",
+            "beatId": "sc_b15",
+            "offsetSec": 1.92,
+            "durationSec": 0.78,
+            "gain": 0.9,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Second closer creaking stair step accelerating upward into the climax",
+            "soundPrompt": "Closer urgent heavy wooden stair tread creak and muted heel thump moving up a quiet staircase",
+            "startSec": 42.42
+          },
+          {
+            "id": "sfx_sc_b15_cold_sting",
+            "beatId": "sc_b15",
+            "offsetSec": 2.02,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to Kitchen Mom climbing with a chilling unblinking stare",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam with hollow wooden staircase resonance, zero screech",
+            "startSec": 42.52
+          },
+          {
+            "id": "sfx_sc_b16_choice_pulse",
+            "beatId": "sc_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing stairs left vs cracked bedroom door right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark upstairs hallway",
+            "startSec": 43.92
+          },
+          {
+            "id": "sfx_sc_b16_choice_riser",
+            "beatId": "sc_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.25
+          },
+          {
+            "id": "sfx_sc_b17_countdown",
+            "beatId": "sc_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.2
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "4.0",
+      "storyId": "staircase236",
+      "hudUnitLabel": "LANDING",
+      "episodeNumber": 1,
+      "episodeTitle": "THE STAIRCASE (2:36 A.M.)",
+      "clipIndex": 5,
+      "totalClips": 5,
+      "clipTitle": "50/50 STAIRCASE DILEMMA",
+      "title": "The Staircase (2:36 A.M.)",
+      "description": "Your mom calls you downstairs for groceries at 2:36 a.m. \u2014 right as her bedroom door cracks open behind you. The front door chain is still locked solid from the inside, the mom upstairs passes the dog test, and then you spot soaking muddy boots under her bathrobe and the bedroom window hanging wide open. A: Go Down the Stairs or B: Step Into Bedroom? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "ceilingOffsetPx": [
+        20,
+        30
+      ],
+      "droneFreqHz": 32,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.5 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        2,
+        36,
+        44
+      ],
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "kitchen_mom",
+          "name": "MOM (KITCHEN)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Warm affectionate mother calling up from a downstairs amber-lit kitchen, shifting suddenly to flat impatient control when questioned about the family dog",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.6,
+            "speed": 1.03,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d9b098",
+            "hairStyle": "wavy",
+            "hairColor": "#4a2c20",
+            "outfitType": "cardigan",
+            "outfitColor": "#b47c24",
+            "expression": "smile",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "bedroom_mom",
+          "name": "MOM (BEDROOM)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Hushed, urgent, trembling mother whispering through a cracked upstairs bedroom door at 2:36 AM, trying hard to sound calm and protective",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.06,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "sc_b16",
+          "dur": 3.4,
+          "scene": "staircase_landing_view",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Stairs left. Bedroom right. Choose fast.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Stairs LEFT \u2014 bedroom RIGHT \u2014 choose fast!",
+          "environment": {
+            "type": "stairwell",
+            "label": "Upstairs Oak Landing \u2014 Between Stairs & Bedroom"
+          },
+          "cameraMove": "whip_pan_behind",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.12,
+          "actionSfx": [
+            {
+              "sfx": "riser",
+              "offsetSec": 0.45,
+              "cueId": "sfx_sc_b16_choice_riser"
+            }
+          ],
+          "pulse": 150,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "captionYOffset": 56
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b16_choice_pulse",
+              "beatId": "sc_b16",
+              "offsetSec": 0.12,
+              "durationSec": 2.7,
+              "gain": 0.86,
+              "fallbackSfx": "heartbeat",
+              "motivation": "Urgent racing heartbeat framing stairs left vs cracked bedroom door right",
+              "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark upstairs hallway"
+            },
+            {
+              "id": "sfx_sc_b16_choice_riser",
+              "beatId": "sc_b16",
+              "offsetSec": 0.45,
+              "durationSec": 2.9,
+              "gain": 0.72,
+              "fallbackSfx": "riser",
+              "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+              "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice"
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "staircase_landing_view",
+              "zoom": [
+                1.0,
+                1.03
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "split_standoff",
+                "splitPhase": 0,
+                "captionYOffset": 56
+              }
+            },
+            {
+              "at": 0.5,
+              "scene": "staircase_landing_view",
+              "zoom": [
+                1.03,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "split_standoff",
+                "splitPhase": 1,
+                "captionYOffset": 56
+              }
+            }
+          ],
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "OPT A",
+              "value": "STAIRS",
+              "tone": "warn"
+            },
+            {
+              "label": "OPT B",
+              "value": "BEDROOM",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DECIDE",
+            "value": "NOW",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "sc_b17",
+          "dur": 5.5,
+          "scene": "staircase_dilemma_backdrop",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.5 2D Animated Vector staircase_dilemma_backdrop",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. A or B?",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Five seconds! A... or B?!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Split Amber Stairs vs Crimson Bedroom Backdrop"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.0
+          ],
+          "sfx": "countdown_tick",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 150,
+          "sceneProps": {},
+          "foleyCues": [
+            {
+              "id": "sfx_sc_b17_countdown",
+              "beatId": "sc_b17",
+              "offsetSec": 0.0,
+              "durationSec": 5.5,
+              "gain": 0.78,
+              "fallbackSfx": "countdown_tick",
+              "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+              "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit"
+            }
+          ],
+          "overlay": [
+            {
+              "type": "dilemma_countdown",
+              "topLabel": "WHO DO YOU RISK?",
+              "seconds": 5,
+              "left": {
+                "key": "A",
+                "icon": "stairs",
+                "title": "GO DOWN THE STAIRS",
+                "riskLabel": "STAIRS CLUES:",
+                "badges": [
+                  "\u2713 HER VOICE",
+                  "\u2717 CHAIN LOCKED",
+                  "\u2717 DODGED DOG TEST"
+                ]
+              },
+              "right": {
+                "key": "B",
+                "icon": "door",
+                "title": "STEP INTO BEDROOM",
+                "riskLabel": "BEDROOM CLUES:",
+                "badges": [
+                  "\u2713 KNEW \"BISCUIT\"",
+                  "\u2717 MUDDY BOOTS",
+                  "\u2717 WINDOW OPEN"
+                ]
+              },
+              "prompt": "COMMENT A OR B",
+              "subprompt": "@BEHINDTHELATCH"
+            }
+          ],
+          "dreadHold": true,
+          "captionMode": "punch",
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_house_236am",
+            "fromBeat": "sc_b01",
+            "toBeat": "sc_b13",
+            "gain": 0.54,
+            "fadeInSec": 0.2,
+            "fadeOutSec": 0.55,
+            "loop": true,
+            "fallbackPreset": "house_night_fridge",
+            "soundPrompt": "2:36 AM quiet dark two-story suburban house interior room tone with faint low muffled kitchen refrigerator hum downstairs and soft distant midnight rain against window glass, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 37.3
+          },
+          {
+            "id": "amb_bedroom_open_wind",
+            "fromBeat": "sc_b14",
+            "toBeat": "sc_b16",
+            "leadInSec": 0.25,
+            "gain": 0.56,
+            "fadeInSec": 0.45,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Midnight storm wind rushing softly through a wide-open second-floor bedroom window flapping sheer curtains in a dark quiet house with distant outdoor rain, eerie A24 psychological suspense, no voices, no music",
+            "startSec": 37.3,
+            "endSec": 47.2
+          },
+          {
+            "id": "amb_staircase_dilemma",
+            "fromBeat": "sc_b17",
+            "toBeat": "sc_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "bedroom_wind_gust",
+            "soundPrompt": "Cool midnight wind through an open upstairs window paired with restrained deep low-end psychological dread tension, no music, no voices",
+            "startSec": 47.2,
+            "endSec": 52.7
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_sc_b01_cold_boom",
+            "beatId": "sc_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact looking down the amber-lit stairwell at 2:36 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_sc_b02_door_creak",
+            "beatId": "sc_b02",
+            "offsetSec": 0.18,
+            "durationSec": 1.35,
+            "gain": 0.84,
+            "fallbackSfx": "creak",
+            "motivation": "Heavy wooden master bedroom door hinge slowly creaking open behind you in the dark hall",
+            "soundPrompt": "Slow eerie interior wooden bedroom door hinge creaking ajar seven inches in a silent house at night, realistic close foley",
+            "startSec": 2.48
+          },
+          {
+            "id": "sfx_sc_b03_dread_pulse",
+            "beatId": "sc_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you on the landing",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight house stillness",
+            "startSec": 5.35
+          },
+          {
+            "id": "sfx_sc_b05_chain_stamp",
+            "beatId": "sc_b05",
+            "offsetSec": 1.08,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp CHAIN: LOCKED slamming in exact sync as the taut brass security chain is exposed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.88
+          },
+          {
+            "id": "sfx_sc_b05_chain_drop",
+            "beatId": "sc_b05",
+            "offsetSec": 1.12,
+            "durationSec": 1.5,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving nobody could have walked through the locked front door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet house at night",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_sc_b06_heartbeat",
+            "beatId": "sc_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as Kitchen Mom stares straight up unblinkingly",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 13.94
+          },
+          {
+            "id": "sfx_sc_b08_step_creak",
+            "beatId": "sc_b08",
+            "offsetSec": 0.22,
+            "durationSec": 0.85,
+            "gain": 0.78,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Oak landing floorboard softly groaning as you freeze in place before calling out the dog test",
+            "soundPrompt": "Dry aged wooden staircase landing plank creaking once subtly under shifted foot weight in a silent house",
+            "startSec": 19.82
+          },
+          {
+            "id": "sfx_sc_b09_silence_riser",
+            "beatId": "sc_b09",
+            "offsetSec": 0.35,
+            "durationSec": 2.1,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological silence pressure while Kitchen Mom stares blankly without answering",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for two seconds, no harsh siren",
+            "startSec": 22.65
+          },
+          {
+            "id": "sfx_sc_b10_dodge_drop",
+            "beatId": "sc_b10",
+            "offsetSec": 1.38,
+            "durationSec": 0.8,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Kitchen Mom deflects naming the family dog",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.38
+          },
+          {
+            "id": "sfx_sc_b11_relief_step",
+            "beatId": "sc_b11",
+            "offsetSec": 1.88,
+            "durationSec": 0.75,
+            "gain": 0.72,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Soft wooden floorboard step as you exhale and step toward Bedroom Mom after she says Biscuit",
+            "soundPrompt": "Soft cautious socked footstep creaking lightly on an upstairs oak hallway plank",
+            "startSec": 29.98
+          },
+          {
+            "id": "sfx_sc_b12_boots_stamp",
+            "beatId": "sc_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BOOTS: MUDDY slamming right as the dripping wet rubber boots are exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.51
+          },
+          {
+            "id": "sfx_sc_b12_boots_drip",
+            "beatId": "sc_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as muddy rainwater drips onto the pale bedroom carpet",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.56
+          },
+          {
+            "id": "sfx_sc_b13_lied_slam",
+            "beatId": "sc_b13",
+            "offsetSec": 1.26,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Bedroom Mom freezes completely when caught lying",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted parent freezes in silence",
+            "startSec": 35.56
+          },
+          {
+            "id": "sfx_sc_b14_window_wind",
+            "beatId": "sc_b14",
+            "offsetSec": 0.12,
+            "durationSec": 2.45,
+            "gain": 0.86,
+            "fallbackSfx": "curtain_wind_gust",
+            "motivation": "Cold midnight storm wind gust sweeping inward through the wide-open bedroom window and whipping curtains",
+            "soundPrompt": "Cool midnight wind gust surging inside through an open second-floor bedroom window snapping light sheer curtains in storm air",
+            "startSec": 37.42
+          },
+          {
+            "id": "sfx_sc_b15_bag_drop",
+            "beatId": "sc_b15",
+            "offsetSec": 0.35,
+            "durationSec": 0.92,
+            "gain": 0.92,
+            "fallbackSfx": "grocery_bag_drop",
+            "motivation": "Brown paper grocery bag and milk jug tipping and slamming hard onto the kitchen tile floor (p=0.10..0.30)",
+            "soundPrompt": "Heavy brown paper grocery bag rustling briefly and dropping with a dull plastic milk-jug thud onto a tiled kitchen floor",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_sc_b15_climb_step1",
+            "beatId": "sc_b15",
+            "offsetSec": 1.18,
+            "durationSec": 0.72,
+            "gain": 0.88,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "First heavy creaking wooden stair step as Kitchen Mom begins climbing toward you",
+            "soundPrompt": "Deliberate heavy wooden stair tread creaking loudly from downstairs as someone climbs upward in a dark house",
+            "startSec": 41.68
+          },
+          {
+            "id": "sfx_sc_b15_climb_step2",
+            "beatId": "sc_b15",
+            "offsetSec": 1.92,
+            "durationSec": 0.78,
+            "gain": 0.9,
+            "fallbackSfx": "stair_creak_step",
+            "motivation": "Second closer creaking stair step accelerating upward into the climax",
+            "soundPrompt": "Closer urgent heavy wooden stair tread creak and muted heel thump moving up a quiet staircase",
+            "startSec": 42.42
+          },
+          {
+            "id": "sfx_sc_b15_cold_sting",
+            "beatId": "sc_b15",
+            "offsetSec": 2.02,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to Kitchen Mom climbing with a chilling unblinking stare",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam with hollow wooden staircase resonance, zero screech",
+            "startSec": 42.52
+          },
+          {
+            "id": "sfx_sc_b16_choice_pulse",
+            "beatId": "sc_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing stairs left vs cracked bedroom door right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark upstairs hallway",
+            "startSec": 43.92
+          },
+          {
+            "id": "sfx_sc_b16_choice_riser",
+            "beatId": "sc_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.25
+          },
+          {
+            "id": "sfx_sc_b17_countdown",
+            "beatId": "sc_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.2
+          }
+        ]
+      }
+    }
+  ],
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.14,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_house_236am",
+        "fromBeat": "sc_b01",
+        "toBeat": "sc_b13",
+        "gain": 0.54,
+        "fadeInSec": 0.2,
+        "fadeOutSec": 0.55,
+        "loop": true,
+        "fallbackPreset": "house_night_fridge",
+        "soundPrompt": "2:36 AM quiet dark two-story suburban house interior room tone with faint low muffled kitchen refrigerator hum downstairs and soft distant midnight rain against window glass, restrained psychological horror stillness, no voices, no music",
+        "startSec": 0.0,
+        "endSec": 37.3
+      },
+      {
+        "id": "amb_bedroom_open_wind",
+        "fromBeat": "sc_b14",
+        "toBeat": "sc_b16",
+        "leadInSec": 0.25,
+        "gain": 0.56,
+        "fadeInSec": 0.45,
+        "fadeOutSec": 0.45,
+        "loop": true,
+        "fallbackPreset": "bedroom_wind_gust",
+        "soundPrompt": "Midnight storm wind rushing softly through a wide-open second-floor bedroom window flapping sheer curtains in a dark quiet house with distant outdoor rain, eerie A24 psychological suspense, no voices, no music",
+        "startSec": 37.3,
+        "endSec": 47.2
+      },
+      {
+        "id": "amb_staircase_dilemma",
+        "fromBeat": "sc_b17",
+        "toBeat": "sc_b17",
+        "leadInSec": 0.25,
+        "gain": 0.44,
+        "fadeInSec": 0.35,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "bedroom_wind_gust",
+        "soundPrompt": "Cool midnight wind through an open upstairs window paired with restrained deep low-end psychological dread tension, no music, no voices",
+        "startSec": 47.2,
+        "endSec": 52.7
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_sc_b01_cold_boom",
+        "beatId": "sc_b01",
+        "offsetSec": 0.0,
+        "durationSec": 0.78,
+        "gain": 0.82,
+        "fallbackSfx": "cold_open_boom",
+        "motivation": "Instant 0.0s cold-paradox hook impact looking down the amber-lit stairwell at 2:36 AM",
+        "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+        "startSec": 0.0
+      },
+      {
+        "id": "sfx_sc_b02_door_creak",
+        "beatId": "sc_b02",
+        "offsetSec": 0.18,
+        "durationSec": 1.35,
+        "gain": 0.84,
+        "fallbackSfx": "creak",
+        "motivation": "Heavy wooden master bedroom door hinge slowly creaking open behind you in the dark hall",
+        "soundPrompt": "Slow eerie interior wooden bedroom door hinge creaking ajar seven inches in a silent house at night, realistic close foley",
+        "startSec": 2.48
+      },
+      {
+        "id": "sfx_sc_b03_dread_pulse",
+        "beatId": "sc_b03",
+        "offsetSec": 0.25,
+        "durationSec": 1.25,
+        "gain": 0.68,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Subtle psychological realization pulse as both voices trap you on the landing",
+        "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight house stillness",
+        "startSec": 5.35
+      },
+      {
+        "id": "sfx_sc_b05_chain_stamp",
+        "beatId": "sc_b05",
+        "offsetSec": 1.08,
+        "durationSec": 0.65,
+        "gain": 0.84,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp CHAIN: LOCKED slamming in exact sync as the taut brass security chain is exposed",
+        "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+        "startSec": 11.88
+      },
+      {
+        "id": "sfx_sc_b05_chain_drop",
+        "beatId": "sc_b05",
+        "offsetSec": 1.12,
+        "durationSec": 1.5,
+        "gain": 0.76,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Cold low sub-bass drop proving nobody could have walked through the locked front door",
+        "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet house at night",
+        "startSec": 11.92
+      },
+      {
+        "id": "sfx_sc_b06_heartbeat",
+        "beatId": "sc_b06",
+        "offsetSec": 0.14,
+        "durationSec": 2.35,
+        "gain": 0.84,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Close muffled adrenaline heartbeat as Kitchen Mom stares straight up unblinkingly",
+        "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+        "startSec": 13.94
+      },
+      {
+        "id": "sfx_sc_b08_step_creak",
+        "beatId": "sc_b08",
+        "offsetSec": 0.22,
+        "durationSec": 0.85,
+        "gain": 0.78,
+        "fallbackSfx": "stair_creak_step",
+        "motivation": "Oak landing floorboard softly groaning as you freeze in place before calling out the dog test",
+        "soundPrompt": "Dry aged wooden staircase landing plank creaking once subtly under shifted foot weight in a silent house",
+        "startSec": 19.82
+      },
+      {
+        "id": "sfx_sc_b09_silence_riser",
+        "beatId": "sc_b09",
+        "offsetSec": 0.35,
+        "durationSec": 2.1,
+        "gain": 0.64,
+        "fallbackSfx": "riser",
+        "motivation": "Tightening psychological silence pressure while Kitchen Mom stares blankly without answering",
+        "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for two seconds, no harsh siren",
+        "startSec": 22.65
+      },
+      {
+        "id": "sfx_sc_b10_dodge_drop",
+        "beatId": "sc_b10",
+        "offsetSec": 1.38,
+        "durationSec": 0.8,
+        "gain": 0.8,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Ominous low thud as Kitchen Mom deflects naming the family dog",
+        "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+        "startSec": 26.38
+      },
+      {
+        "id": "sfx_sc_b11_relief_step",
+        "beatId": "sc_b11",
+        "offsetSec": 1.88,
+        "durationSec": 0.75,
+        "gain": 0.72,
+        "fallbackSfx": "stair_creak_step",
+        "motivation": "Soft wooden floorboard step as you exhale and step toward Bedroom Mom after she says Biscuit",
+        "soundPrompt": "Soft cautious socked footstep creaking lightly on an upstairs oak hallway plank",
+        "startSec": 29.98
+      },
+      {
+        "id": "sfx_sc_b12_boots_stamp",
+        "beatId": "sc_b12",
+        "offsetSec": 1.41,
+        "durationSec": 0.68,
+        "gain": 0.86,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp BOOTS: MUDDY slamming right as the dripping wet rubber boots are exposed",
+        "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+        "startSec": 32.51
+      },
+      {
+        "id": "sfx_sc_b12_boots_drip",
+        "beatId": "sc_b12",
+        "offsetSec": 1.46,
+        "durationSec": 1.4,
+        "gain": 0.76,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Sub-bass dread pulse as muddy rainwater drips onto the pale bedroom carpet",
+        "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+        "startSec": 32.56
+      },
+      {
+        "id": "sfx_sc_b13_lied_slam",
+        "beatId": "sc_b13",
+        "offsetSec": 1.26,
+        "durationSec": 1.6,
+        "gain": 0.9,
+        "fallbackSfx": "cam4_dread_drop",
+        "motivation": "Stomach-drop psychological slam as Bedroom Mom freezes completely when caught lying",
+        "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted parent freezes in silence",
+        "startSec": 35.56
+      },
+      {
+        "id": "sfx_sc_b14_window_wind",
+        "beatId": "sc_b14",
+        "offsetSec": 0.12,
+        "durationSec": 2.45,
+        "gain": 0.86,
+        "fallbackSfx": "curtain_wind_gust",
+        "motivation": "Cold midnight storm wind gust sweeping inward through the wide-open bedroom window and whipping curtains",
+        "soundPrompt": "Cool midnight wind gust surging inside through an open second-floor bedroom window snapping light sheer curtains in storm air",
+        "startSec": 37.42
+      },
+      {
+        "id": "sfx_sc_b15_bag_drop",
+        "beatId": "sc_b15",
+        "offsetSec": 0.35,
+        "durationSec": 0.92,
+        "gain": 0.92,
+        "fallbackSfx": "grocery_bag_drop",
+        "motivation": "Brown paper grocery bag and milk jug tipping and slamming hard onto the kitchen tile floor (p=0.10..0.30)",
+        "soundPrompt": "Heavy brown paper grocery bag rustling briefly and dropping with a dull plastic milk-jug thud onto a tiled kitchen floor",
+        "startSec": 40.85
+      },
+      {
+        "id": "sfx_sc_b15_climb_step1",
+        "beatId": "sc_b15",
+        "offsetSec": 1.18,
+        "durationSec": 0.72,
+        "gain": 0.88,
+        "fallbackSfx": "stair_creak_step",
+        "motivation": "First heavy creaking wooden stair step as Kitchen Mom begins climbing toward you",
+        "soundPrompt": "Deliberate heavy wooden stair tread creaking loudly from downstairs as someone climbs upward in a dark house",
+        "startSec": 41.68
+      },
+      {
+        "id": "sfx_sc_b15_climb_step2",
+        "beatId": "sc_b15",
+        "offsetSec": 1.92,
+        "durationSec": 0.78,
+        "gain": 0.9,
+        "fallbackSfx": "stair_creak_step",
+        "motivation": "Second closer creaking stair step accelerating upward into the climax",
+        "soundPrompt": "Closer urgent heavy wooden stair tread creak and muted heel thump moving up a quiet staircase",
+        "startSec": 42.42
+      },
+      {
+        "id": "sfx_sc_b15_cold_sting",
+        "beatId": "sc_b15",
+        "offsetSec": 2.02,
+        "durationSec": 1.25,
+        "gain": 0.82,
+        "fallbackSfx": "sting",
+        "motivation": "Dark A24 horror sting synced to Kitchen Mom climbing with a chilling unblinking stare",
+        "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam with hollow wooden staircase resonance, zero screech",
+        "startSec": 42.52
+      },
+      {
+        "id": "sfx_sc_b16_choice_pulse",
+        "beatId": "sc_b16",
+        "offsetSec": 0.12,
+        "durationSec": 2.7,
+        "gain": 0.86,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Urgent racing heartbeat framing stairs left vs cracked bedroom door right",
+        "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark upstairs hallway",
+        "startSec": 43.92
+      },
+      {
+        "id": "sfx_sc_b16_choice_riser",
+        "beatId": "sc_b16",
+        "offsetSec": 0.45,
+        "durationSec": 2.9,
+        "gain": 0.72,
+        "fallbackSfx": "riser",
+        "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+        "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+        "startSec": 44.25
+      },
+      {
+        "id": "sfx_sc_b17_countdown",
+        "beatId": "sc_b17",
+        "offsetSec": 0.0,
+        "durationSec": 5.5,
+        "gain": 0.78,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+        "startSec": 47.2
+      }
+    ]
+  },
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab"
+}

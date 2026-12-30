@@ -1,0 +1,64 @@
+{
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    },
+    {
+      "id": "kitchen_mom",
+      "name": "MOM (KITCHEN)",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Warm affectionate mother calling up from a downstairs amber-lit kitchen, shifting suddenly to flat impatient control when questioned about the family dog",
+      "elevenLabsSettings": {
+        "stability": 0.34,
+        "similarity_boost": 0.78,
+        "style": 0.6,
+        "speed": 1.03,
+        "use_speaker_boost": true
+      },
+      "appearance": {
+        "skinTone": "#d9b098",
+        "hairStyle": "wavy",
+        "hairColor": "#4a2c20",
+        "outfitType": "cardigan",
+        "outfitColor": "#b47c24",
+        "expression": "smile",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#94c0be",
+        "stalkerLook": "classic"
+      }
+    },
+    {
+      "id": "bedroom_mom",
+      "name": "MOM (BEDROOM)",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Hushed, urgent, trembling mother whispering through a cracked upstairs bedroom door at 2:36 AM, trying hard to sound calm and protective",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "speed": 1.06,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    }
+  ]
+}

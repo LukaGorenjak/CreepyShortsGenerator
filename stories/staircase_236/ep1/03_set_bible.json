@@ -1,0 +1,32 @@
+{
+  "locations": {
+    "landing": {
+      "type": "stairwell",
+      "label": "Upstairs Oak Landing \u2014 Between Stairs & Bedroom"
+    },
+    "kitchen": {
+      "type": "small_room",
+      "label": "Downstairs Amber Kitchen \u2014 Base of Staircase"
+    },
+    "bedroom_door": {
+      "type": "threshold_peephole",
+      "label": "Master Bedroom Doorway \u2014 Cracked Threshold"
+    },
+    "front_chain": {
+      "type": "threshold_peephole",
+      "label": "Front Entry Door \u2014 Locked Brass Security Chain"
+    },
+    "boots_floor": {
+      "type": "corridor",
+      "label": "Bedroom Carpet Threshold \u2014 Wet Muddy Boots"
+    },
+    "open_window": {
+      "type": "small_room",
+      "label": "Master Bedroom \u2014 Open 2nd-Floor Storm Window"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split Amber Stairs vs Crimson Bedroom Backdrop"
+    }
+  }
+}

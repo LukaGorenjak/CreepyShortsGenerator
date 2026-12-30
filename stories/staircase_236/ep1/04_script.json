@@ -1,0 +1,499 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "sc_b01",
+          "dur": 2.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Your mom calls you downstairs for groceries.",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "hudCounters": [
+            {
+              "label": "CALLER",
+              "value": "MOM",
+              "tone": "warn"
+            },
+            {
+              "label": "FLOOR",
+              "value": "KITCHEN",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "2:36 AM",
+            "value": "DOWNSTAIRS",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "sc_b02",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Right as her bedroom door cracks open behind you.",
+          "visualNote": "v8.5 2D Animated Vector staircase_bedroom_door",
+          "hudCounters": [
+            {
+              "label": "UPSTAIRS",
+              "value": "DOOR AJAR",
+              "tone": "warn"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BEDROOM",
+            "value": "BEHIND YOU",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "sc_b03",
+          "dur": 2.7,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "One house. One mom. Two voices calling you.",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LANDING",
+            "value": "TRAPPED",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: LOCKED CHAIN",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "sc_b04",
+          "dur": 3.0,
+          "speakerCharacterId": "kitchen_mom",
+          "speakerTag": "MOM (KITCHEN)",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Honey, grab the milk! I just got home.",
+          "visualNote": "v8.5 2D Animated Vector staircase_kitchen_mom",
+          "hudCounters": [
+            {
+              "label": "KITCHEN",
+              "value": "CALLING UP",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "JUST HOME",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STAIRS",
+            "value": "MOM",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "sc_b05",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "You glance at the front door. The chain's still locked.",
+          "visualNote": "v8.5 2D Animated Vector staircase_front_chain",
+          "hudCounters": [
+            {
+              "label": "FRONT DOOR",
+              "value": "CHECKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "JUST HOME",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOOR",
+            "value": "CHAIN?",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "sc_b06",
+          "dur": 2.8,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Nobody walked inside. Yet she's staring up at you.",
+          "visualNote": "v8.5 2D Animated Vector staircase_kitchen_mom",
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "CHAIN LOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "GAZE",
+              "value": "UNBLINKING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KITCHEN",
+            "value": "WATCHING",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "sc_b07",
+          "dur": 3.0,
+          "speakerCharacterId": "bedroom_mom",
+          "speakerTag": "MOM (BEDROOM)",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Don't go down! I never left bed!",
+          "visualNote": "v8.5 2D Animated Vector staircase_bedroom_door",
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "PLEADING",
+              "tone": "info"
+            },
+            {
+              "label": "CLAIM",
+              "value": "IN BED",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOOR",
+            "value": "CRACKED",
+            "tone": "info"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE DOG TEST",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "sc_b08",
+          "dur": 2.7,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You freeze on the landing. Test them both.",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "TEST",
+              "value": "READY",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LANDING",
+            "value": "FROZEN",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "sc_b09",
+          "dur": 2.7,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "What did we name our first dog?",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "hudCounters": [
+            {
+              "label": "TEST",
+              "value": "DOG NAME?",
+              "tone": "warn"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KITCHEN",
+            "value": "SILENT",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "sc_b10",
+          "dur": 3.1,
+          "speakerCharacterId": "kitchen_mom",
+          "speakerTag": "MOM (KITCHEN)",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Stop playing games, sweetheart. Come down right now.",
+          "visualNote": "v8.5 2D Animated Vector staircase_kitchen_mom",
+          "hudCounters": [
+            {
+              "label": "KITCHEN",
+              "value": "WAITING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "CHAIN LOCKED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STAIRS",
+            "value": "DEFLECTING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "sc_b11",
+          "dur": 3.0,
+          "speakerCharacterId": "bedroom_mom",
+          "speakerTag": "MOM (BEDROOM)",
+          "rule": "",
+          "highlightColor": "#22C55E",
+          "text": "Biscuit! Hurry\u2014get in and lock the door!",
+          "visualNote": "v8.5 2D Animated Vector staircase_bedroom_door",
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "PASSED",
+              "tone": "ok"
+            },
+            {
+              "label": "KITCHEN",
+              "value": "DODGED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SAFE?",
+            "value": "GO INSIDE",
+            "tone": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "sc_b12",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You step toward her\u2014and see wet muddy boots.",
+          "visualNote": "v8.5 2D Animated Vector staircase_muddy_boots",
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "SAFE?",
+              "tone": "ok"
+            },
+            {
+              "label": "FLOOR",
+              "value": "STEPPING",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "HALLWAY",
+            "value": "RUG WET",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "sc_b13",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "She swore she never left bed.",
+          "visualNote": "v8.5 2D Animated Vector staircase_bedroom_door",
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "CLAIM: BED",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "MUDDY BOOTS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "UPSTAIRS",
+            "value": "SILENT",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "sc_b14",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Behind her, the bedroom window hangs wide open.",
+          "visualNote": "v8.5 2D Animated Vector staircase_open_window",
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "CHECKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "MUDDY BOOTS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BEDROOM",
+            "value": "COLD WIND",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "sc_b15",
+          "dur": 3.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Downstairs, the groceries drop. She starts climbing.",
+          "visualNote": "v8.5 2D Animated Vector staircase_kitchen_mom",
+          "hudCounters": [
+            {
+              "label": "GROCERIES",
+              "value": "DROPPING",
+              "tone": "warn"
+            },
+            {
+              "label": "WINDOW",
+              "value": "OPEN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STAIRS",
+            "value": "FOOTSTEPS",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 STAIRCASE DILEMMA",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "sc_b16",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Stairs left. Bedroom right. Choose fast.",
+          "visualNote": "v8.5 2D Animated Vector staircase_landing_view",
+          "hudCounters": [
+            {
+              "label": "OPT A",
+              "value": "STAIRS",
+              "tone": "warn"
+            },
+            {
+              "label": "OPT B",
+              "value": "BEDROOM",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DECIDE",
+            "value": "NOW",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "sc_b17",
+          "dur": 5.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. A or B?",
+          "visualNote": "v8.5 2D Animated Vector staircase_dilemma_backdrop",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ]
+    }
+  ]
+}

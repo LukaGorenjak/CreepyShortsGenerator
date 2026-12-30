@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.14,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 41
+    },
+    "3": {
+      "droneFreqHz": 38
+    },
+    "4": {
+      "droneFreqHz": 34
+    },
+    "5": {
+      "droneFreqHz": 32
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_house_236am",
+      "fromBeat": "sc_b01",
+      "toBeat": "sc_b13",
+      "gain": 0.54,
+      "fadeInSec": 0.2,
+      "fadeOutSec": 0.55,
+      "loop": true,
+      "fallbackPreset": "house_night_fridge",
+      "soundPrompt": "2:36 AM quiet dark two-story suburban house interior room tone with faint low muffled kitchen refrigerator hum downstairs and soft distant midnight rain against window glass, restrained psychological horror stillness, no voices, no music"
+    },
+    {
+      "id": "amb_bedroom_open_wind",
+      "fromBeat": "sc_b14",
+      "toBeat": "sc_b16",
+      "leadInSec": 0.25,
+      "gain": 0.56,
+      "fadeInSec": 0.45,
+      "fadeOutSec": 0.45,
+      "loop": true,
+      "fallbackPreset": "bedroom_wind_gust",
+      "soundPrompt": "Midnight storm wind rushing softly through a wide-open second-floor bedroom window flapping sheer curtains in a dark quiet house with distant outdoor rain, eerie A24 psychological suspense, no voices, no music"
+    },
+    {
+      "id": "amb_staircase_dilemma",
+      "fromBeat": "sc_b17",
+      "toBeat": "sc_b17",
+      "leadInSec": 0.25,
+      "gain": 0.44,
+      "fadeInSec": 0.35,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "bedroom_wind_gust",
+      "soundPrompt": "Cool midnight wind through an open upstairs window paired with restrained deep low-end psychological dread tension, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "sc_b13": {
+      "audioMode": "hush_drop"
+    },
+    "sc_b15": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

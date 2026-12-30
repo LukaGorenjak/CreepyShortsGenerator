@@ -530,6 +530,29 @@
       ctx.fillRect(cx - 6, cy + 6, 12, 17);
       ctx.strokeStyle = col; ctx.lineWidth = 2.2;
       ctx.strokeRect(cx - 8, cy - 11, 16, 11);
+    } else if (icon === 'stairs') {
+      // Crisp stepped wooden staircase silhouette with angled handrail
+      ctx.globalAlpha = 0.24;
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, cy + 20);
+      ctx.lineTo(cx - 24, cy + 8);
+      ctx.lineTo(cx - 10, cy + 8);
+      ctx.lineTo(cx - 10, cy - 4);
+      ctx.lineTo(cx + 4, cy - 4);
+      ctx.lineTo(cx + 4, cy - 16);
+      ctx.lineTo(cx + 22, cy - 16);
+      ctx.lineTo(cx + 22, cy + 20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.stroke();
+      // Handrail sloping alongside steps
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, cy - 8);
+      ctx.lineTo(cx + 12, cy - 28);
+      ctx.stroke();
     }
     ctx.restore();
   }

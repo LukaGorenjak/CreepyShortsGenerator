@@ -73,11 +73,19 @@
     'curbride_windshield_macro',
     'curbride_grass_keys',
     'curbride_house_window',
-    'curbride_dilemma_backdrop'
+    'curbride_dilemma_backdrop',
+    'staircase_landing_view',
+    'staircase_bedroom_door',
+    'staircase_kitchen_mom',
+    'staircase_front_chain',
+    'staircase_muddy_boots',
+    'staircase_open_window',
+    'staircase_dilemma_backdrop'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
   const STORY_DEFAULT_RENDER_MODE = {
+    staircase236: '2d',
     curbride1248: '2d',
     shift3am: '2d',
     frontdoor142: '2d',
@@ -88,6 +96,7 @@
     nightbus: 'dither8'
   };
   const STORY_DEFAULT_STALKER_LOOK = {
+    staircase236: 'classic',
     curbride1248: 'classic',
     shift3am: 'classic',
     frontdoor142: 'classic',
@@ -99,7 +108,7 @@
   };
 
   const state = {
-    activeStoryId: 'curbride1248',
+    activeStoryId: 'staircase236',
     lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,

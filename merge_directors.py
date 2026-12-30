@@ -71,6 +71,8 @@ ALLOWED_SFX = {
     # v8.3 THE CURB RIDE (12:48 A.M.) suburban driveway & car foley
     "car_pullup_brakes", "car_idle_rumble", "car_door_open", "car_door_shove", "keys_drop_grass",
     "phone_ringback", "light_switch_snap", "phone_confirm_soft", "speakerphone_air", "window_roll_down",
+    # v8.5 THE STAIRCASE (2:36 A.M.) suburban house & stair foley
+    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}
@@ -384,7 +386,7 @@ def compile_directors(story_dir: pathlib.Path):
 
             # ANTI-REPETITION & KINETIC ACTION AUDIT (v1.7 + v1.13 dread holds + v8.0 photoreal shift_* plates)
             has_overlay = bool(ov_list)
-            is_photoreal_plate = isinstance(scene_name, str) and scene_name.startswith(("shift_", "curbride_"))
+            is_photoreal_plate = isinstance(scene_name, str) and scene_name.startswith(("shift_", "curbride_", "staircase_"))
             is_dread_hold = (
                 audio_mode in ("silence_vacuum", "hush_drop")
                 or dread_hold

@@ -1,0 +1,550 @@
+{
+  "beats": {
+    "sc_b01": {
+      "scene": "staircase_landing_view",
+      "environment": {
+        "ref": "landing"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "variant": "wide_glow"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "staircase_landing_view",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "variant": "wide_glow"
+          }
+        },
+        {
+          "at": 0.66,
+          "scene": "staircase_kitchen_mom",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "calling_glimpse"
+          }
+        }
+      ]
+    },
+    "sc_b02": {
+      "scene": "staircase_bedroom_door",
+      "environment": {
+        "ref": "bedroom_door"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "state": "crack_open"
+      }
+    },
+    "sc_b03": {
+      "scene": "staircase_landing_view",
+      "environment": {
+        "ref": "landing"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_split"
+      }
+    },
+    "sc_b04": {
+      "scene": "staircase_kitchen_mom",
+      "environment": {
+        "ref": "kitchen"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "calling_up",
+        "captionYOffset": 36
+      }
+    },
+    "sc_b05": {
+      "scene": "staircase_front_chain",
+      "environment": {
+        "ref": "front_chain"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "framing": "chain_locked_macro",
+        "captionYOffset": 68,
+        "hudMidSwitch": {
+          "at": 0.36,
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "CHAIN LOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "ENTRY",
+              "value": "IMPOSSIBLE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FRONT DOOR",
+            "value": "LOCKED",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "CHAIN: LOCKED",
+          "x": 702,
+          "y": 944,
+          "scale": 0.66,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.36,
+          "endProg": 0.65
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "staircase_front_chain",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 3,
+          "sceneProps": {
+            "framing": "chain_locked_macro",
+            "captionYOffset": 68
+          }
+        },
+        {
+          "at": 0.66,
+          "scene": "staircase_front_chain",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "framing": "groceries_beside_door",
+            "captionYOffset": 68
+          }
+        }
+      ]
+    },
+    "sc_b06": {
+      "scene": "staircase_kitchen_mom",
+      "environment": {
+        "ref": "kitchen"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "unblinking_below",
+        "captionYOffset": 44
+      },
+      "dreadHold": true
+    },
+    "sc_b07": {
+      "scene": "staircase_bedroom_door",
+      "environment": {
+        "ref": "bedroom_door"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "state": "pleading_mom",
+        "captionYOffset": 36
+      }
+    },
+    "sc_b08": {
+      "scene": "staircase_landing_view",
+      "environment": {
+        "ref": "landing"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_railing_close"
+      }
+    },
+    "sc_b09": {
+      "scene": "staircase_landing_view",
+      "environment": {
+        "ref": "landing"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_shouting_test"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "staircase_landing_view",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "ots_shouting_test"
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "staircase_kitchen_mom",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "listening_freeze"
+          }
+        }
+      ]
+    },
+    "sc_b10": {
+      "scene": "staircase_kitchen_mom",
+      "environment": {
+        "ref": "kitchen"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "snarl_dodge",
+        "captionYOffset": 54,
+        "hudMidSwitch": {
+          "at": 0.45,
+          "hudCounters": [
+            {
+              "label": "KITCHEN",
+              "value": "DODGED",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "CHAIN LOCKED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STAIRS",
+            "value": "EVADED",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "sc_b11": {
+      "scene": "staircase_bedroom_door",
+      "environment": {
+        "ref": "bedroom_door"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "passed_relief",
+        "captionYOffset": 40
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "staircase_bedroom_door",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "passed_relief",
+            "captionYOffset": 40
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "staircase_landing_view",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "speakerTag": "",
+          "sceneProps": {
+            "variant": "ots_step_bedroom",
+            "captionYOffset": 40
+          }
+        }
+      ]
+    },
+    "sc_b12": {
+      "scene": "staircase_muddy_boots",
+      "environment": {
+        "ref": "boots_floor"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "step_and_boots_reveal",
+        "captionYOffset": 52,
+        "hudMidSwitch": {
+          "at": 0.44,
+          "hudCounters": [
+            {
+              "label": "CLUE 2",
+              "value": "MUDDY BOOTS",
+              "tone": "danger"
+            },
+            {
+              "label": "CARPET",
+              "value": "WET TRACKS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "THRESHOLD",
+            "value": "DRIPPING",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "BOOTS: MUDDY",
+          "x": 696,
+          "y": 944,
+          "scale": 0.66,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.44,
+          "endProg": 1.0
+        }
+      ]
+    },
+    "sc_b13": {
+      "scene": "staircase_bedroom_door",
+      "environment": {
+        "ref": "bedroom_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "caught_freeze",
+        "dangerPhase": false,
+        "hudMidSwitch": {
+          "at": 0.42,
+          "hudCounters": [
+            {
+              "label": "BEDROOM",
+              "value": "LIED",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "MUDDY BOOTS",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "UPSTAIRS",
+            "value": "OUTSIDE?",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "staircase_bedroom_door",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "caught_freeze",
+            "dangerPhase": false
+          }
+        },
+        {
+          "at": 0.42,
+          "scene": "staircase_bedroom_door",
+          "zoom": [
+            1.04,
+            1.08
+          ],
+          "shake": 6,
+          "sceneProps": {
+            "state": "caught_freeze",
+            "dangerPhase": true
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "sc_b14": {
+      "scene": "staircase_open_window",
+      "environment": {
+        "ref": "open_window"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "state": "wind_curtains_tracks",
+        "hudMidSwitch": {
+          "at": 0.45,
+          "hudCounters": [
+            {
+              "label": "WINDOW",
+              "value": "WIDE OPEN",
+              "tone": "danger"
+            },
+            {
+              "label": "TRACKS",
+              "value": "FROM SILL",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STORM",
+            "value": "CLIMBED IN?",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "sc_b15": {
+      "scene": "staircase_kitchen_mom",
+      "environment": {
+        "ref": "kitchen"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "bag_drop_climb",
+        "hudMidSwitch": {
+          "at": 0.3,
+          "hudCounters": [
+            {
+              "label": "STAIRS",
+              "value": "CLIMBING",
+              "tone": "danger"
+            },
+            {
+              "label": "STATUS",
+              "value": "BOTH LYING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "KITCHEN",
+            "value": "BAG DROPPED",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "sc_b16": {
+      "scene": "staircase_landing_view",
+      "environment": {
+        "ref": "landing"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "variant": "split_standoff",
+        "captionYOffset": 56
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "staircase_landing_view",
+          "zoom": [
+            1.0,
+            1.03
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 0,
+            "captionYOffset": 56
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "staircase_landing_view",
+          "zoom": [
+            1.03,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 1,
+            "captionYOffset": 56
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "sc_b17": {
+      "scene": "staircase_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "WHO DO YOU RISK?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "stairs",
+            "title": "GO DOWN THE STAIRS",
+            "riskLabel": "STAIRS CLUES:",
+            "badges": [
+              "\u2713 HER VOICE",
+              "\u2717 CHAIN LOCKED",
+              "\u2717 DODGED DOG TEST"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "door",
+            "title": "STEP INTO BEDROOM",
+            "riskLabel": "BEDROOM CLUES:",
+            "badges": [
+              "\u2713 KNEW \"BISCUIT\"",
+              "\u2717 MUDDY BOOTS",
+              "\u2717 WINDOW OPEN"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  }
+}
