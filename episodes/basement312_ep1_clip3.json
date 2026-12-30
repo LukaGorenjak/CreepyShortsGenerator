@@ -1,0 +1,824 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "basement312",
+  "hudUnitLabel": "KITCHEN",
+  "episodeNumber": 1,
+  "episodeTitle": "THE BASEMENT DOOR (3:12 A.M.)",
+  "clipIndex": 3,
+  "totalClips": 5,
+  "clipTitle": "THE TOOTH TEST",
+  "title": "The Basement Door (3:12 A.M.)",
+  "description": "Your dad bangs on the locked basement door at 3:12 a.m. claiming the power died \u2014 right as a flashlight sweeps your back patio glass. The breaker box shows basement power is blazing ON, yet the dad outside passes the childhood tooth test while the driveway holds no truck at all and he slides a metal shim into your patio latch. A: Unbolt the Basement or B: Open the Patio? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    12,
+    18
+  ],
+  "droneFreqHz": 38,
+  "look": {
+    "style": "2D Animated Graphic-Novel Vector + v8.7 Audio Directors",
+    "bgHex": "#060b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.52,
+    "grainOpacity": 0.032
+  },
+  "clockStart": [
+    3,
+    12,
+    20
+  ],
+  "hudMode": "pulse",
+  "hudStart": 130,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    },
+    {
+      "id": "basement_dad",
+      "name": "DAD (BASEMENT)",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "door_muffle",
+      "elevenLabsPersona": "Weathered late-40s father pounding urgently from behind a bolted wooden cellar door, shifting flat, cold, and commanding when pressed about a childhood memory",
+      "elevenLabsSettings": {
+        "stability": 0.34,
+        "similarity_boost": 0.78,
+        "style": 0.62,
+        "speed": 1.04,
+        "use_speaker_boost": true
+      },
+      "appearance": {
+        "skinTone": "#cfa287",
+        "hairStyle": "short_grey_flecked",
+        "hairColor": "#352c27",
+        "outfitType": "flannel",
+        "outfitColor": "#7a2626",
+        "expression": "stare",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8eb4b2",
+        "stalkerLook": "classic"
+      }
+    },
+    {
+      "id": "patio_dad",
+      "name": "DAD (PATIO)",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "clean",
+      "elevenLabsPersona": "Breathless, rain-soaked late-40s father shining a flashlight through a back sliding glass patio door at 3:12 AM, urgently pleading to be let inside",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "speed": 1.06,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "bd_b08",
+      "dur": 2.5,
+      "scene": "basement_kitchen_ots",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.7 2D Animated Vector basement_kitchen_ots",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Your hand freezes on the latch. Test them.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Your hand freezes on the latch... test them!",
+      "environment": {
+        "type": "corridor",
+        "label": "Dark Storm-Lit Kitchen \u2014 Between Cellar Door & Patio Glass"
+      },
+      "cameraMove": "slow_creep_push",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "none",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 130,
+      "sceneProps": {
+        "variant": "ots_hand_on_latch"
+      },
+      "hudCounters": [
+        {
+          "label": "SUSPECTS",
+          "value": "2",
+          "tone": "danger"
+        },
+        {
+          "label": "TEST",
+          "value": "READY",
+          "tone": "warn"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "KITCHEN",
+        "value": "FROZEN",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "bd_b09",
+      "dur": 2.6,
+      "scene": "basement_kitchen_ots",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.7 2D Animated Vector basement_kitchen_ots",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "Where did I chip my front tooth?",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Where did I chip... my front tooth?",
+      "environment": {
+        "type": "corridor",
+        "label": "Dark Storm-Lit Kitchen \u2014 Between Cellar Door & Patio Glass"
+      },
+      "cameraMove": "look_up_reveal",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "sodium_hall"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "dread_sub_drop",
+      "sfxOffsetSec": 0.14,
+      "actionSfx": [
+        {
+          "sfx": "riser",
+          "offsetSec": 0.35,
+          "cueId": "sfx_bd_b09_silence_riser"
+        }
+      ],
+      "pulse": 130,
+      "sceneProps": {
+        "variant": "ots_shout_test"
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_bd_b09_shout_echo",
+          "beatId": "bd_b09",
+          "offsetSec": 0.14,
+          "durationSec": 0.9,
+          "gain": 0.72,
+          "fallbackSfx": "dread_sub_drop",
+          "motivation": "Low kitchen resonance thud anchoring visual shout waves",
+          "soundPrompt": "Subtle hollow kitchen acoustic thud synced to a tense shouted question"
+        },
+        {
+          "id": "sfx_bd_b09_silence_riser",
+          "beatId": "bd_b09",
+          "offsetSec": 0.35,
+          "durationSec": 1.95,
+          "gain": 0.64,
+          "fallbackSfx": "riser",
+          "motivation": "Tightening psychological silence while Basement Dad goes quiet",
+          "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "basement_kitchen_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "ots_shout_test"
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "basement_keyhole_face",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "listening_freeze"
+          }
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "TEST",
+          "value": "TOOTH?",
+          "tone": "warn"
+        },
+        {
+          "label": "SUSPECTS",
+          "value": "2",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "CELLAR",
+        "value": "SILENT",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "bd_b10",
+      "dur": 3.0,
+      "scene": "basement_cellar_door",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.7 2D Animated Vector basement_cellar_door",
+      "cast": [],
+      "speakerCharacterId": "basement_dad",
+      "speakerTag": "DAD (BASEMENT)",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Quit stalling! Unbolt this door right now!",
+      "elevenLabsSettings": {
+        "stability": 0.34,
+        "similarity_boost": 0.78,
+        "style": 0.62,
+        "speed": 1.04,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Quit stalling! Unbolt this door RIGHT now!",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "Bolted Wooden Basement Door \u2014 Heavy Brass Slide-Bolt"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "emergency_red"
+      },
+      "shake": 5,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "cellar_door_pound",
+      "sfxOffsetSec": 0.16,
+      "actionSfx": [
+        {
+          "sfx": "dread_sub_drop",
+          "offsetSec": 1.38,
+          "cueId": "sfx_bd_b10_dodge_drop"
+        }
+      ],
+      "pulse": 130,
+      "sceneProps": {
+        "state": "slam_rattle",
+        "captionYOffset": 52,
+        "hudMidSwitch": {
+          "at": 0.45,
+          "hudCounters": [
+            {
+              "label": "BASEMENT",
+              "value": "DODGED",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "POWER ON",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CELLAR",
+            "value": "EVADED",
+            "tone": "danger"
+          }
+        }
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_bd_b10_pound",
+          "beatId": "bd_b10",
+          "offsetSec": 0.16,
+          "durationSec": 1.15,
+          "gain": 0.9,
+          "fallbackSfx": "cellar_door_pound",
+          "motivation": "Violent fist pounding shaking the wooden cellar door and slide-bolt",
+          "soundPrompt": "Heavy aggressive fists slamming a bolted wooden basement door rattling metal hardware"
+        },
+        {
+          "id": "sfx_bd_b10_dodge_drop",
+          "beatId": "bd_b10",
+          "offsetSec": 1.38,
+          "durationSec": 0.85,
+          "gain": 0.8,
+          "fallbackSfx": "dread_sub_drop",
+          "motivation": "Ominous low thud marking Basement Dad dodging the tooth test",
+          "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie"
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "BASEMENT",
+          "value": "SHAKING",
+          "tone": "warn"
+        },
+        {
+          "label": "CLUE 1",
+          "value": "POWER ON",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "CELLAR",
+        "value": "DEFLECTING",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "bd_b11",
+      "dur": 3.0,
+      "scene": "basement_patio_glass",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.7 2D Animated Vector basement_patio_glass",
+      "cast": [],
+      "speakerCharacterId": "patio_dad",
+      "speakerTag": "DAD (PATIO)",
+      "rule": "",
+      "highlightColor": "#22C55E",
+      "text": "Lake dock! Fourth of July! Let me in!",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.78,
+        "style": 0.68,
+        "speed": 1.06,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Lake dock! Fourth of July! Let me in!",
+      "environment": {
+        "type": "threshold_peephole",
+        "label": "Aluminum Sliding Glass Patio Door \u2014 Rain-Streaked Porch"
+      },
+      "cameraMove": "crouch_peek",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "none",
+      "sfxOffsetSec": 0.0,
+      "actionSfx": [],
+      "pulse": 130,
+      "sceneProps": {
+        "state": "passed_relief",
+        "captionYOffset": 40
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "basement_patio_glass",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "passed_relief",
+            "captionYOffset": 40
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "basement_kitchen_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "speakerTag": "DAD (PATIO)",
+          "sceneProps": {
+            "variant": "ots_step_patio",
+            "captionYOffset": 40
+          }
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "PATIO",
+          "value": "PASSED",
+          "tone": "ok"
+        },
+        {
+          "label": "BASEMENT",
+          "value": "DODGED",
+          "tone": "danger"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "TEST",
+        "value": "PASSED",
+        "tone": "ok"
+      },
+      "captionMode": "punch"
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.14,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_kitchen_storm",
+        "fromBeat": "bd_b01",
+        "toBeat": "bd_b11",
+        "gain": 0.54,
+        "fadeInSec": 0.2,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "kitchen_storm_hum",
+        "soundPrompt": "3:12 AM dark quiet suburban kitchen with soft warm refrigerator hum and gentle distant storm rain pattering behind a glass patio door, restrained psychological thriller tension, no voices, no music",
+        "startSec": 0.0,
+        "endSec": 30.6
+      },
+      {
+        "id": "amb_cellar_dread",
+        "fromBeat": "bd_b12",
+        "toBeat": "bd_b16",
+        "leadInSec": 0.2,
+        "gain": 0.56,
+        "fadeInSec": 0.35,
+        "fadeOutSec": 0.4,
+        "loop": true,
+        "fallbackPreset": "cellar_dread_rain",
+        "soundPrompt": "Quiet midnight kitchen air pressure and muffled heavy outdoor rain on sliding glass paired with low eerie wooden cellar resonance, no voices, no music",
+        "startSec": 30.6,
+        "endSec": 46.7
+      },
+      {
+        "id": "amb_basement_dilemma",
+        "fromBeat": "bd_b17",
+        "toBeat": "bd_b17",
+        "leadInSec": 0.2,
+        "gain": 0.44,
+        "fadeInSec": 0.35,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "cellar_dread_rain",
+        "soundPrompt": "Distant muffled rain on glass paired with restrained low psychological dread tension, no music, no voices",
+        "startSec": 46.7,
+        "endSec": 52.2
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_bd_b01_cold_boom",
+        "beatId": "bd_b01",
+        "offsetSec": 0.0,
+        "durationSec": 0.78,
+        "gain": 0.82,
+        "fallbackSfx": "cold_open_boom",
+        "motivation": "Instant 0.0s cold-paradox bass hit as the basement door shakes",
+        "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit, crisp dark sub drop, zero screech",
+        "startSec": 0.0
+      },
+      {
+        "id": "sfx_bd_b01_pound",
+        "beatId": "bd_b01",
+        "offsetSec": 0.24,
+        "durationSec": 1.05,
+        "gain": 0.86,
+        "fallbackSfx": "cellar_door_pound",
+        "motivation": "Heavy muffled fist pounding on a bolted hollow wooden cellar door",
+        "soundPrompt": "Three urgent heavy muffled fist pounds against a locked wooden basement door at night",
+        "startSec": 0.24
+      },
+      {
+        "id": "sfx_bd_b02_beam_drop",
+        "beatId": "bd_b02",
+        "offsetSec": 0.9,
+        "durationSec": 1.15,
+        "gain": 0.72,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Cold pulse right as the blinding flashlight beam sweeps the back patio glass",
+        "soundPrompt": "Subtle cold psychological thriller sub-bass drop in a quiet kitchen",
+        "startSec": 3.2
+      },
+      {
+        "id": "sfx_bd_b03_voices_pulse",
+        "beatId": "bd_b03",
+        "offsetSec": 0.25,
+        "durationSec": 1.25,
+        "gain": 0.68,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Realization pulse framing both voices begging inside",
+        "soundPrompt": "Subtle dark thriller sub-bass swell between distant storm rain",
+        "startSec": 5.35
+      },
+      {
+        "id": "sfx_bd_b05_breaker_clack",
+        "beatId": "bd_b05",
+        "offsetSec": 0.14,
+        "durationSec": 0.72,
+        "gain": 0.84,
+        "fallbackSfx": "breaker_panel_clack",
+        "motivation": "Sheet-metal electrical breaker cabinet swinging open with crisp magnetic latch snap",
+        "soundPrompt": "Crisp metal electrical breaker panel door unlatching and swinging open against a kitchen wall",
+        "startSec": 10.74
+      },
+      {
+        "id": "sfx_bd_b05_stamp",
+        "beatId": "bd_b05",
+        "offsetSec": 1.12,
+        "durationSec": 0.65,
+        "gain": 0.86,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp POWER: ON slamming on the glowing green basement circuit breaker",
+        "soundPrompt": "Crisp heavy forensic evidence stamp slam impact, punchy low thud with dry mechanical snap",
+        "startSec": 11.72
+      },
+      {
+        "id": "sfx_bd_b05_drop",
+        "beatId": "bd_b05",
+        "offsetSec": 1.18,
+        "durationSec": 1.45,
+        "gain": 0.76,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Low sub-bass drop confirming basement power was never out",
+        "soundPrompt": "Restrained chilling psychological horror low sub-bass drop",
+        "startSec": 11.78
+      },
+      {
+        "id": "sfx_bd_b06_heartbeat",
+        "beatId": "bd_b06",
+        "offsetSec": 0.14,
+        "durationSec": 2.35,
+        "gain": 0.84,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Close muffled adrenaline heartbeat as Dad stares up from the blazing lit cellar",
+        "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark kitchen",
+        "startSec": 13.84
+      },
+      {
+        "id": "sfx_bd_b09_shout_echo",
+        "beatId": "bd_b09",
+        "offsetSec": 0.14,
+        "durationSec": 0.9,
+        "gain": 0.72,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Low kitchen resonance thud anchoring visual shout waves",
+        "soundPrompt": "Subtle hollow kitchen acoustic thud synced to a tense shouted question",
+        "startSec": 22.14
+      },
+      {
+        "id": "sfx_bd_b09_silence_riser",
+        "beatId": "bd_b09",
+        "offsetSec": 0.35,
+        "durationSec": 1.95,
+        "gain": 0.64,
+        "fallbackSfx": "riser",
+        "motivation": "Tightening psychological silence while Basement Dad goes quiet",
+        "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell",
+        "startSec": 22.35
+      },
+      {
+        "id": "sfx_bd_b10_pound",
+        "beatId": "bd_b10",
+        "offsetSec": 0.16,
+        "durationSec": 1.15,
+        "gain": 0.9,
+        "fallbackSfx": "cellar_door_pound",
+        "motivation": "Violent fist pounding shaking the wooden cellar door and slide-bolt",
+        "soundPrompt": "Heavy aggressive fists slamming a bolted wooden basement door rattling metal hardware",
+        "startSec": 24.76
+      },
+      {
+        "id": "sfx_bd_b10_dodge_drop",
+        "beatId": "bd_b10",
+        "offsetSec": 1.38,
+        "durationSec": 0.85,
+        "gain": 0.8,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Ominous low thud marking Basement Dad dodging the tooth test",
+        "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+        "startSec": 25.98
+      },
+      {
+        "id": "sfx_bd_b12_stamp",
+        "beatId": "bd_b12",
+        "offsetSec": 1.41,
+        "durationSec": 0.68,
+        "gain": 0.86,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp NO TRUCK slamming over the empty rain-swept driveway",
+        "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with an empty driveway reveal",
+        "startSec": 32.01
+      },
+      {
+        "id": "sfx_bd_b12_drop",
+        "beatId": "bd_b12",
+        "offsetSec": 1.46,
+        "durationSec": 1.4,
+        "gain": 0.76,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Cold sub-bass pulse proving no truck ever pulled into the driveway",
+        "soundPrompt": "Cold restrained psychological horror low sub drop",
+        "startSec": 32.06
+      },
+      {
+        "id": "sfx_bd_b13_lied_slam",
+        "beatId": "bd_b13",
+        "offsetSec": 1.26,
+        "durationSec": 1.6,
+        "gain": 0.9,
+        "fallbackSfx": "cam4_dread_drop",
+        "motivation": "Stomach-drop psychological slam as Patio Dad freezes completely unblinking",
+        "soundPrompt": "Bone-chilling low sub-bass stomach-drop reveal sting",
+        "startSec": 35.06
+      },
+      {
+        "id": "sfx_bd_b14_shim_pry",
+        "beatId": "bd_b14",
+        "offsetSec": 1.15,
+        "durationSec": 0.95,
+        "gain": 0.92,
+        "fallbackSfx": "patio_latch_pry",
+        "motivation": "Thin silver shim scraping aluminum track and popping the patio latch open",
+        "soundPrompt": "Sharp thin steel shim scraping an aluminum sliding door frame and snapping a hook latch unlocked",
+        "startSec": 37.95
+      },
+      {
+        "id": "sfx_bd_b15_bolt_scrape",
+        "beatId": "bd_b15",
+        "offsetSec": 0.7,
+        "durationSec": 0.85,
+        "gain": 0.92,
+        "fallbackSfx": "bolt_latch",
+        "motivation": "Heavy brass basement slide-bolt scraping backward all by itself",
+        "soundPrompt": "Heavy metal sliding barrel bolt scraping slowly unlocked on a thick wooden basement door",
+        "startSec": 40.6
+      },
+      {
+        "id": "sfx_bd_b15_creak",
+        "beatId": "bd_b15",
+        "offsetSec": 1.42,
+        "durationSec": 1.35,
+        "gain": 0.88,
+        "fallbackSfx": "creak",
+        "motivation": "Wooden cellar door slowly creaking ajar into warm golden light",
+        "soundPrompt": "Slow eerie aged wooden basement door hinge creaking open into a quiet dark kitchen",
+        "startSec": 41.32
+      },
+      {
+        "id": "sfx_bd_b15_cold_sting",
+        "beatId": "bd_b15",
+        "offsetSec": 2.08,
+        "durationSec": 1.25,
+        "gain": 0.82,
+        "fallbackSfx": "sting",
+        "motivation": "Dark horror sting synced to Basement Dad standing inside the open golden doorway",
+        "soundPrompt": "Restrained dark low sub-bass horror reveal slam, zero screech",
+        "startSec": 41.98
+      },
+      {
+        "id": "sfx_bd_b16_choice_pulse",
+        "beatId": "bd_b16",
+        "offsetSec": 0.12,
+        "durationSec": 2.7,
+        "gain": 0.86,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Urgent racing heartbeat framing basement door left vs glass patio right",
+        "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark kitchen",
+        "startSec": 43.42
+      },
+      {
+        "id": "sfx_bd_b16_choice_riser",
+        "beatId": "bd_b16",
+        "offsetSec": 0.45,
+        "durationSec": 2.9,
+        "gain": 0.72,
+        "fallbackSfx": "riser",
+        "motivation": "Dark tension riser carrying cleanly from split standoff into 5-second countdown",
+        "soundPrompt": "Escalating dark low-end psychological thriller tension riser",
+        "startSec": 43.75
+      },
+      {
+        "id": "sfx_bd_b17_countdown",
+        "beatId": "bd_b17",
+        "offsetSec": 0.0,
+        "durationSec": 5.5,
+        "gain": 0.78,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart landing on a dark bass hit",
+        "startSec": 46.7
+      }
+    ]
+  }
+}

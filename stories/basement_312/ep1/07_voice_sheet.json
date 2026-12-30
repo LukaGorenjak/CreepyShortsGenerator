@@ -1,0 +1,73 @@
+{
+  "characterOverrides": {},
+  "beatDirection": {
+    "bd_b01": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Your dad bangs... on the locked basement door!"
+    },
+    "bd_b02": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Right as a flashlight hits... your back patio!"
+    },
+    "bd_b03": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "One house. One dad. BOTH begging inside!"
+    },
+    "bd_b04": {
+      "deliveryNote": "Weathered father pounding urgently from behind a locked basement door \u2014 shifts cold and demanding when deflecting",
+      "elevenLabsPromptText": "Let me out! The power's dead down here!"
+    },
+    "bd_b05": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You check the breaker box... basement power's ON!"
+    },
+    "bd_b06": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "The bulb's blazing bright \u2014 why claim it's dark?"
+    },
+    "bd_b07": {
+      "deliveryNote": "Breathless, storm-soaked father urgently pleading through a glass patio door",
+      "elevenLabsPromptText": "DON'T unbolt it! I just parked the truck!"
+    },
+    "bd_b08": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Your hand freezes on the latch... test them!"
+    },
+    "bd_b09": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Where did I chip... my front tooth?"
+    },
+    "bd_b10": {
+      "deliveryNote": "Weathered father pounding urgently from behind a locked basement door \u2014 shifts cold and demanding when deflecting",
+      "elevenLabsPromptText": "Quit stalling! Unbolt this door RIGHT now!"
+    },
+    "bd_b11": {
+      "deliveryNote": "Breathless, storm-soaked father urgently pleading through a glass patio door",
+      "elevenLabsPromptText": "Lake dock! Fourth of July! Let me in!"
+    },
+    "bd_b12": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You reach the glass \u2014 and check the driveway!"
+    },
+    "bd_b13": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "NO truck. NO headlights. Yet he stares straight through."
+    },
+    "bd_b14": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Outside the glass \u2014 he pops the patio latch!"
+    },
+    "bd_b15": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Behind you... the cellar bolt scrapes OPEN alone!"
+    },
+    "bd_b16": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Basement LEFT \u2014 patio RIGHT \u2014 pick your dad!"
+    },
+    "bd_b17": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Five seconds! A... or B?!"
+    }
+  }
+}

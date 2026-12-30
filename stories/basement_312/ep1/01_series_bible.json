@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "basement312",
+  "storyLabel": "THE BASEMENT DOOR (3:12 A.M.)",
+  "storySubtitle": "v8.7 2D Animated Graphic-Novel Vector + Audio Directors",
+  "hudUnitLabel": "KITCHEN",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "THE BASEMENT DOOR (3:12 A.M.)",
+  "title": "The Basement Door (3:12 A.M.)",
+  "description": "Your dad bangs on the locked basement door at 3:12 a.m. claiming the power died \u2014 right as a flashlight sweeps your back patio glass. The breaker box shows basement power is blazing ON, yet the dad outside passes the childhood tooth test while the driveway holds no truck at all and he slides a metal shim into your patio latch. A: Unbolt the Basement or B: Open the Patio? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "clockStart": [
+    3,
+    12,
+    0
+  ],
+  "look": {
+    "style": "2D Animated Graphic-Novel Vector + v8.7 Audio Directors",
+    "bgHex": "#060b14",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.52,
+    "grainOpacity": 0.032
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: POWER IS ON",
+      "hudMode": "pulse",
+      "hudStart": 124,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE TOOTH TEST",
+      "hudMode": "pulse",
+      "hudStart": 130,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "hudMode": "pulse",
+      "hudStart": 138,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 BASEMENT DILEMMA",
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

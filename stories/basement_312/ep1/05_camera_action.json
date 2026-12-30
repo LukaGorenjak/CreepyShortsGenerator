@@ -1,0 +1,570 @@
+{
+  "beats": {
+    "bd_b01": {
+      "scene": "basement_cellar_door",
+      "environment": {
+        "ref": "cellar_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "pounding_wide"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "basement_cellar_door",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "pounding_wide"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "basement_keyhole_face",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "crack_glimpse"
+          }
+        }
+      ]
+    },
+    "bd_b02": {
+      "scene": "basement_patio_glass",
+      "environment": {
+        "ref": "patio_glass"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "state": "flashlight_sweep",
+        "hudMidSwitch": {
+          "at": 0.36,
+          "hudCounters": [
+            {
+              "label": "PATIO",
+              "value": "BEAM ON GLASS",
+              "tone": "danger"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PATIO",
+            "value": "ARRIVED",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "bd_b03": {
+      "scene": "basement_kitchen_ots",
+      "environment": {
+        "ref": "kitchen"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_split"
+      }
+    },
+    "bd_b04": {
+      "scene": "basement_keyhole_face",
+      "environment": {
+        "ref": "keyhole"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "pleading_dark",
+        "captionYOffset": 36
+      }
+    },
+    "bd_b05": {
+      "scene": "basement_breaker_macro",
+      "environment": {
+        "ref": "breaker_box"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "panel_green_on",
+        "captionYOffset": 68,
+        "hudMidSwitch": {
+          "at": 0.36,
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "POWER ON",
+              "tone": "danger"
+            },
+            {
+              "label": "BREAKER",
+              "value": "GREEN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PANEL",
+            "value": "ACTIVE",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "POWER: ON",
+          "x": 704,
+          "y": 944,
+          "scale": 0.66,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.36,
+          "endProg": 0.65
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "basement_breaker_macro",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 3,
+          "sceneProps": {
+            "state": "panel_green_on",
+            "captionYOffset": 68
+          }
+        },
+        {
+          "at": 0.66,
+          "scene": "basement_cellar_door",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "bright_seam_macro",
+            "captionYOffset": 68
+          }
+        }
+      ]
+    },
+    "bd_b06": {
+      "scene": "basement_keyhole_face",
+      "environment": {
+        "ref": "keyhole"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "unblinking_glare",
+        "captionYOffset": 44
+      },
+      "dreadHold": true
+    },
+    "bd_b07": {
+      "scene": "basement_patio_glass",
+      "environment": {
+        "ref": "patio_glass"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "state": "pleading_porch",
+        "captionYOffset": 36
+      }
+    },
+    "bd_b08": {
+      "scene": "basement_kitchen_ots",
+      "environment": {
+        "ref": "kitchen"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_hand_on_latch"
+      }
+    },
+    "bd_b09": {
+      "scene": "basement_kitchen_ots",
+      "environment": {
+        "ref": "kitchen"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_shout_test"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "basement_kitchen_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "ots_shout_test"
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "basement_keyhole_face",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "listening_freeze"
+          }
+        }
+      ]
+    },
+    "bd_b10": {
+      "scene": "basement_cellar_door",
+      "environment": {
+        "ref": "cellar_door"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "slam_rattle",
+        "captionYOffset": 52,
+        "hudMidSwitch": {
+          "at": 0.45,
+          "hudCounters": [
+            {
+              "label": "BASEMENT",
+              "value": "DODGED",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "POWER ON",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CELLAR",
+            "value": "EVADED",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "bd_b11": {
+      "scene": "basement_patio_glass",
+      "environment": {
+        "ref": "patio_glass"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "passed_relief",
+        "captionYOffset": 40
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "basement_patio_glass",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "passed_relief",
+            "captionYOffset": 40
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "basement_kitchen_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "speakerTag": "DAD (PATIO)",
+          "sceneProps": {
+            "variant": "ots_step_patio",
+            "captionYOffset": 40
+          }
+        }
+      ]
+    },
+    "bd_b12": {
+      "scene": "basement_driveway_macro",
+      "environment": {
+        "ref": "driveway"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "empty_drive_reveal",
+        "captionYOffset": 54,
+        "hudMidSwitch": {
+          "at": 0.44,
+          "hudCounters": [
+            {
+              "label": "CLUE 2",
+              "value": "NO TRUCK",
+              "tone": "danger"
+            },
+            {
+              "label": "DRIVEWAY",
+              "value": "EMPTY",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DRIVEWAY",
+            "value": "ZERO LIGHTS",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "NO TRUCK",
+          "x": 704,
+          "y": 944,
+          "scale": 0.66,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.44,
+          "endProg": 1.0
+        }
+      ]
+    },
+    "bd_b13": {
+      "scene": "basement_patio_glass",
+      "environment": {
+        "ref": "patio_glass"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "caught_cold",
+        "dangerPhase": false,
+        "hudMidSwitch": {
+          "at": 0.42,
+          "hudCounters": [
+            {
+              "label": "PATIO",
+              "value": "LIED",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "NO TRUCK",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "OUTSIDE",
+            "value": "STAGED?",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "basement_patio_glass",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "caught_cold",
+            "dangerPhase": false
+          }
+        },
+        {
+          "at": 0.42,
+          "scene": "basement_patio_glass",
+          "zoom": [
+            1.04,
+            1.08
+          ],
+          "shake": 6,
+          "sceneProps": {
+            "state": "caught_cold",
+            "dangerPhase": true
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "bd_b14": {
+      "scene": "basement_patio_latch_macro",
+      "environment": {
+        "ref": "patio_latch"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "state": "shim_pry_open",
+        "hudMidSwitch": {
+          "at": 0.46,
+          "hudCounters": [
+            {
+              "label": "PATIO",
+              "value": "UNLOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "SHIM",
+              "value": "INSIDE",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "LATCH",
+            "value": "PRIED OPEN",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "bd_b15": {
+      "scene": "basement_cellar_door",
+      "environment": {
+        "ref": "cellar_door"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "bolt_sliding_open",
+        "hudMidSwitch": {
+          "at": 0.3,
+          "hudCounters": [
+            {
+              "label": "CELLAR",
+              "value": "OPENING",
+              "tone": "danger"
+            },
+            {
+              "label": "STATUS",
+              "value": "BOTH LYING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BASEMENT",
+            "value": "UNBOLTED",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "bd_b16": {
+      "scene": "basement_kitchen_ots",
+      "environment": {
+        "ref": "kitchen"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "variant": "split_standoff",
+        "captionYOffset": 56
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "basement_kitchen_ots",
+          "zoom": [
+            1.0,
+            1.03
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 0,
+            "captionYOffset": 56
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "basement_kitchen_ots",
+          "zoom": [
+            1.03,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 1,
+            "captionYOffset": 56
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "bd_b17": {
+      "scene": "basement_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "WHO DO YOU LET IN?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "bulb",
+            "title": "UNBOLT THE BASEMENT",
+            "riskLabel": "BASEMENT CLUES:",
+            "badges": [
+              "\u2713 ALREADY INSIDE",
+              "\u2717 POWER WAS ON",
+              "\u2717 DODGED TOOTH TEST"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "door",
+            "title": "OPEN THE PATIO",
+            "riskLabel": "PATIO CLUES:",
+            "badges": [
+              "\u2713 KNEW \"LAKE DOCK\"",
+              "\u2717 NO TRUCK OUTSIDE",
+              "\u2717 PRIED THE LATCH"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  }
+}

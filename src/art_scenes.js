@@ -2647,7 +2647,8 @@
     const handledCurbRide = !handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !!(global.HorrorCurbRideScenes && global.HorrorCurbRideScenes.drawCurbRideScene(ctx, scene, beat, clip, beatProgress, globalTime));
     const handledStaircase = !handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !!(global.HorrorStaircaseScenes && global.HorrorStaircaseScenes.drawStaircaseScene(ctx, scene, beat, clip, beatProgress, globalTime));
     const handledBathroom = !handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !!(global.HorrorBathroomScenes && global.HorrorBathroomScenes.drawBathroomScene(ctx, scene, beat, clip, beatProgress, globalTime));
-    if (!handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !handledBathroom) {
+    const handledBasement = !handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !handledBathroom && !!(global.HorrorBasementScenes && global.HorrorBasementScenes.drawBasementScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    if (!handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !handledBathroom && !handledBasement) {
       switch (scene) {
         case 'building_grid_counter':
           drawBuildingGridCounter(ctx, beat, clip, beatProgress, globalTime);

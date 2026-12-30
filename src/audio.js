@@ -3235,6 +3235,94 @@
         hp.start(ht); hp.stop(ht + 0.11);
         break;
       }
+
+      case 'cellar_door_pound': {
+        // Three heavy muffled fist pounds slamming a bolted hollow wooden cellar door (1.10s)
+        const dur = Math.max(0.5, Number(beatDur) || 1.10);
+        const hits = [0.0, Math.min(0.32, dur * 0.29), Math.min(0.66, dur * 0.60)];
+        hits.forEach((off, idx) => {
+          const ht = t + off;
+          const th = ctx.createOscillator();
+          const tg = ctx.createGain();
+          th.type = 'sine';
+          th.frequency.setValueAtTime(102 + idx * 6, ht);
+          th.frequency.exponentialRampToValueAtTime(34, ht + 0.18);
+          tg.gain.setValueAtTime(0.001, ht);
+          tg.gain.linearRampToValueAtTime(0.76, ht + 0.008);
+          tg.gain.exponentialRampToValueAtTime(0.001, ht + 0.22);
+          th.connect(tg); tg.connect(dest);
+          th.start(ht); th.stop(ht + 0.24);
+
+          const wd = ctx.createBufferSource();
+          wd.buffer = noiseBuf;
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320;
+          const wg = ctx.createGain();
+          wg.gain.setValueAtTime(0.001, ht);
+          wg.gain.linearRampToValueAtTime(0.52, ht + 0.007);
+          wg.gain.exponentialRampToValueAtTime(0.001, ht + 0.14);
+          wd.connect(lp); lp.connect(wg); wg.connect(dest);
+          wd.start(ht); wd.stop(ht + 0.16);
+        });
+        break;
+      }
+
+      case 'breaker_panel_clack': {
+        // Crisp sheet-metal electrical breaker cabinet unlatching and snapping open (0.72s)
+        const cl = ctx.createOscillator();
+        const clBp = ctx.createBiquadFilter(); clBp.type = 'bandpass'; clBp.frequency.value = 1480; clBp.Q.value = 3.2;
+        const clg = ctx.createGain();
+        cl.type = 'square';
+        cl.frequency.setValueAtTime(620, t);
+        cl.frequency.exponentialRampToValueAtTime(180, t + 0.075);
+        clg.gain.setValueAtTime(0.001, t);
+        clg.gain.linearRampToValueAtTime(0.26, t + 0.005);
+        clg.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        cl.connect(clBp); clBp.connect(clg); clg.connect(dest);
+        cl.start(t); cl.stop(t + 0.11);
+
+        const rng = ctx.createOscillator();
+        const rg = ctx.createGain();
+        rng.type = 'triangle';
+        rng.frequency.setValueAtTime(240, t + 0.04);
+        rng.frequency.exponentialRampToValueAtTime(98, t + 0.36);
+        rg.gain.setValueAtTime(0.001, t + 0.04);
+        rg.gain.linearRampToValueAtTime(0.22, t + 0.055);
+        rg.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+        rng.connect(rg); rg.connect(dest);
+        rng.start(t + 0.04); rng.stop(t + 0.45);
+        break;
+      }
+
+      case 'patio_latch_pry': {
+        // Thin steel shim scraping aluminum patio door frame -> crisp hook-latch pop! (0.95s)
+        const dur = Math.max(0.45, Number(beatDur) || 0.95);
+        const scr = ctx.createBufferSource();
+        scr.buffer = noiseBuf;
+        const sBp = ctx.createBiquadFilter();
+        sBp.type = 'bandpass';
+        sBp.frequency.setValueAtTime(2200, t);
+        sBp.frequency.linearRampToValueAtTime(3400, t + Math.min(0.42, dur * 0.45));
+        sBp.Q.value = 3.8;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.22, t + 0.04);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + Math.min(0.48, dur * 0.52));
+        scr.connect(sBp); sBp.connect(sg); sg.connect(dest);
+        scr.start(t); scr.stop(t + Math.min(0.52, dur * 0.56));
+
+        const pt = t + Math.min(0.46, dur * 0.48);
+        const pop = ctx.createOscillator();
+        const pg = ctx.createGain();
+        pop.type = 'triangle';
+        pop.frequency.setValueAtTime(920, pt);
+        pop.frequency.exponentialRampToValueAtTime(165, pt + 0.09);
+        pg.gain.setValueAtTime(0.001, pt);
+        pg.gain.linearRampToValueAtTime(0.42, pt + 0.006);
+        pg.gain.exponentialRampToValueAtTime(0.001, pt + 0.14);
+        pop.connect(pg); pg.connect(dest);
+        pop.start(pt); pop.stop(pt + 0.16);
+        break;
+      }
     }
   }
 
@@ -3615,6 +3703,39 @@
         osc.connect(og); og.connect(bus);
         osc.start(dt); osc.stop(dt + 0.13);
       }
+    } else if (preset === 'kitchen_storm_hum') {
+      // 3:12 AM warm fridge hum (58Hz/116Hz) + gentle low-passed rain behind glass patio (zero static hiss!)
+      const rain = ctx.createBufferSource();
+      rain.buffer = noiseBuf; rain.loop = true;
+      const rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 780; rLp.Q.value = 0.5;
+      const rg = ctx.createGain(); rg.gain.value = 0.14;
+      rain.connect(rLp); rLp.connect(rg); rg.connect(bus);
+      rain.start(t0); rain.stop(t1 + 0.04);
+
+      const fLp = ctx.createBiquadFilter(); fLp.type = 'lowpass'; fLp.frequency.value = 180;
+      fLp.connect(bus);
+      for (const [type, hz, amp] of [['sine', 58, 0.085], ['triangle', 116, 0.030]]) {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = type; osc.frequency.value = hz; og.gain.value = amp;
+        osc.connect(og); og.connect(fLp);
+        osc.start(t0); osc.stop(t1 + 0.04);
+      }
+    } else if (preset === 'cellar_dread_rain') {
+      // Muffled outdoor storm rain + subtle cellar low-end resonance
+      const rain = ctx.createBufferSource();
+      rain.buffer = noiseBuf; rain.loop = true;
+      const rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 640;
+      const rg = ctx.createGain(); rg.gain.value = 0.15;
+      rain.connect(rLp); rLp.connect(rg); rg.connect(bus);
+      rain.start(t0); rain.stop(t1 + 0.04);
+
+      const sub = ctx.createOscillator();
+      const sg = ctx.createGain();
+      sub.type = 'sine'; sub.frequency.setValueAtTime(42, t0); sub.frequency.linearRampToValueAtTime(34, t1);
+      sg.gain.value = 0.085;
+      sub.connect(sg); sg.connect(bus);
+      sub.start(t0); sub.stop(t1 + 0.04);
     } else {
       // Quiet dark cinema room air
       const air = ctx.createBufferSource();

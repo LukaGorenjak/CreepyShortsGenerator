@@ -1,0 +1,36 @@
+{
+  "locations": {
+    "kitchen": {
+      "type": "corridor",
+      "label": "Dark Storm-Lit Kitchen \u2014 Between Cellar Door & Patio Glass"
+    },
+    "cellar_door": {
+      "type": "threshold_peephole",
+      "label": "Bolted Wooden Basement Door \u2014 Heavy Brass Slide-Bolt"
+    },
+    "keyhole": {
+      "type": "threshold_peephole",
+      "label": "Basement Door Crack / Keyhole \u2014 Warm Bulb Glare"
+    },
+    "breaker_box": {
+      "type": "small_room",
+      "label": "Kitchen Wall \u2014 Open Steel Electrical Breaker Panel"
+    },
+    "patio_glass": {
+      "type": "threshold_peephole",
+      "label": "Aluminum Sliding Glass Patio Door \u2014 Rain-Streaked Porch"
+    },
+    "driveway": {
+      "type": "corridor",
+      "label": "Floodlit Back Porch & Empty Gravel Driveway"
+    },
+    "patio_latch": {
+      "type": "threshold_peephole",
+      "label": "Aluminum Patio Door Edge \u2014 Latch & Metal Shim"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split Amber Basement Door vs Crimson Rain Patio"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.44", "totalLearnings": 48, "lastUpdated": "2026-12-30"} -->
+<!-- SKILL_META: {"version": "1.45", "totalLearnings": 49, "lastUpdated": "2026-12-30"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -50,6 +50,7 @@
 - **[2026-12-20 | v1.22 | PROMOTED] Mandatory Dual Blind Critic Pre-Delivery Gate**: Before presenting any newly created or visually edited horror episode to the user, export real 18-beat contact sheets + full 60s MP4 and run two fresh isolated blind Critics in parallel (Visual Art Director + Ruthless First-Time Viewer, zero code/chat context). Auto-fix all CRITICAL and MAJOR defects and re-verify with fresh blind Critics up to 3 rounds until BOTH pass (0 CRITICAL, 0 MAJOR, score >= 8.5/10). *(Context: User requested an unbiased pre-delivery critic system that watches the whole video, reports defects to the main creator to fix, and only presents the video once polished.)*
 - **[2026-12-27 | v1.37 | PROMOTED] Auto-Commit & Push Verified Milestones Automatically**: Always commit, tag when appropriate, and push verified changes to origin/main automatically at the end of a task without stopping to ask first. *(Context: User explicitly instructed: always push)*
 - **[2026-12-28 | v1.40 | PROMOTED] Re-Enable Dual Blind Self-Critic Pre-Delivery Gate**: Dual Blind Self-Critic (horror-blind-critic) is ACTIVE again: before delivering any new or visually edited episode, export 18-beat contact sheets + full MP4 and run both fresh isolated blind Critics in parallel (Visual Art Director + First-Time Viewer) until both PASS (0 CRITICAL, 0 MAJOR, score >= 8.5/10, up to 3 rounds), then include a concise 'What the Blind Critics Caught & Fixed' summary. *(Context: User explicitly requested: 'Create one more and do self critic and everything you have been doing before alright'.)*
+- **[2026-12-30 | v1.45] Visual-Only Blind Self-Critic Gate (Skip Viewer Critic When Requested)**: When the user requests visual-only self-critic verification ('use self critic for visuals and nothing else'), run ONLY blind-visual-critic on the rendered beat contact sheets (sheet1.png + sheet2.png) and skip blind-viewer-critic + preview video/audio transcoding, focusing credit budget entirely on graphic-novel visual craft and surgical art polish. *(Context: User requested: 'another one use self critic for visuals and nothing else'.)*
 
 ## Explicit Corrections & Anti-Patterns (Never Repeat)
 - **[2026-12-06 | v1.1 | PROMOTED] Reject Primitive Box/Circle Placeholders & Label Crutches**: Never represent props (trainers, lamps, mugs, beds, phones, coats, drains) as plain rectangles/ellipses with text labels pasted on top, and never allow `RULE X` banners to overlap tall focal UIs (`hasRule` dynamic clearance below `y = 515`). *(Context: Visual QA + user feedback on object recognizability.)*
@@ -110,3 +111,4 @@
 - `v1.42` (2026-12-29): [AVOID/visual] Use Pure 2D Animated Graphic-Novel Vectors (Front Door Standard), Not Static AI Plates, for Domestic Dilemmas.
 - `v1.43` (2026-12-29): [LIKE/visual] Approved Pure 2D Animated Graphic-Novel Vector Standard (Front Door & Curb Ride v8.4 Style).
 - `v1.44` (2026-12-30): [PATTERN/story] Rotate Fresh Domestic Relationships & Threshold Settings Across Pure-Vector 50/50 Dilemmas.
+- `v1.45` (2026-12-30): [PATTERN/pipeline] Visual-Only Blind Self-Critic Gate (Skip Viewer Critic When Requested).

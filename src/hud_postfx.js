@@ -583,6 +583,30 @@
         ctx.lineTo(cx + dx + (dx === 4 ? 0 : dx > 0 ? 4 : -4), cy + dy1);
         ctx.stroke();
       }
+    } else if (icon === 'bulb') {
+      // Crisp hanging tungsten basement bulb + screw socket + subtle glow rays
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 28);
+      ctx.lineTo(cx, cy - 18);
+      ctx.stroke();
+      ctx.globalAlpha = 0.28;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 2, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 2, 15, Math.PI * 0.72, Math.PI * 2.28, false);
+      ctx.lineTo(cx + 8, cy + 16);
+      ctx.lineTo(cx - 8, cy + 16);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.strokeRect(cx - 7, cy + 16, 14, 8);
+      ctx.lineWidth = 2.2;
+      for (const [x1, y1, x2, y2] of [[-24, -2, -19, -2], [19, -2, 24, -2], [-18, -18, -14, -14], [14, -14, 18, -18]]) {
+        ctx.beginPath(); ctx.moveTo(cx + x1, cy + y1); ctx.lineTo(cx + x2, cy + y2); ctx.stroke();
+      }
     }
     ctx.restore();
   }

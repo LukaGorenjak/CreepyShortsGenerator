@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.14,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 41
+    },
+    "3": {
+      "droneFreqHz": 38
+    },
+    "4": {
+      "droneFreqHz": 34
+    },
+    "5": {
+      "droneFreqHz": 32
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_kitchen_storm",
+      "fromBeat": "bd_b01",
+      "toBeat": "bd_b11",
+      "gain": 0.54,
+      "fadeInSec": 0.2,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "kitchen_storm_hum",
+      "soundPrompt": "3:12 AM dark quiet suburban kitchen with soft warm refrigerator hum and gentle distant storm rain pattering behind a glass patio door, restrained psychological thriller tension, no voices, no music"
+    },
+    {
+      "id": "amb_cellar_dread",
+      "fromBeat": "bd_b12",
+      "toBeat": "bd_b16",
+      "leadInSec": 0.2,
+      "gain": 0.56,
+      "fadeInSec": 0.35,
+      "fadeOutSec": 0.4,
+      "loop": true,
+      "fallbackPreset": "cellar_dread_rain",
+      "soundPrompt": "Quiet midnight kitchen air pressure and muffled heavy outdoor rain on sliding glass paired with low eerie wooden cellar resonance, no voices, no music"
+    },
+    {
+      "id": "amb_basement_dilemma",
+      "fromBeat": "bd_b17",
+      "toBeat": "bd_b17",
+      "leadInSec": 0.2,
+      "gain": 0.44,
+      "fadeInSec": 0.35,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "cellar_dread_rain",
+      "soundPrompt": "Distant muffled rain on glass paired with restrained low psychological dread tension, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "bd_b13": {
+      "audioMode": "hush_drop"
+    },
+    "bd_b15": {
+      "audioMode": "hush_drop"
+    }
+  }
+}
