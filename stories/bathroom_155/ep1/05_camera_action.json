@@ -1,0 +1,570 @@
+{
+  "beats": {
+    "br_b01": {
+      "scene": "bathroom_door_frost",
+      "environment": {
+        "ref": "bathroom_door"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "steam_calling"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bathroom_door_frost",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "steam_calling"
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "bathroom_hall_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "hall_wide_listen"
+          }
+        }
+      ]
+    },
+    "br_b02": {
+      "scene": "bathroom_foyer_sis",
+      "environment": {
+        "ref": "foyer"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "state": "enter_takeout",
+        "hudMidSwitch": {
+          "at": 0.36,
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "DOOR OPEN",
+              "tone": "danger"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FRONT DOOR",
+            "value": "OPEN",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "br_b03": {
+      "scene": "bathroom_hall_ots",
+      "environment": {
+        "ref": "hallway"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_split"
+      }
+    },
+    "br_b04": {
+      "scene": "bathroom_door_frost",
+      "environment": {
+        "ref": "bathroom_door"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "palm_press_talk",
+        "captionYOffset": 36
+      }
+    },
+    "br_b05": {
+      "scene": "bathroom_under_door",
+      "environment": {
+        "ref": "under_door"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "framing": "sneakers_gap",
+        "captionYOffset": 68,
+        "hudMidSwitch": {
+          "at": 0.36,
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "SNEAKERS ON",
+              "tone": "danger"
+            },
+            {
+              "label": "TILE",
+              "value": "BONE DRY",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BATHROOM",
+            "value": "DRESSED?",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "SHOES: ON",
+          "x": 706,
+          "y": 944,
+          "scale": 0.66,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.36,
+          "endProg": 0.65
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bathroom_under_door",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 3,
+          "sceneProps": {
+            "framing": "sneakers_gap",
+            "captionYOffset": 68
+          }
+        },
+        {
+          "at": 0.66,
+          "scene": "bathroom_under_door",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "framing": "dry_tile_shower",
+            "captionYOffset": 68
+          }
+        }
+      ]
+    },
+    "br_b06": {
+      "scene": "bathroom_door_frost",
+      "environment": {
+        "ref": "bathroom_door"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "still_silhouette",
+        "captionYOffset": 44
+      },
+      "dreadHold": true
+    },
+    "br_b07": {
+      "scene": "bathroom_foyer_sis",
+      "environment": {
+        "ref": "foyer"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "state": "pleading_foyer",
+        "captionYOffset": 36
+      }
+    },
+    "br_b08": {
+      "scene": "bathroom_hall_ots",
+      "environment": {
+        "ref": "hallway"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_hall_close"
+      }
+    },
+    "br_b09": {
+      "scene": "bathroom_hall_ots",
+      "environment": {
+        "ref": "hallway"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "variant": "ots_shout_test"
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bathroom_hall_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "ots_shout_test"
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "bathroom_door_frost",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "water_stops_freeze"
+          }
+        }
+      ]
+    },
+    "br_b10": {
+      "scene": "bathroom_door_frost",
+      "environment": {
+        "ref": "bathroom_door"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "rattle_slap",
+        "captionYOffset": 52,
+        "hudMidSwitch": {
+          "at": 0.45,
+          "hudCounters": [
+            {
+              "label": "BATHROOM",
+              "value": "DODGED",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "SNEAKERS ON",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DOOR",
+            "value": "EVADED",
+            "tone": "danger"
+          }
+        }
+      }
+    },
+    "br_b11": {
+      "scene": "bathroom_foyer_sis",
+      "environment": {
+        "ref": "foyer"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "passed_relief",
+        "captionYOffset": 40
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bathroom_foyer_sis",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "passed_relief",
+            "captionYOffset": 40
+          }
+        },
+        {
+          "at": 0.62,
+          "scene": "bathroom_hall_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "speakerTag": "CHLOE (FOYER)",
+          "sceneProps": {
+            "variant": "ots_step_foyer",
+            "captionYOffset": 40
+          }
+        }
+      ]
+    },
+    "br_b12": {
+      "scene": "bathroom_empty_bag",
+      "environment": {
+        "ref": "takeout_bag"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "tip_open_empty",
+        "captionYOffset": 54,
+        "hudMidSwitch": {
+          "at": 0.44,
+          "hudCounters": [
+            {
+              "label": "CLUE 2",
+              "value": "BAG EMPTY",
+              "tone": "danger"
+            },
+            {
+              "label": "INSIDE",
+              "value": "NOTHING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "TAKEOUT",
+            "value": "HOLLOW",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "BAG: EMPTY",
+          "x": 704,
+          "y": 944,
+          "scale": 0.66,
+          "angleDeg": -3,
+          "tone": "danger",
+          "startProg": 0.44,
+          "endProg": 1.0
+        }
+      ]
+    },
+    "br_b13": {
+      "scene": "bathroom_foyer_sis",
+      "environment": {
+        "ref": "foyer"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "caught_deadbolt",
+        "dangerPhase": false,
+        "hudMidSwitch": {
+          "at": 0.42,
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "UNBLINKING",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "BAG EMPTY",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "PROP BAG",
+            "value": "STAGED?",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bathroom_foyer_sis",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "caught_deadbolt",
+            "dangerPhase": false
+          }
+        },
+        {
+          "at": 0.42,
+          "scene": "bathroom_foyer_sis",
+          "zoom": [
+            1.04,
+            1.08
+          ],
+          "shake": 6,
+          "sceneProps": {
+            "state": "caught_deadbolt",
+            "dangerPhase": true
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "br_b14": {
+      "scene": "bathroom_deadbolt_macro",
+      "environment": {
+        "ref": "deadbolt"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "state": "bolt_turn_lock",
+        "hudMidSwitch": {
+          "at": 0.46,
+          "hudCounters": [
+            {
+              "label": "EXIT",
+              "value": "LOCKED",
+              "tone": "danger"
+            },
+            {
+              "label": "ESCAPE",
+              "value": "CUT OFF",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DEADBOLT",
+            "value": "SEALED",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "br_b15": {
+      "scene": "bathroom_door_frost",
+      "environment": {
+        "ref": "bathroom_door"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "swing_open_reveal",
+        "hudMidSwitch": {
+          "at": 0.3,
+          "hudCounters": [
+            {
+              "label": "BATHROOM",
+              "value": "OPENING",
+              "tone": "danger"
+            },
+            {
+              "label": "STATUS",
+              "value": "BOTH LYING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STEAM",
+            "value": "DRESSED",
+            "tone": "danger"
+          }
+        }
+      },
+      "dreadHold": true
+    },
+    "br_b16": {
+      "scene": "bathroom_hall_ots",
+      "environment": {
+        "ref": "hallway"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "variant": "split_standoff",
+        "captionYOffset": 56
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bathroom_hall_ots",
+          "zoom": [
+            1.0,
+            1.03
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 0,
+            "captionYOffset": 56
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "bathroom_hall_ots",
+          "zoom": [
+            1.03,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 1,
+            "captionYOffset": 56
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "br_b17": {
+      "scene": "bathroom_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "WHO DO YOU RISK?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "shower",
+            "title": "TRUST SHOWER CHLOE",
+            "riskLabel": "BATHROOM CLUES:",
+            "badges": [
+              "\u2713 NO STAGED PROP",
+              "\u2717 SNEAKERS INSIDE",
+              "\u2717 DODGED ARM TEST"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "lock",
+            "title": "TRUST FOYER CHLOE",
+            "riskLabel": "FOYER CLUES:",
+            "badges": [
+              "\u2713 KNEW LEFT WRIST",
+              "\u2717 EMPTY PAPER BAG",
+              "\u2717 LOCKED THE EXIT"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  }
+}

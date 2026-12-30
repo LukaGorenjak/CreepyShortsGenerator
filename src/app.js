@@ -80,11 +80,19 @@
     'staircase_front_chain',
     'staircase_muddy_boots',
     'staircase_open_window',
-    'staircase_dilemma_backdrop'
+    'staircase_dilemma_backdrop',
+    'bathroom_door_frost',
+    'bathroom_foyer_sis',
+    'bathroom_hall_ots',
+    'bathroom_under_door',
+    'bathroom_empty_bag',
+    'bathroom_deadbolt_macro',
+    'bathroom_dilemma_backdrop'
   ]);
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
   const STORY_DEFAULT_RENDER_MODE = {
+    bathroom155: '2d',
     staircase236: '2d',
     curbride1248: '2d',
     shift3am: '2d',
@@ -96,6 +104,7 @@
     nightbus: 'dither8'
   };
   const STORY_DEFAULT_STALKER_LOOK = {
+    bathroom155: 'classic',
     staircase236: 'classic',
     curbride1248: 'classic',
     shift3am: 'classic',
@@ -108,7 +117,7 @@
   };
 
   const state = {
-    activeStoryId: 'staircase236',
+    activeStoryId: 'bathroom155',
     lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,

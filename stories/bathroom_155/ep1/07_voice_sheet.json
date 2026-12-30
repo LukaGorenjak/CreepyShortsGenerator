@@ -1,0 +1,73 @@
+{
+  "characterOverrides": {},
+  "beatDirection": {
+    "br_b01": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Your sister yells... from the locked bathroom!"
+    },
+    "br_b02": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Two seconds later \u2014 she unlocks the front door!"
+    },
+    "br_b03": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "One apartment. One sister. TWO voices yelling!"
+    },
+    "br_b04": {
+      "deliveryNote": "Impatient young woman calling through a steamy bathroom door \u2014 shifts cold, flat, and demanding when deflecting",
+      "elevenLabsPromptText": "Grab me a towel! The hot water died!"
+    },
+    "br_b05": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You check under the door... she's wearing sneakers!"
+    },
+    "br_b06": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Water running... standing DRY in sneakers!"
+    },
+    "br_b07": {
+      "deliveryNote": "Breathless, urgent, frightened sister whispering warnings from the apartment foyer",
+      "elevenLabsPromptText": "DON'T open it! I just left work!"
+    },
+    "br_b08": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You freeze in the hall... test them both!"
+    },
+    "br_b09": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Which arm did you break at camp?"
+    },
+    "br_b10": {
+      "deliveryNote": "Impatient young woman calling through a steamy bathroom door \u2014 shifts cold, flat, and demanding when deflecting",
+      "elevenLabsPromptText": "Quit stalling... unlock this door right now."
+    },
+    "br_b11": {
+      "deliveryNote": "Breathless, urgent, frightened sister whispering warnings from the apartment foyer",
+      "elevenLabsPromptText": "Left wrist! Third grade! Grab your keys \u2014 RUN!"
+    },
+    "br_b12": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "You step past her \u2014 and bump her takeout bag!"
+    },
+    "br_b13": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Completely EMPTY... yet she never even looks down."
+    },
+    "br_b14": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Behind her back \u2014 she locks the front deadbolt!"
+    },
+    "br_b15": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Behind you... the bathroom clicks OPEN in steam!"
+    },
+    "br_b16": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Bathroom LEFT \u2014 locked foyer RIGHT \u2014 choose fast!"
+    },
+    "br_b17": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 punchy staccato dynamics, vivid contrast, zero monotone",
+      "elevenLabsPromptText": "Five seconds! A... or B?!"
+    }
+  }
+}

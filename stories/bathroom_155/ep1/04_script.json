@@ -1,0 +1,499 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "br_b01",
+          "dur": 2.3,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Your sister yells from the locked bathroom.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "hudCounters": [
+            {
+              "label": "CALLER",
+              "value": "CHLOE",
+              "tone": "info"
+            },
+            {
+              "label": "ROOM",
+              "value": "BATHROOM",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BATHROOM",
+            "value": "LOCKED",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "br_b02",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Two seconds later, she unlocks the front door.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_foyer_sis",
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "UNLOCKING",
+              "tone": "warn"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "1",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FRONT DOOR",
+            "value": "LOCKED",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "br_b03",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "One apartment. One sister. Two voices yelling.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_hall_ots",
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "HALLWAY",
+            "value": "2 VOICES",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: SNEAKERS INSIDE",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "br_b04",
+          "dur": 3.0,
+          "speakerCharacterId": "bathroom_sis",
+          "speakerTag": "CHLOE (SHOWER)",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Grab me a towel! The hot water died!",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "hudCounters": [
+            {
+              "label": "BATHROOM",
+              "value": "SHOWER ON",
+              "tone": "info"
+            },
+            {
+              "label": "CLAIM",
+              "value": "IN SHOWER",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STEAM",
+            "value": "CHLOE",
+            "tone": "info"
+          }
+        },
+        {
+          "id": "br_b05",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "You check under the door. She's wearing sneakers.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_under_door",
+          "hudCounters": [
+            {
+              "label": "DOOR GAP",
+              "value": "CHECKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "IN SHOWER",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FLOOR",
+            "value": "SHOES?",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "br_b06",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Water running. Standing dry in sneakers.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "DRY SHOES",
+              "tone": "danger"
+            },
+            {
+              "label": "SHOWER",
+              "value": "RUNNING",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BATHROOM",
+            "value": "WAITING",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "br_b07",
+          "dur": 2.9,
+          "speakerCharacterId": "foyer_sis",
+          "speakerTag": "CHLOE (FOYER)",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Don't open it! I just left work!",
+          "visualNote": "v8.6 2D Animated Vector bathroom_foyer_sis",
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "PLEADING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "LATE SHIFT",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "ENTRY",
+            "value": "TAKEOUT",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE ARM TEST",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "br_b08",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You freeze in the hall. Test them both.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_hall_ots",
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "TEST",
+              "value": "READY",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "HALLWAY",
+            "value": "FROZEN",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "br_b09",
+          "dur": 2.6,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Which arm did you break at camp?",
+          "visualNote": "v8.6 2D Animated Vector bathroom_hall_ots",
+          "hudCounters": [
+            {
+              "label": "TEST",
+              "value": "BROKEN ARM?",
+              "tone": "warn"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SHOWER",
+            "value": "CUT OFF",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "br_b10",
+          "dur": 3.0,
+          "speakerCharacterId": "bathroom_sis",
+          "speakerTag": "CHLOE (SHOWER)",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Quit stalling. Unlock this door right now.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "hudCounters": [
+            {
+              "label": "BATHROOM",
+              "value": "SHAKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "SNEAKERS ON",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SHOWER",
+            "value": "DEFLECTING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "br_b11",
+          "dur": 3.0,
+          "speakerCharacterId": "foyer_sis",
+          "speakerTag": "CHLOE (FOYER)",
+          "rule": "",
+          "highlightColor": "#22C55E",
+          "text": "Left wrist! Third grade! Grab your keys\u2014run!",
+          "visualNote": "v8.6 2D Animated Vector bathroom_foyer_sis",
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "PASSED",
+              "tone": "ok"
+            },
+            {
+              "label": "BATHROOM",
+              "value": "DODGED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "TEST",
+            "value": "PASSED",
+            "tone": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "br_b12",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You step past her\u2014and bump her takeout bag.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_empty_bag",
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "SAFE?",
+              "tone": "ok"
+            },
+            {
+              "label": "BAG",
+              "value": "BUMPED",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DINNER",
+            "value": "OPENING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "br_b13",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Completely empty. Yet she never even looks down.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_foyer_sis",
+          "hudCounters": [
+            {
+              "label": "BAG",
+              "value": "EMPTY",
+              "tone": "danger"
+            },
+            {
+              "label": "GAZE",
+              "value": "FROZEN",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FOYER",
+            "value": "NO REACTION",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "br_b14",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Behind her back, she locks the front deadbolt.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_deadbolt_macro",
+          "hudCounters": [
+            {
+              "label": "DEADBOLT",
+              "value": "TURNING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "BAG EMPTY",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FRONT DOOR",
+            "value": "BEHIND HER",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "br_b15",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Behind you, the bathroom clicks open in steam.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "hudCounters": [
+            {
+              "label": "LATCH",
+              "value": "CLICKING",
+              "tone": "warn"
+            },
+            {
+              "label": "EXIT",
+              "value": "LOCKED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BATHROOM",
+            "value": "AJAR",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 BATHROOM DILEMMA",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "br_b16",
+          "dur": 3.4,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Bathroom left. Locked foyer right. Choose fast.",
+          "visualNote": "v8.6 2D Animated Vector bathroom_hall_ots",
+          "hudCounters": [
+            {
+              "label": "OPT A",
+              "value": "SHOWER",
+              "tone": "info"
+            },
+            {
+              "label": "OPT B",
+              "value": "FOYER",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DECIDE",
+            "value": "NOW",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "br_b17",
+          "dur": 5.5,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. A or B?",
+          "visualNote": "v8.6 2D Animated Vector bathroom_dilemma_backdrop",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ]
+    }
+  ]
+}

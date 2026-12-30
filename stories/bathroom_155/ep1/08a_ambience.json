@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.14,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 41
+    },
+    "3": {
+      "droneFreqHz": 38
+    },
+    "4": {
+      "droneFreqHz": 34
+    },
+    "5": {
+      "droneFreqHz": 32
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_shower_muffled",
+      "fromBeat": "br_b01",
+      "toBeat": "br_b09",
+      "gain": 0.56,
+      "fadeInSec": 0.18,
+      "fadeOutSec": 0.22,
+      "loop": true,
+      "fallbackPreset": "bathroom_shower_muffled",
+      "soundPrompt": "1:55 AM quiet dark apartment hallway outside a closed bathroom door with muffled steady running shower water spray and faint bathroom exhaust fan hum inside, restrained psychological horror stillness, no voices, no music"
+    },
+    {
+      "id": "amb_apartment_hush",
+      "fromBeat": "br_b10",
+      "toBeat": "br_b16",
+      "leadInSec": 0.08,
+      "gain": 0.5,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.45,
+      "loop": true,
+      "fallbackPreset": "apartment_hush_drip",
+      "soundPrompt": "Dead-silent 1:55 AM apartment hallway right after a shower shuts off, occasional slow hollow faucet water drips echoing behind a bathroom door and quiet low-end dread air pressure, no voices, no music"
+    },
+    {
+      "id": "amb_bathroom_dilemma",
+      "fromBeat": "br_b17",
+      "toBeat": "br_b17",
+      "leadInSec": 0.25,
+      "gain": 0.44,
+      "fadeInSec": 0.35,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "apartment_hush_drip",
+      "soundPrompt": "Slow echoing bathroom water drip behind a door paired with restrained deep low-end psychological tension, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "br_b13": {
+      "audioMode": "hush_drop"
+    },
+    "br_b15": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

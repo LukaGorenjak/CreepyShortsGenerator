@@ -553,6 +553,36 @@
       ctx.moveTo(cx - 24, cy - 8);
       ctx.lineTo(cx + 12, cy - 28);
       ctx.stroke();
+    } else if (icon === 'shower') {
+      // Crisp overhead showerhead arc + pipe stem + slanted falling water drops
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - 18, cy - 24);
+      ctx.lineTo(cx + 4, cy - 24);
+      ctx.lineTo(cx + 4, cy - 16);
+      ctx.stroke();
+      ctx.globalAlpha = 0.28;
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, cy - 8);
+      ctx.arc(cx + 4, cy - 8, 16, Math.PI, 0, false);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, cy - 8);
+      ctx.arc(cx + 4, cy - 8, 16, Math.PI, 0, false);
+      ctx.closePath();
+      ctx.stroke();
+      // 3 crisp falling water droplet streaks
+      ctx.lineWidth = 2.6;
+      for (const [dx, dy0, dy1] of [[-9, 2, 16], [4, 5, 21], [17, 2, 16]]) {
+        ctx.beginPath();
+        ctx.moveTo(cx + dx, cy + dy0);
+        ctx.lineTo(cx + dx + (dx === 4 ? 0 : dx > 0 ? 4 : -4), cy + dy1);
+        ctx.stroke();
+      }
     }
     ctx.restore();
   }

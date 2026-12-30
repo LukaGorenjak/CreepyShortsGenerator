@@ -1,0 +1,4209 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "bathroom155",
+  "storyLabel": "THE LOCKED BATHROOM (1:55 A.M.)",
+  "storySubtitle": "v8.6 2D Animated Graphic-Novel Vector + Audio Directors",
+  "hudUnitLabel": "HALLWAY",
+  "episodeNumber": 1,
+  "episodeTitle": "THE LOCKED BATHROOM (1:55 A.M.)",
+  "title": "The Locked Bathroom (1:55 A.M.)",
+  "description": "Your sister yells from the locked steamy bathroom at 1:55 a.m. \u2014 two seconds later she unlocks the front door walking home from late shift. Sneakers stand motionless inside the dry bathroom door while the empty shower runs, yet the sister in the foyer carries an empty paper takeout bag and locks the front deadbolt behind her back. A: Trust Shower Chloe or B: Trust Foyer Chloe? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "episodeBundle": [
+    {
+      "schemaVersion": "4.0",
+      "storyId": "bathroom155",
+      "hudUnitLabel": "HALLWAY",
+      "episodeNumber": 1,
+      "episodeTitle": "THE LOCKED BATHROOM (1:55 A.M.)",
+      "clipIndex": 1,
+      "totalClips": 5,
+      "clipTitle": "COLD PARADOX",
+      "title": "The Locked Bathroom (1:55 A.M.)",
+      "description": "Your sister yells from the locked steamy bathroom at 1:55 a.m. \u2014 two seconds later she unlocks the front door walking home from late shift. Sneakers stand motionless inside the dry bathroom door while the empty shower runs, yet the sister in the foyer carries an empty paper takeout bag and locks the front deadbolt behind her back. A: Trust Shower Chloe or B: Trust Foyer Chloe? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        4,
+        6
+      ],
+      "droneFreqHz": 44,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.6 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        1,
+        55,
+        0
+      ],
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "bathroom_sis",
+          "name": "CHLOE (SHOWER)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Early-20s sister calling impatiently through a steamy locked bathroom door over running shower water, turning eerily flat and demanding when stalled on a childhood memory test",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.62,
+            "speed": 1.04,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d8b49d",
+            "hairStyle": "ponytail",
+            "hairColor": "#281b18",
+            "outfitType": "hoodie",
+            "outfitColor": "#4f6d5a",
+            "expression": "stare",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "foyer_sis",
+          "name": "CHLOE (FOYER)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Breathless, urgent, frightened sister unlocking the apartment door after a late shift at 1:55 AM, desperately warning you away from the bathroom",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.07,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "br_b01",
+          "dur": 2.3,
+          "scene": "bathroom_door_frost",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Your sister yells from the locked bathroom.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Your sister yells... from the locked bathroom!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Locked Steamy Bathroom Door \u2014 Ribbed Frosted Glass"
+          },
+          "cameraMove": "snap_zoom_scare",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "moonlit_fog"
+          },
+          "shake": 4,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "cold_open_boom",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 116,
+          "sceneProps": {
+            "state": "steam_calling"
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b01_cold_boom",
+              "beatId": "br_b01",
+              "offsetSec": 0.0,
+              "durationSec": 0.78,
+              "gain": 0.82,
+              "fallbackSfx": "cold_open_boom",
+              "motivation": "Instant 0.0s cold-paradox hook impact outside the steamy locked bathroom door at 1:55 AM",
+              "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech"
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "bathroom_door_frost",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 4,
+              "sceneProps": {
+                "state": "steam_calling"
+              }
+            },
+            {
+              "at": 0.62,
+              "scene": "bathroom_hall_ots",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "hall_wide_listen"
+              }
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "CALLER",
+              "value": "CHLOE",
+              "tone": "info"
+            },
+            {
+              "label": "ROOM",
+              "value": "BATHROOM",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BATHROOM",
+            "value": "LOCKED",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b02",
+          "dur": 2.9,
+          "scene": "bathroom_foyer_sis",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_foyer_sis",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Two seconds later, she unlocks the front door.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Two seconds later \u2014 she unlocks the front door!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Warm Amber Apartment Foyer \u2014 Front Entry Door"
+          },
+          "cameraMove": "whip_pan_behind",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 3,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "handle_turn",
+          "sfxOffsetSec": 0.22,
+          "actionSfx": [],
+          "pulse": 116,
+          "sceneProps": {
+            "state": "enter_takeout",
+            "hudMidSwitch": {
+              "at": 0.36,
+              "hudCounters": [
+                {
+                  "label": "FOYER",
+                  "value": "DOOR OPEN",
+                  "tone": "danger"
+                },
+                {
+                  "label": "SUSPECTS",
+                  "value": "2",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "FRONT DOOR",
+                "value": "OPEN",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b02_front_unlock",
+              "beatId": "br_b02",
+              "offsetSec": 0.22,
+              "durationSec": 0.9,
+              "gain": 0.84,
+              "fallbackSfx": "handle_turn",
+              "motivation": "Apartment front entry door unlocking and brass handle depressing as Foyer Chloe walks in",
+              "soundPrompt": "Realistic close-mic key turning in an apartment front door lock and latch clicking open at night"
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "UNLOCKING",
+              "tone": "warn"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "1",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FRONT DOOR",
+            "value": "LOCKED",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b03",
+          "dur": 2.6,
+          "scene": "bathroom_hall_ots",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_hall_ots",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "One apartment. One sister. Two voices yelling.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "One apartment. One sister. TWO voices yelling!",
+          "environment": {
+            "type": "corridor",
+            "label": "Narrow Apartment Hallway \u2014 Between Bathroom & Foyer"
+          },
+          "cameraMove": "handheld_walk",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "dread_sub_drop",
+          "sfxOffsetSec": 0.25,
+          "actionSfx": [],
+          "pulse": 116,
+          "sceneProps": {
+            "variant": "ots_split"
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b03_dread_pulse",
+              "beatId": "br_b03",
+              "offsetSec": 0.25,
+              "durationSec": 1.25,
+              "gain": 0.68,
+              "fallbackSfx": "dread_sub_drop",
+              "motivation": "Subtle psychological realization pulse as both voices trap you in the hallway",
+              "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight apartment air"
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "VOICES",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "HALLWAY",
+            "value": "2 VOICES",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_shower_muffled",
+            "fromBeat": "br_b01",
+            "toBeat": "br_b09",
+            "gain": 0.56,
+            "fadeInSec": 0.18,
+            "fadeOutSec": 0.22,
+            "loop": true,
+            "fallbackPreset": "bathroom_shower_muffled",
+            "soundPrompt": "1:55 AM quiet dark apartment hallway outside a closed bathroom door with muffled steady running shower water spray and faint bathroom exhaust fan hum inside, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 24.9
+          },
+          {
+            "id": "amb_apartment_hush",
+            "fromBeat": "br_b10",
+            "toBeat": "br_b16",
+            "leadInSec": 0.08,
+            "gain": 0.5,
+            "fadeInSec": 0.3,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Dead-silent 1:55 AM apartment hallway right after a shower shuts off, occasional slow hollow faucet water drips echoing behind a bathroom door and quiet low-end dread air pressure, no voices, no music",
+            "startSec": 24.9,
+            "endSec": 47.0
+          },
+          {
+            "id": "amb_bathroom_dilemma",
+            "fromBeat": "br_b17",
+            "toBeat": "br_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Slow echoing bathroom water drip behind a door paired with restrained deep low-end psychological tension, no music, no voices",
+            "startSec": 47.0,
+            "endSec": 52.5
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_br_b01_cold_boom",
+            "beatId": "br_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact outside the steamy locked bathroom door at 1:55 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_br_b02_front_unlock",
+            "beatId": "br_b02",
+            "offsetSec": 0.22,
+            "durationSec": 0.9,
+            "gain": 0.84,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Apartment front entry door unlocking and brass handle depressing as Foyer Chloe walks in",
+            "soundPrompt": "Realistic close-mic key turning in an apartment front door lock and latch clicking open at night",
+            "startSec": 2.52
+          },
+          {
+            "id": "sfx_br_b03_dread_pulse",
+            "beatId": "br_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you in the hallway",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight apartment air",
+            "startSec": 5.45
+          },
+          {
+            "id": "sfx_br_b05_shoes_stamp",
+            "beatId": "br_b05",
+            "offsetSec": 1.12,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp SHOES: ON slamming in exact sync as lace-up sneakers under the door gap are revealed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_br_b05_shoes_drop",
+            "beatId": "br_b05",
+            "offsetSec": 1.16,
+            "durationSec": 1.48,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving someone stands fully dressed behind the running shower door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet hallway",
+            "startSec": 11.96
+          },
+          {
+            "id": "sfx_br_b06_heartbeat",
+            "beatId": "br_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as the silhouette stands motionless behind frosted glass",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 14.04
+          },
+          {
+            "id": "sfx_br_b09_shout_echo",
+            "beatId": "br_b09",
+            "offsetSec": 0.12,
+            "durationSec": 0.9,
+            "gain": 0.72,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Low hallway resonance thud anchoring the visual shout ripple arcs across both doors",
+            "soundPrompt": "Subtle hollow apartment hallway acoustic thud synced to a tense shouted question",
+            "startSec": 22.42
+          },
+          {
+            "id": "sfx_br_b09_silence_riser",
+            "beatId": "br_b09",
+            "offsetSec": 0.1,
+            "durationSec": 1.15,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological pressure as you shout the childhood arm-break test",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for one second",
+            "startSec": 22.4
+          },
+          {
+            "id": "sfx_br_b09_shower_off",
+            "beatId": "br_b09",
+            "offsetSec": 1.32,
+            "durationSec": 1.1,
+            "gain": 0.88,
+            "fallbackSfx": "shower_shutoff",
+            "motivation": "Bathroom shower valve abruptly clanking shut in mid-beat cut leaving dead silence",
+            "soundPrompt": "Muffled indoor shower faucet valve snapping shut hard with brief metallic pipe thud followed by instant hushed dripping silence",
+            "startSec": 23.62
+          },
+          {
+            "id": "sfx_br_b10_knob_rattle",
+            "beatId": "br_b10",
+            "offsetSec": 0.18,
+            "durationSec": 1.25,
+            "gain": 0.9,
+            "fallbackSfx": "knob_rattle_slap",
+            "motivation": "Brass bathroom door lever violently rattling and open palm slapping frosted glass from inside",
+            "soundPrompt": "Tense muffled slap against frosted bathroom door glass followed by rapid aggressive brass door lever rattling from the inside",
+            "startSec": 25.08
+          },
+          {
+            "id": "sfx_br_b10_dodge_drop",
+            "beatId": "br_b10",
+            "offsetSec": 1.35,
+            "durationSec": 0.85,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Shower Chloe refuses to answer which arm she broke",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.25
+          },
+          {
+            "id": "sfx_br_b12_bag_hollow",
+            "beatId": "br_b12",
+            "offsetSec": 0.92,
+            "durationSec": 0.95,
+            "gain": 0.86,
+            "fallbackSfx": "paper_bag_hollow",
+            "motivation": "Dry weightless brown kraft paper takeout bag crinkling and tipping completely empty on the oak floor",
+            "soundPrompt": "Close-mic dry hollow empty brown paper takeout bag brushing a leg and crinkling weightlessly as it tips open on hardwood floor",
+            "startSec": 31.82
+          },
+          {
+            "id": "sfx_br_b12_bag_stamp",
+            "beatId": "br_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BAG: EMPTY slamming right as the spotless hollow bag interior is exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.31
+          },
+          {
+            "id": "sfx_br_b12_bag_drop",
+            "beatId": "br_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as the takeout dinner proves to be a hollow prop",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.36
+          },
+          {
+            "id": "sfx_br_b13_lied_slam",
+            "beatId": "br_b13",
+            "offsetSec": 1.3,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Foyer Chloe never glances down at the empty bag",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted sibling stares unblinkingly",
+            "startSec": 35.4
+          },
+          {
+            "id": "sfx_br_b14_deadbolt_lock",
+            "beatId": "br_b14",
+            "offsetSec": 1.36,
+            "durationSec": 0.85,
+            "gain": 0.92,
+            "fallbackSfx": "bolt_latch",
+            "motivation": "Heavy brass front-door deadbolt sliding shut and clanking locked behind Foyer Chloe's back",
+            "soundPrompt": "Crisp heavy metallic brass front door deadbolt thumbturn twisting and locking solid in a silent apartment foyer",
+            "startSec": 38.56
+          },
+          {
+            "id": "sfx_br_b15_latch_click",
+            "beatId": "br_b15",
+            "offsetSec": 0.65,
+            "durationSec": 0.55,
+            "gain": 0.88,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Bathroom thumb-lock clicking unlocked behind you in the steamy dark hallway",
+            "soundPrompt": "Quiet sharp interior bathroom door thumb-latch clicking unlocked in a dead silent apartment",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_br_b15_door_creak",
+            "beatId": "br_b15",
+            "offsetSec": 1.02,
+            "durationSec": 1.55,
+            "gain": 0.9,
+            "fallbackSfx": "creak",
+            "motivation": "Steamy bathroom door creaking steadily wide open revealing Chloe fully dressed in sneakers",
+            "soundPrompt": "Slow eerie wet interior wooden bathroom door hinge creaking open in hushed steam",
+            "startSec": 41.22
+          },
+          {
+            "id": "sfx_br_b15_cold_sting",
+            "beatId": "br_b15",
+            "offsetSec": 2.04,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to the damp fully dressed Chloe standing in pouring steam",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam inside a damp hallway, zero screech",
+            "startSec": 42.24
+          },
+          {
+            "id": "sfx_br_b16_choice_pulse",
+            "beatId": "br_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing open bathroom left vs locked foyer right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark apartment hallway",
+            "startSec": 43.72
+          },
+          {
+            "id": "sfx_br_b16_choice_riser",
+            "beatId": "br_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.05
+          },
+          {
+            "id": "sfx_br_b17_countdown",
+            "beatId": "br_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.0
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "4.0",
+      "storyId": "bathroom155",
+      "hudUnitLabel": "HALLWAY",
+      "episodeNumber": 1,
+      "episodeTitle": "THE LOCKED BATHROOM (1:55 A.M.)",
+      "clipIndex": 2,
+      "totalClips": 5,
+      "clipTitle": "CLUE 1: SNEAKERS INSIDE",
+      "title": "The Locked Bathroom (1:55 A.M.)",
+      "description": "Your sister yells from the locked steamy bathroom at 1:55 a.m. \u2014 two seconds later she unlocks the front door walking home from late shift. Sneakers stand motionless inside the dry bathroom door while the empty shower runs, yet the sister in the foyer carries an empty paper takeout bag and locks the front deadbolt behind her back. A: Trust Shower Chloe or B: Trust Foyer Chloe? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        8,
+        12
+      ],
+      "droneFreqHz": 41,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.6 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        1,
+        55,
+        8
+      ],
+      "hudMode": "pulse",
+      "hudStart": 124,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "bathroom_sis",
+          "name": "CHLOE (SHOWER)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Early-20s sister calling impatiently through a steamy locked bathroom door over running shower water, turning eerily flat and demanding when stalled on a childhood memory test",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.62,
+            "speed": 1.04,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d8b49d",
+            "hairStyle": "ponytail",
+            "hairColor": "#281b18",
+            "outfitType": "hoodie",
+            "outfitColor": "#4f6d5a",
+            "expression": "stare",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "foyer_sis",
+          "name": "CHLOE (FOYER)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Breathless, urgent, frightened sister unlocking the apartment door after a late shift at 1:55 AM, desperately warning you away from the bathroom",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.07,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "br_b04",
+          "dur": 3.0,
+          "scene": "bathroom_door_frost",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "cast": [],
+          "speakerCharacterId": "bathroom_sis",
+          "speakerTag": "CHLOE (SHOWER)",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Grab me a towel! The hot water died!",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.62,
+            "speed": 1.04,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Grab me a towel! The hot water died!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Locked Steamy Bathroom Door \u2014 Ribbed Frosted Glass"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "moonlit_fog"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 124,
+          "sceneProps": {
+            "state": "palm_press_talk",
+            "captionYOffset": 36
+          },
+          "hudCounters": [
+            {
+              "label": "BATHROOM",
+              "value": "SHOWER ON",
+              "tone": "info"
+            },
+            {
+              "label": "CLAIM",
+              "value": "IN SHOWER",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STEAM",
+            "value": "CHLOE",
+            "tone": "info"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b05",
+          "dur": 3.1,
+          "scene": "bathroom_under_door",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_under_door",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "You check under the door. She's wearing sneakers.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "You check under the door... she's wearing sneakers!",
+          "environment": {
+            "type": "corridor",
+            "label": "Bathroom Door Floor Gap \u2014 Bone-Dry Tile & Sneakers"
+          },
+          "cameraMove": "crouch_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "moonlit_fog"
+          },
+          "shake": 3,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "stamp_slam",
+          "sfxOffsetSec": 1.12,
+          "actionSfx": [
+            {
+              "sfx": "dread_sub_drop",
+              "offsetSec": 1.16,
+              "cueId": "sfx_br_b05_shoes_drop"
+            }
+          ],
+          "pulse": 124,
+          "sceneProps": {
+            "framing": "sneakers_gap",
+            "captionYOffset": 68,
+            "hudMidSwitch": {
+              "at": 0.36,
+              "hudCounters": [
+                {
+                  "label": "CLUE 1",
+                  "value": "SNEAKERS ON",
+                  "tone": "danger"
+                },
+                {
+                  "label": "TILE",
+                  "value": "BONE DRY",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "BATHROOM",
+                "value": "DRESSED?",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b05_shoes_stamp",
+              "beatId": "br_b05",
+              "offsetSec": 1.12,
+              "durationSec": 0.65,
+              "gain": 0.84,
+              "fallbackSfx": "stamp_slam",
+              "motivation": "Evidence stamp SHOES: ON slamming in exact sync as lace-up sneakers under the door gap are revealed",
+              "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap"
+            },
+            {
+              "id": "sfx_br_b05_shoes_drop",
+              "beatId": "br_b05",
+              "offsetSec": 1.16,
+              "durationSec": 1.48,
+              "gain": 0.76,
+              "fallbackSfx": "dread_sub_drop",
+              "motivation": "Cold low sub-bass drop proving someone stands fully dressed behind the running shower door",
+              "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet hallway"
+            }
+          ],
+          "overlay": [
+            {
+              "type": "evidence_stamp",
+              "text": "SHOES: ON",
+              "x": 706,
+              "y": 944,
+              "scale": 0.66,
+              "angleDeg": -3,
+              "tone": "danger",
+              "startProg": 0.36,
+              "endProg": 0.65
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "bathroom_under_door",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 3,
+              "sceneProps": {
+                "framing": "sneakers_gap",
+                "captionYOffset": 68
+              }
+            },
+            {
+              "at": 0.66,
+              "scene": "bathroom_under_door",
+              "zoom": [
+                1.0,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "framing": "dry_tile_shower",
+                "captionYOffset": 68
+              }
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "DOOR GAP",
+              "value": "CHECKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "IN SHOWER",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FLOOR",
+            "value": "SHOES?",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b06",
+          "dur": 2.9,
+          "scene": "bathroom_door_frost",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Water running. Standing dry in sneakers.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Water running... standing DRY in sneakers!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Locked Steamy Bathroom Door \u2014 Ribbed Frosted Glass"
+          },
+          "cameraMove": "dolly_zoom_vertigo",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "moonlit_fog"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.07
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.14,
+          "actionSfx": [],
+          "pulse": 124,
+          "sceneProps": {
+            "state": "still_silhouette",
+            "captionYOffset": 44
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b06_heartbeat",
+              "beatId": "br_b06",
+              "offsetSec": 0.14,
+              "durationSec": 2.35,
+              "gain": 0.84,
+              "fallbackSfx": "heartbeat",
+              "motivation": "Close muffled adrenaline heartbeat as the silhouette stands motionless behind frosted glass",
+              "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway"
+            }
+          ],
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "DRY SHOES",
+              "tone": "danger"
+            },
+            {
+              "label": "SHOWER",
+              "value": "RUNNING",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BATHROOM",
+            "value": "WAITING",
+            "tone": "danger"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b07",
+          "dur": 2.9,
+          "scene": "bathroom_foyer_sis",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_foyer_sis",
+          "cast": [],
+          "speakerCharacterId": "foyer_sis",
+          "speakerTag": "CHLOE (FOYER)",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Don't open it! I just left work!",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.07,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "DON'T open it! I just left work!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Warm Amber Apartment Foyer \u2014 Front Entry Door"
+          },
+          "cameraMove": "handheld_walk",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 124,
+          "sceneProps": {
+            "state": "pleading_foyer",
+            "captionYOffset": 36
+          },
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "PLEADING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLAIM",
+              "value": "LATE SHIFT",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "ENTRY",
+            "value": "TAKEOUT",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_shower_muffled",
+            "fromBeat": "br_b01",
+            "toBeat": "br_b09",
+            "gain": 0.56,
+            "fadeInSec": 0.18,
+            "fadeOutSec": 0.22,
+            "loop": true,
+            "fallbackPreset": "bathroom_shower_muffled",
+            "soundPrompt": "1:55 AM quiet dark apartment hallway outside a closed bathroom door with muffled steady running shower water spray and faint bathroom exhaust fan hum inside, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 24.9
+          },
+          {
+            "id": "amb_apartment_hush",
+            "fromBeat": "br_b10",
+            "toBeat": "br_b16",
+            "leadInSec": 0.08,
+            "gain": 0.5,
+            "fadeInSec": 0.3,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Dead-silent 1:55 AM apartment hallway right after a shower shuts off, occasional slow hollow faucet water drips echoing behind a bathroom door and quiet low-end dread air pressure, no voices, no music",
+            "startSec": 24.9,
+            "endSec": 47.0
+          },
+          {
+            "id": "amb_bathroom_dilemma",
+            "fromBeat": "br_b17",
+            "toBeat": "br_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Slow echoing bathroom water drip behind a door paired with restrained deep low-end psychological tension, no music, no voices",
+            "startSec": 47.0,
+            "endSec": 52.5
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_br_b01_cold_boom",
+            "beatId": "br_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact outside the steamy locked bathroom door at 1:55 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_br_b02_front_unlock",
+            "beatId": "br_b02",
+            "offsetSec": 0.22,
+            "durationSec": 0.9,
+            "gain": 0.84,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Apartment front entry door unlocking and brass handle depressing as Foyer Chloe walks in",
+            "soundPrompt": "Realistic close-mic key turning in an apartment front door lock and latch clicking open at night",
+            "startSec": 2.52
+          },
+          {
+            "id": "sfx_br_b03_dread_pulse",
+            "beatId": "br_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you in the hallway",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight apartment air",
+            "startSec": 5.45
+          },
+          {
+            "id": "sfx_br_b05_shoes_stamp",
+            "beatId": "br_b05",
+            "offsetSec": 1.12,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp SHOES: ON slamming in exact sync as lace-up sneakers under the door gap are revealed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_br_b05_shoes_drop",
+            "beatId": "br_b05",
+            "offsetSec": 1.16,
+            "durationSec": 1.48,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving someone stands fully dressed behind the running shower door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet hallway",
+            "startSec": 11.96
+          },
+          {
+            "id": "sfx_br_b06_heartbeat",
+            "beatId": "br_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as the silhouette stands motionless behind frosted glass",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 14.04
+          },
+          {
+            "id": "sfx_br_b09_shout_echo",
+            "beatId": "br_b09",
+            "offsetSec": 0.12,
+            "durationSec": 0.9,
+            "gain": 0.72,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Low hallway resonance thud anchoring the visual shout ripple arcs across both doors",
+            "soundPrompt": "Subtle hollow apartment hallway acoustic thud synced to a tense shouted question",
+            "startSec": 22.42
+          },
+          {
+            "id": "sfx_br_b09_silence_riser",
+            "beatId": "br_b09",
+            "offsetSec": 0.1,
+            "durationSec": 1.15,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological pressure as you shout the childhood arm-break test",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for one second",
+            "startSec": 22.4
+          },
+          {
+            "id": "sfx_br_b09_shower_off",
+            "beatId": "br_b09",
+            "offsetSec": 1.32,
+            "durationSec": 1.1,
+            "gain": 0.88,
+            "fallbackSfx": "shower_shutoff",
+            "motivation": "Bathroom shower valve abruptly clanking shut in mid-beat cut leaving dead silence",
+            "soundPrompt": "Muffled indoor shower faucet valve snapping shut hard with brief metallic pipe thud followed by instant hushed dripping silence",
+            "startSec": 23.62
+          },
+          {
+            "id": "sfx_br_b10_knob_rattle",
+            "beatId": "br_b10",
+            "offsetSec": 0.18,
+            "durationSec": 1.25,
+            "gain": 0.9,
+            "fallbackSfx": "knob_rattle_slap",
+            "motivation": "Brass bathroom door lever violently rattling and open palm slapping frosted glass from inside",
+            "soundPrompt": "Tense muffled slap against frosted bathroom door glass followed by rapid aggressive brass door lever rattling from the inside",
+            "startSec": 25.08
+          },
+          {
+            "id": "sfx_br_b10_dodge_drop",
+            "beatId": "br_b10",
+            "offsetSec": 1.35,
+            "durationSec": 0.85,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Shower Chloe refuses to answer which arm she broke",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.25
+          },
+          {
+            "id": "sfx_br_b12_bag_hollow",
+            "beatId": "br_b12",
+            "offsetSec": 0.92,
+            "durationSec": 0.95,
+            "gain": 0.86,
+            "fallbackSfx": "paper_bag_hollow",
+            "motivation": "Dry weightless brown kraft paper takeout bag crinkling and tipping completely empty on the oak floor",
+            "soundPrompt": "Close-mic dry hollow empty brown paper takeout bag brushing a leg and crinkling weightlessly as it tips open on hardwood floor",
+            "startSec": 31.82
+          },
+          {
+            "id": "sfx_br_b12_bag_stamp",
+            "beatId": "br_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BAG: EMPTY slamming right as the spotless hollow bag interior is exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.31
+          },
+          {
+            "id": "sfx_br_b12_bag_drop",
+            "beatId": "br_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as the takeout dinner proves to be a hollow prop",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.36
+          },
+          {
+            "id": "sfx_br_b13_lied_slam",
+            "beatId": "br_b13",
+            "offsetSec": 1.3,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Foyer Chloe never glances down at the empty bag",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted sibling stares unblinkingly",
+            "startSec": 35.4
+          },
+          {
+            "id": "sfx_br_b14_deadbolt_lock",
+            "beatId": "br_b14",
+            "offsetSec": 1.36,
+            "durationSec": 0.85,
+            "gain": 0.92,
+            "fallbackSfx": "bolt_latch",
+            "motivation": "Heavy brass front-door deadbolt sliding shut and clanking locked behind Foyer Chloe's back",
+            "soundPrompt": "Crisp heavy metallic brass front door deadbolt thumbturn twisting and locking solid in a silent apartment foyer",
+            "startSec": 38.56
+          },
+          {
+            "id": "sfx_br_b15_latch_click",
+            "beatId": "br_b15",
+            "offsetSec": 0.65,
+            "durationSec": 0.55,
+            "gain": 0.88,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Bathroom thumb-lock clicking unlocked behind you in the steamy dark hallway",
+            "soundPrompt": "Quiet sharp interior bathroom door thumb-latch clicking unlocked in a dead silent apartment",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_br_b15_door_creak",
+            "beatId": "br_b15",
+            "offsetSec": 1.02,
+            "durationSec": 1.55,
+            "gain": 0.9,
+            "fallbackSfx": "creak",
+            "motivation": "Steamy bathroom door creaking steadily wide open revealing Chloe fully dressed in sneakers",
+            "soundPrompt": "Slow eerie wet interior wooden bathroom door hinge creaking open in hushed steam",
+            "startSec": 41.22
+          },
+          {
+            "id": "sfx_br_b15_cold_sting",
+            "beatId": "br_b15",
+            "offsetSec": 2.04,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to the damp fully dressed Chloe standing in pouring steam",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam inside a damp hallway, zero screech",
+            "startSec": 42.24
+          },
+          {
+            "id": "sfx_br_b16_choice_pulse",
+            "beatId": "br_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing open bathroom left vs locked foyer right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark apartment hallway",
+            "startSec": 43.72
+          },
+          {
+            "id": "sfx_br_b16_choice_riser",
+            "beatId": "br_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.05
+          },
+          {
+            "id": "sfx_br_b17_countdown",
+            "beatId": "br_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.0
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "4.0",
+      "storyId": "bathroom155",
+      "hudUnitLabel": "HALLWAY",
+      "episodeNumber": 1,
+      "episodeTitle": "THE LOCKED BATHROOM (1:55 A.M.)",
+      "clipIndex": 3,
+      "totalClips": 5,
+      "clipTitle": "THE ARM TEST",
+      "title": "The Locked Bathroom (1:55 A.M.)",
+      "description": "Your sister yells from the locked steamy bathroom at 1:55 a.m. \u2014 two seconds later she unlocks the front door walking home from late shift. Sneakers stand motionless inside the dry bathroom door while the empty shower runs, yet the sister in the foyer carries an empty paper takeout bag and locks the front deadbolt behind her back. A: Trust Shower Chloe or B: Trust Foyer Chloe? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        12,
+        18
+      ],
+      "droneFreqHz": 38,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.6 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        1,
+        55,
+        20
+      ],
+      "hudMode": "pulse",
+      "hudStart": 130,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "bathroom_sis",
+          "name": "CHLOE (SHOWER)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Early-20s sister calling impatiently through a steamy locked bathroom door over running shower water, turning eerily flat and demanding when stalled on a childhood memory test",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.62,
+            "speed": 1.04,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d8b49d",
+            "hairStyle": "ponytail",
+            "hairColor": "#281b18",
+            "outfitType": "hoodie",
+            "outfitColor": "#4f6d5a",
+            "expression": "stare",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "foyer_sis",
+          "name": "CHLOE (FOYER)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Breathless, urgent, frightened sister unlocking the apartment door after a late shift at 1:55 AM, desperately warning you away from the bathroom",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.07,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "br_b08",
+          "dur": 2.6,
+          "scene": "bathroom_hall_ots",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_hall_ots",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You freeze in the hall. Test them both.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "You freeze in the hall... test them both!",
+          "environment": {
+            "type": "corridor",
+            "label": "Narrow Apartment Hallway \u2014 Between Bathroom & Foyer"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 130,
+          "sceneProps": {
+            "variant": "ots_hall_close"
+          },
+          "hudCounters": [
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            },
+            {
+              "label": "TEST",
+              "value": "READY",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "HALLWAY",
+            "value": "FROZEN",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b09",
+          "dur": 2.6,
+          "scene": "bathroom_hall_ots",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_hall_ots",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Which arm did you break at camp?",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Which arm did you break at camp?",
+          "environment": {
+            "type": "corridor",
+            "label": "Narrow Apartment Hallway \u2014 Between Bathroom & Foyer"
+          },
+          "cameraMove": "look_up_reveal",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "dread_sub_drop",
+          "sfxOffsetSec": 0.12,
+          "actionSfx": [
+            {
+              "sfx": "riser",
+              "offsetSec": 0.1,
+              "cueId": "sfx_br_b09_silence_riser"
+            },
+            {
+              "sfx": "shower_shutoff",
+              "offsetSec": 1.32,
+              "cueId": "sfx_br_b09_shower_off"
+            }
+          ],
+          "pulse": 130,
+          "sceneProps": {
+            "variant": "ots_shout_test"
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b09_shout_echo",
+              "beatId": "br_b09",
+              "offsetSec": 0.12,
+              "durationSec": 0.9,
+              "gain": 0.72,
+              "fallbackSfx": "dread_sub_drop",
+              "motivation": "Low hallway resonance thud anchoring the visual shout ripple arcs across both doors",
+              "soundPrompt": "Subtle hollow apartment hallway acoustic thud synced to a tense shouted question"
+            },
+            {
+              "id": "sfx_br_b09_silence_riser",
+              "beatId": "br_b09",
+              "offsetSec": 0.1,
+              "durationSec": 1.15,
+              "gain": 0.64,
+              "fallbackSfx": "riser",
+              "motivation": "Tightening psychological pressure as you shout the childhood arm-break test",
+              "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for one second"
+            },
+            {
+              "id": "sfx_br_b09_shower_off",
+              "beatId": "br_b09",
+              "offsetSec": 1.32,
+              "durationSec": 1.1,
+              "gain": 0.88,
+              "fallbackSfx": "shower_shutoff",
+              "motivation": "Bathroom shower valve abruptly clanking shut in mid-beat cut leaving dead silence",
+              "soundPrompt": "Muffled indoor shower faucet valve snapping shut hard with brief metallic pipe thud followed by instant hushed dripping silence"
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "bathroom_hall_ots",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "ots_shout_test"
+              }
+            },
+            {
+              "at": 0.5,
+              "scene": "bathroom_door_frost",
+              "zoom": [
+                1.0,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "state": "water_stops_freeze"
+              }
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "TEST",
+              "value": "BROKEN ARM?",
+              "tone": "warn"
+            },
+            {
+              "label": "SUSPECTS",
+              "value": "2",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SHOWER",
+            "value": "CUT OFF",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b10",
+          "dur": 3.0,
+          "scene": "bathroom_door_frost",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "cast": [],
+          "speakerCharacterId": "bathroom_sis",
+          "speakerTag": "CHLOE (SHOWER)",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Quit stalling. Unlock this door right now.",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.62,
+            "speed": 1.04,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Quit stalling... unlock this door right now.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Locked Steamy Bathroom Door \u2014 Ribbed Frosted Glass"
+          },
+          "cameraMove": "driver_mirror_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "knob_rattle_slap",
+          "sfxOffsetSec": 0.18,
+          "actionSfx": [
+            {
+              "sfx": "dread_sub_drop",
+              "offsetSec": 1.35,
+              "cueId": "sfx_br_b10_dodge_drop"
+            }
+          ],
+          "pulse": 130,
+          "sceneProps": {
+            "state": "rattle_slap",
+            "captionYOffset": 52,
+            "hudMidSwitch": {
+              "at": 0.45,
+              "hudCounters": [
+                {
+                  "label": "BATHROOM",
+                  "value": "DODGED",
+                  "tone": "danger"
+                },
+                {
+                  "label": "CLUE 1",
+                  "value": "SNEAKERS ON",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "DOOR",
+                "value": "EVADED",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b10_knob_rattle",
+              "beatId": "br_b10",
+              "offsetSec": 0.18,
+              "durationSec": 1.25,
+              "gain": 0.9,
+              "fallbackSfx": "knob_rattle_slap",
+              "motivation": "Brass bathroom door lever violently rattling and open palm slapping frosted glass from inside",
+              "soundPrompt": "Tense muffled slap against frosted bathroom door glass followed by rapid aggressive brass door lever rattling from the inside"
+            },
+            {
+              "id": "sfx_br_b10_dodge_drop",
+              "beatId": "br_b10",
+              "offsetSec": 1.35,
+              "durationSec": 0.85,
+              "gain": 0.8,
+              "fallbackSfx": "dread_sub_drop",
+              "motivation": "Ominous low thud as Shower Chloe refuses to answer which arm she broke",
+              "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie"
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "BATHROOM",
+              "value": "SHAKING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "SNEAKERS ON",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SHOWER",
+            "value": "DEFLECTING",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b11",
+          "dur": 3.0,
+          "scene": "bathroom_foyer_sis",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_foyer_sis",
+          "cast": [],
+          "speakerCharacterId": "foyer_sis",
+          "speakerTag": "CHLOE (FOYER)",
+          "rule": "",
+          "highlightColor": "#22C55E",
+          "text": "Left wrist! Third grade! Grab your keys\u2014run!",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.07,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Left wrist! Third grade! Grab your keys \u2014 RUN!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Warm Amber Apartment Foyer \u2014 Front Entry Door"
+          },
+          "cameraMove": "crouch_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "none",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 130,
+          "sceneProps": {
+            "state": "passed_relief",
+            "captionYOffset": 40
+          },
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "bathroom_foyer_sis",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "state": "passed_relief",
+                "captionYOffset": 40
+              }
+            },
+            {
+              "at": 0.62,
+              "scene": "bathroom_hall_ots",
+              "zoom": [
+                1.0,
+                1.05
+              ],
+              "shake": 2,
+              "speakerTag": "CHLOE (FOYER)",
+              "sceneProps": {
+                "variant": "ots_step_foyer",
+                "captionYOffset": 40
+              }
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "PASSED",
+              "tone": "ok"
+            },
+            {
+              "label": "BATHROOM",
+              "value": "DODGED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "TEST",
+            "value": "PASSED",
+            "tone": "ok"
+          },
+          "captionMode": "punch"
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_shower_muffled",
+            "fromBeat": "br_b01",
+            "toBeat": "br_b09",
+            "gain": 0.56,
+            "fadeInSec": 0.18,
+            "fadeOutSec": 0.22,
+            "loop": true,
+            "fallbackPreset": "bathroom_shower_muffled",
+            "soundPrompt": "1:55 AM quiet dark apartment hallway outside a closed bathroom door with muffled steady running shower water spray and faint bathroom exhaust fan hum inside, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 24.9
+          },
+          {
+            "id": "amb_apartment_hush",
+            "fromBeat": "br_b10",
+            "toBeat": "br_b16",
+            "leadInSec": 0.08,
+            "gain": 0.5,
+            "fadeInSec": 0.3,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Dead-silent 1:55 AM apartment hallway right after a shower shuts off, occasional slow hollow faucet water drips echoing behind a bathroom door and quiet low-end dread air pressure, no voices, no music",
+            "startSec": 24.9,
+            "endSec": 47.0
+          },
+          {
+            "id": "amb_bathroom_dilemma",
+            "fromBeat": "br_b17",
+            "toBeat": "br_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Slow echoing bathroom water drip behind a door paired with restrained deep low-end psychological tension, no music, no voices",
+            "startSec": 47.0,
+            "endSec": 52.5
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_br_b01_cold_boom",
+            "beatId": "br_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact outside the steamy locked bathroom door at 1:55 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_br_b02_front_unlock",
+            "beatId": "br_b02",
+            "offsetSec": 0.22,
+            "durationSec": 0.9,
+            "gain": 0.84,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Apartment front entry door unlocking and brass handle depressing as Foyer Chloe walks in",
+            "soundPrompt": "Realistic close-mic key turning in an apartment front door lock and latch clicking open at night",
+            "startSec": 2.52
+          },
+          {
+            "id": "sfx_br_b03_dread_pulse",
+            "beatId": "br_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you in the hallway",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight apartment air",
+            "startSec": 5.45
+          },
+          {
+            "id": "sfx_br_b05_shoes_stamp",
+            "beatId": "br_b05",
+            "offsetSec": 1.12,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp SHOES: ON slamming in exact sync as lace-up sneakers under the door gap are revealed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_br_b05_shoes_drop",
+            "beatId": "br_b05",
+            "offsetSec": 1.16,
+            "durationSec": 1.48,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving someone stands fully dressed behind the running shower door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet hallway",
+            "startSec": 11.96
+          },
+          {
+            "id": "sfx_br_b06_heartbeat",
+            "beatId": "br_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as the silhouette stands motionless behind frosted glass",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 14.04
+          },
+          {
+            "id": "sfx_br_b09_shout_echo",
+            "beatId": "br_b09",
+            "offsetSec": 0.12,
+            "durationSec": 0.9,
+            "gain": 0.72,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Low hallway resonance thud anchoring the visual shout ripple arcs across both doors",
+            "soundPrompt": "Subtle hollow apartment hallway acoustic thud synced to a tense shouted question",
+            "startSec": 22.42
+          },
+          {
+            "id": "sfx_br_b09_silence_riser",
+            "beatId": "br_b09",
+            "offsetSec": 0.1,
+            "durationSec": 1.15,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological pressure as you shout the childhood arm-break test",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for one second",
+            "startSec": 22.4
+          },
+          {
+            "id": "sfx_br_b09_shower_off",
+            "beatId": "br_b09",
+            "offsetSec": 1.32,
+            "durationSec": 1.1,
+            "gain": 0.88,
+            "fallbackSfx": "shower_shutoff",
+            "motivation": "Bathroom shower valve abruptly clanking shut in mid-beat cut leaving dead silence",
+            "soundPrompt": "Muffled indoor shower faucet valve snapping shut hard with brief metallic pipe thud followed by instant hushed dripping silence",
+            "startSec": 23.62
+          },
+          {
+            "id": "sfx_br_b10_knob_rattle",
+            "beatId": "br_b10",
+            "offsetSec": 0.18,
+            "durationSec": 1.25,
+            "gain": 0.9,
+            "fallbackSfx": "knob_rattle_slap",
+            "motivation": "Brass bathroom door lever violently rattling and open palm slapping frosted glass from inside",
+            "soundPrompt": "Tense muffled slap against frosted bathroom door glass followed by rapid aggressive brass door lever rattling from the inside",
+            "startSec": 25.08
+          },
+          {
+            "id": "sfx_br_b10_dodge_drop",
+            "beatId": "br_b10",
+            "offsetSec": 1.35,
+            "durationSec": 0.85,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Shower Chloe refuses to answer which arm she broke",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.25
+          },
+          {
+            "id": "sfx_br_b12_bag_hollow",
+            "beatId": "br_b12",
+            "offsetSec": 0.92,
+            "durationSec": 0.95,
+            "gain": 0.86,
+            "fallbackSfx": "paper_bag_hollow",
+            "motivation": "Dry weightless brown kraft paper takeout bag crinkling and tipping completely empty on the oak floor",
+            "soundPrompt": "Close-mic dry hollow empty brown paper takeout bag brushing a leg and crinkling weightlessly as it tips open on hardwood floor",
+            "startSec": 31.82
+          },
+          {
+            "id": "sfx_br_b12_bag_stamp",
+            "beatId": "br_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BAG: EMPTY slamming right as the spotless hollow bag interior is exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.31
+          },
+          {
+            "id": "sfx_br_b12_bag_drop",
+            "beatId": "br_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as the takeout dinner proves to be a hollow prop",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.36
+          },
+          {
+            "id": "sfx_br_b13_lied_slam",
+            "beatId": "br_b13",
+            "offsetSec": 1.3,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Foyer Chloe never glances down at the empty bag",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted sibling stares unblinkingly",
+            "startSec": 35.4
+          },
+          {
+            "id": "sfx_br_b14_deadbolt_lock",
+            "beatId": "br_b14",
+            "offsetSec": 1.36,
+            "durationSec": 0.85,
+            "gain": 0.92,
+            "fallbackSfx": "bolt_latch",
+            "motivation": "Heavy brass front-door deadbolt sliding shut and clanking locked behind Foyer Chloe's back",
+            "soundPrompt": "Crisp heavy metallic brass front door deadbolt thumbturn twisting and locking solid in a silent apartment foyer",
+            "startSec": 38.56
+          },
+          {
+            "id": "sfx_br_b15_latch_click",
+            "beatId": "br_b15",
+            "offsetSec": 0.65,
+            "durationSec": 0.55,
+            "gain": 0.88,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Bathroom thumb-lock clicking unlocked behind you in the steamy dark hallway",
+            "soundPrompt": "Quiet sharp interior bathroom door thumb-latch clicking unlocked in a dead silent apartment",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_br_b15_door_creak",
+            "beatId": "br_b15",
+            "offsetSec": 1.02,
+            "durationSec": 1.55,
+            "gain": 0.9,
+            "fallbackSfx": "creak",
+            "motivation": "Steamy bathroom door creaking steadily wide open revealing Chloe fully dressed in sneakers",
+            "soundPrompt": "Slow eerie wet interior wooden bathroom door hinge creaking open in hushed steam",
+            "startSec": 41.22
+          },
+          {
+            "id": "sfx_br_b15_cold_sting",
+            "beatId": "br_b15",
+            "offsetSec": 2.04,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to the damp fully dressed Chloe standing in pouring steam",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam inside a damp hallway, zero screech",
+            "startSec": 42.24
+          },
+          {
+            "id": "sfx_br_b16_choice_pulse",
+            "beatId": "br_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing open bathroom left vs locked foyer right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark apartment hallway",
+            "startSec": 43.72
+          },
+          {
+            "id": "sfx_br_b16_choice_riser",
+            "beatId": "br_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.05
+          },
+          {
+            "id": "sfx_br_b17_countdown",
+            "beatId": "br_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.0
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "4.0",
+      "storyId": "bathroom155",
+      "hudUnitLabel": "HALLWAY",
+      "episodeNumber": 1,
+      "episodeTitle": "THE LOCKED BATHROOM (1:55 A.M.)",
+      "clipIndex": 4,
+      "totalClips": 5,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "title": "The Locked Bathroom (1:55 A.M.)",
+      "description": "Your sister yells from the locked steamy bathroom at 1:55 a.m. \u2014 two seconds later she unlocks the front door walking home from late shift. Sneakers stand motionless inside the dry bathroom door while the empty shower runs, yet the sister in the foyer carries an empty paper takeout bag and locks the front deadbolt behind her back. A: Trust Shower Chloe or B: Trust Foyer Chloe? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "ceilingOffsetPx": [
+        16,
+        24
+      ],
+      "droneFreqHz": 34,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.6 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        1,
+        55,
+        31
+      ],
+      "hudMode": "pulse",
+      "hudStart": 138,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "bathroom_sis",
+          "name": "CHLOE (SHOWER)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Early-20s sister calling impatiently through a steamy locked bathroom door over running shower water, turning eerily flat and demanding when stalled on a childhood memory test",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.62,
+            "speed": 1.04,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d8b49d",
+            "hairStyle": "ponytail",
+            "hairColor": "#281b18",
+            "outfitType": "hoodie",
+            "outfitColor": "#4f6d5a",
+            "expression": "stare",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "foyer_sis",
+          "name": "CHLOE (FOYER)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Breathless, urgent, frightened sister unlocking the apartment door after a late shift at 1:55 AM, desperately warning you away from the bathroom",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.07,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "br_b12",
+          "dur": 3.2,
+          "scene": "bathroom_empty_bag",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_empty_bag",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "You step past her\u2014and bump her takeout bag.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "You step past her \u2014 and bump her takeout bag!",
+          "environment": {
+            "type": "small_room",
+            "label": "Hallway Floor \u2014 Hollow Empty Paper Takeout Bag"
+          },
+          "cameraMove": "crouch_peek",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 4,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "paper_bag_hollow",
+          "sfxOffsetSec": 0.92,
+          "actionSfx": [
+            {
+              "sfx": "stamp_slam",
+              "offsetSec": 1.41,
+              "cueId": "sfx_br_b12_bag_stamp"
+            },
+            {
+              "sfx": "dread_sub_drop",
+              "offsetSec": 1.46,
+              "cueId": "sfx_br_b12_bag_drop"
+            }
+          ],
+          "pulse": 138,
+          "sceneProps": {
+            "state": "tip_open_empty",
+            "captionYOffset": 54,
+            "hudMidSwitch": {
+              "at": 0.44,
+              "hudCounters": [
+                {
+                  "label": "CLUE 2",
+                  "value": "BAG EMPTY",
+                  "tone": "danger"
+                },
+                {
+                  "label": "INSIDE",
+                  "value": "NOTHING",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "TAKEOUT",
+                "value": "HOLLOW",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b12_bag_hollow",
+              "beatId": "br_b12",
+              "offsetSec": 0.92,
+              "durationSec": 0.95,
+              "gain": 0.86,
+              "fallbackSfx": "paper_bag_hollow",
+              "motivation": "Dry weightless brown kraft paper takeout bag crinkling and tipping completely empty on the oak floor",
+              "soundPrompt": "Close-mic dry hollow empty brown paper takeout bag brushing a leg and crinkling weightlessly as it tips open on hardwood floor"
+            },
+            {
+              "id": "sfx_br_b12_bag_stamp",
+              "beatId": "br_b12",
+              "offsetSec": 1.41,
+              "durationSec": 0.68,
+              "gain": 0.86,
+              "fallbackSfx": "stamp_slam",
+              "motivation": "Evidence stamp BAG: EMPTY slamming right as the spotless hollow bag interior is exposed",
+              "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal"
+            },
+            {
+              "id": "sfx_br_b12_bag_drop",
+              "beatId": "br_b12",
+              "offsetSec": 1.46,
+              "durationSec": 1.4,
+              "gain": 0.76,
+              "fallbackSfx": "dread_sub_drop",
+              "motivation": "Sub-bass dread pulse as the takeout dinner proves to be a hollow prop",
+              "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction"
+            }
+          ],
+          "overlay": [
+            {
+              "type": "evidence_stamp",
+              "text": "BAG: EMPTY",
+              "x": 704,
+              "y": 944,
+              "scale": 0.66,
+              "angleDeg": -3,
+              "tone": "danger",
+              "startProg": 0.44,
+              "endProg": 1.0
+            }
+          ],
+          "hudCounters": [
+            {
+              "label": "FOYER",
+              "value": "SAFE?",
+              "tone": "ok"
+            },
+            {
+              "label": "BAG",
+              "value": "BUMPED",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DINNER",
+            "value": "OPENING",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b13",
+          "dur": 3.1,
+          "scene": "bathroom_foyer_sis",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_foyer_sis",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Completely empty. Yet she never even looks down.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Completely EMPTY... yet she never even looks down.",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Warm Amber Apartment Foyer \u2014 Front Entry Door"
+          },
+          "cameraMove": "snap_zoom_scare",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 5,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "cam4_dread_drop",
+          "sfxOffsetSec": 1.3,
+          "actionSfx": [],
+          "pulse": 138,
+          "sceneProps": {
+            "state": "caught_deadbolt",
+            "dangerPhase": false,
+            "hudMidSwitch": {
+              "at": 0.42,
+              "hudCounters": [
+                {
+                  "label": "FOYER",
+                  "value": "UNBLINKING",
+                  "tone": "danger"
+                },
+                {
+                  "label": "CLUE 2",
+                  "value": "BAG EMPTY",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "PROP BAG",
+                "value": "STAGED?",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b13_lied_slam",
+              "beatId": "br_b13",
+              "offsetSec": 1.3,
+              "durationSec": 1.6,
+              "gain": 0.9,
+              "fallbackSfx": "cam4_dread_drop",
+              "motivation": "Stomach-drop psychological slam as Foyer Chloe never glances down at the empty bag",
+              "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted sibling stares unblinkingly"
+            }
+          ],
+          "audioMode": "hush_drop",
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "bathroom_foyer_sis",
+              "zoom": [
+                1.0,
+                1.04
+              ],
+              "shake": 4,
+              "sceneProps": {
+                "state": "caught_deadbolt",
+                "dangerPhase": false
+              }
+            },
+            {
+              "at": 0.42,
+              "scene": "bathroom_foyer_sis",
+              "zoom": [
+                1.04,
+                1.08
+              ],
+              "shake": 6,
+              "sceneProps": {
+                "state": "caught_deadbolt",
+                "dangerPhase": true
+              }
+            }
+          ],
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "BAG",
+              "value": "EMPTY",
+              "tone": "danger"
+            },
+            {
+              "label": "GAZE",
+              "value": "FROZEN",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FOYER",
+            "value": "NO REACTION",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b14",
+          "dur": 3.0,
+          "scene": "bathroom_deadbolt_macro",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_deadbolt_macro",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Behind her back, she locks the front deadbolt.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Behind her back \u2014 she locks the front deadbolt!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Apartment Front Door \u2014 Brass Deadbolt Thumbturn"
+          },
+          "cameraMove": "look_up_reveal",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "bolt_latch",
+          "sfxOffsetSec": 1.36,
+          "actionSfx": [],
+          "pulse": 138,
+          "sceneProps": {
+            "state": "bolt_turn_lock",
+            "hudMidSwitch": {
+              "at": 0.46,
+              "hudCounters": [
+                {
+                  "label": "EXIT",
+                  "value": "LOCKED",
+                  "tone": "danger"
+                },
+                {
+                  "label": "ESCAPE",
+                  "value": "CUT OFF",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "DEADBOLT",
+                "value": "SEALED",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b14_deadbolt_lock",
+              "beatId": "br_b14",
+              "offsetSec": 1.36,
+              "durationSec": 0.85,
+              "gain": 0.92,
+              "fallbackSfx": "bolt_latch",
+              "motivation": "Heavy brass front-door deadbolt sliding shut and clanking locked behind Foyer Chloe's back",
+              "soundPrompt": "Crisp heavy metallic brass front door deadbolt thumbturn twisting and locking solid in a silent apartment foyer"
+            }
+          ],
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "DEADBOLT",
+              "value": "TURNING",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "BAG EMPTY",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FRONT DOOR",
+            "value": "BEHIND HER",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b15",
+          "dur": 3.4,
+          "scene": "bathroom_door_frost",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_door_frost",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Behind you, the bathroom clicks open in steam.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Behind you... the bathroom clicks OPEN in steam!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Locked Steamy Bathroom Door \u2014 Ribbed Frosted Glass"
+          },
+          "cameraMove": "dolly_zoom_vertigo",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 6,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "sfx": "handle_turn",
+          "sfxOffsetSec": 0.65,
+          "actionSfx": [
+            {
+              "sfx": "creak",
+              "offsetSec": 1.02,
+              "cueId": "sfx_br_b15_door_creak"
+            },
+            {
+              "sfx": "sting",
+              "offsetSec": 2.04,
+              "cueId": "sfx_br_b15_cold_sting"
+            }
+          ],
+          "pulse": 138,
+          "sceneProps": {
+            "state": "swing_open_reveal",
+            "hudMidSwitch": {
+              "at": 0.3,
+              "hudCounters": [
+                {
+                  "label": "BATHROOM",
+                  "value": "OPENING",
+                  "tone": "danger"
+                },
+                {
+                  "label": "STATUS",
+                  "value": "BOTH LYING",
+                  "tone": "danger"
+                }
+              ],
+              "hudRightBadge": {
+                "top": "STEAM",
+                "value": "DRESSED",
+                "tone": "danger"
+              }
+            }
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b15_latch_click",
+              "beatId": "br_b15",
+              "offsetSec": 0.65,
+              "durationSec": 0.55,
+              "gain": 0.88,
+              "fallbackSfx": "handle_turn",
+              "motivation": "Bathroom thumb-lock clicking unlocked behind you in the steamy dark hallway",
+              "soundPrompt": "Quiet sharp interior bathroom door thumb-latch clicking unlocked in a dead silent apartment"
+            },
+            {
+              "id": "sfx_br_b15_door_creak",
+              "beatId": "br_b15",
+              "offsetSec": 1.02,
+              "durationSec": 1.55,
+              "gain": 0.9,
+              "fallbackSfx": "creak",
+              "motivation": "Steamy bathroom door creaking steadily wide open revealing Chloe fully dressed in sneakers",
+              "soundPrompt": "Slow eerie wet interior wooden bathroom door hinge creaking open in hushed steam"
+            },
+            {
+              "id": "sfx_br_b15_cold_sting",
+              "beatId": "br_b15",
+              "offsetSec": 2.04,
+              "durationSec": 1.25,
+              "gain": 0.82,
+              "fallbackSfx": "sting",
+              "motivation": "Dark A24 horror sting synced to the damp fully dressed Chloe standing in pouring steam",
+              "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam inside a damp hallway, zero screech"
+            }
+          ],
+          "audioMode": "hush_drop",
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "LATCH",
+              "value": "CLICKING",
+              "tone": "warn"
+            },
+            {
+              "label": "EXIT",
+              "value": "LOCKED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BATHROOM",
+            "value": "AJAR",
+            "tone": "danger"
+          },
+          "captionMode": "punch"
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_shower_muffled",
+            "fromBeat": "br_b01",
+            "toBeat": "br_b09",
+            "gain": 0.56,
+            "fadeInSec": 0.18,
+            "fadeOutSec": 0.22,
+            "loop": true,
+            "fallbackPreset": "bathroom_shower_muffled",
+            "soundPrompt": "1:55 AM quiet dark apartment hallway outside a closed bathroom door with muffled steady running shower water spray and faint bathroom exhaust fan hum inside, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 24.9
+          },
+          {
+            "id": "amb_apartment_hush",
+            "fromBeat": "br_b10",
+            "toBeat": "br_b16",
+            "leadInSec": 0.08,
+            "gain": 0.5,
+            "fadeInSec": 0.3,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Dead-silent 1:55 AM apartment hallway right after a shower shuts off, occasional slow hollow faucet water drips echoing behind a bathroom door and quiet low-end dread air pressure, no voices, no music",
+            "startSec": 24.9,
+            "endSec": 47.0
+          },
+          {
+            "id": "amb_bathroom_dilemma",
+            "fromBeat": "br_b17",
+            "toBeat": "br_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Slow echoing bathroom water drip behind a door paired with restrained deep low-end psychological tension, no music, no voices",
+            "startSec": 47.0,
+            "endSec": 52.5
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_br_b01_cold_boom",
+            "beatId": "br_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact outside the steamy locked bathroom door at 1:55 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_br_b02_front_unlock",
+            "beatId": "br_b02",
+            "offsetSec": 0.22,
+            "durationSec": 0.9,
+            "gain": 0.84,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Apartment front entry door unlocking and brass handle depressing as Foyer Chloe walks in",
+            "soundPrompt": "Realistic close-mic key turning in an apartment front door lock and latch clicking open at night",
+            "startSec": 2.52
+          },
+          {
+            "id": "sfx_br_b03_dread_pulse",
+            "beatId": "br_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you in the hallway",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight apartment air",
+            "startSec": 5.45
+          },
+          {
+            "id": "sfx_br_b05_shoes_stamp",
+            "beatId": "br_b05",
+            "offsetSec": 1.12,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp SHOES: ON slamming in exact sync as lace-up sneakers under the door gap are revealed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_br_b05_shoes_drop",
+            "beatId": "br_b05",
+            "offsetSec": 1.16,
+            "durationSec": 1.48,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving someone stands fully dressed behind the running shower door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet hallway",
+            "startSec": 11.96
+          },
+          {
+            "id": "sfx_br_b06_heartbeat",
+            "beatId": "br_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as the silhouette stands motionless behind frosted glass",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 14.04
+          },
+          {
+            "id": "sfx_br_b09_shout_echo",
+            "beatId": "br_b09",
+            "offsetSec": 0.12,
+            "durationSec": 0.9,
+            "gain": 0.72,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Low hallway resonance thud anchoring the visual shout ripple arcs across both doors",
+            "soundPrompt": "Subtle hollow apartment hallway acoustic thud synced to a tense shouted question",
+            "startSec": 22.42
+          },
+          {
+            "id": "sfx_br_b09_silence_riser",
+            "beatId": "br_b09",
+            "offsetSec": 0.1,
+            "durationSec": 1.15,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological pressure as you shout the childhood arm-break test",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for one second",
+            "startSec": 22.4
+          },
+          {
+            "id": "sfx_br_b09_shower_off",
+            "beatId": "br_b09",
+            "offsetSec": 1.32,
+            "durationSec": 1.1,
+            "gain": 0.88,
+            "fallbackSfx": "shower_shutoff",
+            "motivation": "Bathroom shower valve abruptly clanking shut in mid-beat cut leaving dead silence",
+            "soundPrompt": "Muffled indoor shower faucet valve snapping shut hard with brief metallic pipe thud followed by instant hushed dripping silence",
+            "startSec": 23.62
+          },
+          {
+            "id": "sfx_br_b10_knob_rattle",
+            "beatId": "br_b10",
+            "offsetSec": 0.18,
+            "durationSec": 1.25,
+            "gain": 0.9,
+            "fallbackSfx": "knob_rattle_slap",
+            "motivation": "Brass bathroom door lever violently rattling and open palm slapping frosted glass from inside",
+            "soundPrompt": "Tense muffled slap against frosted bathroom door glass followed by rapid aggressive brass door lever rattling from the inside",
+            "startSec": 25.08
+          },
+          {
+            "id": "sfx_br_b10_dodge_drop",
+            "beatId": "br_b10",
+            "offsetSec": 1.35,
+            "durationSec": 0.85,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Shower Chloe refuses to answer which arm she broke",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.25
+          },
+          {
+            "id": "sfx_br_b12_bag_hollow",
+            "beatId": "br_b12",
+            "offsetSec": 0.92,
+            "durationSec": 0.95,
+            "gain": 0.86,
+            "fallbackSfx": "paper_bag_hollow",
+            "motivation": "Dry weightless brown kraft paper takeout bag crinkling and tipping completely empty on the oak floor",
+            "soundPrompt": "Close-mic dry hollow empty brown paper takeout bag brushing a leg and crinkling weightlessly as it tips open on hardwood floor",
+            "startSec": 31.82
+          },
+          {
+            "id": "sfx_br_b12_bag_stamp",
+            "beatId": "br_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BAG: EMPTY slamming right as the spotless hollow bag interior is exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.31
+          },
+          {
+            "id": "sfx_br_b12_bag_drop",
+            "beatId": "br_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as the takeout dinner proves to be a hollow prop",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.36
+          },
+          {
+            "id": "sfx_br_b13_lied_slam",
+            "beatId": "br_b13",
+            "offsetSec": 1.3,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Foyer Chloe never glances down at the empty bag",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted sibling stares unblinkingly",
+            "startSec": 35.4
+          },
+          {
+            "id": "sfx_br_b14_deadbolt_lock",
+            "beatId": "br_b14",
+            "offsetSec": 1.36,
+            "durationSec": 0.85,
+            "gain": 0.92,
+            "fallbackSfx": "bolt_latch",
+            "motivation": "Heavy brass front-door deadbolt sliding shut and clanking locked behind Foyer Chloe's back",
+            "soundPrompt": "Crisp heavy metallic brass front door deadbolt thumbturn twisting and locking solid in a silent apartment foyer",
+            "startSec": 38.56
+          },
+          {
+            "id": "sfx_br_b15_latch_click",
+            "beatId": "br_b15",
+            "offsetSec": 0.65,
+            "durationSec": 0.55,
+            "gain": 0.88,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Bathroom thumb-lock clicking unlocked behind you in the steamy dark hallway",
+            "soundPrompt": "Quiet sharp interior bathroom door thumb-latch clicking unlocked in a dead silent apartment",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_br_b15_door_creak",
+            "beatId": "br_b15",
+            "offsetSec": 1.02,
+            "durationSec": 1.55,
+            "gain": 0.9,
+            "fallbackSfx": "creak",
+            "motivation": "Steamy bathroom door creaking steadily wide open revealing Chloe fully dressed in sneakers",
+            "soundPrompt": "Slow eerie wet interior wooden bathroom door hinge creaking open in hushed steam",
+            "startSec": 41.22
+          },
+          {
+            "id": "sfx_br_b15_cold_sting",
+            "beatId": "br_b15",
+            "offsetSec": 2.04,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to the damp fully dressed Chloe standing in pouring steam",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam inside a damp hallway, zero screech",
+            "startSec": 42.24
+          },
+          {
+            "id": "sfx_br_b16_choice_pulse",
+            "beatId": "br_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing open bathroom left vs locked foyer right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark apartment hallway",
+            "startSec": 43.72
+          },
+          {
+            "id": "sfx_br_b16_choice_riser",
+            "beatId": "br_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.05
+          },
+          {
+            "id": "sfx_br_b17_countdown",
+            "beatId": "br_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.0
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "4.0",
+      "storyId": "bathroom155",
+      "hudUnitLabel": "HALLWAY",
+      "episodeNumber": 1,
+      "episodeTitle": "THE LOCKED BATHROOM (1:55 A.M.)",
+      "clipIndex": 5,
+      "totalClips": 5,
+      "clipTitle": "50/50 BATHROOM DILEMMA",
+      "title": "The Locked Bathroom (1:55 A.M.)",
+      "description": "Your sister yells from the locked steamy bathroom at 1:55 a.m. \u2014 two seconds later she unlocks the front door walking home from late shift. Sneakers stand motionless inside the dry bathroom door while the empty shower runs, yet the sister in the foyer carries an empty paper takeout bag and locks the front deadbolt behind her back. A: Trust Shower Chloe or B: Trust Foyer Chloe? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+      "mode": "cliffhanger",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "ceilingOffsetPx": [
+        20,
+        30
+      ],
+      "droneFreqHz": 32,
+      "look": {
+        "style": "2D Animated Graphic-Novel Vector + v8.6 Audio Directors",
+        "bgHex": "#060b14",
+        "accentHex": "#ef4444",
+        "captionColor": "#FFFFFF",
+        "highlightHex": "#FACC15",
+        "vignetteStrength": 0.52,
+        "grainOpacity": 0.032
+      },
+      "clockStart": [
+        1,
+        55,
+        44
+      ],
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudCustomHeader": "",
+      "hudCustomLabel": "",
+      "characters": [
+        {
+          "id": "narrator",
+          "name": "NARRATOR",
+          "role": "narrator",
+          "voiceSlot": "narrator",
+          "voiceFilter": "narrator_intimate",
+          "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with punchy staccato cadence, crisp breath hooks, and escalating adrenaline \u2014 zero monotone",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        },
+        {
+          "id": "bathroom_sis",
+          "name": "CHLOE (SHOWER)",
+          "role": "antagonist",
+          "voiceSlot": "stalker",
+          "voiceFilter": "door_muffle",
+          "elevenLabsPersona": "Early-20s sister calling impatiently through a steamy locked bathroom door over running shower water, turning eerily flat and demanding when stalled on a childhood memory test",
+          "elevenLabsSettings": {
+            "stability": 0.34,
+            "similarity_boost": 0.78,
+            "style": 0.62,
+            "speed": 1.04,
+            "use_speaker_boost": true
+          },
+          "appearance": {
+            "skinTone": "#d8b49d",
+            "hairStyle": "ponytail",
+            "hairColor": "#281b18",
+            "outfitType": "hoodie",
+            "outfitColor": "#4f6d5a",
+            "expression": "stare",
+            "accessory": "none",
+            "eyeBags": true,
+            "bloodshot": true,
+            "irisHex": "#94c0be",
+            "stalkerLook": "classic"
+          }
+        },
+        {
+          "id": "foyer_sis",
+          "name": "CHLOE (FOYER)",
+          "role": "supporting",
+          "voiceSlot": "caller",
+          "voiceFilter": "clean",
+          "elevenLabsPersona": "Breathless, urgent, frightened sister unlocking the apartment door after a late shift at 1:55 AM, desperately warning you away from the bathroom",
+          "elevenLabsSettings": {
+            "stability": 0.28,
+            "similarity_boost": 0.78,
+            "style": 0.68,
+            "speed": 1.07,
+            "use_speaker_boost": true
+          },
+          "appearance": null
+        }
+      ],
+      "beats": [
+        {
+          "id": "br_b16",
+          "dur": 3.4,
+          "scene": "bathroom_hall_ots",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_hall_ots",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Bathroom left. Locked foyer right. Choose fast.",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Bathroom LEFT \u2014 locked foyer RIGHT \u2014 choose fast!",
+          "environment": {
+            "type": "corridor",
+            "label": "Narrow Apartment Hallway \u2014 Between Bathroom & Foyer"
+          },
+          "cameraMove": "whip_pan_behind",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "sodium_hall"
+          },
+          "shake": 2,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "sfx": "heartbeat",
+          "sfxOffsetSec": 0.12,
+          "actionSfx": [
+            {
+              "sfx": "riser",
+              "offsetSec": 0.45,
+              "cueId": "sfx_br_b16_choice_riser"
+            }
+          ],
+          "pulse": 150,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "captionYOffset": 56
+          },
+          "foleyCues": [
+            {
+              "id": "sfx_br_b16_choice_pulse",
+              "beatId": "br_b16",
+              "offsetSec": 0.12,
+              "durationSec": 2.7,
+              "gain": 0.86,
+              "fallbackSfx": "heartbeat",
+              "motivation": "Urgent racing heartbeat framing open bathroom left vs locked foyer right",
+              "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark apartment hallway"
+            },
+            {
+              "id": "sfx_br_b16_choice_riser",
+              "beatId": "br_b16",
+              "offsetSec": 0.45,
+              "durationSec": 2.9,
+              "gain": 0.72,
+              "fallbackSfx": "riser",
+              "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+              "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice"
+            }
+          ],
+          "shots": [
+            {
+              "at": 0.0,
+              "scene": "bathroom_hall_ots",
+              "zoom": [
+                1.0,
+                1.03
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "split_standoff",
+                "splitPhase": 0,
+                "captionYOffset": 56
+              }
+            },
+            {
+              "at": 0.5,
+              "scene": "bathroom_hall_ots",
+              "zoom": [
+                1.03,
+                1.06
+              ],
+              "shake": 2,
+              "sceneProps": {
+                "variant": "split_standoff",
+                "splitPhase": 1,
+                "captionYOffset": 56
+              }
+            }
+          ],
+          "dreadHold": true,
+          "hudCounters": [
+            {
+              "label": "OPT A",
+              "value": "SHOWER",
+              "tone": "info"
+            },
+            {
+              "label": "OPT B",
+              "value": "FOYER",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DECIDE",
+            "value": "NOW",
+            "tone": "warn"
+          },
+          "captionMode": "punch"
+        },
+        {
+          "id": "br_b17",
+          "dur": 5.5,
+          "scene": "bathroom_dilemma_backdrop",
+          "schemaVersion": "4.0",
+          "visualNote": "v8.6 2D Animated Vector bathroom_dilemma_backdrop",
+          "cast": [],
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. A or B?",
+          "elevenLabsSettings": {
+            "stability": 0.26,
+            "similarity_boost": 0.8,
+            "style": 0.72,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          },
+          "elevenLabsPromptText": "Five seconds! A... or B?!",
+          "environment": {
+            "type": "threshold_peephole",
+            "label": "Split Cyan Steam Bathroom vs Crimson Locked Foyer"
+          },
+          "cameraMove": "slow_creep_push",
+          "cameraPos": [
+            0,
+            1.38,
+            0.35
+          ],
+          "cameraLookAt": [
+            0,
+            1.24,
+            -6.5
+          ],
+          "fov": 64,
+          "entities": [],
+          "actions": [],
+          "lighting": {
+            "preset": "emergency_red"
+          },
+          "shake": 1,
+          "flash": false,
+          "zoom": [
+            1.0,
+            1.0
+          ],
+          "sfx": "countdown_tick",
+          "sfxOffsetSec": 0.0,
+          "actionSfx": [],
+          "pulse": 150,
+          "sceneProps": {},
+          "foleyCues": [
+            {
+              "id": "sfx_br_b17_countdown",
+              "beatId": "br_b17",
+              "offsetSec": 0.0,
+              "durationSec": 5.5,
+              "gain": 0.78,
+              "fallbackSfx": "countdown_tick",
+              "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+              "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit"
+            }
+          ],
+          "overlay": [
+            {
+              "type": "dilemma_countdown",
+              "topLabel": "WHO DO YOU RISK?",
+              "seconds": 5,
+              "left": {
+                "key": "A",
+                "icon": "shower",
+                "title": "TRUST SHOWER CHLOE",
+                "riskLabel": "BATHROOM CLUES:",
+                "badges": [
+                  "\u2713 NO STAGED PROP",
+                  "\u2717 SNEAKERS INSIDE",
+                  "\u2717 DODGED ARM TEST"
+                ]
+              },
+              "right": {
+                "key": "B",
+                "icon": "lock",
+                "title": "TRUST FOYER CHLOE",
+                "riskLabel": "FOYER CLUES:",
+                "badges": [
+                  "\u2713 KNEW LEFT WRIST",
+                  "\u2717 EMPTY PAPER BAG",
+                  "\u2717 LOCKED THE EXIT"
+                ]
+              },
+              "prompt": "COMMENT A OR B",
+              "subprompt": "@BEHINDTHELATCH"
+            }
+          ],
+          "dreadHold": true,
+          "captionMode": "punch",
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ],
+      "hudStyle": "minimal",
+      "pacingMode": "snappy",
+      "captionMode": "punch",
+      "endingType": "dilemma_ab",
+      "soundDesign": {
+        "schemaVersion": "8.0",
+        "ostinatoEnabled": false,
+        "droneGain": 0.14,
+        "synthFallbackMode": "minimal_clean",
+        "beds": [
+          {
+            "id": "amb_shower_muffled",
+            "fromBeat": "br_b01",
+            "toBeat": "br_b09",
+            "gain": 0.56,
+            "fadeInSec": 0.18,
+            "fadeOutSec": 0.22,
+            "loop": true,
+            "fallbackPreset": "bathroom_shower_muffled",
+            "soundPrompt": "1:55 AM quiet dark apartment hallway outside a closed bathroom door with muffled steady running shower water spray and faint bathroom exhaust fan hum inside, restrained psychological horror stillness, no voices, no music",
+            "startSec": 0.0,
+            "endSec": 24.9
+          },
+          {
+            "id": "amb_apartment_hush",
+            "fromBeat": "br_b10",
+            "toBeat": "br_b16",
+            "leadInSec": 0.08,
+            "gain": 0.5,
+            "fadeInSec": 0.3,
+            "fadeOutSec": 0.45,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Dead-silent 1:55 AM apartment hallway right after a shower shuts off, occasional slow hollow faucet water drips echoing behind a bathroom door and quiet low-end dread air pressure, no voices, no music",
+            "startSec": 24.9,
+            "endSec": 47.0
+          },
+          {
+            "id": "amb_bathroom_dilemma",
+            "fromBeat": "br_b17",
+            "toBeat": "br_b17",
+            "leadInSec": 0.25,
+            "gain": 0.44,
+            "fadeInSec": 0.35,
+            "fadeOutSec": 0.35,
+            "loop": true,
+            "fallbackPreset": "apartment_hush_drip",
+            "soundPrompt": "Slow echoing bathroom water drip behind a door paired with restrained deep low-end psychological tension, no music, no voices",
+            "startSec": 47.0,
+            "endSec": 52.5
+          }
+        ],
+        "foleyCues": [
+          {
+            "id": "sfx_br_b01_cold_boom",
+            "beatId": "br_b01",
+            "offsetSec": 0.0,
+            "durationSec": 0.78,
+            "gain": 0.82,
+            "fallbackSfx": "cold_open_boom",
+            "motivation": "Instant 0.0s cold-paradox hook impact outside the steamy locked bathroom door at 1:55 AM",
+            "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+            "startSec": 0.0
+          },
+          {
+            "id": "sfx_br_b02_front_unlock",
+            "beatId": "br_b02",
+            "offsetSec": 0.22,
+            "durationSec": 0.9,
+            "gain": 0.84,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Apartment front entry door unlocking and brass handle depressing as Foyer Chloe walks in",
+            "soundPrompt": "Realistic close-mic key turning in an apartment front door lock and latch clicking open at night",
+            "startSec": 2.52
+          },
+          {
+            "id": "sfx_br_b03_dread_pulse",
+            "beatId": "br_b03",
+            "offsetSec": 0.25,
+            "durationSec": 1.25,
+            "gain": 0.68,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Subtle psychological realization pulse as both voices trap you in the hallway",
+            "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight apartment air",
+            "startSec": 5.45
+          },
+          {
+            "id": "sfx_br_b05_shoes_stamp",
+            "beatId": "br_b05",
+            "offsetSec": 1.12,
+            "durationSec": 0.65,
+            "gain": 0.84,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp SHOES: ON slamming in exact sync as lace-up sneakers under the door gap are revealed",
+            "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+            "startSec": 11.92
+          },
+          {
+            "id": "sfx_br_b05_shoes_drop",
+            "beatId": "br_b05",
+            "offsetSec": 1.16,
+            "durationSec": 1.48,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Cold low sub-bass drop proving someone stands fully dressed behind the running shower door",
+            "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet hallway",
+            "startSec": 11.96
+          },
+          {
+            "id": "sfx_br_b06_heartbeat",
+            "beatId": "br_b06",
+            "offsetSec": 0.14,
+            "durationSec": 2.35,
+            "gain": 0.84,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Close muffled adrenaline heartbeat as the silhouette stands motionless behind frosted glass",
+            "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+            "startSec": 14.04
+          },
+          {
+            "id": "sfx_br_b09_shout_echo",
+            "beatId": "br_b09",
+            "offsetSec": 0.12,
+            "durationSec": 0.9,
+            "gain": 0.72,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Low hallway resonance thud anchoring the visual shout ripple arcs across both doors",
+            "soundPrompt": "Subtle hollow apartment hallway acoustic thud synced to a tense shouted question",
+            "startSec": 22.42
+          },
+          {
+            "id": "sfx_br_b09_silence_riser",
+            "beatId": "br_b09",
+            "offsetSec": 0.1,
+            "durationSec": 1.15,
+            "gain": 0.64,
+            "fallbackSfx": "riser",
+            "motivation": "Tightening psychological pressure as you shout the childhood arm-break test",
+            "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for one second",
+            "startSec": 22.4
+          },
+          {
+            "id": "sfx_br_b09_shower_off",
+            "beatId": "br_b09",
+            "offsetSec": 1.32,
+            "durationSec": 1.1,
+            "gain": 0.88,
+            "fallbackSfx": "shower_shutoff",
+            "motivation": "Bathroom shower valve abruptly clanking shut in mid-beat cut leaving dead silence",
+            "soundPrompt": "Muffled indoor shower faucet valve snapping shut hard with brief metallic pipe thud followed by instant hushed dripping silence",
+            "startSec": 23.62
+          },
+          {
+            "id": "sfx_br_b10_knob_rattle",
+            "beatId": "br_b10",
+            "offsetSec": 0.18,
+            "durationSec": 1.25,
+            "gain": 0.9,
+            "fallbackSfx": "knob_rattle_slap",
+            "motivation": "Brass bathroom door lever violently rattling and open palm slapping frosted glass from inside",
+            "soundPrompt": "Tense muffled slap against frosted bathroom door glass followed by rapid aggressive brass door lever rattling from the inside",
+            "startSec": 25.08
+          },
+          {
+            "id": "sfx_br_b10_dodge_drop",
+            "beatId": "br_b10",
+            "offsetSec": 1.35,
+            "durationSec": 0.85,
+            "gain": 0.8,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Ominous low thud as Shower Chloe refuses to answer which arm she broke",
+            "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+            "startSec": 26.25
+          },
+          {
+            "id": "sfx_br_b12_bag_hollow",
+            "beatId": "br_b12",
+            "offsetSec": 0.92,
+            "durationSec": 0.95,
+            "gain": 0.86,
+            "fallbackSfx": "paper_bag_hollow",
+            "motivation": "Dry weightless brown kraft paper takeout bag crinkling and tipping completely empty on the oak floor",
+            "soundPrompt": "Close-mic dry hollow empty brown paper takeout bag brushing a leg and crinkling weightlessly as it tips open on hardwood floor",
+            "startSec": 31.82
+          },
+          {
+            "id": "sfx_br_b12_bag_stamp",
+            "beatId": "br_b12",
+            "offsetSec": 1.41,
+            "durationSec": 0.68,
+            "gain": 0.86,
+            "fallbackSfx": "stamp_slam",
+            "motivation": "Evidence stamp BAG: EMPTY slamming right as the spotless hollow bag interior is exposed",
+            "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+            "startSec": 32.31
+          },
+          {
+            "id": "sfx_br_b12_bag_drop",
+            "beatId": "br_b12",
+            "offsetSec": 1.46,
+            "durationSec": 1.4,
+            "gain": 0.76,
+            "fallbackSfx": "dread_sub_drop",
+            "motivation": "Sub-bass dread pulse as the takeout dinner proves to be a hollow prop",
+            "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+            "startSec": 32.36
+          },
+          {
+            "id": "sfx_br_b13_lied_slam",
+            "beatId": "br_b13",
+            "offsetSec": 1.3,
+            "durationSec": 1.6,
+            "gain": 0.9,
+            "fallbackSfx": "cam4_dread_drop",
+            "motivation": "Stomach-drop psychological slam as Foyer Chloe never glances down at the empty bag",
+            "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted sibling stares unblinkingly",
+            "startSec": 35.4
+          },
+          {
+            "id": "sfx_br_b14_deadbolt_lock",
+            "beatId": "br_b14",
+            "offsetSec": 1.36,
+            "durationSec": 0.85,
+            "gain": 0.92,
+            "fallbackSfx": "bolt_latch",
+            "motivation": "Heavy brass front-door deadbolt sliding shut and clanking locked behind Foyer Chloe's back",
+            "soundPrompt": "Crisp heavy metallic brass front door deadbolt thumbturn twisting and locking solid in a silent apartment foyer",
+            "startSec": 38.56
+          },
+          {
+            "id": "sfx_br_b15_latch_click",
+            "beatId": "br_b15",
+            "offsetSec": 0.65,
+            "durationSec": 0.55,
+            "gain": 0.88,
+            "fallbackSfx": "handle_turn",
+            "motivation": "Bathroom thumb-lock clicking unlocked behind you in the steamy dark hallway",
+            "soundPrompt": "Quiet sharp interior bathroom door thumb-latch clicking unlocked in a dead silent apartment",
+            "startSec": 40.85
+          },
+          {
+            "id": "sfx_br_b15_door_creak",
+            "beatId": "br_b15",
+            "offsetSec": 1.02,
+            "durationSec": 1.55,
+            "gain": 0.9,
+            "fallbackSfx": "creak",
+            "motivation": "Steamy bathroom door creaking steadily wide open revealing Chloe fully dressed in sneakers",
+            "soundPrompt": "Slow eerie wet interior wooden bathroom door hinge creaking open in hushed steam",
+            "startSec": 41.22
+          },
+          {
+            "id": "sfx_br_b15_cold_sting",
+            "beatId": "br_b15",
+            "offsetSec": 2.04,
+            "durationSec": 1.25,
+            "gain": 0.82,
+            "fallbackSfx": "sting",
+            "motivation": "Dark A24 horror sting synced to the damp fully dressed Chloe standing in pouring steam",
+            "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam inside a damp hallway, zero screech",
+            "startSec": 42.24
+          },
+          {
+            "id": "sfx_br_b16_choice_pulse",
+            "beatId": "br_b16",
+            "offsetSec": 0.12,
+            "durationSec": 2.7,
+            "gain": 0.86,
+            "fallbackSfx": "heartbeat",
+            "motivation": "Urgent racing heartbeat framing open bathroom left vs locked foyer right",
+            "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark apartment hallway",
+            "startSec": 43.72
+          },
+          {
+            "id": "sfx_br_b16_choice_riser",
+            "beatId": "br_b16",
+            "offsetSec": 0.45,
+            "durationSec": 2.9,
+            "gain": 0.72,
+            "fallbackSfx": "riser",
+            "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+            "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+            "startSec": 44.05
+          },
+          {
+            "id": "sfx_br_b17_countdown",
+            "beatId": "br_b17",
+            "offsetSec": 0.0,
+            "durationSec": 5.5,
+            "gain": 0.78,
+            "fallbackSfx": "countdown_tick",
+            "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+            "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+            "startSec": 47.0
+          }
+        ]
+      }
+    }
+  ],
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.14,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_shower_muffled",
+        "fromBeat": "br_b01",
+        "toBeat": "br_b09",
+        "gain": 0.56,
+        "fadeInSec": 0.18,
+        "fadeOutSec": 0.22,
+        "loop": true,
+        "fallbackPreset": "bathroom_shower_muffled",
+        "soundPrompt": "1:55 AM quiet dark apartment hallway outside a closed bathroom door with muffled steady running shower water spray and faint bathroom exhaust fan hum inside, restrained psychological horror stillness, no voices, no music",
+        "startSec": 0.0,
+        "endSec": 24.9
+      },
+      {
+        "id": "amb_apartment_hush",
+        "fromBeat": "br_b10",
+        "toBeat": "br_b16",
+        "leadInSec": 0.08,
+        "gain": 0.5,
+        "fadeInSec": 0.3,
+        "fadeOutSec": 0.45,
+        "loop": true,
+        "fallbackPreset": "apartment_hush_drip",
+        "soundPrompt": "Dead-silent 1:55 AM apartment hallway right after a shower shuts off, occasional slow hollow faucet water drips echoing behind a bathroom door and quiet low-end dread air pressure, no voices, no music",
+        "startSec": 24.9,
+        "endSec": 47.0
+      },
+      {
+        "id": "amb_bathroom_dilemma",
+        "fromBeat": "br_b17",
+        "toBeat": "br_b17",
+        "leadInSec": 0.25,
+        "gain": 0.44,
+        "fadeInSec": 0.35,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "apartment_hush_drip",
+        "soundPrompt": "Slow echoing bathroom water drip behind a door paired with restrained deep low-end psychological tension, no music, no voices",
+        "startSec": 47.0,
+        "endSec": 52.5
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_br_b01_cold_boom",
+        "beatId": "br_b01",
+        "offsetSec": 0.0,
+        "durationSec": 0.78,
+        "gain": 0.82,
+        "fallbackSfx": "cold_open_boom",
+        "motivation": "Instant 0.0s cold-paradox hook impact outside the steamy locked bathroom door at 1:55 AM",
+        "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit that stops viewers scrolling immediately, crisp dark sub drop, zero screech",
+        "startSec": 0.0
+      },
+      {
+        "id": "sfx_br_b02_front_unlock",
+        "beatId": "br_b02",
+        "offsetSec": 0.22,
+        "durationSec": 0.9,
+        "gain": 0.84,
+        "fallbackSfx": "handle_turn",
+        "motivation": "Apartment front entry door unlocking and brass handle depressing as Foyer Chloe walks in",
+        "soundPrompt": "Realistic close-mic key turning in an apartment front door lock and latch clicking open at night",
+        "startSec": 2.52
+      },
+      {
+        "id": "sfx_br_b03_dread_pulse",
+        "beatId": "br_b03",
+        "offsetSec": 0.25,
+        "durationSec": 1.25,
+        "gain": 0.68,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Subtle psychological realization pulse as both voices trap you in the hallway",
+        "soundPrompt": "Subtle cold psychological thriller sub-bass drop beneath quiet midnight apartment air",
+        "startSec": 5.45
+      },
+      {
+        "id": "sfx_br_b05_shoes_stamp",
+        "beatId": "br_b05",
+        "offsetSec": 1.12,
+        "durationSec": 0.65,
+        "gain": 0.84,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp SHOES: ON slamming in exact sync as lace-up sneakers under the door gap are revealed",
+        "soundPrompt": "Crisp heavy forensic evidence stamp slam impact synchronized with a chilling reveal, punchy low thud with dry mechanical snap",
+        "startSec": 11.92
+      },
+      {
+        "id": "sfx_br_b05_shoes_drop",
+        "beatId": "br_b05",
+        "offsetSec": 1.16,
+        "durationSec": 1.48,
+        "gain": 0.76,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Cold low sub-bass drop proving someone stands fully dressed behind the running shower door",
+        "soundPrompt": "Restrained chilling A24 psychological horror low sub-bass drop inside a quiet hallway",
+        "startSec": 11.96
+      },
+      {
+        "id": "sfx_br_b06_heartbeat",
+        "beatId": "br_b06",
+        "offsetSec": 0.14,
+        "durationSec": 2.35,
+        "gain": 0.84,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Close muffled adrenaline heartbeat as the silhouette stands motionless behind frosted glass",
+        "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping slowly inside a quiet dark hallway",
+        "startSec": 14.04
+      },
+      {
+        "id": "sfx_br_b09_shout_echo",
+        "beatId": "br_b09",
+        "offsetSec": 0.12,
+        "durationSec": 0.9,
+        "gain": 0.72,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Low hallway resonance thud anchoring the visual shout ripple arcs across both doors",
+        "soundPrompt": "Subtle hollow apartment hallway acoustic thud synced to a tense shouted question",
+        "startSec": 22.42
+      },
+      {
+        "id": "sfx_br_b09_silence_riser",
+        "beatId": "br_b09",
+        "offsetSec": 0.1,
+        "durationSec": 1.15,
+        "gain": 0.64,
+        "fallbackSfx": "riser",
+        "motivation": "Tightening psychological pressure as you shout the childhood arm-break test",
+        "soundPrompt": "Subtle dark low-end cinematic psychological tension pressure swell building quietly for one second",
+        "startSec": 22.4
+      },
+      {
+        "id": "sfx_br_b09_shower_off",
+        "beatId": "br_b09",
+        "offsetSec": 1.32,
+        "durationSec": 1.1,
+        "gain": 0.88,
+        "fallbackSfx": "shower_shutoff",
+        "motivation": "Bathroom shower valve abruptly clanking shut in mid-beat cut leaving dead silence",
+        "soundPrompt": "Muffled indoor shower faucet valve snapping shut hard with brief metallic pipe thud followed by instant hushed dripping silence",
+        "startSec": 23.62
+      },
+      {
+        "id": "sfx_br_b10_knob_rattle",
+        "beatId": "br_b10",
+        "offsetSec": 0.18,
+        "durationSec": 1.25,
+        "gain": 0.9,
+        "fallbackSfx": "knob_rattle_slap",
+        "motivation": "Brass bathroom door lever violently rattling and open palm slapping frosted glass from inside",
+        "soundPrompt": "Tense muffled slap against frosted bathroom door glass followed by rapid aggressive brass door lever rattling from the inside",
+        "startSec": 25.08
+      },
+      {
+        "id": "sfx_br_b10_dodge_drop",
+        "beatId": "br_b10",
+        "offsetSec": 1.35,
+        "durationSec": 0.85,
+        "gain": 0.8,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Ominous low thud as Shower Chloe refuses to answer which arm she broke",
+        "soundPrompt": "Subtle dark psychological thriller low sub drop marking an evasive lie",
+        "startSec": 26.25
+      },
+      {
+        "id": "sfx_br_b12_bag_hollow",
+        "beatId": "br_b12",
+        "offsetSec": 0.92,
+        "durationSec": 0.95,
+        "gain": 0.86,
+        "fallbackSfx": "paper_bag_hollow",
+        "motivation": "Dry weightless brown kraft paper takeout bag crinkling and tipping completely empty on the oak floor",
+        "soundPrompt": "Close-mic dry hollow empty brown paper takeout bag brushing a leg and crinkling weightlessly as it tips open on hardwood floor",
+        "startSec": 31.82
+      },
+      {
+        "id": "sfx_br_b12_bag_stamp",
+        "beatId": "br_b12",
+        "offsetSec": 1.41,
+        "durationSec": 0.68,
+        "gain": 0.86,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp BAG: EMPTY slamming right as the spotless hollow bag interior is exposed",
+        "soundPrompt": "Heavy crisp forensic evidence stamp slam synchronized with a shocking visual clue reveal",
+        "startSec": 32.31
+      },
+      {
+        "id": "sfx_br_b12_bag_drop",
+        "beatId": "br_b12",
+        "offsetSec": 1.46,
+        "durationSec": 1.4,
+        "gain": 0.76,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Sub-bass dread pulse as the takeout dinner proves to be a hollow prop",
+        "soundPrompt": "Cold restrained A24 psychological horror low sub drop marking an impossible contradiction",
+        "startSec": 32.36
+      },
+      {
+        "id": "sfx_br_b13_lied_slam",
+        "beatId": "br_b13",
+        "offsetSec": 1.3,
+        "durationSec": 1.6,
+        "gain": 0.9,
+        "fallbackSfx": "cam4_dread_drop",
+        "motivation": "Stomach-drop psychological slam as Foyer Chloe never glances down at the empty bag",
+        "soundPrompt": "Bone-chilling A24 psychological horror low sub-bass stomach-drop reveal sting as a trusted sibling stares unblinkingly",
+        "startSec": 35.4
+      },
+      {
+        "id": "sfx_br_b14_deadbolt_lock",
+        "beatId": "br_b14",
+        "offsetSec": 1.36,
+        "durationSec": 0.85,
+        "gain": 0.92,
+        "fallbackSfx": "bolt_latch",
+        "motivation": "Heavy brass front-door deadbolt sliding shut and clanking locked behind Foyer Chloe's back",
+        "soundPrompt": "Crisp heavy metallic brass front door deadbolt thumbturn twisting and locking solid in a silent apartment foyer",
+        "startSec": 38.56
+      },
+      {
+        "id": "sfx_br_b15_latch_click",
+        "beatId": "br_b15",
+        "offsetSec": 0.65,
+        "durationSec": 0.55,
+        "gain": 0.88,
+        "fallbackSfx": "handle_turn",
+        "motivation": "Bathroom thumb-lock clicking unlocked behind you in the steamy dark hallway",
+        "soundPrompt": "Quiet sharp interior bathroom door thumb-latch clicking unlocked in a dead silent apartment",
+        "startSec": 40.85
+      },
+      {
+        "id": "sfx_br_b15_door_creak",
+        "beatId": "br_b15",
+        "offsetSec": 1.02,
+        "durationSec": 1.55,
+        "gain": 0.9,
+        "fallbackSfx": "creak",
+        "motivation": "Steamy bathroom door creaking steadily wide open revealing Chloe fully dressed in sneakers",
+        "soundPrompt": "Slow eerie wet interior wooden bathroom door hinge creaking open in hushed steam",
+        "startSec": 41.22
+      },
+      {
+        "id": "sfx_br_b15_cold_sting",
+        "beatId": "br_b15",
+        "offsetSec": 2.04,
+        "durationSec": 1.25,
+        "gain": 0.82,
+        "fallbackSfx": "sting",
+        "motivation": "Dark A24 horror sting synced to the damp fully dressed Chloe standing in pouring steam",
+        "soundPrompt": "Restrained dark A24 low sub-bass horror reveal slam inside a damp hallway, zero screech",
+        "startSec": 42.24
+      },
+      {
+        "id": "sfx_br_b16_choice_pulse",
+        "beatId": "br_b16",
+        "offsetSec": 0.12,
+        "durationSec": 2.7,
+        "gain": 0.86,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Urgent racing heartbeat framing open bathroom left vs locked foyer right",
+        "soundPrompt": "Urgent racing muffled heartbeat pounding inside a silent dark apartment hallway",
+        "startSec": 43.72
+      },
+      {
+        "id": "sfx_br_b16_choice_riser",
+        "beatId": "br_b16",
+        "offsetSec": 0.45,
+        "durationSec": 2.9,
+        "gain": 0.72,
+        "fallbackSfx": "riser",
+        "motivation": "Dark tension riser carrying cleanly from the split standoff into the 5-second countdown",
+        "soundPrompt": "Escalating dark low-end psychological thriller tension riser swelling smoothly into a countdown choice",
+        "startSec": 44.05
+      },
+      {
+        "id": "sfx_br_b17_countdown",
+        "beatId": "br_b17",
+        "offsetSec": 0.0,
+        "durationSec": 5.5,
+        "gain": 0.78,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart building low cinematic bass tension and landing on a dark bass hit",
+        "startSec": 47.0
+      }
+    ]
+  },
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab"
+}

@@ -1,0 +1,32 @@
+{
+  "locations": {
+    "hallway": {
+      "type": "corridor",
+      "label": "Narrow Apartment Hallway \u2014 Between Bathroom & Foyer"
+    },
+    "bathroom_door": {
+      "type": "threshold_peephole",
+      "label": "Locked Steamy Bathroom Door \u2014 Ribbed Frosted Glass"
+    },
+    "under_door": {
+      "type": "corridor",
+      "label": "Bathroom Door Floor Gap \u2014 Bone-Dry Tile & Sneakers"
+    },
+    "foyer": {
+      "type": "threshold_peephole",
+      "label": "Warm Amber Apartment Foyer \u2014 Front Entry Door"
+    },
+    "takeout_bag": {
+      "type": "small_room",
+      "label": "Hallway Floor \u2014 Hollow Empty Paper Takeout Bag"
+    },
+    "deadbolt": {
+      "type": "threshold_peephole",
+      "label": "Apartment Front Door \u2014 Brass Deadbolt Thumbturn"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split Cyan Steam Bathroom vs Crimson Locked Foyer"
+    }
+  }
+}

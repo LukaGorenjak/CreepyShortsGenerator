@@ -63,6 +63,9 @@ ALLOWED_SCENES = {
     "staircase_landing_view", "staircase_bedroom_door", "staircase_kitchen_mom",
     "staircase_front_chain", "staircase_muddy_boots", "staircase_open_window",
     "staircase_dilemma_backdrop",
+    "bathroom_door_frost", "bathroom_foyer_sis", "bathroom_hall_ots",
+    "bathroom_under_door", "bathroom_empty_bag", "bathroom_deadbolt_macro",
+    "bathroom_dilemma_backdrop",
     # Spatial infographics
     "building_grid_counter", "wall_split_blueprint", "vertical_floor_distance",
     "under_door_shadows",
@@ -85,7 +88,7 @@ ALLOWED_SFX = {
     "power_breaker_drop", "phone_ring_desk", "elevator_bell_ding",
     "car_pullup_brakes", "car_idle_rumble", "car_door_open", "car_door_shove", "keys_drop_grass",
     "phone_ringback", "light_switch_snap", "phone_confirm_soft", "speakerphone_air", "window_roll_down",
-    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust",
+    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",
@@ -222,7 +225,7 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
                 or b.get("cutaway2d") is not None
                 or len(rapid_cuts) > 0
                 or len(shots) > 0
-                or (isinstance(sc, str) and sc.startswith(("shift_", "curbride_", "staircase_")))
+                or (isinstance(sc, str) and sc.startswith(("shift_", "curbride_", "staircase_", "bathroom_")))
             )
 
             # Schema v3.0 / v4.0 Kinetic Action & Anti-Repetition Audit

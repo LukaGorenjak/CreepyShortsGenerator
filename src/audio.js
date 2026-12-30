@@ -3100,6 +3100,141 @@
         w.start(t); w.stop(t + dur + 0.05);
         break;
       }
+
+      case 'shower_shutoff': {
+        // Muffled bathroom shower valve snapping shut + brief pipe hammer thud -> hollow drip silence (1.10s)
+        const dur = Math.max(0.45, Number(beatDur) || 1.10);
+        const cl = ctx.createOscillator();
+        const clg = ctx.createGain();
+        cl.type = 'triangle';
+        cl.frequency.setValueAtTime(165, t);
+        cl.frequency.exponentialRampToValueAtTime(48, t + 0.14);
+        clg.gain.setValueAtTime(0.001, t);
+        clg.gain.linearRampToValueAtTime(0.62, t + 0.01);
+        clg.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        cl.connect(clg); clg.connect(dest);
+        cl.start(t); cl.stop(t + 0.26);
+
+        // Pipe shudder resonance
+        const pm = ctx.createOscillator();
+        const pmLp = ctx.createBiquadFilter();
+        pmLp.type = 'lowpass'; pmLp.frequency.value = 260;
+        const pmg = ctx.createGain();
+        pm.type = 'sine';
+        pm.frequency.setValueAtTime(92, t + 0.02);
+        pm.frequency.exponentialRampToValueAtTime(64, t + 0.38);
+        pmg.gain.setValueAtTime(0.001, t + 0.02);
+        pmg.gain.linearRampToValueAtTime(0.28, t + 0.05);
+        pmg.gain.exponentialRampToValueAtTime(0.001, t + 0.44);
+        pm.connect(pmLp); pmLp.connect(pmg); pmg.connect(dest);
+        pm.start(t + 0.02); pm.stop(t + 0.48);
+
+        // Two trailing slow tile water drips
+        for (const [off, hz] of [[Math.min(0.46, dur * 0.42), 1480], [Math.min(0.88, dur * 0.80), 1320]]) {
+          const dt = t + off;
+          const dr = ctx.createOscillator();
+          const dg = ctx.createGain();
+          dr.type = 'sine';
+          dr.frequency.setValueAtTime(hz, dt);
+          dr.frequency.exponentialRampToValueAtTime(hz * 1.42, dt + 0.048);
+          dg.gain.setValueAtTime(0.001, dt);
+          dg.gain.linearRampToValueAtTime(0.11, dt + 0.006);
+          dg.gain.exponentialRampToValueAtTime(0.001, dt + 0.09);
+          dr.connect(dg); dg.connect(dest);
+          dr.start(dt); dr.stop(dt + 0.11);
+        }
+        break;
+      }
+
+      case 'knob_rattle_slap': {
+        // Open palm slapping frosted glass from inside + rapid brass lever rattle (1.25s)
+        const slap = ctx.createBufferSource();
+        slap.buffer = noiseBuf;
+        const sBp = ctx.createBiquadFilter();
+        sBp.type = 'bandpass'; sBp.frequency.value = 340; sBp.Q.value = 0.9;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.86, t + 0.008);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        slap.connect(sBp); sBp.connect(sg); sg.connect(dest);
+        slap.start(t); slap.stop(t + 0.16);
+
+        const body = ctx.createOscillator();
+        const bg = ctx.createGain();
+        body.type = 'sine';
+        body.frequency.setValueAtTime(140, t);
+        body.frequency.exponentialRampToValueAtTime(42, t + 0.15);
+        bg.gain.setValueAtTime(0.001, t);
+        bg.gain.linearRampToValueAtTime(0.54, t + 0.01);
+        bg.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        body.connect(bg); bg.connect(dest);
+        body.start(t); body.stop(t + 0.20);
+
+        for (let k = 0; k < 5; k++) {
+          const rt = t + 0.20 + k * 0.145;
+          const m = ctx.createOscillator();
+          const mBp = ctx.createBiquadFilter();
+          mBp.type = 'bandpass'; mBp.frequency.value = 1220 + (k % 2) * 340; mBp.Q.value = 2.8;
+          const mg = ctx.createGain();
+          m.type = 'square';
+          m.frequency.setValueAtTime(k % 2 === 0 ? 480 : 590, rt);
+          m.frequency.exponentialRampToValueAtTime(210, rt + 0.065);
+          mg.gain.setValueAtTime(0.001, rt);
+          mg.gain.linearRampToValueAtTime(0.14, rt + 0.006);
+          mg.gain.exponentialRampToValueAtTime(0.001, rt + 0.075);
+          m.connect(mBp); mBp.connect(mg); mg.connect(dest);
+          m.start(rt); m.stop(rt + 0.09);
+
+          const th = ctx.createBufferSource();
+          th.buffer = noiseBuf;
+          const thLp = ctx.createBiquadFilter(); thLp.type = 'lowpass'; thLp.frequency.value = 340;
+          const tg = ctx.createGain();
+          tg.gain.setValueAtTime(0.001, rt);
+          tg.gain.linearRampToValueAtTime(0.24, rt + 0.008);
+          tg.gain.exponentialRampToValueAtTime(0.001, rt + 0.085);
+          th.connect(thLp); thLp.connect(tg); tg.connect(dest);
+          th.start(rt); th.stop(rt + 0.10);
+        }
+        break;
+      }
+
+      case 'paper_bag_hollow': {
+        // Weightless dry kraft paper takeout bag brushing leg + hollow empty tip-over crinkle (0.95s)
+        const dur = Math.max(0.45, Number(beatDur) || 0.95);
+        for (const [off, f0, f1, amp, len] of [
+          [0.0, 2100, 1450, 0.28, 0.20],
+          [0.20, 2600, 1680, 0.34, 0.24],
+          [0.44, 1850, 1280, 0.22, Math.min(0.32, dur * 0.38)]
+        ]) {
+          const ct = t + off;
+          const cr = ctx.createBufferSource();
+          cr.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(f0, ct);
+          bp.frequency.linearRampToValueAtTime(f1, ct + len);
+          bp.Q.value = 2.0;
+          const cg = ctx.createGain();
+          cg.gain.setValueAtTime(0.001, ct);
+          cg.gain.linearRampToValueAtTime(amp, ct + 0.02);
+          cg.gain.exponentialRampToValueAtTime(0.001, ct + len);
+          cr.connect(bp); bp.connect(cg); cg.connect(dest);
+          cr.start(ct); cr.stop(ct + len + 0.03);
+        }
+        // Subtle hollow cardboard/paper tap on oak plank (NO heavy food thud!)
+        const ht = t + 0.38;
+        const hp = ctx.createOscillator();
+        const hpg = ctx.createGain();
+        hp.type = 'sine';
+        hp.frequency.setValueAtTime(220, ht);
+        hp.frequency.exponentialRampToValueAtTime(118, ht + 0.075);
+        hpg.gain.setValueAtTime(0.001, ht);
+        hpg.gain.linearRampToValueAtTime(0.14, ht + 0.008);
+        hpg.gain.exponentialRampToValueAtTime(0.001, ht + 0.09);
+        hp.connect(hpg); hpg.connect(dest);
+        hp.start(ht); hp.stop(ht + 0.11);
+        break;
+      }
     }
   }
 
@@ -3439,6 +3574,47 @@
       const rg = ctx.createGain(); rg.gain.value = 0.14;
       rain.connect(rLp); rLp.connect(rg); rg.connect(bus);
       rain.start(t0); rain.stop(t1 + 0.04);
+    } else if (preset === 'bathroom_shower_muffled') {
+      // 1:55 AM muffled shower behind thick hollow-core wooden door (warm 620Hz low-pass, zero static hiss!)
+      const spray = ctx.createBufferSource();
+      spray.buffer = noiseBuf; spray.loop = true;
+      const sHp = ctx.createBiquadFilter(); sHp.type = 'highpass'; sHp.frequency.value = 160;
+      const sLp = ctx.createBiquadFilter(); sLp.type = 'lowpass'; sLp.frequency.value = 620; sLp.Q.value = 0.50;
+      const sg = ctx.createGain(); sg.gain.value = 0.125;
+      spray.connect(sHp); sHp.connect(sLp); sLp.connect(sg); sg.connect(bus);
+      spray.start(t0); spray.stop(t1 + 0.04);
+
+      const fan = ctx.createOscillator();
+      const fLp = ctx.createBiquadFilter(); fLp.type = 'lowpass'; fLp.frequency.value = 140;
+      const fg = ctx.createGain(); fg.gain.value = 0.095;
+      fan.type = 'sine'; fan.frequency.value = 54;
+      fan.connect(fLp); fLp.connect(fg); fg.connect(bus);
+      fan.start(t0); fan.stop(t1 + 0.04);
+    } else if (preset === 'apartment_hush_drip') {
+      // Silent 1:55 AM apartment hallway right after shower stops + slow echoing faucet water drips
+      const air = ctx.createBufferSource();
+      air.buffer = noiseBuf; air.loop = true;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 340;
+      const ag = ctx.createGain(); ag.gain.value = 0.12;
+      air.connect(lp); lp.connect(ag); ag.connect(bus);
+      air.start(t0); air.stop(t1 + 0.04);
+
+      const dripCount = Math.min(28, Math.max(2, Math.floor(dur / 1.55)));
+      for (let dk = 0; dk < dripCount; dk++) {
+        const dt = t0 + 0.35 + dk * 1.55 + ((dk * 7) % 3) * 0.18;
+        if (dt >= t1 - 0.15) break;
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        const baseHz = 1280 + (dk % 3) * 145;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseHz, dt);
+        osc.frequency.exponentialRampToValueAtTime(baseHz * 1.40, dt + 0.052);
+        og.gain.setValueAtTime(0.001, dt);
+        og.gain.linearRampToValueAtTime(0.088, dt + 0.006);
+        og.gain.exponentialRampToValueAtTime(0.001, dt + 0.11);
+        osc.connect(og); og.connect(bus);
+        osc.start(dt); osc.stop(dt + 0.13);
+      }
     } else {
       // Quiet dark cinema room air
       const air = ctx.createBufferSource();
