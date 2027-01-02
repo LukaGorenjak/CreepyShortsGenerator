@@ -1,6 +1,6 @@
 # Learned Preferences & Recursive Taste Memory
 
-<!-- SKILL_META: {"version": "1.46", "totalLearnings": 50, "lastUpdated": "2027-01-01"} -->
+<!-- SKILL_META: {"version": "1.47", "totalLearnings": 51, "lastUpdated": "2027-01-02"} -->
 
 > Auto-maintained by `scripts/record_learning.py`. Read this file **before** designing any new episode, scene, or renderer upgrade.
 
@@ -30,6 +30,7 @@
 - **[2026-12-24 | v1.29 | PROMOTED] v6.0 Modern Standalone 45-75s Cold-Paradox Architecture, Snappy Cuts & Dual Ending Engines**: Default new stories to Schema v4.0 standalone 45-75s episodes (115-165 words, <=11 words/beat, <=2.6s avg shot cadence, snappy voiceDur+0.09s pacing with zero dead-air floor). Open at 0-3.5s with a Cold Paradox or visual shock (never slow scene setup), build around 1 primal human fear and max 2 clear clues using diegetic HUD elements (live counters, PiP cards, stamps, speech bubbles), allow flexible 2nd/1st-person POV and optional rules, and end on either an Impossible 50/50 A/B Countdown Dilemma (dilemma_ab) or a Complete Twist Sting (twist_sting). *(Context: Analytics showed 0-3s swipe-away and mid-video drop-off; 5 uploaded viral reference clips confirmed 45-75s standalone / A-B dilemma structure, 1.9-2.6s cut cadence, and instant paradox hooks.)*
 - **[2026-12-28 | v1.41 | PROMOTED] Double Down on Intimate Domestic Cold-Paradox Impostor Dilemmas Over Roulette Shifts**: Prioritize instant 0-3s intimate domestic Cold-Paradox stories featuring someone you love/trust (partner, parent, sibling, best friend), two competing voices, a human memory test, a double-flip betrayal exposing BOTH sides, and a true 50/50 A/B deduction war (like The Front Door 1:42 A.M.) — avoid slow 5s slot-machine roulette shift menus which underperform on cold feeds. *(Context: User reported YOUR 3 A.M. SHIFT roulette videos are not getting much traction while The Front Door (your partner banging on your door at 1:42 a.m.) is their best-performing video so far.)*
 - **[2026-12-30 | v1.44 | PROMOTED] Rotate Fresh Domestic Relationships & Threshold Settings Across Pure-Vector 50/50 Dilemmas**: When producing consecutive pure 2D animated vector Cold-Paradox 50/50 dilemmas, rotate both the trusted relationship (partner, best friend, mom, sister/roommate) and the architectural threshold (front peephole, rainy curb car, wooden staircase, locked steamy bathroom/foyer) with completely fresh physical visual clues and varied camera macros so every episode feels immediately distinct. *(Context: User approved the pure 2D animated vector standard across THE CURB RIDE and THE STAIRCASE and asked: 'good another one'.)*
+- **[2027-01-02 | v1.47] Break Out of Relative-Doppelganger House Clones Into Fresh Liminal Traps**: When producing new pure-vector 50/50 dilemma Shorts after multiple domestic doppelganger episodes, break into completely distinct non-house liminal settings and horror mechanics (e.g., high-rise elevator climbing past max floors with dead intercom LED and wrong steel-door reflection) rather than repeating two-copies-of-a-relative house standoffs. *(Context: User requested: 'another one please diffrent story' after 7 consecutive domestic relative-doppelganger dilemmas.)*
 
 ### Audio (`audio`)
 - **[2026-12-06 | v1.0 | PROMOTED] Continuous Cross-Seam Horror Drone + Diegetic Voice Filters**: Run a continuous detuned sub-bass drone seamlessly across all 6 × 10s clip boundaries with zero pops, paired with character-specific DSP filters (`door_muffle`, `telephone`, `pipe_echo`, `bluetooth_tinny`) and bulk ElevenLabs MP3 auto-mapping by beat ID. *(Context: Approved in Episode 1–7 production pipeline.)*
@@ -114,3 +115,4 @@
 - `v1.44` (2026-12-30): [PATTERN/story] Rotate Fresh Domestic Relationships & Threshold Settings Across Pure-Vector 50/50 Dilemmas.
 - `v1.45` (2026-12-30): [PATTERN/pipeline] Visual-Only Blind Self-Critic Gate (Skip Viewer Critic When Requested).
 - `v1.46` (2027-01-01): [PATTERN/pipeline] High-Bar Multi-Round Dual Blind Critic Polish (Up to 5 Cycles).
+- `v1.47` (2027-01-02): [PATTERN/story] Break Out of Relative-Doppelganger House Clones Into Fresh Liminal Traps.

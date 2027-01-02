@@ -1,0 +1,73 @@
+{
+  "characterOverrides": {},
+  "beatDirection": {
+    "el_b01": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Your apartment building ONLY has twelve floors!"
+    },
+    "el_b02": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "At 11:58, the display climbs past SIXTEEN..."
+    },
+    "el_b03": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "And the corner passenger still faces the wall."
+    },
+    "el_b04": {
+      "deliveryNote": "Calm, clipped building security voice over tinny ceiling brass speaker \u2014 turns metallic and urgent when commanding STOP",
+      "elevenLabsPromptText": "Cab two\u2014overspeed fault! Pull emergency STOP now!"
+    },
+    "el_b05": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "You reach for Stop. Every floor button's DEAD!"
+    },
+    "el_b06": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Even the Call light's completely OFF. No line!"
+    },
+    "el_b07": {
+      "deliveryNote": "Quiet, unnervingly polite stranger in dark trenchcoat whispering from the elevator corner",
+      "elevenLabsPromptText": "Don't pull Stop. That voice isn't building security..."
+    },
+    "el_b08": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "He holds up his phone. Live floor-nineteen feed!"
+    },
+    "el_b09": {
+      "deliveryNote": "Quiet, unnervingly polite stranger in dark trenchcoat whispering from the elevator corner",
+      "elevenLabsPromptText": "Floor nineteen's the fire exit. Let it open..."
+    },
+    "el_b10": {
+      "deliveryNote": "Calm, clipped building security voice over tinny ceiling brass speaker \u2014 turns metallic and urgent when commanding STOP",
+      "elevenLabsPromptText": "Ignore him! Pull Stop before nineteen OPENS!"
+    },
+    "el_b11": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "You trust the phone. You pull your hand back..."
+    },
+    "el_b12": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "WAIT. Look at the timestamp on his phone!"
+    },
+    "el_b13": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "It's a paused photo from SEVEN minutes ago!"
+    },
+    "el_b14": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "And in the steel door \u2014 he's ALREADY smiling!"
+    },
+    "el_b15": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "The doors crack open onto freezing pitch BLACK!"
+    },
+    "el_b16": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Stay locked inside \u2014 or sprint into floor nineteen?!"
+    },
+    "el_b17": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Five seconds! A... or B?!"
+    }
+  }
+}

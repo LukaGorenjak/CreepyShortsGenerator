@@ -1,0 +1,504 @@
+{
+  "clips": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "PAST THE ROOF",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "el_b01",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Your apartment building only has twelve floors.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_header_climb",
+          "hudCounters": [
+            {
+              "label": "FLOOR",
+              "value": "12",
+              "tone": "warn"
+            },
+            {
+              "label": "MAX",
+              "value": "12",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAB 2",
+            "value": "MOVING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "el_b02",
+          "dur": 2.9,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "At 11:58, the display climbs past sixteen.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_header_climb",
+          "hudCounters": [
+            {
+              "label": "FLOOR",
+              "value": "16!",
+              "tone": "danger"
+            },
+            {
+              "label": "TIME",
+              "value": "11:58 PM",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STATUS",
+            "value": "PAST ROOF",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "el_b03",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "And the corner passenger still faces the wall.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_cab_wide",
+          "hudCounters": [
+            {
+              "label": "FLOOR",
+              "value": "16",
+              "tone": "danger"
+            },
+            {
+              "label": "CORNER",
+              "value": "STILL",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAB 2",
+            "value": "2 INSIDE",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: DEAD CALL LED",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "el_b04",
+          "dur": 3.1,
+          "speakerCharacterId": "dispatch",
+          "speakerTag": "INTERCOM",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Cab two\u2014overspeed fault. Pull emergency stop now.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_intercom_grille",
+          "hudCounters": [
+            {
+              "label": "INTERCOM",
+              "value": "SPEAKING",
+              "tone": "warn"
+            },
+            {
+              "label": "ORDER",
+              "value": "PULL STOP",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DISPATCH",
+            "value": "WARNING",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "el_b05",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "You reach for Stop. Every floor button's dead.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_panel_macro",
+          "hudCounters": [
+            {
+              "label": "STOP KNOB",
+              "value": "REACHING",
+              "tone": "warn"
+            },
+            {
+              "label": "PANEL",
+              "value": "CHECKING",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAB 2",
+            "value": "DEAD?",
+            "tone": "warn"
+          }
+        },
+        {
+          "id": "el_b06",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Even the Call light's completely off. No line.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_intercom_grille",
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "NO LINE",
+              "tone": "danger"
+            },
+            {
+              "label": "INTERCOM",
+              "value": "DEAD LED",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DISPATCH",
+            "value": "FAKE?",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE EXIT PHOTO",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "el_b07",
+          "dur": 3.1,
+          "speakerCharacterId": "passenger",
+          "speakerTag": "STRANGER",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "Don't pull Stop. That voice isn't building security.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_passenger_ots",
+          "hudCounters": [
+            {
+              "label": "STRANGER",
+              "value": "SPOKE",
+              "tone": "info"
+            },
+            {
+              "label": "CLAIM",
+              "value": "FAKE VOICE",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FLOOR",
+            "value": "17",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "el_b08",
+          "dur": 3.0,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#22C55E",
+          "text": "He holds up his phone. Live floor-nineteen feed.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_phone_clue",
+          "hudCounters": [
+            {
+              "label": "PHONE",
+              "value": "FLOOR 19",
+              "tone": "ok"
+            },
+            {
+              "label": "FEED",
+              "value": "EXIT DOOR",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FLOOR",
+            "value": "18",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "el_b09",
+          "dur": 3.0,
+          "speakerCharacterId": "passenger",
+          "speakerTag": "STRANGER",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Floor nineteen's the fire exit. Let it open.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_passenger_ots",
+          "hudCounters": [
+            {
+              "label": "STRANGER",
+              "value": "LET OPEN",
+              "tone": "warn"
+            },
+            {
+              "label": "INTERCOM",
+              "value": "PULL STOP",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "FLOOR",
+            "value": "18",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "el_b10",
+          "dur": 3.0,
+          "speakerCharacterId": "dispatch",
+          "speakerTag": "INTERCOM",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Ignore him! Pull Stop before nineteen opens!",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_intercom_grille",
+          "hudCounters": [
+            {
+              "label": "INTERCOM",
+              "value": "FRANTIC",
+              "tone": "danger"
+            },
+            {
+              "label": "CALL LED",
+              "value": "STILL OFF",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DISPATCH",
+            "value": "LYING?",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "el_b11",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#22C55E",
+          "text": "You trust the phone. You pull your hand back.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_panel_macro",
+          "hudCounters": [
+            {
+              "label": "STOP KNOB",
+              "value": "ABORTED",
+              "tone": "ok"
+            },
+            {
+              "label": "PHONE",
+              "value": "TRUSTED",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAB 2",
+            "value": "SLOWING",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "CLUE 2: 11:51 PHOTO",
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "hard_cut",
+      "beats": [
+        {
+          "id": "el_b12",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "Wait. Look at the timestamp on his phone.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_phone_clue",
+          "hudCounters": [
+            {
+              "label": "NOW",
+              "value": "11:58 PM",
+              "tone": "warn"
+            },
+            {
+              "label": "PIC",
+              "value": "11:51 PM",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STRANGER",
+            "value": "LIED!",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "el_b13",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "It's a paused photo from seven minutes ago.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_door_reflection",
+          "hudCounters": [
+            {
+              "label": "REFLECTION",
+              "value": "NO PHONE",
+              "tone": "danger"
+            },
+            {
+              "label": "CLUE 2",
+              "value": "OLD PHOTO",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAB 2",
+            "value": "TRAPPED",
+            "tone": "danger"
+          }
+        },
+        {
+          "id": "el_b14",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FF6B6B",
+          "text": "And in the steel door, he's already smiling.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_door_reflection",
+          "hudCounters": [
+            {
+              "label": "STRANGER",
+              "value": "BEHIND YOU",
+              "tone": "danger"
+            },
+            {
+              "label": "DOORS",
+              "value": "OPENING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STATUS",
+            "value": "BOTH LIE",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "el_b15",
+          "dur": 3.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#38BDF8",
+          "text": "The doors crack open onto freezing pitch black.",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_doors_parting_standoff",
+          "hudCounters": [
+            {
+              "label": "FLOOR 19",
+              "value": "FREEZING",
+              "tone": "danger"
+            },
+            {
+              "label": "DOORS",
+              "value": "OPENING",
+              "tone": "warn"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAB 2",
+            "value": "19 VOID",
+            "tone": "danger"
+          },
+          "dreadHold": true
+        }
+      ]
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 ELEVATOR DILEMMA",
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold",
+      "beats": [
+        {
+          "id": "el_b16",
+          "dur": 3.1,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Stay locked inside\u2014or sprint into floor nineteen?",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_doors_parting_standoff",
+          "hudCounters": [
+            {
+              "label": "OPT A",
+              "value": "PULL STOP",
+              "tone": "danger"
+            },
+            {
+              "label": "OPT B",
+              "value": "FLOOR 19",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "DECIDE",
+            "value": "NOW",
+            "tone": "warn"
+          },
+          "dreadHold": true
+        },
+        {
+          "id": "el_b17",
+          "dur": 6.2,
+          "speakerCharacterId": "narrator",
+          "speakerTag": "",
+          "rule": "",
+          "highlightColor": "#FACC15",
+          "text": "Five seconds. A or B?",
+          "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_dilemma_backdrop",
+          "dreadHold": true,
+          "hideCornerHud": true,
+          "hideCaptions": true
+        }
+      ]
+    }
+  ]
+}

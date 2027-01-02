@@ -1,0 +1,772 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "floor19",
+  "hudUnitLabel": "CAB 2",
+  "episodeNumber": 1,
+  "episodeTitle": "FLOOR 19 (11:58 P.M.)",
+  "clipIndex": 1,
+  "totalClips": 5,
+  "clipTitle": "PAST THE ROOF",
+  "title": "Floor 19 (11:58 P.M.)",
+  "description": "Your apartment building only has 12 floors, yet at 11:58 p.m. Cab 2 climbs past 16. The ceiling intercom orders you to pull Stop \u2014 with the CALL LED completely dead. The corner stranger holds up a 'live' Floor 19 fire-exit feed \u2014 until you spot the frozen 11:51 PM photo timestamp and his grinning reflection in the steel door. A: Pull Red Stop or B: Step Onto 19? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    4,
+    6
+  ],
+  "droneFreqHz": 44,
+  "look": {
+    "style": "2D Animated Graphic-Novel Vector \u2014 Liminal High-Rise Elevator",
+    "bgHex": "#050910",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.48,
+    "grainOpacity": 0.032
+  },
+  "clockStart": [
+    23,
+    58,
+    0
+  ],
+  "hudMode": "pulse",
+  "hudStart": 112,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with razor-sharp staccato pacing, hushed breath hooks, and escalating claustrophobic tension \u2014 zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    },
+    {
+      "id": "dispatch",
+      "name": "INTERCOM",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Calm, clipped building security voice over a tinny ceiling elevator brass speaker \u2014 turns eerily urgent and metallic when commanding you to pull Stop",
+      "elevenLabsSettings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.58,
+        "speed": 1.04,
+        "use_speaker_boost": true
+      },
+      "appearance": {
+        "skinTone": "#989584",
+        "hairStyle": "shoulder",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#1c2430",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8eb4b2",
+        "stalkerLook": "uncanny"
+      }
+    },
+    {
+      "id": "passenger",
+      "name": "STRANGER",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Quiet, unnervingly polite stranger in a dark trenchcoat whispering from the elevator corner at 11:58 p.m. \u2014 smooth, restrained, hiding menace",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.78,
+        "style": 0.64,
+        "speed": 0.98,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "el_b01",
+      "dur": 3.0,
+      "scene": "el_header_climb",
+      "schemaVersion": "4.0",
+      "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_header_climb",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Your apartment building only has twelve floors.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Your apartment building ONLY has twelve floors!",
+      "environment": {
+        "type": "elevator",
+        "label": "Cab 2 Header \u2014 Brushed Brass MAX FLOORS: 12 Plaque & Red LED Counter"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "cold_open_boom",
+      "sfxOffsetSec": 0.08,
+      "actionSfx": [
+        {
+          "sfx": "elevator_bell_ding",
+          "offsetSec": 1.72,
+          "cueId": "sfx_el_b01_ding"
+        }
+      ],
+      "pulse": 112,
+      "sceneProps": {
+        "state": "climb_12_14",
+        "floor": "12",
+        "hudMidSwitch": {
+          "at": 0.56,
+          "hudCounters": [
+            {
+              "label": "FLOOR",
+              "value": "14!",
+              "tone": "danger"
+            },
+            {
+              "label": "MAX",
+              "value": "12",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAB 2",
+            "value": "CLIMBING",
+            "tone": "danger"
+          }
+        }
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_el_b01_boom",
+          "beatId": "el_b01",
+          "offsetSec": 0.08,
+          "durationSec": 0.8,
+          "gain": 0.66,
+          "fallbackSfx": "cold_open_boom",
+          "motivation": "Cold-open bass impact as elevator climbs past max floor 12",
+          "soundPrompt": "Deep restrained thriller bass boom impact, crisp dark sub drop"
+        },
+        {
+          "id": "sfx_el_b01_ding",
+          "beatId": "el_b01",
+          "offsetSec": 1.72,
+          "durationSec": 0.85,
+          "gain": 0.62,
+          "fallbackSfx": "elevator_bell_ding",
+          "motivation": "Chilling floor chime passing impossible floor 13->14",
+          "soundPrompt": "Vintage brass elevator floor chime ding echoing faintly inside a steel shaft"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "el_header_climb",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "plaque_12_wide",
+            "floor": "12"
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "el_header_climb",
+          "zoom": [
+            1.02,
+            1.07
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "climb_12_14",
+            "floor": "14"
+          }
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "FLOOR",
+          "value": "12",
+          "tone": "warn"
+        },
+        {
+          "label": "MAX",
+          "value": "12",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "CAB 2",
+        "value": "MOVING",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "el_b02",
+      "dur": 2.9,
+      "scene": "el_header_climb",
+      "schemaVersion": "4.0",
+      "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_header_climb",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#38BDF8",
+      "text": "At 11:58, the display climbs past sixteen.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "At 11:58, the display climbs past SIXTEEN...",
+      "environment": {
+        "type": "elevator",
+        "label": "Cab 2 Header \u2014 Brushed Brass MAX FLOORS: 12 Plaque & Red LED Counter"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "elevator_cable_groan",
+      "sfxOffsetSec": 0.3,
+      "actionSfx": [
+        {
+          "sfx": "elevator_bell_ding",
+          "offsetSec": 1.8,
+          "cueId": "sfx_el_b02_ding"
+        }
+      ],
+      "pulse": 112,
+      "sceneProps": {
+        "state": "climb_16",
+        "floor": "16"
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_el_b02_cable",
+          "beatId": "el_b02",
+          "offsetSec": 0.3,
+          "durationSec": 1.5,
+          "gain": 0.66,
+          "fallbackSfx": "elevator_cable_groan",
+          "motivation": "Tensioned steel shaft cables groaning above the roof line",
+          "soundPrompt": "Deep metallic elevator traction cable groaning under load inside dark vertical shaft"
+        },
+        {
+          "id": "sfx_el_b02_ding",
+          "beatId": "el_b02",
+          "offsetSec": 1.8,
+          "durationSec": 0.8,
+          "gain": 0.56,
+          "fallbackSfx": "elevator_bell_ding",
+          "motivation": "Floor chime passing floor 16",
+          "soundPrompt": "Single slightly muffled metallic elevator floor chime ding"
+        }
+      ],
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "FLOOR",
+          "value": "16!",
+          "tone": "danger"
+        },
+        {
+          "label": "TIME",
+          "value": "11:58 PM",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "STATUS",
+        "value": "PAST ROOF",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "el_b03",
+      "dur": 3.0,
+      "scene": "el_cab_wide",
+      "schemaVersion": "4.0",
+      "visualNote": "v9.0 2D Animated Graphic-Novel Vector el_cab_wide",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FACC15",
+      "text": "And the corner passenger still faces the wall.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "And the corner passenger still faces the wall.",
+      "environment": {
+        "type": "elevator",
+        "label": "Cab 2 Interior \u2014 Fluorescent Tubes, Brass Rails & Corner Stranger"
+      },
+      "cameraMove": "crouch_peek",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 1,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.04
+      ],
+      "sfx": "heartbeat",
+      "sfxOffsetSec": 0.6,
+      "actionSfx": [],
+      "pulse": 112,
+      "sceneProps": {
+        "state": "corner_still",
+        "floor": "16"
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_el_b03_hb",
+          "beatId": "el_b03",
+          "offsetSec": 0.6,
+          "durationSec": 2.0,
+          "gain": 0.6,
+          "fallbackSfx": "heartbeat",
+          "motivation": "Uneasy pulse staring at the motionless passenger in the corner",
+          "soundPrompt": "Soft tense muffled heartbeat inside a cramped quiet elevator"
+        }
+      ],
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "FLOOR",
+          "value": "16",
+          "tone": "danger"
+        },
+        {
+          "label": "CORNER",
+          "value": "STILL",
+          "tone": "warn"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "CAB 2",
+        "value": "2 INSIDE",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.13,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_el_climb_early",
+        "fromBeat": "el_b01",
+        "toBeat": "el_b06",
+        "gain": 0.56,
+        "fadeInSec": 0.45,
+        "fadeOutSec": 0.25,
+        "loop": true,
+        "fallbackPreset": "elevator_hum_climb",
+        "soundPrompt": "Late-night high-rise apartment elevator cab rising continuously past the top floor, warm traction motor hum, faint fluorescent ballast buzz, muffled vertical shaft airflow, zero voices",
+        "startSec": 0.0,
+        "endSec": 18.4
+      },
+      {
+        "id": "amb_el_climb_mid",
+        "fromBeat": "el_b07",
+        "toBeat": "el_b12",
+        "leadInSec": 0.12,
+        "gain": 0.62,
+        "fadeInSec": 0.2,
+        "fadeOutSec": 0.28,
+        "loop": true,
+        "fallbackPreset": "elevator_hum_climb",
+        "soundPrompt": "Claustrophobic high-rise elevator rising faster above roof level with deeper metallic shaft drone and subtle air rush, tense psychological horror, zero voices",
+        "startSec": 18.4,
+        "endSec": 36.8
+      },
+      {
+        "id": "amb_el_void_dilemma",
+        "fromBeat": "el_b15",
+        "toBeat": "el_b17",
+        "leadInSec": 0.14,
+        "gain": 0.68,
+        "fadeInSec": 0.22,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "elevator_hum_climb",
+        "soundPrompt": "Hollow elevator shaft cold draft pouring through cracked steel doors mixed with restrained thriller sub tension, zero voices",
+        "startSec": 43.2,
+        "endSec": 55.7
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_el_b01_boom",
+        "beatId": "el_b01",
+        "offsetSec": 0.08,
+        "durationSec": 0.8,
+        "gain": 0.66,
+        "fallbackSfx": "cold_open_boom",
+        "motivation": "Cold-open bass impact as elevator climbs past max floor 12",
+        "soundPrompt": "Deep restrained thriller bass boom impact, crisp dark sub drop",
+        "startSec": 0.08
+      },
+      {
+        "id": "sfx_el_b01_ding",
+        "beatId": "el_b01",
+        "offsetSec": 1.72,
+        "durationSec": 0.85,
+        "gain": 0.62,
+        "fallbackSfx": "elevator_bell_ding",
+        "motivation": "Chilling floor chime passing impossible floor 13->14",
+        "soundPrompt": "Vintage brass elevator floor chime ding echoing faintly inside a steel shaft",
+        "startSec": 1.72
+      },
+      {
+        "id": "sfx_el_b02_cable",
+        "beatId": "el_b02",
+        "offsetSec": 0.3,
+        "durationSec": 1.5,
+        "gain": 0.66,
+        "fallbackSfx": "elevator_cable_groan",
+        "motivation": "Tensioned steel shaft cables groaning above the roof line",
+        "soundPrompt": "Deep metallic elevator traction cable groaning under load inside dark vertical shaft",
+        "startSec": 3.3
+      },
+      {
+        "id": "sfx_el_b02_ding",
+        "beatId": "el_b02",
+        "offsetSec": 1.8,
+        "durationSec": 0.8,
+        "gain": 0.56,
+        "fallbackSfx": "elevator_bell_ding",
+        "motivation": "Floor chime passing floor 16",
+        "soundPrompt": "Single slightly muffled metallic elevator floor chime ding",
+        "startSec": 4.8
+      },
+      {
+        "id": "sfx_el_b03_hb",
+        "beatId": "el_b03",
+        "offsetSec": 0.6,
+        "durationSec": 2.0,
+        "gain": 0.6,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Uneasy pulse staring at the motionless passenger in the corner",
+        "soundPrompt": "Soft tense muffled heartbeat inside a cramped quiet elevator",
+        "startSec": 6.5
+      },
+      {
+        "id": "sfx_el_b04_intercom",
+        "beatId": "el_b04",
+        "offsetSec": 0.06,
+        "durationSec": 1.9,
+        "gain": 0.86,
+        "fallbackSfx": "elevator_intercom_buzz",
+        "motivation": "Ceiling brass intercom grille gating open with security warning",
+        "soundPrompt": "Tinny ceiling elevator emergency speaker buzz click and restrained radio static",
+        "startSec": 8.96
+      },
+      {
+        "id": "sfx_el_b05_btn1",
+        "beatId": "el_b05",
+        "offsetSec": 1.62,
+        "durationSec": 0.25,
+        "gain": 0.94,
+        "fallbackSfx": "elevator_button_press",
+        "motivation": "Pressing dead stainless Floor 1 button after reaching past STOP",
+        "soundPrompt": "Crisp mechanical stainless elevator button click pressing dead",
+        "startSec": 13.62
+      },
+      {
+        "id": "sfx_el_b05_btn2",
+        "beatId": "el_b05",
+        "offsetSec": 2.08,
+        "durationSec": 0.25,
+        "gain": 0.9,
+        "fallbackSfx": "elevator_button_press",
+        "motivation": "Frantic second dead button press",
+        "soundPrompt": "Crisp mechanical stainless elevator button click",
+        "startSec": 14.08
+      },
+      {
+        "id": "sfx_el_b06_hb",
+        "beatId": "el_b06",
+        "offsetSec": 0.95,
+        "durationSec": 1.85,
+        "gain": 0.68,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Tension pulse staring straight into the dead unlit CALL diode socket",
+        "soundPrompt": "Muted deep human heartbeat pulse",
+        "startSec": 16.15
+      },
+      {
+        "id": "sfx_el_b07_sting",
+        "beatId": "el_b07",
+        "offsetSec": 0.08,
+        "durationSec": 1.05,
+        "gain": 0.56,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Restrained low dissonance sting as corner stranger turns toward you for the first time",
+        "soundPrompt": "Restrained eerie low sub psychological thriller turn-around sting",
+        "startSec": 18.48
+      },
+      {
+        "id": "sfx_el_b07_hb",
+        "beatId": "el_b07",
+        "offsetSec": 0.65,
+        "durationSec": 2.15,
+        "gain": 0.58,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Close tense pulse as stranger speaks for the first time",
+        "soundPrompt": "Low subtle tense heartbeat inside dark elevator",
+        "startSec": 19.05
+      },
+      {
+        "id": "sfx_el_b08_phone",
+        "beatId": "el_b08",
+        "offsetSec": 0.58,
+        "durationSec": 0.4,
+        "gain": 0.66,
+        "fallbackSfx": "phone_confirm_soft",
+        "motivation": "Subtle soft phone unlock chime lifting the exit screen",
+        "soundPrompt": "Soft muted modern smartphone screen wake tone",
+        "startSec": 22.08
+      },
+      {
+        "id": "sfx_el_b09_cable",
+        "beatId": "el_b09",
+        "offsetSec": 0.85,
+        "durationSec": 1.45,
+        "gain": 0.58,
+        "fallbackSfx": "elevator_cable_groan",
+        "motivation": "Elevator cab decelerating up past floor 18",
+        "soundPrompt": "Subtle metallic elevator hoist cable groan decelerating",
+        "startSec": 25.35
+      },
+      {
+        "id": "sfx_el_b10_intercom",
+        "beatId": "el_b10",
+        "offsetSec": 0.06,
+        "durationSec": 1.85,
+        "gain": 0.88,
+        "fallbackSfx": "elevator_intercom_buzz",
+        "motivation": "Frantic second intercom warning bursting over ceiling speaker",
+        "soundPrompt": "Sharp tinny elevator intercom speaker buzz with subtle active static",
+        "startSec": 27.56
+      },
+      {
+        "id": "sfx_el_b10_stamp",
+        "beatId": "el_b10",
+        "offsetSec": 1.1,
+        "durationSec": 0.7,
+        "gain": 0.8,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp NO ACTIVE LINE slamming down",
+        "soundPrompt": "Crisp forensic evidence stamp slam thud",
+        "startSec": 28.6
+      },
+      {
+        "id": "sfx_el_b11_ding",
+        "beatId": "el_b11",
+        "offsetSec": 2.76,
+        "durationSec": 0.44,
+        "gain": 0.86,
+        "fallbackSfx": "elevator_bell_ding",
+        "motivation": "Final bell chime locking onto impossible Floor 19 exactly on 0.86 arrival cut",
+        "soundPrompt": "Ominous slow metallic elevator arrival bell chime echoing in dark shaft",
+        "startSec": 33.26
+      },
+      {
+        "id": "sfx_el_b12_stamp",
+        "beatId": "el_b12",
+        "offsetSec": 0.76,
+        "durationSec": 0.72,
+        "gain": 0.88,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp 11:51 PM PHOTO exposing the 7-minute-old fake feed",
+        "soundPrompt": "Sharp punchy forensic stamp impact slam",
+        "startSec": 34.46
+      },
+      {
+        "id": "sfx_el_b12_drop",
+        "beatId": "el_b12",
+        "offsetSec": 1.65,
+        "durationSec": 1.25,
+        "gain": 0.8,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Stomach-drop low sub hit on the paused timestamp betrayal",
+        "soundPrompt": "Deep restrained psychological horror bass drop",
+        "startSec": 35.35
+      },
+      {
+        "id": "sfx_el_b13_sting",
+        "beatId": "el_b13",
+        "offsetSec": 0.28,
+        "durationSec": 1.2,
+        "gain": 0.82,
+        "fallbackSfx": "sting",
+        "motivation": "Cold dread sting noticing the missing phone in the steel door reflection",
+        "soundPrompt": "Restrained icy low sub horror sting, zero screech",
+        "startSec": 37.08
+      },
+      {
+        "id": "sfx_el_b14_sting",
+        "beatId": "el_b14",
+        "offsetSec": 0.24,
+        "durationSec": 1.55,
+        "gain": 0.94,
+        "fallbackSfx": "sting",
+        "motivation": "Climax reveal sting on the grinning face behind your neck in brushed steel",
+        "soundPrompt": "Heavy low-frequency cinematic horror reveal slam, zero screech",
+        "startSec": 40.24
+      },
+      {
+        "id": "sfx_el_b14_hb",
+        "beatId": "el_b14",
+        "offsetSec": 1.2,
+        "durationSec": 1.8,
+        "gain": 0.82,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Pounding double heartbeat locked behind silence drop",
+        "soundPrompt": "Urgent deep muffled double-beat heartbeat",
+        "startSec": 41.2
+      },
+      {
+        "id": "sfx_el_b15_slide",
+        "beatId": "el_b15",
+        "offsetSec": 0.14,
+        "durationSec": 1.48,
+        "gain": 0.86,
+        "fallbackSfx": "elevator_door_slide",
+        "motivation": "Heavy steel elevator doors grinding slowly open onto freezing dark void",
+        "soundPrompt": "Heavy mechanical steel elevator doors rolling slowly apart on dusty track with pneumatic hiss",
+        "startSec": 43.34
+      },
+      {
+        "id": "sfx_el_b16_hb",
+        "beatId": "el_b16",
+        "offsetSec": 0.12,
+        "durationSec": 2.75,
+        "gain": 0.82,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Racing heartbeat framing crimson STOP knob vs freezing Floor 19 void",
+        "soundPrompt": "Urgent racing muffled heartbeat pounding inside cramped elevator",
+        "startSec": 46.52
+      },
+      {
+        "id": "sfx_el_b16_riser",
+        "beatId": "el_b16",
+        "offsetSec": 0.65,
+        "durationSec": 2.35,
+        "gain": 0.78,
+        "fallbackSfx": "riser",
+        "motivation": "Low-end dread riser locking straight into the 5-second countdown",
+        "soundPrompt": "Restrained dark psychological thriller low sub tension riser",
+        "startSec": 47.05
+      },
+      {
+        "id": "sfx_el_b17_countdown",
+        "beatId": "el_b17",
+        "offsetSec": 0.0,
+        "durationSec": 6.2,
+        "gain": 0.8,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam with decay tail",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart landing on a dark bass hit with natural tail",
+        "startSec": 49.5
+      }
+    ]
+  }
+}

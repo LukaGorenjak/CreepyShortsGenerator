@@ -73,6 +73,8 @@ ALLOWED_SFX = {
     "phone_ringback", "light_switch_snap", "phone_confirm_soft", "speakerphone_air", "window_roll_down",
     # v8.5 THE STAIRCASE (2:36 A.M.) suburban house & stair foley
     "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow", "cellar_door_pound", "breaker_panel_clack", "patio_latch_pry", "glass_knuckle_tap", "window_sash_slide", "keypad_unlock_beep", "monitor_squelch_on", "monitor_button_click", "lamp_switch_click", "crib_mobile_chime", "wet_fabric_squelch",
+    # v9.0 FLOOR 19 (11:58 P.M.) high-rise elevator foley
+    "elevator_button_press", "elevator_intercom_buzz", "elevator_door_slide", "elevator_cable_groan",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}

@@ -75,6 +75,10 @@ ALLOWED_SCENES = {
     "bm_nightstand_wake", "bm_monitor_handheld", "bm_nursery_window_ir",
     "bm_bed_wife_cu", "bm_lamp_switch_macro", "bm_lamp_kill_macro",
     "bm_hallway_ots", "bm_dilemma_backdrop",
+    # v9.0 FLOOR 19 (11:58 P.M.) Pure 2D Vector Elevator Scenes
+    "el_header_climb", "el_cab_wide", "el_intercom_grille", "el_panel_macro",
+    "el_passenger_ots", "el_phone_clue", "el_door_reflection",
+    "el_doors_parting_standoff", "el_dilemma_backdrop",
     # Spatial infographics
     "building_grid_counter", "wall_split_blueprint", "vertical_floor_distance",
     "under_door_shadows",
@@ -97,7 +101,7 @@ ALLOWED_SFX = {
     "power_breaker_drop", "phone_ring_desk", "elevator_bell_ding",
     "car_pullup_brakes", "car_idle_rumble", "car_door_open", "car_door_shove", "keys_drop_grass",
     "phone_ringback", "light_switch_snap", "phone_confirm_soft", "speakerphone_air", "window_roll_down",
-    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow", "cellar_door_pound", "breaker_panel_clack", "patio_latch_pry", "glass_knuckle_tap", "window_sash_slide", "keypad_unlock_beep", "monitor_squelch_on", "monitor_button_click", "lamp_switch_click", "crib_mobile_chime", "wet_fabric_squelch",
+    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow", "cellar_door_pound", "breaker_panel_clack", "patio_latch_pry", "glass_knuckle_tap", "window_sash_slide", "keypad_unlock_beep", "monitor_squelch_on", "monitor_button_click", "lamp_switch_click", "crib_mobile_chime", "wet_fabric_squelch", "elevator_button_press", "elevator_intercom_buzz", "elevator_door_slide", "elevator_cable_groan",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",

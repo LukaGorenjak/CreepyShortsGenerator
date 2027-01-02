@@ -3598,6 +3598,126 @@
         }
         break;
       }
+
+      case 'elevator_button_press': {
+        // Crisp mechanical stainless elevator microswitch click + tactile plastic/spring release snap
+        const p1 = ctx.createOscillator();
+        const g1 = ctx.createGain();
+        p1.type = 'triangle';
+        p1.frequency.setValueAtTime(1180, t);
+        p1.frequency.exponentialRampToValueAtTime(240, t + 0.026);
+        g1.gain.setValueAtTime(0.001, t);
+        g1.gain.linearRampToValueAtTime(0.46, t + 0.002);
+        g1.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+        p1.connect(g1); g1.connect(dest);
+        p1.start(t); p1.stop(t + 0.038);
+
+        const nzClick = ctx.createBufferSource();
+        nzClick.buffer = noiseBuf;
+        const bpClick = ctx.createBiquadFilter(); bpClick.type = 'bandpass'; bpClick.frequency.value = 2600; bpClick.Q.value = 1.8;
+        const gnClick = ctx.createGain();
+        gnClick.gain.setValueAtTime(0.001, t);
+        gnClick.gain.linearRampToValueAtTime(0.28, t + 0.002);
+        gnClick.gain.exponentialRampToValueAtTime(0.001, t + 0.022);
+        nzClick.connect(bpClick); bpClick.connect(gnClick); gnClick.connect(dest);
+        nzClick.start(t); nzClick.stop(t + 0.028);
+
+        const p2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        p2.type = 'triangle';
+        p2.frequency.setValueAtTime(680, t + 0.052);
+        p2.frequency.exponentialRampToValueAtTime(180, t + 0.078);
+        g2.gain.setValueAtTime(0.001, t + 0.052);
+        g2.gain.linearRampToValueAtTime(0.28, t + 0.056);
+        g2.gain.exponentialRampToValueAtTime(0.001, t + 0.088);
+        p2.connect(g2); g2.connect(dest);
+        p2.start(t + 0.052); p2.stop(t + 0.095);
+        break;
+      }
+
+      case 'elevator_intercom_buzz': {
+        // Brass ceiling intercom PTT gate pop + crisp active voice-band radio crackle
+        const rawDur = Number(beatDur) || 0.45;
+        const clk = ctx.createOscillator();
+        const cg = ctx.createGain();
+        clk.type = 'triangle';
+        clk.frequency.setValueAtTime(880, t);
+        clk.frequency.exponentialRampToValueAtTime(165, t + 0.036);
+        cg.gain.setValueAtTime(0.001, t);
+        cg.gain.linearRampToValueAtTime(0.42, t + 0.003);
+        cg.gain.exponentialRampToValueAtTime(0.001, t + 0.044);
+        clk.connect(cg); cg.connect(dest);
+        clk.start(t); clk.stop(t + 0.052);
+
+        const buzzDur = rawDur > 0.85 ? Math.min(1.9, rawDur - 0.10) : Math.min(0.45, rawDur);
+        const nz = ctx.createBufferSource();
+        nz.buffer = noiseBuf; nz.loop = true;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1650; bp.Q.value = 2.2;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.001, t + 0.015);
+        ng.gain.linearRampToValueAtTime(rawDur > 0.85 ? 0.068 : 0.14, t + 0.06);
+        ng.gain.setValueAtTime(rawDur > 0.85 ? 0.052 : 0.08, t + Math.max(0.10, buzzDur - 0.14));
+        ng.gain.exponentialRampToValueAtTime(0.001, t + buzzDur);
+        nz.connect(bp); bp.connect(ng); ng.connect(dest);
+        nz.start(t + 0.015); nz.stop(t + buzzDur + 0.04);
+
+        const hum = ctx.createOscillator();
+        const hg = ctx.createGain();
+        hum.type = 'sawtooth'; hum.frequency.value = 120;
+        const hlp = ctx.createBiquadFilter(); hlp.type = 'lowpass'; hlp.frequency.value = 420;
+        hg.gain.setValueAtTime(0.001, t + 0.02);
+        hg.gain.linearRampToValueAtTime(0.032, t + 0.06);
+        hg.gain.exponentialRampToValueAtTime(0.001, t + buzzDur);
+        hum.connect(hlp); hlp.connect(hg); hg.connect(dest);
+        hum.start(t + 0.02); hum.stop(t + buzzDur + 0.04);
+        break;
+      }
+
+      case 'elevator_door_slide': {
+        // Heavy muffled steel door track mechanical rumble + soft pneumatic latch release
+        const dur = Math.max(0.55, Math.min(1.6, Number(beatDur) || 1.2));
+        const hiss = ctx.createBufferSource();
+        hiss.buffer = noiseBuf;
+        const hp = ctx.createBiquadFilter(); hp.type = 'bandpass';
+        hp.frequency.setValueAtTime(620, t);
+        hp.frequency.exponentialRampToValueAtTime(280, t + 0.28);
+        hp.Q.value = 1.6;
+        const hg = ctx.createGain();
+        hg.gain.setValueAtTime(0.001, t);
+        hg.gain.linearRampToValueAtTime(0.22, t + 0.025);
+        hg.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+        hiss.connect(hp); hp.connect(hg); hg.connect(dest);
+        hiss.start(t); hiss.stop(t + 0.38);
+
+        const trk = ctx.createBufferSource();
+        trk.buffer = noiseBuf; trk.loop = true;
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260; lp.Q.value = 0.7;
+        const tg = ctx.createGain();
+        tg.gain.setValueAtTime(0.001, t + 0.04);
+        tg.gain.linearRampToValueAtTime(0.24, t + 0.22);
+        tg.gain.setValueAtTime(0.20, t + Math.max(0.28, dur - 0.26));
+        tg.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        trk.connect(lp); lp.connect(tg); tg.connect(dest);
+        trk.start(t + 0.04); trk.stop(t + dur + 0.04);
+        break;
+      }
+
+      case 'elevator_cable_groan': {
+        // Subtle tense metallic hoist cable groan bending downward inside shaft
+        const dur = Math.max(0.65, Math.min(1.6, Number(beatDur) || 1.2));
+        const osc = ctx.createOscillator();
+        const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 240; flt.Q.value = 2.4;
+        const og = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(185, t);
+        osc.frequency.linearRampToValueAtTime(142, t + dur * 0.85);
+        og.gain.setValueAtTime(0.001, t);
+        og.gain.linearRampToValueAtTime(0.14, t + 0.16);
+        og.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(flt); flt.connect(og); og.connect(dest);
+        osc.start(t); osc.stop(t + dur + 0.04);
+        break;
+      }
     }
   }
 
@@ -4092,6 +4212,35 @@
       og.gain.value = 0.10;
       sub.connect(og); og.connect(bus);
       sub.start(t0); sub.stop(t1 + 0.04);
+    } else if (preset === 'elevator_hum_climb') {
+      // Smooth high-rise traction motor hum + faint fluorescent ballast + vertical shaft air swoosh
+      const m1 = ctx.createOscillator();
+      const m1g = ctx.createGain();
+      m1.type = 'sine'; m1.frequency.setValueAtTime(62, t0); m1.frequency.linearRampToValueAtTime(58, t1);
+      m1g.gain.value = 0.075;
+      m1.connect(m1g); m1g.connect(bus);
+      m1.start(t0); m1.stop(t1 + 0.04);
+
+      const m2 = ctx.createOscillator();
+      const m2g = ctx.createGain();
+      m2.type = 'triangle'; m2.frequency.value = 124;
+      m2g.gain.value = 0.022;
+      m2.connect(m2g); m2g.connect(bus);
+      m2.start(t0); m2.stop(t1 + 0.04);
+
+      const bal = ctx.createOscillator();
+      const bg = ctx.createGain();
+      bal.type = 'sine'; bal.frequency.value = 180;
+      bg.gain.value = 0.018;
+      bal.connect(bg); bg.connect(bus);
+      bal.start(t0); bal.stop(t1 + 0.04);
+
+      const air = ctx.createBufferSource();
+      air.buffer = noiseBuf; air.loop = true;
+      const aBp = ctx.createBiquadFilter(); aBp.type = 'bandpass'; aBp.frequency.value = 410; aBp.Q.value = 0.72;
+      const ag = ctx.createGain(); ag.gain.value = 0.13;
+      air.connect(aBp); aBp.connect(ag); ag.connect(bus);
+      air.start(t0); air.stop(t1 + 0.04);
     } else {
       // Quiet dark cinema room air
       const air = ctx.createBufferSource();

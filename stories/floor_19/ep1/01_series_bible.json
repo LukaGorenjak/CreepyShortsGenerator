@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "floor19",
+  "storyLabel": "FLOOR 19 (11:58 P.M.)",
+  "storySubtitle": "11:58 P.M. \u00b7 12 FLOORS MAX",
+  "hudUnitLabel": "CAB 2",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "uncanny",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "FLOOR 19 (11:58 P.M.)",
+  "title": "Floor 19 (11:58 P.M.)",
+  "description": "Your apartment building only has 12 floors, yet at 11:58 p.m. Cab 2 climbs past 16. The ceiling intercom orders you to pull Stop \u2014 with the CALL LED completely dead. The corner stranger holds up a 'live' Floor 19 fire-exit feed \u2014 until you spot the frozen 11:51 PM photo timestamp and his grinning reflection in the steel door. A: Pull Red Stop or B: Step Onto 19? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "clockStart": [
+    23,
+    58,
+    0
+  ],
+  "look": {
+    "style": "2D Animated Graphic-Novel Vector \u2014 Liminal High-Rise Elevator",
+    "bgHex": "#050910",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.48,
+    "grainOpacity": 0.032
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "PAST THE ROOF",
+      "hudMode": "pulse",
+      "hudStart": 112,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: DEAD CALL LED",
+      "hudMode": "pulse",
+      "hudStart": 126,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE EXIT PHOTO",
+      "hudMode": "pulse",
+      "hudStart": 132,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "CLUE 2: 11:51 PHOTO",
+      "hudMode": "pulse",
+      "hudStart": 146,
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 ELEVATOR DILEMMA",
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

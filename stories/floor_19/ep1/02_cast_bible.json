@@ -1,0 +1,64 @@
+{
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with razor-sharp staccato pacing, hushed breath hooks, and escalating claustrophobic tension \u2014 zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    },
+    {
+      "id": "dispatch",
+      "name": "INTERCOM",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Calm, clipped building security voice over a tinny ceiling elevator brass speaker \u2014 turns eerily urgent and metallic when commanding you to pull Stop",
+      "elevenLabsSettings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.58,
+        "speed": 1.04,
+        "use_speaker_boost": true
+      },
+      "appearance": {
+        "skinTone": "#989584",
+        "hairStyle": "shoulder",
+        "hairColor": "#111827",
+        "outfitType": "trenchcoat",
+        "outfitColor": "#1c2430",
+        "expression": "grin",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8eb4b2",
+        "stalkerLook": "uncanny"
+      }
+    },
+    {
+      "id": "passenger",
+      "name": "STRANGER",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Quiet, unnervingly polite stranger in a dark trenchcoat whispering from the elevator corner at 11:58 p.m. \u2014 smooth, restrained, hiding menace",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.78,
+        "style": 0.64,
+        "speed": 0.98,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    }
+  ]
+}

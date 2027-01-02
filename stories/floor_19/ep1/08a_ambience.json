@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.13,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 44
+    },
+    "2": {
+      "droneFreqHz": 40
+    },
+    "3": {
+      "droneFreqHz": 37
+    },
+    "4": {
+      "droneFreqHz": 33
+    },
+    "5": {
+      "droneFreqHz": 30
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_el_climb_early",
+      "fromBeat": "el_b01",
+      "toBeat": "el_b06",
+      "gain": 0.56,
+      "fadeInSec": 0.45,
+      "fadeOutSec": 0.25,
+      "loop": true,
+      "fallbackPreset": "elevator_hum_climb",
+      "soundPrompt": "Late-night high-rise apartment elevator cab rising continuously past the top floor, warm traction motor hum, faint fluorescent ballast buzz, muffled vertical shaft airflow, zero voices"
+    },
+    {
+      "id": "amb_el_climb_mid",
+      "fromBeat": "el_b07",
+      "toBeat": "el_b12",
+      "leadInSec": 0.12,
+      "gain": 0.62,
+      "fadeInSec": 0.2,
+      "fadeOutSec": 0.28,
+      "loop": true,
+      "fallbackPreset": "elevator_hum_climb",
+      "soundPrompt": "Claustrophobic high-rise elevator rising faster above roof level with deeper metallic shaft drone and subtle air rush, tense psychological horror, zero voices"
+    },
+    {
+      "id": "amb_el_void_dilemma",
+      "fromBeat": "el_b15",
+      "toBeat": "el_b17",
+      "leadInSec": 0.14,
+      "gain": 0.68,
+      "fadeInSec": 0.22,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "elevator_hum_climb",
+      "soundPrompt": "Hollow elevator shaft cold draft pouring through cracked steel doors mixed with restrained thriller sub tension, zero voices"
+    }
+  ],
+  "beatOverrides": {
+    "el_b13": {
+      "audioMode": "hush_drop"
+    },
+    "el_b14": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

@@ -686,6 +686,23 @@
       ctx.globalAlpha = 0.72;
       ctx.beginPath(); ctx.roundRect(cx + 2, cy - 2, 18, 12, 4); ctx.fill();
       ctx.globalAlpha = 1;
+    } else if (icon === 'stop') {
+      // Bold chamfered octagonal elevator emergency STOP plate + recessed push-knob
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      ctx.lineWidth = 4.0;
+      const r = 24, k = 10;
+      ctx.beginPath();
+      ctx.moveTo(cx - k, cy - r); ctx.lineTo(cx + k, cy - r);
+      ctx.lineTo(cx + r, cy - k); ctx.lineTo(cx + r, cy + k);
+      ctx.lineTo(cx + k, cy + r); ctx.lineTo(cx - k, cy + r);
+      ctx.lineTo(cx - r, cy + k); ctx.lineTo(cx - r, cy - k);
+      ctx.closePath();
+      ctx.globalAlpha = 0.22; ctx.fill();
+      ctx.globalAlpha = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#020617'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.restore();
   }

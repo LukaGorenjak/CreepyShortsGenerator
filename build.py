@@ -21,6 +21,7 @@ JS_ORDER = [
     'art_scenes_basement.js',
     'art_scenes_garage.js',
     'art_scenes_babymonitor.js',
+    'art_scenes_floor19.js',
     'art_images_shift.js',
     'art_scenes_shift.js',
     'art_scenes.js',
@@ -79,7 +80,7 @@ if series_eps:
         'episodes': series_eps,
     })
 
-STORY_PRIORITY = {'babymonitor241': 0, 'garage118': 1, 'basement312': 2, 'bathroom155': 3, 'staircase236': 4, 'curbride1248': 5, 'shift3am': 6, 'frontdoor142': 7, 'fittingroom6': 8, 'carwashbay3': 9, 'lockerbay14': 10, 'flat4b': 11, 'nightbus': 12}
+STORY_PRIORITY = {'floor19': 0, 'babymonitor241': 1, 'garage118': 2, 'basement312': 3, 'bathroom155': 4, 'staircase236': 5, 'curbride1248': 6, 'shift3am': 7, 'frontdoor142': 8, 'fittingroom6': 9, 'carwashbay3': 10, 'lockerbay14': 11, 'flat4b': 12, 'nightbus': 13}
 stories_catalog.sort(key=lambda s: (STORY_PRIORITY.get(s['id'], 99), s['id']))
 
 stories_embedded = json.dumps(stories_catalog).replace('</', '<\\/')
@@ -96,7 +97,7 @@ HTML = f"""<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>BEHIND THE LATCH — Horror Shorts Studio v8.9.0</title>
+  <title>BEHIND THE LATCH — Horror Shorts Studio v9.0.0</title>
   <style>
     :root {{
       --bg: #060911;
@@ -728,7 +729,7 @@ HTML = f"""<!DOCTYPE html>
         <div class="brand">
           <div class="brand-icon">🔒</div>
           <div>
-            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v8.9.0</span></h1>
+            <h1>BEHIND THE LATCH STUDIO <span class="ver-pill">v9.0.0</span></h1>
             <div id="projectTitle" class="sub">Loading story bundle...</div>
           </div>
         </div>

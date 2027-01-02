@@ -1,0 +1,36 @@
+{
+  "locations": {
+    "el_header": {
+      "type": "elevator",
+      "label": "Cab 2 Header \u2014 Brushed Brass MAX FLOORS: 12 Plaque & Red LED Counter"
+    },
+    "el_cab": {
+      "type": "elevator",
+      "label": "Cab 2 Interior \u2014 Fluorescent Tubes, Brass Rails & Corner Stranger"
+    },
+    "el_intercom": {
+      "type": "elevator",
+      "label": "Ceiling Brass Intercom Grille & Dead CALL Indicator Diode"
+    },
+    "el_panel": {
+      "type": "elevator",
+      "label": "Stainless Control Panel \u2014 Dead Floor Buttons & Red STOP Pull-Knob"
+    },
+    "el_phone": {
+      "type": "elevator",
+      "label": "Stranger's Smartphone \u2014 Paused 11:51 P.M. Fire Exit Photo"
+    },
+    "el_reflection": {
+      "type": "elevator",
+      "label": "Brushed-Steel Split Doors \u2014 Impossible Missing-Phone Reflection"
+    },
+    "el_standoff": {
+      "type": "elevator",
+      "label": "Parting Elevator Doors \u2014 Freezing Floor 19 Void vs Crimson STOP Knob"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split Emergency STOP Knob vs Freezing Floor 19 Dilemma"
+    }
+  }
+}

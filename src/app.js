@@ -116,6 +116,7 @@
 
   const VALID_RENDER_MODES = ['dither8', '3d', '2d'];
   const STORY_DEFAULT_RENDER_MODE = {
+    floor19: '2d',
     babymonitor241: '2d',
     garage118: '2d',
     basement312: '2d',
@@ -131,6 +132,7 @@
     nightbus: 'dither8'
   };
   const STORY_DEFAULT_STALKER_LOOK = {
+    floor19: 'uncanny',
     babymonitor241: 'classic',
     garage118: 'classic',
     basement312: 'classic',
@@ -147,7 +149,7 @@
   };
 
   const state = {
-    activeStoryId: 'babymonitor241',
+    activeStoryId: 'floor19',
     lastLoadedStoryId: null,
     rawJson: null,
     timeline: null,

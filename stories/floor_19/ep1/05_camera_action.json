@@ -1,0 +1,506 @@
+{
+  "beats": {
+    "el_b01": {
+      "scene": "el_header_climb",
+      "environment": {
+        "ref": "el_header"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "climb_12_14",
+        "floor": "12",
+        "hudMidSwitch": {
+          "at": 0.56,
+          "hudCounters": [
+            {
+              "label": "FLOOR",
+              "value": "14!",
+              "tone": "danger"
+            },
+            {
+              "label": "MAX",
+              "value": "12",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CAB 2",
+            "value": "CLIMBING",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "el_header_climb",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "plaque_12_wide",
+            "floor": "12"
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "el_header_climb",
+          "zoom": [
+            1.02,
+            1.07
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "climb_12_14",
+            "floor": "14"
+          }
+        }
+      ]
+    },
+    "el_b02": {
+      "scene": "el_header_climb",
+      "environment": {
+        "ref": "el_header"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "climb_16",
+        "floor": "16"
+      },
+      "dreadHold": true
+    },
+    "el_b03": {
+      "scene": "el_cab_wide",
+      "environment": {
+        "ref": "el_cab"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "corner_still",
+        "floor": "16"
+      },
+      "dreadHold": true
+    },
+    "el_b04": {
+      "scene": "el_intercom_grille",
+      "environment": {
+        "ref": "el_intercom"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "state": "dispatch_speaking",
+        "captionYOffset": 34
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "el_intercom_grille",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "dispatch_speaking",
+            "captionYOffset": 34
+          }
+        },
+        {
+          "at": 0.64,
+          "scene": "el_panel_macro",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "reach_stop_first",
+            "captionYOffset": 34
+          }
+        }
+      ]
+    },
+    "el_b05": {
+      "scene": "el_panel_macro",
+      "environment": {
+        "ref": "el_panel"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "dead_buttons",
+        "captionYOffset": 42,
+        "hudMidSwitch": {
+          "at": 0.46,
+          "hudCounters": [
+            {
+              "label": "BUTTONS",
+              "value": "ALL DEAD",
+              "tone": "danger"
+            },
+            {
+              "label": "CALL LED",
+              "value": "OFF!",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "CLUE 1",
+            "value": "DEAD LINE",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "el_panel_macro",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "reach_stop_first",
+            "captionYOffset": 42
+          }
+        },
+        {
+          "at": 0.46,
+          "scene": "el_panel_macro",
+          "zoom": [
+            1.02,
+            1.06
+          ],
+          "shake": 3,
+          "sceneProps": {
+            "state": "dead_buttons",
+            "captionYOffset": 42
+          }
+        }
+      ]
+    },
+    "el_b06": {
+      "scene": "el_intercom_grille",
+      "environment": {
+        "ref": "el_intercom"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "dead_led_macro",
+        "captionYOffset": 44
+      },
+      "dreadHold": true
+    },
+    "el_b07": {
+      "scene": "el_passenger_ots",
+      "environment": {
+        "ref": "el_cab"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "half_turn",
+        "captionYOffset": 34
+      },
+      "dreadHold": true
+    },
+    "el_b08": {
+      "scene": "el_phone_clue",
+      "environment": {
+        "ref": "el_phone"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "state": "exit_feed_wide",
+        "captionYOffset": 40
+      },
+      "dreadHold": true
+    },
+    "el_b09": {
+      "scene": "el_passenger_ots",
+      "environment": {
+        "ref": "el_cab"
+      },
+      "cameraMove": "look_up_reveal",
+      "actions": [],
+      "sceneProps": {
+        "state": "pointing_door",
+        "captionYOffset": 34
+      },
+      "dreadHold": true
+    },
+    "el_b10": {
+      "scene": "el_intercom_grille",
+      "environment": {
+        "ref": "el_intercom"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "dispatch_frantic",
+        "captionYOffset": 44
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "NO ACTIVE LINE",
+          "x": 642,
+          "y": 404,
+          "tone": "warn",
+          "angleDeg": 0,
+          "startProg": 0.3,
+          "endProg": 0.94,
+          "scale": 0.54
+        }
+      ]
+    },
+    "el_b11": {
+      "scene": "el_panel_macro",
+      "environment": {
+        "ref": "el_panel"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "hand_pull_back",
+        "captionYOffset": 38,
+        "hudMidSwitch": {
+          "at": 0.86,
+          "hudCounters": [
+            {
+              "label": "FLOOR",
+              "value": "19",
+              "tone": "danger"
+            },
+            {
+              "label": "DOORS",
+              "value": "UNLOCKING",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "ARRIVED",
+            "value": "FLOOR 19",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "el_panel_macro",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 1,
+          "sceneProps": {
+            "state": "hand_pull_back",
+            "captionYOffset": 38
+          }
+        },
+        {
+          "at": 0.86,
+          "scene": "el_header_climb",
+          "zoom": [
+            1.02,
+            1.07
+          ],
+          "shake": 3,
+          "sceneProps": {
+            "state": "arrived_19",
+            "floor": "19",
+            "captionYOffset": 38
+          }
+        }
+      ]
+    },
+    "el_b12": {
+      "scene": "el_phone_clue",
+      "environment": {
+        "ref": "el_phone"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "frozen_timestamp_zoom",
+        "captionYOffset": 44
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "7 MIN OLD",
+          "x": 642,
+          "y": 404,
+          "tone": "danger",
+          "angleDeg": 0,
+          "startProg": 0.22,
+          "endProg": 0.94,
+          "scale": 0.56
+        }
+      ],
+      "dreadHold": true
+    },
+    "el_b13": {
+      "scene": "el_door_reflection",
+      "environment": {
+        "ref": "el_reflection"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "reflection_no_phone",
+        "captionYOffset": 40
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "el_phone_clue",
+          "zoom": [
+            1.0,
+            1.04
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "paused_photo_closeup",
+            "captionYOffset": 40
+          }
+        },
+        {
+          "at": 0.42,
+          "scene": "el_door_reflection",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 3,
+          "sceneProps": {
+            "state": "reflection_no_phone",
+            "captionYOffset": 40
+          }
+        }
+      ]
+    },
+    "el_b14": {
+      "scene": "el_door_reflection",
+      "environment": {
+        "ref": "el_reflection"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "reflection_grin_climax",
+        "captionYOffset": 42
+      },
+      "dreadHold": true
+    },
+    "el_b15": {
+      "scene": "el_doors_parting_standoff",
+      "environment": {
+        "ref": "el_standoff"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "crack_fog_macro",
+        "captionYOffset": 44
+      },
+      "dreadHold": true
+    },
+    "el_b16": {
+      "scene": "el_doors_parting_standoff",
+      "environment": {
+        "ref": "el_standoff"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "state": "standoff_hero",
+        "captionYOffset": 56
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "el_doors_parting_standoff",
+          "zoom": [
+            1.0,
+            1.03
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "standoff_hero",
+            "splitPhase": 0,
+            "captionYOffset": 56
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "el_doors_parting_standoff",
+          "zoom": [
+            1.03,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "standoff_hero",
+            "splitPhase": 1,
+            "captionYOffset": 56
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "el_b17": {
+      "scene": "el_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "WHAT DO YOU RISK?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "stop",
+            "title": "PULL RED STOP",
+            "riskLabel": "CAB CLUES:",
+            "badges": [
+              "\u2713 LOCKS THE DOORS",
+              "\u2717 TRAPPED WITH HIM",
+              "\u2717 DEAD INTERCOM LED"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "door",
+            "title": "STEP ONTO 19",
+            "riskLabel": "FLOOR 19 CLUES:",
+            "badges": [
+              "\u2713 ESCAPE THE CAB",
+              "\u2717 19 IMPOSSIBLE",
+              "\u2717 7-MIN-OLD PHOTO"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  }
+}
