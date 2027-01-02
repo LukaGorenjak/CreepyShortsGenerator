@@ -1,0 +1,32 @@
+{
+  "locations": {
+    "bedroom_wake": {
+      "type": "small_room",
+      "label": "Master Bedroom \u2014 Oak Nightstand, 2:41 LED Clock & Monitor"
+    },
+    "monitor_cu": {
+      "type": "small_room",
+      "label": "Handheld Video Baby Monitor \u2014 Angled Live IR Screen"
+    },
+    "nursery_ir": {
+      "type": "small_room",
+      "label": "Nursery Ceiling CCTV \u2014 Emerald-Cyan Night-Vision Feed"
+    },
+    "bed_cu": {
+      "type": "small_room",
+      "label": "Master Bed \u2014 Rumpled Sheets & Soaked Linen Pillow"
+    },
+    "lamp_macro": {
+      "type": "small_room",
+      "label": "Bedside Lamp \u2014 Brass Rotary Switch & Pleated Shade"
+    },
+    "bedroom_ots": {
+      "type": "corridor",
+      "label": "Master Bedroom \u2014 Looking Toward Cracked Nursery Hallway"
+    },
+    "dilemma": {
+      "type": "threshold_peephole",
+      "label": "Split IR Nursery Crib vs Crimson Dead Lamp Dilemma"
+    }
+  }
+}

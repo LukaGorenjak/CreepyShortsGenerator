@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "babymonitor241",
+  "storyLabel": "THE BABY MONITOR (2:41 A.M.)",
+  "storySubtitle": "2:41 A.M. \u00b7 TWO NORAS",
+  "hudUnitLabel": "BEDROOM",
+  "preferredRenderMode": "2d",
+  "preferredStalkerLook": "classic",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "hudStyle": "minimal",
+  "episodeNumber": 1,
+  "episodeTitle": "THE BABY MONITOR (2:41 A.M.)",
+  "title": "The Baby Monitor (2:41 A.M.)",
+  "description": "Your baby monitor clicks on at 2:41 a.m. showing your wife standing over the crib \u2014 right as she grabs your arm beside you. Hitting 2x zoom exposes the nursery temp at 49\u00b0F with the window hanging wide open in pouring rain, yet the wife in bed who passes the lullaby test has rain-soaked hair dripping across her pillow right before she kills the lamp. A: Run to the Nursery or B: Lock the Bedroom? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "clockStart": [
+    2,
+    41,
+    0
+  ],
+  "look": {
+    "style": "2D Animated Graphic-Novel Vector + v8.9 Dual Blind Critic Master",
+    "bgHex": "#050912",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.5,
+    "grainOpacity": 0.032
+  },
+  "rules": [],
+  "clipArc": [
+    {
+      "clipIndex": 1,
+      "clipTitle": "COLD PARADOX",
+      "hudMode": "pulse",
+      "hudStart": 116,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 2,
+      "clipTitle": "CLUE 1: 49\u00b0F WINDOW",
+      "hudMode": "pulse",
+      "hudStart": 124,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 3,
+      "clipTitle": "THE LULLABY TEST",
+      "hudMode": "pulse",
+      "hudStart": 130,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 4,
+      "clipTitle": "THE DOUBLE-FLIP",
+      "hudMode": "pulse",
+      "hudStart": 142,
+      "hudStyle": "minimal",
+      "seamIn": "flash_cut",
+      "seamOut": "hard_cut"
+    },
+    {
+      "clipIndex": 5,
+      "clipTitle": "50/50 NURSERY DILEMMA",
+      "hudMode": "pulse",
+      "hudStart": 150,
+      "hudStyle": "minimal",
+      "seamIn": "hard_cut",
+      "seamOut": "dilemma_hold"
+    }
+  ]
+}

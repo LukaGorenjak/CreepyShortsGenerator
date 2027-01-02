@@ -72,6 +72,9 @@ ALLOWED_SCENES = {
     "garage_mudroom_door", "garage_window_face", "garage_snow_window",
     "garage_mudroom_ots", "garage_console_macro", "garage_snow_prints_macro",
     "garage_sash_pry_macro", "garage_dilemma_backdrop",
+    "bm_nightstand_wake", "bm_monitor_handheld", "bm_nursery_window_ir",
+    "bm_bed_wife_cu", "bm_lamp_switch_macro", "bm_lamp_kill_macro",
+    "bm_hallway_ots", "bm_dilemma_backdrop",
     # Spatial infographics
     "building_grid_counter", "wall_split_blueprint", "vertical_floor_distance",
     "under_door_shadows",
@@ -94,7 +97,7 @@ ALLOWED_SFX = {
     "power_breaker_drop", "phone_ring_desk", "elevator_bell_ding",
     "car_pullup_brakes", "car_idle_rumble", "car_door_open", "car_door_shove", "keys_drop_grass",
     "phone_ringback", "light_switch_snap", "phone_confirm_soft", "speakerphone_air", "window_roll_down",
-    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow", "cellar_door_pound", "breaker_panel_clack", "patio_latch_pry", "glass_knuckle_tap", "window_sash_slide", "keypad_unlock_beep",
+    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow", "cellar_door_pound", "breaker_panel_clack", "patio_latch_pry", "glass_knuckle_tap", "window_sash_slide", "keypad_unlock_beep", "monitor_squelch_on", "monitor_button_click", "lamp_switch_click", "crib_mobile_chime", "wet_fabric_squelch",
 }
 ALLOWED_ENVS = {
     "vehicle_cabin", "alley_street", "corridor", "store_aisle",
@@ -231,7 +234,7 @@ def validate_bundle(path: pathlib.Path, split: bool = False):
                 or b.get("cutaway2d") is not None
                 or len(rapid_cuts) > 0
                 or len(shots) > 0
-                or (isinstance(sc, str) and sc.startswith(("shift_", "curbride_", "staircase_", "bathroom_", "basement_", "garage_")))
+                or (isinstance(sc, str) and sc.startswith(("shift_", "curbride_", "staircase_", "bathroom_", "basement_", "garage_", "bm_")))
             )
 
             # Schema v3.0 / v4.0 Kinetic Action & Anti-Repetition Audit

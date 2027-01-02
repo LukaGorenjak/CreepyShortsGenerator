@@ -1,0 +1,943 @@
+{
+  "schemaVersion": "4.0",
+  "storyId": "babymonitor241",
+  "hudUnitLabel": "BEDROOM",
+  "episodeNumber": 1,
+  "episodeTitle": "THE BABY MONITOR (2:41 A.M.)",
+  "clipIndex": 2,
+  "totalClips": 5,
+  "clipTitle": "CLUE 1: 49\u00b0F WINDOW",
+  "title": "The Baby Monitor (2:41 A.M.)",
+  "description": "Your baby monitor clicks on at 2:41 a.m. showing your wife standing over the crib \u2014 right as she grabs your arm beside you. Hitting 2x zoom exposes the nursery temp at 49\u00b0F with the window hanging wide open in pouring rain, yet the wife in bed who passes the lullaby test has rain-soaked hair dripping across her pillow right before she kills the lamp. A: Run to the Nursery or B: Lock the Bedroom? #BehindTheLatch #HorrorStory #PsychologicalHorror",
+  "mode": "cliffhanger",
+  "seamIn": "hard_cut",
+  "seamOut": "hard_cut",
+  "ceilingOffsetPx": [
+    8,
+    12
+  ],
+  "droneFreqHz": 39,
+  "look": {
+    "style": "2D Animated Graphic-Novel Vector + v8.9 Dual Blind Critic Master",
+    "bgHex": "#050912",
+    "accentHex": "#ef4444",
+    "captionColor": "#FFFFFF",
+    "highlightHex": "#FACC15",
+    "vignetteStrength": 0.5,
+    "grainOpacity": 0.032
+  },
+  "clockStart": [
+    2,
+    41,
+    9
+  ],
+  "hudMode": "pulse",
+  "hudStart": 124,
+  "hudCustomHeader": "",
+  "hudCustomLabel": "",
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "NARRATOR",
+      "role": "narrator",
+      "voiceSlot": "narrator",
+      "voiceFilter": "narrator_intimate",
+      "elevenLabsPersona": "High-energy, dramatic late-night viral Shorts storyteller with razor-sharp staccato pacing, hushed breath hooks, and escalating adrenaline \u2014 zero monotone",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    },
+    {
+      "id": "monitor_wife",
+      "name": "MONITOR NORA",
+      "role": "antagonist",
+      "voiceSlot": "stalker",
+      "voiceFilter": "bluetooth_tinny",
+      "elevenLabsPersona": "Frantic, breathless young mother pleading through a tinny low-fi video baby monitor speaker at 2:41 a.m. \u2014 turns eerily clipped and impatient when challenged",
+      "elevenLabsSettings": {
+        "stability": 0.34,
+        "similarity_boost": 0.78,
+        "style": 0.62,
+        "speed": 1.04,
+        "use_speaker_boost": true
+      },
+      "appearance": {
+        "skinTone": "#b6bfc8",
+        "hairStyle": "shoulder",
+        "hairColor": "#111827",
+        "outfitType": "cardigan",
+        "outfitColor": "#1e293b",
+        "expression": "stare",
+        "accessory": "none",
+        "eyeBags": true,
+        "bloodshot": true,
+        "irisHex": "#8eb4b2",
+        "stalkerLook": "classic"
+      }
+    },
+    {
+      "id": "bed_wife",
+      "name": "BED NORA",
+      "role": "supporting",
+      "voiceSlot": "caller",
+      "voiceFilter": "letterbox_hush",
+      "elevenLabsPersona": "Hushed, trembling wife whispering tightly beside you under dark sheets at 2:41 a.m. \u2014 intimate, vulnerable, then freezing cold on the final reveal",
+      "elevenLabsSettings": {
+        "stability": 0.28,
+        "similarity_boost": 0.78,
+        "style": 0.66,
+        "speed": 1.02,
+        "use_speaker_boost": true
+      },
+      "appearance": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "bm_b04",
+      "dur": 3.1,
+      "scene": "bm_monitor_handheld",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.9 2D Animated Graphic-Novel Vector bm_monitor_handheld",
+      "cast": [],
+      "speakerCharacterId": "monitor_wife",
+      "speakerTag": "MONITOR NORA",
+      "rule": "",
+      "highlightColor": "#38BDF8",
+      "text": "Honey, come quick! Her fever's spiking\u2014hurry!",
+      "elevenLabsSettings": {
+        "stability": 0.34,
+        "similarity_boost": 0.78,
+        "style": 0.62,
+        "speed": 1.04,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Honey, come quick! Her fever's spiking\u2014HURRY!",
+      "environment": {
+        "type": "small_room",
+        "label": "Handheld Video Baby Monitor \u2014 Angled Live IR Screen"
+      },
+      "cameraMove": "handheld_walk",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 2,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "monitor_squelch_on",
+      "sfxOffsetSec": 0.08,
+      "actionSfx": [
+        {
+          "sfx": "heartbeat",
+          "offsetSec": 1.2,
+          "cueId": "sfx_bm_b04_heartbeat"
+        }
+      ],
+      "pulse": 124,
+      "sceneProps": {
+        "state": "urgent_wave",
+        "angle": "over_shoulder_tilt",
+        "temp": "70\u00b0F",
+        "captionYOffset": 34
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_bm_b04_squelch",
+          "beatId": "bm_b04",
+          "offsetSec": 0.08,
+          "durationSec": 1.85,
+          "gain": 0.52,
+          "fallbackSfx": "monitor_squelch_on",
+          "motivation": "Monitor speaker gating open with subtle active RF crackle behind pleading waveform",
+          "soundPrompt": "Handheld baby monitor talk-channel open click with soft restrained radio static bed"
+        },
+        {
+          "id": "sfx_bm_b04_heartbeat",
+          "beatId": "bm_b04",
+          "offsetSec": 1.2,
+          "durationSec": 1.65,
+          "gain": 0.72,
+          "fallbackSfx": "heartbeat",
+          "motivation": "Tight suspense pulse behind Monitor Nora's fever claim",
+          "soundPrompt": "Subtle tense muted heartbeat thudding in dark room"
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "SCREEN",
+          "value": "PLEADING",
+          "tone": "warn"
+        },
+        {
+          "label": "CLAIM",
+          "value": "FEVER",
+          "tone": "warn"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "NURSERY",
+        "value": "CALLING",
+        "tone": "warn"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "bm_b05",
+      "dur": 3.2,
+      "scene": "bm_monitor_handheld",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.9 2D Animated Graphic-Novel Vector bm_monitor_handheld",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "You hit 2x zoom. Nursery temp: forty-nine.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "You hit 2x zoom... nursery temp: FORTY-NINE!",
+      "environment": {
+        "type": "small_room",
+        "label": "Handheld Video Baby Monitor \u2014 Angled Live IR Screen"
+      },
+      "cameraMove": "crouch_peek",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "sfx": "monitor_button_click",
+      "sfxOffsetSec": 1.04,
+      "actionSfx": [
+        {
+          "sfx": "stamp_slam",
+          "offsetSec": 1.72,
+          "cueId": "sfx_bm_b05_stamp"
+        }
+      ],
+      "pulse": 124,
+      "sceneProps": {
+        "state": "zoom_press",
+        "angle": "macro_zoom_tap",
+        "temp": "70\u00b0F",
+        "zoomPressed": true,
+        "captionYOffset": 44,
+        "hudMidSwitch": {
+          "at": 0.34,
+          "hudCounters": [
+            {
+              "label": "ZOOM",
+              "value": "2X LIVE",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "49\u00b0F!",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SENSOR",
+            "value": "49\u00b0F!",
+            "tone": "danger"
+          }
+        }
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_bm_b05_click",
+          "beatId": "bm_b05",
+          "offsetSec": 1.04,
+          "durationSec": 0.3,
+          "gain": 0.88,
+          "fallbackSfx": "monitor_button_click",
+          "motivation": "Tactile plastic 2x ZOOM button press on handheld baby monitor",
+          "soundPrompt": "Crisp small tactile rubberized electronic button double-click"
+        },
+        {
+          "id": "sfx_bm_b05_stamp",
+          "beatId": "bm_b05",
+          "offsetSec": 1.72,
+          "durationSec": 0.68,
+          "gain": 0.84,
+          "fallbackSfx": "stamp_slam",
+          "motivation": "Forensic impact on the freezing 49\u00b0F room temperature reveal",
+          "soundPrompt": "Crisp heavy forensic evidence stamp slam impact, punchy low thud"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bm_monitor_handheld",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "zoom_press",
+            "angle": "macro_zoom_tap",
+            "temp": "70\u00b0F",
+            "zoomPressed": true,
+            "captionYOffset": 44
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "bm_nursery_window_ir",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "window_zoom_2x",
+            "temp": "49\u00b0F",
+            "captionYOffset": 44
+          }
+        }
+      ],
+      "hudCounters": [
+        {
+          "label": "ZOOM",
+          "value": "2X LIVE",
+          "tone": "warn"
+        },
+        {
+          "label": "TEMP",
+          "value": "CHECKING",
+          "tone": "info"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "SENSOR",
+        "value": "70\u00b0F",
+        "tone": "info"
+      },
+      "captionMode": "punch"
+    },
+    {
+      "id": "bm_b06",
+      "dur": 3.2,
+      "scene": "bm_nursery_window_ir",
+      "schemaVersion": "4.0",
+      "visualNote": "v8.9 2D Animated Graphic-Novel Vector bm_nursery_window_ir",
+      "cast": [],
+      "speakerCharacterId": "narrator",
+      "speakerTag": "",
+      "rule": "",
+      "highlightColor": "#FF6B6B",
+      "text": "Behind her, the nursery window hangs wide open.",
+      "elevenLabsSettings": {
+        "stability": 0.26,
+        "similarity_boost": 0.8,
+        "style": 0.72,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "elevenLabsPromptText": "Behind her, the nursery window... hangs WIDE open!",
+      "environment": {
+        "type": "small_room",
+        "label": "Nursery Ceiling CCTV \u2014 Emerald-Cyan Night-Vision Feed"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "cameraPos": [
+        0,
+        1.38,
+        0.35
+      ],
+      "cameraLookAt": [
+        0,
+        1.24,
+        -6.5
+      ],
+      "fov": 64,
+      "entities": [],
+      "actions": [],
+      "lighting": {
+        "preset": "moonlit_fog"
+      },
+      "shake": 3,
+      "flash": false,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "sfx": "rain_thunder",
+      "sfxOffsetSec": 0.14,
+      "actionSfx": [
+        {
+          "sfx": "dread_sub_drop",
+          "offsetSec": 1.42,
+          "cueId": "sfx_bm_b06_gust"
+        }
+      ],
+      "pulse": 124,
+      "sceneProps": {
+        "state": "window_storm_macro",
+        "temp": "49\u00b0F",
+        "captionYOffset": 48,
+        "hudMidSwitch": {
+          "at": 0.22,
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "49\u00b0F",
+              "tone": "danger"
+            },
+            {
+              "label": "WINDOW",
+              "value": "OPEN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "NURSERY",
+            "value": "BREACHED",
+            "tone": "danger"
+          }
+        }
+      },
+      "foleyCues": [
+        {
+          "id": "sfx_bm_b06_rain",
+          "beatId": "bm_b06",
+          "offsetSec": 0.14,
+          "durationSec": 1.95,
+          "gain": 0.74,
+          "fallbackSfx": "rain_thunder",
+          "motivation": "Muffled distant thunder & night storm gusting through open nursery window",
+          "soundPrompt": "Low muffled distant midnight thunder roll with cold rain wind gusting past an open window"
+        },
+        {
+          "id": "sfx_bm_b06_gust",
+          "beatId": "bm_b06",
+          "offsetSec": 1.42,
+          "durationSec": 1.55,
+          "gain": 0.8,
+          "fallbackSfx": "dread_sub_drop",
+          "motivation": "Cold sub-bass gust confirming the freezing open nursery window",
+          "soundPrompt": "Cold muffled midnight wind gust and restrained low sub-bass drop"
+        }
+      ],
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "WINDOW: OPEN \u00b7 49\u00b0F",
+          "x": 612,
+          "y": 500,
+          "tone": "danger",
+          "angleDeg": 0,
+          "startProg": 0.22,
+          "endProg": 0.9,
+          "scale": 0.64
+        }
+      ],
+      "dreadHold": true,
+      "hudCounters": [
+        {
+          "label": "CLUE 1",
+          "value": "49\u00b0F!",
+          "tone": "danger"
+        },
+        {
+          "label": "WINDOW",
+          "value": "CHECKING",
+          "tone": "warn"
+        }
+      ],
+      "hudRightBadge": {
+        "top": "NURSERY",
+        "value": "LYING?",
+        "tone": "danger"
+      },
+      "captionMode": "punch"
+    }
+  ],
+  "hudStyle": "minimal",
+  "pacingMode": "snappy",
+  "captionMode": "punch",
+  "endingType": "dilemma_ab",
+  "soundDesign": {
+    "schemaVersion": "8.0",
+    "ostinatoEnabled": false,
+    "droneGain": 0.13,
+    "synthFallbackMode": "minimal_clean",
+    "beds": [
+      {
+        "id": "amb_bedroom_rain_early",
+        "fromBeat": "bm_b01",
+        "toBeat": "bm_b05",
+        "gain": 0.54,
+        "fadeInSec": 0.55,
+        "fadeOutSec": 0.25,
+        "loop": true,
+        "fallbackPreset": "bedroom_rain_hum",
+        "soundPrompt": "2:41 AM quiet dark suburban master bedroom during gentle steady night rain against glass with warm distant furnace air hum, intimate psychological thriller atmosphere, no music, no voices",
+        "startSec": 0.0,
+        "endSec": 15.2
+      },
+      {
+        "id": "amb_bedroom_rain_storm",
+        "fromBeat": "bm_b06",
+        "toBeat": "bm_b13",
+        "leadInSec": 0.12,
+        "gain": 0.64,
+        "fadeInSec": 0.2,
+        "fadeOutSec": 0.3,
+        "loop": true,
+        "fallbackPreset": "bedroom_rain_hum",
+        "soundPrompt": "Slightly louder midnight rain pattering harder after open window reveal in dark house, muted furnace sub hum, no music, no voices",
+        "startSec": 15.2,
+        "endSec": 40.1
+      },
+      {
+        "id": "amb_nursery_ir",
+        "fromBeat": "bm_b14",
+        "toBeat": "bm_b14",
+        "leadInSec": 0.12,
+        "gain": 0.38,
+        "fadeInSec": 0.18,
+        "fadeOutSec": 0.25,
+        "loop": true,
+        "fallbackPreset": "nursery_ir_static",
+        "soundPrompt": "Low muffled baby monitor RF receiver carrier hum mixed with cool midnight wind brushing through an open nursery window, taut psychological dread, zero harsh hiss, no voices",
+        "startSec": 40.1,
+        "endSec": 43.4
+      },
+      {
+        "id": "amb_bm_dilemma",
+        "fromBeat": "bm_b15",
+        "toBeat": "bm_b17",
+        "leadInSec": 0.15,
+        "gain": 0.54,
+        "fadeInSec": 0.25,
+        "fadeOutSec": 0.35,
+        "loop": true,
+        "fallbackPreset": "bedroom_rain_hum",
+        "soundPrompt": "Muted late-night bedroom rain pattering outside with deep restrained thriller sub-bass tension, no music, no voices",
+        "startSec": 43.4,
+        "endSec": 55.9
+      }
+    ],
+    "foleyCues": [
+      {
+        "id": "sfx_bm_b01_cold_boom",
+        "beatId": "bm_b01",
+        "offsetSec": 0.16,
+        "durationSec": 0.78,
+        "gain": 0.64,
+        "fallbackSfx": "cold_open_boom",
+        "motivation": "Instant 0.0s cold-paradox bass hit as the nightstand monitor flickers awake",
+        "soundPrompt": "Punchy deep cinematic thriller cold-open bass impact hit, crisp dark sub drop, zero screech",
+        "startSec": 0.16
+      },
+      {
+        "id": "sfx_bm_b01_squelch",
+        "beatId": "bm_b01",
+        "offsetSec": 0.08,
+        "durationSec": 0.45,
+        "gain": 0.86,
+        "fallbackSfx": "monitor_squelch_on",
+        "motivation": "Analog baby monitor speaker squelching awake with a tiny relay click",
+        "soundPrompt": "Short muted vintage video baby monitor speaker clicking on with soft RF squelch burst",
+        "startSec": 0.08
+      },
+      {
+        "id": "sfx_bm_b01_click_snap",
+        "beatId": "bm_b01",
+        "offsetSec": 1.9,
+        "durationSec": 0.42,
+        "gain": 0.86,
+        "fallbackSfx": "monitor_squelch_on",
+        "motivation": "Second sharper baby-monitor RF burst locking onto the live nursery feed",
+        "soundPrompt": "Sharp handheld baby monitor RF click and short filtered static crackle",
+        "startSec": 1.9
+      },
+      {
+        "id": "sfx_bm_b02_chime",
+        "beatId": "bm_b02",
+        "offsetSec": 0.35,
+        "durationSec": 1.4,
+        "gain": 0.62,
+        "fallbackSfx": "crib_mobile_chime",
+        "motivation": "Slow rotating nursery mobile glinting overhead in night vision",
+        "soundPrompt": "Two slow ghostly music-box nursery mobile notes echoing softly in a cold room",
+        "startSec": 3.35
+      },
+      {
+        "id": "sfx_bm_b02_heartbeat",
+        "beatId": "bm_b02",
+        "offsetSec": 1.35,
+        "durationSec": 1.45,
+        "gain": 0.48,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Subtle tense heartbeat bridging the quiet nursery observation beat",
+        "soundPrompt": "Soft muted low-volume human heartbeat in dark silence",
+        "startSec": 4.35
+      },
+      {
+        "id": "sfx_bm_b03_sting",
+        "beatId": "bm_b03",
+        "offsetSec": 0.08,
+        "durationSec": 1.15,
+        "gain": 0.88,
+        "fallbackSfx": "sting",
+        "motivation": "Immediate panic sting as Bed Nora grabs your arm beside you",
+        "soundPrompt": "Sharp restrained dark psychological horror sub sting, zero screech",
+        "startSec": 5.98
+      },
+      {
+        "id": "sfx_bm_b03_heartbeat",
+        "beatId": "bm_b03",
+        "offsetSec": 0.55,
+        "durationSec": 2.15,
+        "gain": 0.8,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Close muffled adrenaline pulse realizing two Noras exist",
+        "soundPrompt": "Deep muffled close-mic human adrenaline heartbeat thumping inside a dark bedroom",
+        "startSec": 6.45
+      },
+      {
+        "id": "sfx_bm_b04_squelch",
+        "beatId": "bm_b04",
+        "offsetSec": 0.08,
+        "durationSec": 1.85,
+        "gain": 0.52,
+        "fallbackSfx": "monitor_squelch_on",
+        "motivation": "Monitor speaker gating open with subtle active RF crackle behind pleading waveform",
+        "soundPrompt": "Handheld baby monitor talk-channel open click with soft restrained radio static bed",
+        "startSec": 8.98
+      },
+      {
+        "id": "sfx_bm_b04_heartbeat",
+        "beatId": "bm_b04",
+        "offsetSec": 1.2,
+        "durationSec": 1.65,
+        "gain": 0.72,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Tight suspense pulse behind Monitor Nora's fever claim",
+        "soundPrompt": "Subtle tense muted heartbeat thudding in dark room",
+        "startSec": 10.1
+      },
+      {
+        "id": "sfx_bm_b05_click",
+        "beatId": "bm_b05",
+        "offsetSec": 1.04,
+        "durationSec": 0.3,
+        "gain": 0.88,
+        "fallbackSfx": "monitor_button_click",
+        "motivation": "Tactile plastic 2x ZOOM button press on handheld baby monitor",
+        "soundPrompt": "Crisp small tactile rubberized electronic button double-click",
+        "startSec": 13.04
+      },
+      {
+        "id": "sfx_bm_b05_stamp",
+        "beatId": "bm_b05",
+        "offsetSec": 1.72,
+        "durationSec": 0.68,
+        "gain": 0.84,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Forensic impact on the freezing 49\u00b0F room temperature reveal",
+        "soundPrompt": "Crisp heavy forensic evidence stamp slam impact, punchy low thud",
+        "startSec": 13.72
+      },
+      {
+        "id": "sfx_bm_b06_rain",
+        "beatId": "bm_b06",
+        "offsetSec": 0.14,
+        "durationSec": 1.95,
+        "gain": 0.74,
+        "fallbackSfx": "rain_thunder",
+        "motivation": "Muffled distant thunder & night storm gusting through open nursery window",
+        "soundPrompt": "Low muffled distant midnight thunder roll with cold rain wind gusting past an open window",
+        "startSec": 15.34
+      },
+      {
+        "id": "sfx_bm_b06_gust",
+        "beatId": "bm_b06",
+        "offsetSec": 1.42,
+        "durationSec": 1.55,
+        "gain": 0.8,
+        "fallbackSfx": "dread_sub_drop",
+        "motivation": "Cold sub-bass gust confirming the freezing open nursery window",
+        "soundPrompt": "Cold muffled midnight wind gust and restrained low sub-bass drop",
+        "startSec": 16.62
+      },
+      {
+        "id": "sfx_bm_b07_heartbeat",
+        "beatId": "bm_b07",
+        "offsetSec": 0.2,
+        "durationSec": 2.4,
+        "gain": 0.74,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Close intimate pulse while Bed Nora whispers from under the quilt",
+        "soundPrompt": "Slow tense low-volume human heartbeat in dark silence",
+        "startSec": 18.6
+      },
+      {
+        "id": "sfx_bm_b08_click",
+        "beatId": "bm_b08",
+        "offsetSec": 0.42,
+        "durationSec": 0.3,
+        "gain": 0.76,
+        "fallbackSfx": "monitor_button_click",
+        "motivation": "Thumb pressing down on rubber TALK intercom button",
+        "soundPrompt": "Soft rubber intercom button press click",
+        "startSec": 21.92
+      },
+      {
+        "id": "sfx_bm_b09_chirp",
+        "beatId": "bm_b09",
+        "offsetSec": 0.04,
+        "durationSec": 0.28,
+        "gain": 0.82,
+        "fallbackSfx": "monitor_button_click",
+        "motivation": "Crisp two-way walkie chirp as HOLD TALK goes live",
+        "soundPrompt": "Short crisp baby-monitor talk-channel chime chirp",
+        "startSec": 24.54
+      },
+      {
+        "id": "sfx_bm_b09_squelch",
+        "beatId": "bm_b09",
+        "offsetSec": 0.2,
+        "durationSec": 0.48,
+        "gain": 0.68,
+        "fallbackSfx": "monitor_squelch_on",
+        "motivation": "Open talk channel hiss as you ask the lullaby memory test",
+        "soundPrompt": "Brief muted intercom squelch burst",
+        "startSec": 24.7
+      },
+      {
+        "id": "sfx_bm_b09_heartbeat",
+        "beatId": "bm_b09",
+        "offsetSec": 1.15,
+        "durationSec": 1.75,
+        "gain": 0.56,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Quiet pulsing tension waiting for the nursery response to the lullaby test",
+        "soundPrompt": "Soft anxious muffled heartbeat during tense silent pause",
+        "startSec": 25.65
+      },
+      {
+        "id": "sfx_bm_b10_squelch",
+        "beatId": "bm_b10",
+        "offsetSec": 0.08,
+        "durationSec": 1.85,
+        "gain": 0.56,
+        "fallbackSfx": "monitor_squelch_on",
+        "motivation": "Monitor speaker clipping back open with angry deflection and subtle RF static",
+        "soundPrompt": "Handheld baby monitor squelch click with faint active radio static behind speech",
+        "startSec": 27.68
+      },
+      {
+        "id": "sfx_bm_b10_stamp",
+        "beatId": "bm_b10",
+        "offsetSec": 1.32,
+        "durationSec": 0.72,
+        "gain": 0.84,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Evidence stamp DODGED TEST slamming down on Monitor Nora",
+        "soundPrompt": "Crisp heavy forensic evidence stamp slam marking an evasive lie",
+        "startSec": 28.92
+      },
+      {
+        "id": "sfx_bm_b10_heartbeat",
+        "beatId": "bm_b10",
+        "offsetSec": 1.75,
+        "durationSec": 1.15,
+        "gain": 0.64,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Escalating pulse locking onto the monitor evasion",
+        "soundPrompt": "Tense muffled adrenaline heartbeat pulse",
+        "startSec": 29.35
+      },
+      {
+        "id": "sfx_bm_b11_stamp",
+        "beatId": "bm_b11",
+        "offsetSec": 0.62,
+        "durationSec": 0.68,
+        "gain": 0.76,
+        "fallbackSfx": "stamp_slam",
+        "motivation": "Soft relief confirmation impact on Bed Nora passing with 'Blackbird'",
+        "soundPrompt": "Subtle warm muted confirmation thud",
+        "startSec": 31.22
+      },
+      {
+        "id": "sfx_bm_b11_creak",
+        "beatId": "bm_b11",
+        "offsetSec": 2.26,
+        "durationSec": 0.35,
+        "gain": 0.44,
+        "fallbackSfx": "creak",
+        "motivation": "Subtle bedroom door wood creak as you reach the lock",
+        "soundPrompt": "Brief quiet wooden interior bedroom door creak",
+        "startSec": 32.86
+      },
+      {
+        "id": "sfx_bm_b11_deadbolt",
+        "beatId": "bm_b11",
+        "offsetSec": 2.48,
+        "durationSec": 0.48,
+        "gain": 0.86,
+        "fallbackSfx": "bolt_latch",
+        "motivation": "Brass thumb-turn deadbolt sliding shut and locking the bedroom door",
+        "soundPrompt": "Crisp metallic interior brass deadbolt turning and clicking locked",
+        "startSec": 33.08
+      },
+      {
+        "id": "sfx_bm_b12_lamp_on",
+        "beatId": "bm_b12",
+        "offsetSec": 1.08,
+        "durationSec": 0.35,
+        "gain": 0.9,
+        "fallbackSfx": "lamp_switch_click",
+        "motivation": "Tactile brass rotary bedside lamp switch clicking ON",
+        "soundPrompt": "Crisp vintage brass rotary bedside lamp switch mechanical snap click",
+        "startSec": 34.88
+      },
+      {
+        "id": "sfx_bm_b13_sting",
+        "beatId": "bm_b13",
+        "offsetSec": 0.38,
+        "durationSec": 1.25,
+        "gain": 0.86,
+        "fallbackSfx": "sting",
+        "motivation": "Cold dread sting on the soaking-wet pillow reveal",
+        "soundPrompt": "Restrained stomach-drop dark low sub horror sting, zero screech",
+        "startSec": 37.18
+      },
+      {
+        "id": "sfx_bm_b13_wet",
+        "beatId": "bm_b13",
+        "offsetSec": 0.92,
+        "durationSec": 1.15,
+        "gain": 0.94,
+        "fallbackSfx": "wet_fabric_squelch",
+        "motivation": "Three distinct rainwater drops plinking off matted hair onto soaked cotton pillowcase",
+        "soundPrompt": "Close muffled wet hair and heavy soaked pillow fabric shifting with three crisp water drops",
+        "startSec": 37.72
+      },
+      {
+        "id": "sfx_bm_b14_chime",
+        "beatId": "bm_b14",
+        "offsetSec": 0.16,
+        "durationSec": 1.4,
+        "gain": 0.66,
+        "fallbackSfx": "crib_mobile_chime",
+        "motivation": "Eerie music-box chime as Monitor Nora lifts baby Mia out of frame",
+        "soundPrompt": "Ghostly slow detuned crib music-box notes in a cold dark nursery",
+        "startSec": 40.26
+      },
+      {
+        "id": "sfx_bm_b14_heartbeat",
+        "beatId": "bm_b14",
+        "offsetSec": 0.6,
+        "durationSec": 2.3,
+        "gain": 0.86,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Urgent racing double heartbeat watching baby Mia lifted on screen",
+        "soundPrompt": "Deep frantic double-beat muffled human heartbeat",
+        "startSec": 40.7
+      },
+      {
+        "id": "sfx_bm_b15_lamp_off",
+        "beatId": "bm_b15",
+        "offsetSec": 1.24,
+        "durationSec": 0.35,
+        "gain": 0.94,
+        "fallbackSfx": "lamp_switch_click",
+        "motivation": "Wet fingers twisting the brass lamp switch OFF plunging room into crimson dark",
+        "soundPrompt": "Sharp mechanical brass lamp switch clicking off with abrupt room stillness",
+        "startSec": 44.64
+      },
+      {
+        "id": "sfx_bm_b15_sting",
+        "beatId": "bm_b15",
+        "offsetSec": 1.54,
+        "durationSec": 1.45,
+        "gain": 0.94,
+        "fallbackSfx": "sting",
+        "motivation": "Peak climax horror reveal sting on Bed Nora's cold smile in crimson dark",
+        "soundPrompt": "Deep heavy low-frequency horror reveal slam, cinematic zero screech",
+        "startSec": 44.94
+      },
+      {
+        "id": "sfx_bm_b16_heartbeat",
+        "beatId": "bm_b16",
+        "offsetSec": 0.12,
+        "durationSec": 2.75,
+        "gain": 0.84,
+        "fallbackSfx": "heartbeat",
+        "motivation": "Racing heartbeat framing green IR nursery left vs dark wet bedroom right",
+        "soundPrompt": "Urgent racing muffled heartbeat pounding inside a quiet dark house",
+        "startSec": 46.72
+      },
+      {
+        "id": "sfx_bm_b16_riser",
+        "beatId": "bm_b16",
+        "offsetSec": 0.65,
+        "durationSec": 2.35,
+        "gain": 0.78,
+        "fallbackSfx": "riser",
+        "motivation": "Tense low-end dread riser locking straight into the 5-second countdown",
+        "soundPrompt": "Restrained dark psychological thriller low sub tension riser",
+        "startSec": 47.25
+      },
+      {
+        "id": "sfx_bm_b17_countdown",
+        "beatId": "bm_b17",
+        "offsetSec": 0.0,
+        "durationSec": 6.2,
+        "gain": 0.8,
+        "fallbackSfx": "countdown_tick",
+        "motivation": "5-second A/B survival dilemma stopwatch ticking 5..1 into heavy 0-second sub slam with decay tail",
+        "soundPrompt": "Five crisp steady mechanical stopwatch ticks one second apart landing on a dark bass hit with natural tail",
+        "startSec": 49.7
+      }
+    ]
+  }
+}

@@ -2304,6 +2304,17 @@
           hb.connect(hbg); hbg.connect(dest);
           hb.start(t + off); hb.stop(t + off + 0.19);
         }
+        // Subtle low-end resonant tension tail so the 5-second countdown carries eerie weight
+        const tail = ctx.createOscillator();
+        const tg = ctx.createGain();
+        tail.type = 'sine';
+        tail.frequency.setValueAtTime(64, t + 0.12);
+        tail.frequency.exponentialRampToValueAtTime(40, t + 0.48);
+        tg.gain.setValueAtTime(0.001, t + 0.12);
+        tg.gain.linearRampToValueAtTime(0.08, t + 0.15);
+        tg.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+        tail.connect(tg); tg.connect(dest);
+        tail.start(t + 0.12); tail.stop(t + 0.50);
         break;
       }
 
@@ -3429,6 +3440,164 @@
         cl.start(wt + 0.26); cl.stop(wt + 0.42);
         break;
       }
+
+      case 'monitor_squelch_on': {
+        // Crisp baby monitor relay power-click + short bandpassed RF pop + subtle active radio crackle tail
+        const rawDur = Number(beatDur) || 0.42;
+        const dur = Math.max(0.20, Math.min(0.55, rawDur));
+        const clk = ctx.createOscillator();
+        const cg = ctx.createGain();
+        clk.type = 'triangle';
+        clk.frequency.setValueAtTime(880, t);
+        clk.frequency.exponentialRampToValueAtTime(140, t + 0.036);
+        cg.gain.setValueAtTime(0.001, t);
+        cg.gain.linearRampToValueAtTime(0.38, t + 0.003);
+        cg.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+        clk.connect(cg); cg.connect(dest);
+        clk.start(t); clk.stop(t + 0.055);
+
+        const sq = ctx.createBufferSource();
+        sq.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1560; bp.Q.value = 3.0;
+        const sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.001, t + 0.015);
+        sg.gain.linearRampToValueAtTime(0.16, t + 0.032);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + Math.min(0.18, dur * 0.55));
+        sq.connect(bp); bp.connect(sg); sg.connect(dest);
+        sq.start(t + 0.015); sq.stop(t + dur);
+
+        if (rawDur > 0.85) {
+          const tailDur = Math.min(1.9, rawDur - 0.12);
+          const crk = ctx.createBufferSource();
+          crk.buffer = noiseBuf; crk.loop = true;
+          const cBp = ctx.createBiquadFilter(); cBp.type = 'bandpass'; cBp.frequency.value = 1650; cBp.Q.value = 2.8;
+          const tg = ctx.createGain();
+          tg.gain.setValueAtTime(0.001, t + 0.06);
+          tg.gain.linearRampToValueAtTime(0.036, t + 0.14);
+          tg.gain.setValueAtTime(0.032, t + Math.max(0.20, tailDur - 0.18));
+          tg.gain.exponentialRampToValueAtTime(0.001, t + tailDur);
+          crk.connect(cBp); cBp.connect(tg); tg.connect(dest);
+          crk.start(t + 0.06); crk.stop(t + tailDur + 0.04);
+        }
+        break;
+      }
+
+      case 'monitor_button_click': {
+        // Tactile rubberized electronic button double-click (2x ZOOM / TALK) + dome snap + brief PTT walkie chirp
+        for (const [off, f0] of [[0.0, 520], [0.055, 680]]) {
+          const bt = t + off;
+          const bo = ctx.createOscillator();
+          const bg = ctx.createGain();
+          bo.type = 'triangle';
+          bo.frequency.setValueAtTime(f0, bt);
+          bo.frequency.exponentialRampToValueAtTime(160, bt + 0.032);
+          bg.gain.setValueAtTime(0.001, bt);
+          bg.gain.linearRampToValueAtTime(0.32, bt + 0.004);
+          bg.gain.exponentialRampToValueAtTime(0.001, bt + 0.040);
+          bo.connect(bg); bg.connect(dest);
+          bo.start(bt); bo.stop(bt + 0.048);
+        }
+        const dome = ctx.createOscillator();
+        const dg = ctx.createGain();
+        dome.type = 'triangle';
+        dome.frequency.setValueAtTime(1800, t);
+        dome.frequency.exponentialRampToValueAtTime(920, t + 0.015);
+        dg.gain.setValueAtTime(0.001, t);
+        dg.gain.linearRampToValueAtTime(0.18, t + 0.002);
+        dg.gain.exponentialRampToValueAtTime(0.001, t + 0.018);
+        dome.connect(dg); dg.connect(dest);
+        dome.start(t); dome.stop(t + 0.022);
+
+        const ptt = ctx.createOscillator();
+        const pg = ctx.createGain();
+        ptt.type = 'sine';
+        ptt.frequency.setValueAtTime(1180, t + 0.055);
+        ptt.frequency.setValueAtTime(1540, t + 0.083);
+        pg.gain.setValueAtTime(0.001, t + 0.055);
+        pg.gain.linearRampToValueAtTime(0.16, t + 0.061);
+        pg.gain.exponentialRampToValueAtTime(0.001, t + 0.125);
+        ptt.connect(pg); pg.connect(dest);
+        ptt.start(t + 0.055); ptt.stop(t + 0.132);
+        break;
+      }
+
+      case 'lamp_switch_click': {
+        // Crisp vintage brass rotary lamp switch mechanical snap click (ON / OFF)
+        const snap = ctx.createOscillator();
+        const sg = ctx.createGain();
+        snap.type = 'triangle';
+        snap.frequency.setValueAtTime(1180, t);
+        snap.frequency.exponentialRampToValueAtTime(210, t + 0.048);
+        sg.gain.setValueAtTime(0.001, t);
+        sg.gain.linearRampToValueAtTime(0.44, t + 0.003);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.056);
+        snap.connect(sg); sg.connect(dest);
+        snap.start(t); snap.stop(t + 0.068);
+
+        const body = ctx.createBufferSource();
+        body.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2100; bp.Q.value = 1.9;
+        const bg = ctx.createGain();
+        bg.gain.setValueAtTime(0.001, t);
+        bg.gain.linearRampToValueAtTime(0.26, t + 0.003);
+        bg.gain.exponentialRampToValueAtTime(0.001, t + 0.046);
+        body.connect(bp); bp.connect(bg); bg.connect(dest);
+        body.start(t); body.stop(t + 0.058);
+        break;
+      }
+
+      case 'crib_mobile_chime': {
+        // Eerie warped metallic nursery music-box dissonant minor-2nd drone (zero pleasant spa vibe!)
+        const dur = Math.max(0.85, Math.min(1.7, Number(beatDur) || 1.25));
+        const lp = ctx.createBiquadFilter(); lp.type = 'bandpass'; lp.frequency.value = 820; lp.Q.value = 1.6;
+        lp.connect(dest);
+        for (const [off, hz] of [[0.0, 415], [0.06, 441], [0.48, 392]]) {
+          const nt = t + off;
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(hz, nt);
+          osc.frequency.linearRampToValueAtTime(hz * 0.94, nt + Math.min(1.1, dur * 0.82));
+          og.gain.setValueAtTime(0.001, nt);
+          og.gain.linearRampToValueAtTime(0.11, nt + 0.02);
+          og.gain.exponentialRampToValueAtTime(0.001, nt + Math.min(1.15, dur * 0.86));
+          osc.connect(og); og.connect(lp);
+          osc.start(nt); osc.stop(nt + Math.min(1.2, dur * 0.92));
+        }
+        break;
+      }
+
+      case 'wet_fabric_squelch': {
+        // Close muffled damp hair / soaked cotton pillow shift + 3 crisp resonant water-drip plinks
+        const dur = Math.max(0.65, Math.min(1.25, Number(beatDur) || 1.05));
+        const rustle = ctx.createBufferSource();
+        rustle.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(420, t);
+        bp.frequency.linearRampToValueAtTime(760, t + dur * 0.50);
+        bp.Q.value = 1.4;
+        const rg = ctx.createGain();
+        rg.gain.setValueAtTime(0.001, t);
+        rg.gain.linearRampToValueAtTime(0.22, t + 0.12);
+        rg.gain.exponentialRampToValueAtTime(0.001, t + Math.min(0.68, dur * 0.65));
+        rustle.connect(bp); bp.connect(rg); rg.connect(dest);
+        rustle.start(t); rustle.stop(t + dur);
+
+        for (const [off, hz] of [[0.16, 620], [0.48, 760], [0.82, 680]]) {
+          const dt = t + off;
+          const dr = ctx.createOscillator();
+          const dg = ctx.createGain();
+          dr.type = 'sine';
+          dr.frequency.setValueAtTime(hz, dt);
+          dr.frequency.exponentialRampToValueAtTime(hz * 1.55, dt + 0.072);
+          dg.gain.setValueAtTime(0.001, dt);
+          dg.gain.linearRampToValueAtTime(0.24, dt + 0.008);
+          dg.gain.exponentialRampToValueAtTime(0.001, dt + 0.12);
+          dr.connect(dg); dg.connect(dest);
+          dr.start(dt); dr.stop(dt + 0.14);
+        }
+        break;
+      }
     }
   }
 
@@ -3878,6 +4047,50 @@
       sub.type = 'sine'; sub.frequency.setValueAtTime(40, t0); sub.frequency.linearRampToValueAtTime(32, t1);
       sg.gain.value = 0.09;
       sub.connect(sg); sg.connect(bus);
+      sub.start(t0); sub.stop(t1 + 0.04);
+    } else if (preset === 'bedroom_rain_hum') {
+      // 2:41 AM silky midnight rain against glass + gentle mid-band rain patter + soft room dread sub
+      const rain = ctx.createBufferSource();
+      rain.buffer = noiseBuf; rain.loop = true;
+      const rLp = ctx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 760; rLp.Q.value = 0.50;
+      const rg = ctx.createGain(); rg.gain.value = 0.20;
+      rain.connect(rLp); rLp.connect(rg); rg.connect(bus);
+      rain.start(t0); rain.stop(t1 + 0.04);
+
+      const patter = ctx.createBufferSource();
+      patter.buffer = noiseBuf; patter.loop = true;
+      const pBp = ctx.createBiquadFilter(); pBp.type = 'bandpass'; pBp.frequency.value = 1350; pBp.Q.value = 0.8;
+      const pg = ctx.createGain(); pg.gain.value = 0.055;
+      patter.connect(pBp); pBp.connect(pg); pg.connect(bus);
+      patter.start(t0); patter.stop(t1 + 0.04);
+
+      const sub = ctx.createOscillator();
+      const sg = ctx.createGain();
+      sub.type = 'sine'; sub.frequency.setValueAtTime(46, t0); sub.frequency.linearRampToValueAtTime(38, t1);
+      sg.gain.value = 0.09;
+      sub.connect(sg); sg.connect(bus);
+      sub.start(t0); sub.stop(t1 + 0.04);
+    } else if (preset === 'nursery_ir_static') {
+      // Restrained muffled baby monitor RF carrier + soft cool wind draft (strictly bm_b14)
+      const wind = ctx.createBufferSource();
+      wind.buffer = noiseBuf; wind.loop = true;
+      const wLp = ctx.createBiquadFilter(); wLp.type = 'lowpass'; wLp.frequency.value = 480; wLp.Q.value = 0.7;
+      const wg = ctx.createGain(); wg.gain.value = 0.11;
+      wind.connect(wLp); wLp.connect(wg); wg.connect(bus);
+      wind.start(t0); wind.stop(t1 + 0.04);
+
+      const rf = ctx.createBufferSource();
+      rf.buffer = noiseBuf; rf.loop = true;
+      const rBp = ctx.createBiquadFilter(); rBp.type = 'bandpass'; rBp.frequency.value = 1320; rBp.Q.value = 2.4;
+      const rg = ctx.createGain(); rg.gain.value = 0.022;
+      rf.connect(rBp); rBp.connect(rg); rg.connect(bus);
+      rf.start(t0); rf.stop(t1 + 0.04);
+
+      const sub = ctx.createOscillator();
+      const og = ctx.createGain();
+      sub.type = 'sine'; sub.frequency.setValueAtTime(38, t0); sub.frequency.linearRampToValueAtTime(32, t1);
+      og.gain.value = 0.10;
+      sub.connect(og); og.connect(bus);
       sub.start(t0); sub.stop(t1 + 0.04);
     } else {
       // Quiet dark cinema room air

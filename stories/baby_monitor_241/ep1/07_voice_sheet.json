@@ -1,0 +1,73 @@
+{
+  "characterOverrides": {},
+  "beatDirection": {
+    "bm_b01": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Your baby monitor clicks ON... at 2:41 a.m.!"
+    },
+    "bm_b02": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Your wife stands over the crib... on screen\u2014"
+    },
+    "bm_b03": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Right as she grabs your arm... beside you!"
+    },
+    "bm_b04": {
+      "deliveryNote": "Urgent young mother over tinny baby monitor speaker \u2014 turns clipped and impatient when deflecting",
+      "elevenLabsPromptText": "Honey, come quick! Her fever's spiking\u2014HURRY!"
+    },
+    "bm_b05": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "You hit 2x zoom... nursery temp: FORTY-NINE!"
+    },
+    "bm_b06": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Behind her, the nursery window... hangs WIDE open!"
+    },
+    "bm_b07": {
+      "deliveryNote": "Trembling whispered wife beside you in dark sheets \u2014 fragile, pleading, then chillingly calm",
+      "elevenLabsPromptText": "Don't go in there! I never left bed..."
+    },
+    "bm_b08": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Your thumb shakes on talk. TEST them both!"
+    },
+    "bm_b09": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "What lullaby puts Mia... back to sleep?"
+    },
+    "bm_b10": {
+      "deliveryNote": "Urgent young mother over tinny baby monitor speaker \u2014 turns clipped and impatient when deflecting",
+      "elevenLabsPromptText": "Stop playing games! She's burning up\u2014COME NOW!"
+    },
+    "bm_b11": {
+      "deliveryNote": "Trembling whispered wife beside you in dark sheets \u2014 fragile, pleading, then chillingly calm",
+      "elevenLabsPromptText": "Blackbird! Now mute that screen \u2014 LOCK our door!"
+    },
+    "bm_b12": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Relief hits you. You snap the bedside lamp ON!"
+    },
+    "bm_b13": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Her hair's dripping rain... her pillow's SOAKED dark!"
+    },
+    "bm_b14": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "On screen \u2014 Monitor Nora lifts Mia from the crib!"
+    },
+    "bm_b15": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Beside you, Bed Nora smiles \u2014 and KILLS the lamp!"
+    },
+    "bm_b16": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Nursery LEFT. Dark bed RIGHT. Choose FAST!"
+    },
+    "bm_b17": {
+      "deliveryNote": "High-energy, dramatic viral Shorts thriller storytelling \u2014 crisp staccato dynamics, hushed dread contrast, zero monotone",
+      "elevenLabsPromptText": "Five seconds! A... or B?!"
+    }
+  }
+}

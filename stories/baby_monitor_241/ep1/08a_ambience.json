@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "8.0",
+  "ostinatoEnabled": false,
+  "droneGain": 0.13,
+  "synthFallbackMode": "minimal_clean",
+  "clips": {
+    "1": {
+      "droneFreqHz": 42
+    },
+    "2": {
+      "droneFreqHz": 39
+    },
+    "3": {
+      "droneFreqHz": 36
+    },
+    "4": {
+      "droneFreqHz": 32
+    },
+    "5": {
+      "droneFreqHz": 30
+    }
+  },
+  "beds": [
+    {
+      "id": "amb_bedroom_rain_early",
+      "fromBeat": "bm_b01",
+      "toBeat": "bm_b05",
+      "gain": 0.54,
+      "fadeInSec": 0.55,
+      "fadeOutSec": 0.25,
+      "loop": true,
+      "fallbackPreset": "bedroom_rain_hum",
+      "soundPrompt": "2:41 AM quiet dark suburban master bedroom during gentle steady night rain against glass with warm distant furnace air hum, intimate psychological thriller atmosphere, no music, no voices"
+    },
+    {
+      "id": "amb_bedroom_rain_storm",
+      "fromBeat": "bm_b06",
+      "toBeat": "bm_b13",
+      "leadInSec": 0.12,
+      "gain": 0.64,
+      "fadeInSec": 0.2,
+      "fadeOutSec": 0.3,
+      "loop": true,
+      "fallbackPreset": "bedroom_rain_hum",
+      "soundPrompt": "Slightly louder midnight rain pattering harder after open window reveal in dark house, muted furnace sub hum, no music, no voices"
+    },
+    {
+      "id": "amb_nursery_ir",
+      "fromBeat": "bm_b14",
+      "toBeat": "bm_b14",
+      "leadInSec": 0.12,
+      "gain": 0.38,
+      "fadeInSec": 0.18,
+      "fadeOutSec": 0.25,
+      "loop": true,
+      "fallbackPreset": "nursery_ir_static",
+      "soundPrompt": "Low muffled baby monitor RF receiver carrier hum mixed with cool midnight wind brushing through an open nursery window, taut psychological dread, zero harsh hiss, no voices"
+    },
+    {
+      "id": "amb_bm_dilemma",
+      "fromBeat": "bm_b15",
+      "toBeat": "bm_b17",
+      "leadInSec": 0.15,
+      "gain": 0.54,
+      "fadeInSec": 0.25,
+      "fadeOutSec": 0.35,
+      "loop": true,
+      "fallbackPreset": "bedroom_rain_hum",
+      "soundPrompt": "Muted late-night bedroom rain pattering outside with deep restrained thriller sub-bass tension, no music, no voices"
+    }
+  ],
+  "beatOverrides": {
+    "bm_b11": {
+      "audioMode": "hush_drop"
+    },
+    "bm_b12": {
+      "audioMode": "hush_drop"
+    },
+    "bm_b14": {
+      "audioMode": "hush_drop"
+    },
+    "bm_b15": {
+      "audioMode": "hush_drop"
+    }
+  }
+}

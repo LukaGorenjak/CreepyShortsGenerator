@@ -1,0 +1,546 @@
+{
+  "beats": {
+    "bm_b01": {
+      "scene": "bm_nightstand_wake",
+      "environment": {
+        "ref": "bedroom_wake"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "monitor_wake",
+        "temp": "70\u00b0F",
+        "bedHandStir": true
+      },
+      "overlay": [
+        {
+          "type": "cold_open_hook",
+          "text": "WHO IS IN THE NURSERY?",
+          "y": 466,
+          "startProg": 0.0,
+          "endProg": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bm_nightstand_wake",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "monitor_wake",
+            "temp": "70\u00b0F",
+            "bedHandStir": true
+          }
+        },
+        {
+          "at": 0.64,
+          "scene": "bm_monitor_handheld",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 3,
+          "sceneProps": {
+            "state": "crib_rocking",
+            "angle": "hook_split_glance",
+            "temp": "70\u00b0F"
+          }
+        }
+      ]
+    },
+    "bm_b02": {
+      "scene": "bm_nursery_window_ir",
+      "environment": {
+        "ref": "nursery_ir"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "crib_overview",
+        "temp": "70\u00b0F"
+      }
+    },
+    "bm_b03": {
+      "scene": "bm_bed_wife_cu",
+      "environment": {
+        "ref": "bed_cu"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "bed_grab_wake",
+        "lighting": "cyan_monitor",
+        "framing": "grab_wide"
+      }
+    },
+    "bm_b04": {
+      "scene": "bm_monitor_handheld",
+      "environment": {
+        "ref": "monitor_cu"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "state": "urgent_wave",
+        "angle": "over_shoulder_tilt",
+        "temp": "70\u00b0F",
+        "captionYOffset": 34
+      }
+    },
+    "bm_b05": {
+      "scene": "bm_monitor_handheld",
+      "environment": {
+        "ref": "monitor_cu"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "zoom_press",
+        "angle": "macro_zoom_tap",
+        "temp": "70\u00b0F",
+        "zoomPressed": true,
+        "captionYOffset": 44,
+        "hudMidSwitch": {
+          "at": 0.34,
+          "hudCounters": [
+            {
+              "label": "ZOOM",
+              "value": "2X LIVE",
+              "tone": "warn"
+            },
+            {
+              "label": "CLUE 1",
+              "value": "49\u00b0F!",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "SENSOR",
+            "value": "49\u00b0F!",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bm_monitor_handheld",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "state": "zoom_press",
+            "angle": "macro_zoom_tap",
+            "temp": "70\u00b0F",
+            "zoomPressed": true,
+            "captionYOffset": 44
+          }
+        },
+        {
+          "at": 0.56,
+          "scene": "bm_nursery_window_ir",
+          "zoom": [
+            1.0,
+            1.06
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "window_zoom_2x",
+            "temp": "49\u00b0F",
+            "captionYOffset": 44
+          }
+        }
+      ]
+    },
+    "bm_b06": {
+      "scene": "bm_nursery_window_ir",
+      "environment": {
+        "ref": "nursery_ir"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "window_storm_macro",
+        "temp": "49\u00b0F",
+        "captionYOffset": 48,
+        "hudMidSwitch": {
+          "at": 0.22,
+          "hudCounters": [
+            {
+              "label": "CLUE 1",
+              "value": "49\u00b0F",
+              "tone": "danger"
+            },
+            {
+              "label": "WINDOW",
+              "value": "OPEN",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "NURSERY",
+            "value": "BREACHED",
+            "tone": "danger"
+          }
+        }
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "WINDOW: OPEN \u00b7 49\u00b0F",
+          "x": 612,
+          "y": 500,
+          "tone": "danger",
+          "angleDeg": 0,
+          "startProg": 0.22,
+          "endProg": 0.9,
+          "scale": 0.64
+        }
+      ],
+      "dreadHold": true
+    },
+    "bm_b07": {
+      "scene": "bm_bed_wife_cu",
+      "environment": {
+        "ref": "bed_cu"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "pleading_whisper",
+        "lighting": "cyan_monitor",
+        "framing": "tight_side",
+        "captionYOffset": 34
+      }
+    },
+    "bm_b08": {
+      "scene": "bm_monitor_handheld",
+      "environment": {
+        "ref": "bedroom_ots"
+      },
+      "cameraMove": "handheld_walk",
+      "actions": [],
+      "sceneProps": {
+        "state": "talk_hold",
+        "angle": "thumb_macro",
+        "temp": "49\u00b0F"
+      }
+    },
+    "bm_b09": {
+      "scene": "bm_nursery_window_ir",
+      "environment": {
+        "ref": "nursery_ir"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "crib_high_tilt",
+        "temp": "49\u00b0F",
+        "intercomActive": true
+      }
+    },
+    "bm_b10": {
+      "scene": "bm_monitor_handheld",
+      "environment": {
+        "ref": "monitor_cu"
+      },
+      "cameraMove": "driver_mirror_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "dodged_glare",
+        "angle": "crimson_dutch",
+        "temp": "49\u00b0F",
+        "captionYOffset": 44
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "DODGED TEST",
+          "x": 468,
+          "y": 446,
+          "tone": "warn",
+          "angleDeg": 0,
+          "startProg": 0.36,
+          "endProg": 0.96,
+          "scale": 0.68
+        }
+      ]
+    },
+    "bm_b11": {
+      "scene": "bm_bed_wife_cu",
+      "environment": {
+        "ref": "bed_cu"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {
+        "state": "relief_passed",
+        "lighting": "bedroom_moon",
+        "framing": "relief_pullback",
+        "captionYOffset": 36
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bm_bed_wife_cu",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 1,
+          "sceneProps": {
+            "state": "relief_passed",
+            "lighting": "bedroom_moon",
+            "framing": "relief_pullback",
+            "captionYOffset": 36
+          }
+        },
+        {
+          "at": 0.72,
+          "scene": "bm_hallway_ots",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 1,
+          "speakerTag": "",
+          "sceneProps": {
+            "variant": "bedroom_door_deadbolt",
+            "lampOn": false,
+            "captionYOffset": 36
+          }
+        }
+      ]
+    },
+    "bm_b12": {
+      "scene": "bm_lamp_switch_macro",
+      "environment": {
+        "ref": "lamp_macro"
+      },
+      "cameraMove": "crouch_peek",
+      "actions": [],
+      "sceneProps": {
+        "state": "click_on",
+        "hudMidSwitch": {
+          "at": 0.38,
+          "hudCounters": [
+            {
+              "label": "LAMP",
+              "value": "ON",
+              "tone": "warn"
+            },
+            {
+              "label": "BED",
+              "value": "LIT",
+              "tone": "info"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "BEDROOM",
+            "value": "LIT",
+            "tone": "warn"
+          }
+        }
+      }
+    },
+    "bm_b13": {
+      "scene": "bm_bed_wife_cu",
+      "environment": {
+        "ref": "bed_cu"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "wet_hair_reveal",
+        "lighting": "warm_tungsten",
+        "framing": "pillow_macro",
+        "captionYOffset": 48
+      },
+      "overlay": [
+        {
+          "type": "evidence_stamp",
+          "text": "HAIR: SOAKING WET",
+          "x": 468,
+          "y": 974,
+          "tone": "danger",
+          "angleDeg": 0,
+          "startProg": 0.22,
+          "endProg": 0.94,
+          "scale": 0.66
+        }
+      ],
+      "dreadHold": true
+    },
+    "bm_b14": {
+      "scene": "bm_nursery_window_ir",
+      "environment": {
+        "ref": "nursery_ir"
+      },
+      "cameraMove": "snap_zoom_scare",
+      "actions": [],
+      "sceneProps": {
+        "state": "baby_lifted",
+        "temp": "49\u00b0F",
+        "dangerPhase": true
+      },
+      "dreadHold": true
+    },
+    "bm_b15": {
+      "scene": "bm_bed_wife_cu",
+      "environment": {
+        "ref": "lamp_macro"
+      },
+      "cameraMove": "dolly_zoom_vertigo",
+      "actions": [],
+      "sceneProps": {
+        "state": "climax_stare",
+        "lighting": "crimson_dark",
+        "framing": "dutch_tight",
+        "hudMidSwitch": {
+          "at": 0.42,
+          "hudCounters": [
+            {
+              "label": "LAMP",
+              "value": "OFF",
+              "tone": "danger"
+            },
+            {
+              "label": "HAIR",
+              "value": "WET",
+              "tone": "danger"
+            }
+          ],
+          "hudRightBadge": {
+            "top": "STATUS",
+            "value": "BOTH LIE",
+            "tone": "danger"
+          }
+        }
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bm_lamp_kill_macro",
+          "zoom": [
+            1.0,
+            1.05
+          ],
+          "shake": 4,
+          "sceneProps": {
+            "state": "wet_hand_off"
+          }
+        },
+        {
+          "at": 0.48,
+          "scene": "bm_bed_wife_cu",
+          "zoom": [
+            1.02,
+            1.09
+          ],
+          "shake": 7,
+          "sceneProps": {
+            "state": "climax_stare",
+            "lighting": "crimson_dark",
+            "framing": "dutch_tight"
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "bm_b16": {
+      "scene": "bm_hallway_ots",
+      "environment": {
+        "ref": "bedroom_ots"
+      },
+      "cameraMove": "whip_pan_behind",
+      "actions": [],
+      "sceneProps": {
+        "variant": "split_standoff",
+        "lampOn": false,
+        "captionYOffset": 56
+      },
+      "shots": [
+        {
+          "at": 0.0,
+          "scene": "bm_hallway_ots",
+          "zoom": [
+            1.0,
+            1.03
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 0,
+            "lampOn": false,
+            "captionYOffset": 56
+          }
+        },
+        {
+          "at": 0.5,
+          "scene": "bm_hallway_ots",
+          "zoom": [
+            1.03,
+            1.06
+          ],
+          "shake": 2,
+          "sceneProps": {
+            "variant": "split_standoff",
+            "splitPhase": 1,
+            "lampOn": false,
+            "captionYOffset": 56
+          }
+        }
+      ],
+      "dreadHold": true
+    },
+    "bm_b17": {
+      "scene": "bm_dilemma_backdrop",
+      "environment": {
+        "ref": "dilemma"
+      },
+      "cameraMove": "slow_creep_push",
+      "actions": [],
+      "sceneProps": {},
+      "overlay": [
+        {
+          "type": "dilemma_countdown",
+          "topLabel": "WHO DO YOU TRUST?",
+          "seconds": 5,
+          "left": {
+            "key": "A",
+            "icon": "crib",
+            "title": "RUN TO NURSERY",
+            "riskLabel": "NURSERY CLUES:",
+            "badges": [
+              "\u2713 HOLDING MIA",
+              "\u2717 49\u00b0F OPEN WINDOW",
+              "\u2717 DODGED LULLABY"
+            ]
+          },
+          "right": {
+            "key": "B",
+            "icon": "bed",
+            "title": "STAY & CALL 911",
+            "riskLabel": "BEDROOM CLUES:",
+            "badges": [
+              "\u2713 KNEW BLACKBIRD",
+              "\u2717 SOAKING WET HAIR",
+              "\u2717 KILLED THE LAMP"
+            ]
+          },
+          "prompt": "COMMENT A OR B",
+          "subprompt": "@BEHINDTHELATCH"
+        }
+      ],
+      "dreadHold": true,
+      "hideCornerHud": true,
+      "hideCaptions": true
+    }
+  }
+}

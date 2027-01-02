@@ -2649,7 +2649,8 @@
     const handledBathroom = !handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !!(global.HorrorBathroomScenes && global.HorrorBathroomScenes.drawBathroomScene(ctx, scene, beat, clip, beatProgress, globalTime));
     const handledBasement = !handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !handledBathroom && !!(global.HorrorBasementScenes && global.HorrorBasementScenes.drawBasementScene(ctx, scene, beat, clip, beatProgress, globalTime));
     const handledGarage = !handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !handledBathroom && !handledBasement && !!(global.HorrorGarageScenes && global.HorrorGarageScenes.drawGarageScene(ctx, scene, beat, clip, beatProgress, globalTime));
-    if (!handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !handledBathroom && !handledBasement && !handledGarage) {
+    const handledBabyMonitor = !handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !handledBathroom && !handledBasement && !handledGarage && !!(global.HorrorBabyMonitorScenes && global.HorrorBabyMonitorScenes.drawBabyMonitorScene(ctx, scene, beat, clip, beatProgress, globalTime));
+    if (!handledShift && !handledStorage && !handledCarWash && !handledFitting && !handledFrontDoor && !handledCurbRide && !handledStaircase && !handledBathroom && !handledBasement && !handledGarage && !handledBabyMonitor) {
       switch (scene) {
         case 'building_grid_counter':
           drawBuildingGridCounter(ctx, beat, clip, beatProgress, globalTime);

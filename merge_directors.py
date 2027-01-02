@@ -72,7 +72,7 @@ ALLOWED_SFX = {
     "car_pullup_brakes", "car_idle_rumble", "car_door_open", "car_door_shove", "keys_drop_grass",
     "phone_ringback", "light_switch_snap", "phone_confirm_soft", "speakerphone_air", "window_roll_down",
     # v8.5 THE STAIRCASE (2:36 A.M.) suburban house & stair foley
-    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow", "cellar_door_pound", "breaker_panel_clack", "patio_latch_pry", "glass_knuckle_tap", "window_sash_slide", "keypad_unlock_beep",
+    "stair_creak_step", "grocery_bag_drop", "curtain_wind_gust", "shower_shutoff", "knob_rattle_slap", "paper_bag_hollow", "cellar_door_pound", "breaker_panel_clack", "patio_latch_pry", "glass_knuckle_tap", "window_sash_slide", "keypad_unlock_beep", "monitor_squelch_on", "monitor_button_click", "lamp_switch_click", "crib_mobile_chime", "wet_fabric_squelch",
 }
 ALLOWED_HUD = {"countdown", "pulse", "police"}
 ALLOWED_HUD_STYLES = {"classic", "minimal"}
@@ -386,7 +386,7 @@ def compile_directors(story_dir: pathlib.Path):
 
             # ANTI-REPETITION & KINETIC ACTION AUDIT (v1.7 + v1.13 dread holds + v8.0 photoreal shift_* plates)
             has_overlay = bool(ov_list)
-            is_photoreal_plate = isinstance(scene_name, str) and scene_name.startswith(("shift_", "curbride_", "staircase_", "bathroom_", "basement_", "garage_"))
+            is_photoreal_plate = isinstance(scene_name, str) and scene_name.startswith(("shift_", "curbride_", "staircase_", "bathroom_", "basement_", "garage_", "bm_"))
             is_dread_hold = (
                 audio_mode in ("silence_vacuum", "hush_drop")
                 or dread_hold

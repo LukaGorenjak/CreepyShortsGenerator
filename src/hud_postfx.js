@@ -647,6 +647,45 @@
           ctx.stroke();
         }
       }
+    } else if (icon === 'crib') {
+      // Crisp wooden slatted baby crib + hanging nursery star
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 26); ctx.lineTo(cx, cy - 12);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy - 11, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.22;
+      ctx.fillRect(cx - 22, cy - 2, 44, 24);
+      ctx.globalAlpha = 1;
+      ctx.strokeRect(cx - 22, cy - 2, 44, 24);
+      ctx.lineWidth = 2.6;
+      for (const sx of [-13, -4, 4, 13]) {
+        ctx.beginPath(); ctx.moveTo(cx + sx, cy - 2); ctx.lineTo(cx + sx, cy + 20); ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(cx - 22, cy + 22); ctx.lineTo(cx - 22, cy + 27);
+      ctx.moveTo(cx + 22, cy + 22); ctx.lineTo(cx + 22, cy + 27);
+      ctx.stroke();
+    } else if (icon === 'bed') {
+      // Bold unmistakable headboard + duvet mattress + pillow icon
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      ctx.lineWidth = 4.2;
+      ctx.globalAlpha = 0.26;
+      ctx.beginPath(); ctx.roundRect(cx - 22, cy + 0, 44, 16, 5); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, cy - 18); ctx.lineTo(cx - 24, cy + 22);
+      ctx.moveTo(cx - 24, cy + 15); ctx.lineTo(cx + 24, cy + 15);
+      ctx.moveTo(cx + 24, cy + 1); ctx.lineTo(cx + 24, cy + 22);
+      ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(cx - 18, cy - 10, 18, 12, 5); ctx.fill();
+      ctx.globalAlpha = 0.72;
+      ctx.beginPath(); ctx.roundRect(cx + 2, cy - 2, 18, 12, 4); ctx.fill();
+      ctx.globalAlpha = 1;
     }
     ctx.restore();
   }
